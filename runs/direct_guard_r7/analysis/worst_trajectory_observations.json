@@ -1,0 +1,148 @@
+{
+  "notes": [
+    {
+      "scenario": "saturn7_dense05_cm",
+      "worst_job": {
+        "scenario": "saturn7_dense05_cm",
+        "method": "CAPRA-Direct-GL",
+        "baseline": "CAPRA-Direct-G",
+        "job": "cifar10-65",
+        "method_jct": 1295.0,
+        "baseline_jct": 774.0,
+        "delta_jct": 521.0,
+        "ratio": 1.67312661498708,
+        "classification": "SLOW",
+        "delta_waiting": 0.0,
+        "delta_training": 321.0,
+        "delta_recovery": 200.0
+      },
+      "counts": {
+        "common_recorded_rounds": 14,
+        "both_allocated": 13,
+        "GPU_type_or_count_diff": 6,
+        "batch_contract_diff": 5,
+        "node_diff_same_GPU_and_batch": 7,
+        "only_one_allocated": 0
+      },
+      "first_observed_allocation_or_GPU_batch_difference": {
+        "round": 91,
+        "G_plan": {
+          "name": "cifar10-65",
+          "gpu_type": "rtx",
+          "gpus": 1,
+          "node": "rtx:1",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "GL_plan": {
+          "name": "cifar10-65",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "scope": "Observed divergent GPU/batch/placement trajectories for preregistered worst absolute degradation job; not a same-state Phi counterfactual or single-action causal attribution"
+    },
+    {
+      "scenario": "saturn8_dense05_original",
+      "worst_job": {
+        "scenario": "saturn8_dense05_original",
+        "method": "CAPRA-Direct-GL",
+        "baseline": "CAPRA-Direct-G",
+        "job": "cifar10-68",
+        "method_jct": 1962.5,
+        "baseline_jct": 1331.5,
+        "delta_jct": 631.0,
+        "ratio": 1.4739016147202404,
+        "classification": "SLOW",
+        "delta_waiting": 0.0,
+        "delta_training": 581.0,
+        "delta_recovery": 50.0
+      },
+      "counts": {
+        "common_recorded_rounds": 23,
+        "both_allocated": 22,
+        "GPU_type_or_count_diff": 17,
+        "batch_contract_diff": 18,
+        "node_diff_same_GPU_and_batch": 0,
+        "only_one_allocated": 0
+      },
+      "first_observed_allocation_or_GPU_batch_difference": {
+        "round": 101,
+        "G_plan": {
+          "name": "cifar10-68",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "GL_plan": {
+          "name": "cifar10-68",
+          "gpu_type": "rtx",
+          "gpus": 2,
+          "node": "rtx:1",
+          "atomic_bsz": 64,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "scope": "Observed divergent GPU/batch/placement trajectories for preregistered worst absolute degradation job; not a same-state Phi counterfactual or single-action causal attribution"
+    },
+    {
+      "scenario": "saturn8_dense05_cm",
+      "worst_job": {
+        "scenario": "saturn8_dense05_cm",
+        "method": "CAPRA-Direct-GL",
+        "baseline": "CAPRA-Direct-G",
+        "job": "deepspeech2-38",
+        "method_jct": 4825.5,
+        "baseline_jct": 4197.5,
+        "delta_jct": 628.0,
+        "ratio": 1.1496128648004764,
+        "classification": "SLOW",
+        "delta_waiting": 0.0,
+        "delta_training": 453.0,
+        "delta_recovery": 175.0
+      },
+      "counts": {
+        "common_recorded_rounds": 71,
+        "both_allocated": 70,
+        "GPU_type_or_count_diff": 7,
+        "batch_contract_diff": 7,
+        "node_diff_same_GPU_and_batch": 0,
+        "only_one_allocated": 0
+      },
+      "first_observed_allocation_or_GPU_batch_difference": {
+        "round": 127,
+        "G_plan": {
+          "name": "deepspeech2-38",
+          "gpu_type": "rtx",
+          "gpus": 8,
+          "node": "rtx:0",
+          "atomic_bsz": 80,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "GL_plan": {
+          "name": "deepspeech2-38",
+          "gpu_type": "aws",
+          "gpus": 4,
+          "node": "aws:0",
+          "atomic_bsz": 80,
+          "accum_steps": 1,
+          "nodes": 1
+        }
+      },
+      "scope": "Observed divergent GPU/batch/placement trajectories for preregistered worst absolute degradation job; not a same-state Phi counterfactual or single-action causal attribution"
+    }
+  ],
+  "generator": "runs/direct_guard_r7/development/delivery_tools/trajectory_notes.py",
+  "generator_sha256": "d4f1b7644c96582e1a2729ddfce695c95dd5e38a9dddb858cf25ebf47db32bf1",
+  "no_new_candidates_or_training": true
+}

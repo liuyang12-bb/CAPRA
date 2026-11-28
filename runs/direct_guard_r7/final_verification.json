@@ -1,0 +1,227 @@
+{
+  "status": "PASS",
+  "version": "CAPRA_V2_DIRECT_GUARD_R7",
+  "algorithm_base_commit": "46b4d891a0fd7fd6466f1ed0bd1e3ab5a01f66ea",
+  "execution_code_commit": "d32239aa088727bfa75232322e24859fcc152679",
+  "valid_new_cells": 8,
+  "expected_new_cells": 8,
+  "eligible_history": 20,
+  "old_files_unchanged": 3461,
+  "old_branch_heads_unchanged": {
+    "capra/direct-evaluation-r6": "46b4d891a0fd7fd6466f1ed0bd1e3ab5a01f66ea",
+    "capra/direct-placement-r5": "b40cdefdff27d46d8044510652a557e8d7599920",
+    "capra/pressure-opportunity-r4": "ffa953fb9cd12773992559512d85065bbd26b7b2",
+    "capra/smart-holdout-r3": "5af0bdb6b86b797225908f717b5b9324cd48a539"
+  },
+  "verification_receipt": {
+    "status": "PASS",
+    "output": "runs/direct_guard_r7/verification/check_1795887677179587900",
+    "sha256": "6b5321ae13b94be2f1071f231325cabb34952ddb40371a65cf136cc5c482d41f",
+    "valid_new_cells": 8
+  },
+  "figure_review": {
+    "status": "PASS",
+    "utc": "2026-11-28T17:41:58.873622+00:00",
+    "method": "Opened all three PNGs and visually inspected; SVG exported from same figure objects",
+    "files_sha256": {
+      "runs/direct_guard_r7/analysis/figures/jct_and_tails.png": "05a13c8e0212c65320254bf2f0cf23d62d8548657076c4439662a7e984cb57e6",
+      "runs/direct_guard_r7/analysis/figures/jct_and_tails.svg": "96069a44a4ddccd213cda0e14dbd951bb6c9738a82f651cd940c9caff01b43b7",
+      "runs/direct_guard_r7/analysis/figures/decision_overhead.png": "5c919370b11fbaa92573d04fea5c63dd6e6d55a6319c5330e2cbe32322c3e18d",
+      "runs/direct_guard_r7/analysis/figures/decision_overhead.svg": "a1c14b27f2fbf595fe9409220839d895995aa6543319caba754c612ecb928ca5",
+      "runs/direct_guard_r7/analysis/figures/lookahead_scores.png": "960de5f20741b002e1a9286ecb4c4ee470be7111697403d094274117653b6ad6",
+      "runs/direct_guard_r7/analysis/figures/lookahead_scores.svg": "6a345a3cc4bc80480ab0ee5ea23c20f0d9257dd29b7aa2bed5098f174ec662de"
+    },
+    "source_table_hashes_verified": true,
+    "checks": [
+      "All four scenarios and all seven methods displayed; per-metric y scale shared and NA not fabricated",
+      "Mean/P95/P99 retained; negative outcomes not filtered",
+      "Overhead shows only G/GL with inclusive full-decision scope, labels and units readable",
+      "GL Q versus prefix delta and lower-bound distribution include zero/negative trial scores; no endpoint causal claim"
+    ]
+  },
+  "all_owned_cleanup_zero": true,
+  "elapsed_execution_window_seconds": 2207.0320000000065,
+  "remaining_execution_window_seconds": 3192.957691192627,
+  "validation_seconds": 95.23499999998603,
+  "history_qualification_seconds": 21.90600000001723,
+  "attempts": [
+    {
+      "kind": "environment",
+      "cell": null,
+      "state": "PASS",
+      "seconds": 73.79700000002049,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "tests",
+      "cell": null,
+      "state": "FAILED",
+      "seconds": 10.921999999962281,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "tests",
+      "cell": null,
+      "state": "PASS",
+      "seconds": 10.51600000000326,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "code_commit",
+      "cell": null,
+      "state": "PASS",
+      "seconds": 1.4070000000065193,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "freeze",
+      "cell": null,
+      "state": "PASS",
+      "seconds": 2.655999999959022,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "history_qualification",
+      "cell": null,
+      "state": "PASS",
+      "seconds": 21.90600000001723,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "formal",
+      "cell": 1,
+      "state": "PASS",
+      "seconds": 220.65600000001723,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "formal",
+      "cell": 2,
+      "state": "PASS",
+      "seconds": 231.56299999996554,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "formal",
+      "cell": 3,
+      "state": "PASS",
+      "seconds": 229.875,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "formal",
+      "cell": 4,
+      "state": "PASS",
+      "seconds": 228.68800000002375,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "formal",
+      "cell": 5,
+      "state": "PASS",
+      "seconds": 222.18699999997625,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "formal",
+      "cell": 6,
+      "state": "PASS",
+      "seconds": 232.82800000003772,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "formal",
+      "cell": 7,
+      "state": "PASS",
+      "seconds": 234.85899999999674,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "formal",
+      "cell": 8,
+      "state": "PASS",
+      "seconds": 228.89100000000326,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "report",
+      "cell": null,
+      "state": "PASS",
+      "seconds": 22.23399999999674,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    },
+    {
+      "kind": "final_verify",
+      "cell": null,
+      "state": "PASS",
+      "seconds": 46.60899999999674,
+      "cleanup": {
+        "active_before_cleanup": 0,
+        "active_after_cleanup": 0,
+        "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+      }
+    }
+  ],
+  "no_remote_push": true,
+  "uncompleted_cells": []
+}

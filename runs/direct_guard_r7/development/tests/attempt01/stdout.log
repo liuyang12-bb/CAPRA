@@ -1,0 +1,25 @@
+test_01_shared_guards_and_original_D_equivalence (test_direct_guard_r7.R7Tests) ... FAIL
+test_02_C_exact_and_no_allocator_identity (test_direct_guard_r7.R7Tests) ... ok
+test_03_real_calls_once_and_budget_guard (test_direct_guard_r7.R7Tests) ... ok
+test_04_cost_DP_32_small_states_bruteforce (test_direct_guard_r7.R7Tests) ... ok
+test_05_fixed_eight_diagnostics_and_R107_ABC (test_direct_guard_r7.R7Tests) ... ok
+test_06_control_and_progress (test_direct_guard_r7.R7Tests) ... ok
+
+======================================================================
+FAIL: test_01_shared_guards_and_original_D_equivalence (test_direct_guard_r7.R7Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\科研启航\CAPRA-direct-guard-r7\tests\test_direct_guard_r7.py", line 83, in test_01_shared_guards_and_original_D_equivalence
+    self.assertEqual(traces[0]['candidates'][:3],traces[1]['candidates'][:3]);self.assertEqual(traces[0]['order'],old['order']);self.assertEqual(traces[0]['candidates'][-1]['allocations'],old['candidates'][-1]['allocations'])
+AssertionError: Lists differ: [{'la[1308 chars]0.001157499966211617, 'initial_vectors': 1, 's[188 chars]ED'}] != [{'la[1308 chars]0.001562100020237267, 'initial_vectors': 1, 's[188 chars]ED'}]
+
+First differing element 1:
+{'lab[839 chars]0.001157499966211617, 'initial_vectors': 1, 's[121 chars] 0}}}
+{'lab[839 chars]0.001562100020237267, 'initial_vectors': 1, 's[121 chars] 0}}}
+
+Diff is 3109 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.850s
+
+FAILED (failures=1)
