@@ -1,0 +1,148 @@
+{
+  "version": "CAPRA_V2_DIRECT_GUARD_R7",
+  "phase": "FORMAL",
+  "algorithm_base_commit": "46b4d891a0fd7fd6466f1ed0bd1e3ab5a01f66ea",
+  "inherited_direct_parent": "ffa953fb9cd12773992559512d85065bbd26b7b2",
+  "methods": [
+    "CAPRA-Direct-G",
+    "CAPRA-Direct-GL"
+  ],
+  "candidate_labels": [
+    "F",
+    "K",
+    "C",
+    "D"
+  ],
+  "seed": 0,
+  "interval": 60,
+  "horizon": 180,
+  "EPS": 1e-09,
+  "EPS_source": "src/capra/costs.py",
+  "resource_tolerance": 1e-07,
+  "pair_JCT_tolerance_seconds": 1e-07,
+  "allocation_numeric_tolerance": 1e-07,
+  "allocator_mode": "ram_slack_v1",
+  "placement_budget_seconds": 5,
+  "placement_budget_kind": "COOPERATIVE_NOT_HARD",
+  "max_jobs": null,
+  "expected_jobs_per_cell": 80,
+  "max_rounds": 6000,
+  "total_execution_window_seconds": 5400,
+  "validation_total_command_seconds": 300,
+  "history_qualification_total_seconds": 120,
+  "logical_cell_total_attempt_seconds": 600,
+  "logical_cell_max_attempts": 2,
+  "runner_body_wall_seconds": 540,
+  "worker_audit_summary_limit_seconds": 570,
+  "owned_cleanup_reserve_seconds": 30,
+  "global_analysis_cleanup_reserve_seconds": 180,
+  "new_cell_admission_remaining_seconds": 780,
+  "retry_policy": "Only explicit runtime packaging correctness fix; no retries for loss, timeout, partial completion or low D rate; cumulative 600s per logical cell",
+  "progress_stop": "After all jobs arrived, 30 consecutive rounds with no actual unfinished-work progress increase; completion count is not used",
+  "control_stop": "Three consecutive full decisions >30s",
+  "quantile_definition": "numpy.quantile(method=linear), q=.5,.95,.99",
+  "improvement_definition": "100*(baseline-method)/baseline; positive means lower elapsed metric",
+  "JCT_definition": "completion_time-original_submission_time",
+  "makespan_definition": "max(completion_time)-min(submission_time)",
+  "decision_wall_added_to_JCT": false,
+  "historical_origin": "REUSED_R6 or REUSED_R4 only after exact per-row qualification",
+  "new_origin": "NEW_EXECUTION_R7",
+  "case_rules": [
+    "Exactly the fixed eight placement diagnostics listed in fixed_diagnostics",
+    "For each GL/G complete pair, maximum absolute positive JCT degradation, then job ID; preserve full actual trajectories"
+  ],
+  "no_offline_layout_search": "No formal/offline layout optimization; only <=32 validation states with <=6 remaining jobs and <=2^6 assignments per state",
+  "no_additional_formal_cells": true,
+  "no_remote_push": true,
+  "R5_zero_cost_fixture_note": "All transition costs, including migrations, were zero; mechanism test only, never actual-cost performance evidence",
+  "development_scope": "Development regression and controlled improvement; not new holdout",
+  "variants": {
+    "CAPRA-Direct-G": "R5",
+    "CAPRA-Direct-GL": "REMAINING_LOSS_LB_V1"
+  },
+  "candidate_order": [
+    "F",
+    "K",
+    "C",
+    "D"
+  ],
+  "D_initialization": "Actual locks only; K/C never initialize D",
+  "loss_scope": "Remaining recovery-weighted loss lower bound in original proportional completion domain; neither Phi nor JCT bound",
+  "loss_sum_tolerance": "1e-7 + |U|*1e-9; original comparison EPS unchanged",
+  "online_GL_original_D_calls": 0,
+  "new_formal_cells": 8,
+  "history_max_rows": 20,
+  "static_implementation_before_validation_clock_separate": true,
+  "fixed_diagnostics": [
+    [
+      "saturn8_dense05_cm",
+      107
+    ],
+    [
+      "saturn7_dense05_original",
+      9
+    ],
+    [
+      "saturn7_dense05_cm",
+      9
+    ],
+    [
+      "saturn8_dense05_original",
+      5
+    ],
+    [
+      "saturn8_dense05_cm",
+      5
+    ],
+    [
+      "saturn7_dense05_original",
+      144
+    ],
+    [
+      "saturn7_dense05_cm",
+      31
+    ],
+    [
+      "saturn8_dense05_cm",
+      18
+    ]
+  ],
+  "DP_microstates_max": 32,
+  "DP_microstate_jobs_max": 6,
+  "new_closed_loop_smokes": 0,
+  "formal_order": [
+    [
+      "saturn7_dense05_original",
+      "CAPRA-Direct-G"
+    ],
+    [
+      "saturn7_dense05_cm",
+      "CAPRA-Direct-G"
+    ],
+    [
+      "saturn8_dense05_original",
+      "CAPRA-Direct-G"
+    ],
+    [
+      "saturn8_dense05_cm",
+      "CAPRA-Direct-G"
+    ],
+    [
+      "saturn7_dense05_original",
+      "CAPRA-Direct-GL"
+    ],
+    [
+      "saturn7_dense05_cm",
+      "CAPRA-Direct-GL"
+    ],
+    [
+      "saturn8_dense05_original",
+      "CAPRA-Direct-GL"
+    ],
+    [
+      "saturn8_dense05_cm",
+      "CAPRA-Direct-GL"
+    ]
+  ],
+  "source_revision_policy": "After formal start, correctness repairs require immutable source/manifest revision and affected directed revalidation within original 300s; invalidate affected cells; do not reset any budget"
+}
