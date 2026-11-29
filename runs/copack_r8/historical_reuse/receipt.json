@@ -1,0 +1,38 @@
+{
+  "status": "FINISHED_WITH_METADATA_ADAPTER_R2",
+  "eligible": 16,
+  "expected": 16,
+  "initial_qualification_receipt": "runs/copack_r8/tooling_revisions/history_root_adapter_r2/initial_qualification_receipt.json",
+  "correction_receipt": "runs/copack_r8/tooling_revisions/history_root_adapter_r2/qualification_revision_receipt.json",
+  "cumulative_command_timing": "All budget ledger attempts whose kind starts history_qualification, including wrapper failure and R2",
+  "no_old_writes": true,
+  "no_historical_runs": true,
+  "no_GL_replay": true,
+  "cumulative_controlled_command_seconds": 33.05509529995902,
+  "qualification_attempts": [
+    {
+      "kind": "history_qualification",
+      "state": "PASS",
+      "seconds": 13.811999999976251,
+      "output": "runs/copack_r8/development/history_qualification/attempt01"
+    },
+    {
+      "kind": "history_qualification_correction",
+      "state": "PASS",
+      "seconds": 8.5,
+      "output": "runs/copack_r8/development/history_qualification_correction/attempt01"
+    },
+    {
+      "kind": "history_qualification_wrapper_failure",
+      "state": "FAILED",
+      "seconds": 2.0240953,
+      "output": "runs/copack_r8/development/history_qualification_wrapper_failure/attempt01"
+    },
+    {
+      "kind": "history_qualification_correction_r2",
+      "state": "PASS",
+      "seconds": 8.71899999998277,
+      "output": "runs/copack_r8/development/history_qualification_correction_r2/attempt01"
+    }
+  ]
+}

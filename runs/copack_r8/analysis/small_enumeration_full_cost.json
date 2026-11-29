@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "oracle_requests": 40,
+  "related_method_requests": [
+    {
+      "fixture": "A_fragmentation",
+      "method": "CAPRA-CoPack",
+      "G_main_requests": 12,
+      "G_K_requests": 2,
+      "P_requests": 8
+    },
+    {
+      "fixture": "A_fragmentation",
+      "method": "CAPRA-CoPack-Shape",
+      "G_main_requests": 12,
+      "G_K_requests": 2,
+      "P_requests": 8
+    },
+    {
+      "fixture": "B_multimember",
+      "method": "CAPRA-CoPack",
+      "G_main_requests": 15,
+      "G_K_requests": 2,
+      "P_requests": 8
+    },
+    {
+      "fixture": "B_multimember",
+      "method": "CAPRA-CoPack-Shape",
+      "G_main_requests": 15,
+      "G_K_requests": 2,
+      "P_requests": 8
+    }
+  ],
+  "all_related_node_requests_including_hits": 134,
+  "cap": 256,
+  "scope": "Two fixture enumerations plus both complete G+P selectors on each fixture; explicit G includes main and K allocator",
+  "no_new_allocator_calls": true
+}

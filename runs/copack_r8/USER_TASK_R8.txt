@@ -1,0 +1,418 @@
+CAPRA-CoPack R8：资源互补感知分组放置
+Codex 完整执行提示词
+
+请在 CAPRA 仓库中实现本提示词规定的新方法，完成有边界的验证、正式实验、独立审计和中文报告。直接推进已授权的本地工作，不要只给计划，不要反复询问普通实现细节。不要自行扩大实验矩阵。正确性错误、预算耗尽和负结果都必须如实记录。
+
+方法名称：CAPRA-CoPack
+英文展开：Complementarity-aware Packing
+中文名称：资源互补感知装箱；具体机制为资源互补感知分组放置。
+版本标识：CAPRA_V2_COPACK_R8
+建议新分支：capra/copack-r8
+建议输出根目录：runs/copack_r8/
+
+本轮研究问题：固定 Sia 选出的 GPU 合同后，先考察同 GPU 类型作业的完整节点分组，能否比现有逐作业构造发现更多 CPU/内存互补机会？在相同候选池和精评数量上限下，画像引导是否比仅考虑形状、锁和恢复代价的分组搜索更有效？收益是否最终体现在完整 80 作业的 JCT？
+
+本轮完成标准是正确实现、边界清楚、证据可复核，不是必须超过 FK/FKR 或达到预设收益比例。不要为了胜出更改画像、费用、负载或统计口径。
+
+一、版本与工作边界
+
+1. 仓库：https://github.com/liuyang12-bb/CAPRA
+   以 capra/direct-guard-r7 的固定交付提交为基线：
+   ef89576c224aeeaeaea71428f1c368697009b6f6
+   R7 历史正式实验的实际执行源码 HEAD 为：
+   d32239aa088727bfa75232322e24859fcc152679
+   这两个 SHA 分别是交付版本和运行版本，不得混写。
+
+   相关历史版本：
+   R6：46b4d891a0fd7fd6466f1ed0bd1e3ab5a01f66ea
+   R5：b40cdefdff27d46d8044510652a557e8d7599920
+   R4：ffa953fb9cd12773992559512d85065bbd26b7b2
+
+2. 读取适用 AGENTS.md、R7 总入口、设计、runtime、selector、审计、runner、协议和历史资格记录。核对实际源码接口，不能只按本文中的简化伪代码猜接口。固定提交缺失时先获取并核实，不能静默换成最新 main。
+
+3. 在独立 worktree/分支 capra/copack-r8 工作。已有同名任务时核对是否可以续跑，不能覆盖旧目录。保留用户未提交改动、旧分支、标签、旧实验和预算账本。默认只新增模块、脚本、测试、文档、结果目录；旧文件保持字节不变，不修改 MELD。
+
+4. 不重新研究或运行 GL。本轮不改 Sia MIP、不改 GPU 合同、不加联合 GPU/CPU/RAM 搜索、不改节点内分配器、不做额外局部交换、不调 H、不添加作业优先权重，也不新增正式场景。
+
+5. 实现两个方法，并在第一个正式单元之前同时冻结：
+   A. CAPRA-CoPack：原完整 G 保护 + 画像引导的完整分组候选 P。
+   B. CAPRA-CoPack-Shape：同一 G 保护 + 相同候选池和精评上限，只替换分组预筛排序。
+   两者 GPU 阶段、合法域、最终分配器、真实评分、提交、预算和停止规则完全相同。
+
+二、必须继承的语义
+
+1. GPU 合同冻结字段：name、gpu_type、gpus、nodes、atomic_bsz、accum_steps。物理 node 不属于不可变合同字段。禁止丢掉 Sia 选中的作业、改变其 GPU 类型/数量/batch 或把多节点作业偷偷拆开。
+
+2. 原 G 指 CAPRA-Direct-G：F、K、条件适用的 C、原 R5 D 的完整比较。直接复用 placement_direct_guard_r7.select_guard(..., variant="R5")。不得简化为 FK，不得把 D 换成 GL，不得减少原 G 候选来给 P 腾时间。
+
+3. P 从本轮 GPU 合同、真实 current/locks/remaining 和画像独立生成。真实锁按原物理节点和完整配额固定。G/F/K/C/D 的完整布局只用于外层保护比较，不得注入 P 候选池、初始化 P 或补齐 P 未完成的类型。
+
+4. 继续使用原 RepairAllocator、ram_slack_v1、比例性能下界、response 合法域、transition/evaluate、better_complete 和真实训练执行链。只增加放置候选，不能同时改配额优化目标、迁移代价或训练进度模型。
+
+5. 费用与训练语义：使用真实恢复锁剩余时间；CPU/RAM aux_update 是否收费严格沿用原代码。rho 只按原链路作用一次。调度墙钟不加入模拟 JCT，但必须完整报告开销，不能据此忽略部署成本。
+
+6. F/K/R 的历史含义不能改写：F 使用参考布局；K 已包含保留与补放；R 已有资源感知放置。CoPack 要检验的是完整分组及其预筛的额外作用，不能宣称这是 CAPRA 第一次考虑节点放置或资源感知。
+
+三、正确接入：一次 GPU 求解、一次实际提交
+
+新增 R8 runtime，不要调用旧 runtime.decide() 后再叠加 P，因为旧 decide 已经提交。
+
+每轮顺序：
+1. 从必要状态快照开始计完整 decision wall time。保存真实 pre_gpu/live Job、current、locks、remaining、started。
+2. 调用原 stage.choose 一次，保存 witness，冻结 GPU 合同及指纹。
+3. 调用原 select_guard(..., variant="R5")，得到 G 的真实 Allocation 字典和原选择轨迹。
+4. 在同一个 placement 预算的剩余时间内独立构造 P。
+5. 使用原完整比较规则比较完整 G 与完整 P；完全同分保留 G。
+6. 调用 commit_v2 一次；训练推进沿用 R7。
+
+原 select_guard 返回 (actual_allocations, selection_trace)。候选中可能有序列化字典，不能把 JSON 配额直接交给 commit；保留真实 Allocation 对象，并另写可序列化证据。不要为格式转换重新求解。
+
+使用薄 RecordingClock 包装真实时钟并传给原 select_guard：记录它第一次被调用时的真实时间。当前基线第一次调用是 p.began=p.clock()，构造器不提前调用该 clock；实现时再核对并加固定时钟验证。P 的 deadline = 该真实起点 + 5 秒。不得提前消费包装时钟、重启 P 的 5 秒预算或从四舍五入后的耗时反推起点。
+
+候选期间不得修改 live Job、current、locks、witness 或输入画像。分别核验 G 前后、P 前后、实际 commit 前的状态与合同指纹。原 select_guard 返回的 G 轨迹原样封存，P 的 cache/trace 不得污染它；BEFORE_COMMIT 记录在 R8 外层 selection.contract_checks，不追加到封存 G 中。原纯 G 候选审计不要求该子轨迹末尾有 BEFORE_COMMIT。
+commit 后逐作业核对 predictions 的 new_cost、existing_remaining、delay 与外层最终 G/P 胜者 score 一致，不能仍指向 G 内部候选。
+
+四、本轮支持范围与“完整分组”的定义
+
+1. 本轮针对已固定场景：至多 3 种 GPU 类型，每类型至多 2 个物理节点，每节点至多 8 个 GPU；被选作业 nodes==1、GPU 数为正整数。每类型至多 16 个作业。
+   当前 cluster_cpu3 为 6 节点、40 GPU；以文件实值为准核对，不能偷偷改拓扑。
+
+2. 每个类型 t 的候选是已经绑定物理节点的有序完整划分：
+   L_t = (n0 <- S0, n1 <- S1)。
+   两组互斥，并集必须等于该类型全部被选作业。锁作业只出现在其真实节点。空组允许，完整不等于必须填满 GPU。
+   两个节点方向互换就是另一个候选，必须在预筛之前计数。
+
+3. 可以出现 4+4、4+2+2、2+2+2+2、4+2+1+1 等组。不要把算法写成不可撤销的“敏感任务与不敏感任务一对一配对”。多作业组合和 GPU 碎片必须作为整体处理。
+
+4. 单节点类型只有一个候选；没有作业的类型只有一个空候选，得分 0，不调用 allocator。全空 witness 记 P_EMPTY_PLAN，直接沿用原空计划处理。
+
+5. 多节点作业、超过本轮拓扑/作业数上限等记 P_UNSUPPORTED_SCOPE；若原 G 可以合法处理，则保持 G，并明确本轮未验证该范围。原 G 本身不支持时保留原错误，不能伪造成功。不要实现未经本轮验证的大集群推广后混入正式矩阵。
+
+五、完整分组的合法域与确定性候选池
+
+每类型按节点 ID、作业 ID 排序。锁节点固定，依次扫描未锁作业到两个节点的 bitmask；0/1 的节点含义写进协议。至多扫描 2^16=65,536 个 raw masks/type，不运行 GPU 求解器。
+canonical_layout 统一为按节点 ID 排序的 ((node_id, tuple(sorted(member_ids))), ...) 元组；单节点/空组也保留对应节点项。所有预筛、哈希平局和组合遍历使用同一规范。
+
+先预计算每 job/node 的比例参考配额合法性。一个分组进入可行池必须满足：
+- GPU 类型和数量、单节点合同、真实锁位置全部合法。
+- 未锁作业使用原 proportional(...) 给出的比例配额，且配额在原 response 合法域中。
+- 每节点锁作业使用真实 CPU/RAM 配额；其他作业使用比例参考配额；三种资源之和均不超过节点容量，沿用原资源容差。
+
+这是继承 R7 分配器“真实锁配额 + 非锁比例保留”的可启动域，不是所有数学上可能的 CPU/RAM 可行布局。某些布局可能通过先回收资源才能启动，属于本轮没有扩大的域。
+
+在全部通过上述检查的有序完整分组中，按固定哈希优先级保留最多 256 个/type：
+- 规范化 JSON 编码：sort_keys=True，separators=(",",":"), ensure_ascii=False，UTF-8。
+- 固定盐 COPACK_R8_POOL_V1；输入含该类型 GPU 合同、物理节点 ID/容量、作业 ID、真实锁的布局/配额和完整 mask。锁只投影 job_id、node、gpu_type、gpus、cpu、ram，不能直接序列化含 rho 的 Allocation。
+- 使用 SHA-256；按 (hash_hex, canonical_layout) 取最小 256 个。
+- 不用 Python hash()，不引入可调随机种子；不把应用名称、敏感度、rho、代理分数、结果好坏或 G 的布局加入池优先级。
+- 同状态下 CoPack 和 Shape 的池必须完全一致。作业 ID 只作为身份/确定性键，不能解析名字中的模型名。
+- 可行候选不超过 256 时全部保留；超过时记录 pool_limit_hit。
+
+扫描阶段可预计算 GPU/CPU/RAM 子集和，避免对每个 mask 重复做画像查询。不能为了速度改可行域。扫描未完成则 P 不可选，不把已扫前缀冒充完整的确定性 256 池。
+
+注意三层范围不同：完整 cheap mask 扫描；最多 256 个候选的画像预筛；最多 4 个候选的原 allocator 精评。不得把“完成 mask 扫描”写成“找到全局最优”。
+
+六、CoPack 的有限联合画像代理
+
+代理仅为候选排序，不是最终配额优化器，也不提供 JCT 或精评得分下界。禁止在代理阶段调用 NodeAllocator.pairs/solve/layout 或 RepairAllocator。
+
+6.1 每 job/node 的联合网格
+对未锁作业 i 和合法物理节点 n，令 g 为固定 GPU 数，使用原 proportional(...) 得到 (c_ref,m_ref,rho_ref)。
+
+C_i = 去重后的 {原 cpu_axis 每项乘 g} ∪ {c_ref}
+M_i = 去重后的 {原 ram_axis 每项乘 g} ∪ {m_ref}
+
+只对 C_i×M_i 中通过原 response.legal 的点调用原 rho/rhos；保留 rho>=rho_ref-EPS 的点。当前 9×5 原始轴下，最多 (9+1)(5+1)=60 个联合查询点/job/node。
+不加轴中点、不加整数网格、不加节点 boundary、不引入当前额外配额点；这些是本轮固定的粗代理限制，精评仍使用原 allocator 的完整既有规则。
+
+6.2 联合低资源点 q0
+在 c<=c_ref+EPS、m<=m_ref+EPS 且 rho>=rho_ref-EPS 的合法联合点中选 q0。
+固定排序键：(round(c/C_n+m/M_n,12), -round(rho,12), c, m)。
+比例参考点保证集合非空。q0 保护的是参考性能下界，不能说它保留了 current 可能已获得的全部额外加速。
+禁止把单独优化得到的最小 CPU 和最小 RAM 拼成未联合验证的点。
+
+6.3 每作业最多四次升级的预计算链
+从 q0 开始，最多选 4 次后继 b。必须有 c_b>=c_a、m_b>=m_a、rho_b>rho_a+EPS，归一化资源增量 den=(c_b-c_a)/C_n+(m_b-m_a)/M_n>EPS。
+候选后继按以下键最小化：
+(-round((rho_b-rho_a)/den,12), round(den,12), c_b, m_b)。
+没有合法后继则停止。最多得到 q0+4 个升级点。链内资源不减、性能严格增加，不能循环。
+这条短链会舍弃部分 CPU/RAM 替代路径和中间容量机会；不得称为完整帕累托前沿，不按正式结果更换链长或网格。
+
+6.4 锁与恢复权重
+锁作业直接使用真实完整锁配额，不释放、不升级。
+每个合法 job/node 使用原 transition(...) 及真实 current、locks、remaining、started、costs，计算 delay 与 gpu_change。
+alpha_i,n = max(0,1-delay_i,n/H)，H=180。
+在当前费用模型下，固定 node/type/gpus 后改变 CPU/RAM 不改变 delay，所以 alpha 可在该 job/node 的代理链中缓存。不得给锁的 remaining 清零。
+
+6.5 对完整节点组运行代理
+输入必须是最终完整成员集合 S_n，不能对逐作业构造的 prefix 抢占整节点剩余资源。
+- 所有未锁作业同时放到各自 q0，锁作业保持真实配额。
+- 计算实际占用与剩余 CPU/RAM；验证容量。
+- 每个未锁作业只暴露其链的下一步。仅考虑能放入当前剩余两种资源、alpha*delta_rho>EPS 的升级。
+- 按 (-round(alpha*delta_rho/den,12), round(den,12), job_id, next_chain_index) 选择一步。
+- 更新该作业配额和节点实际资源占用；直到没有可行正收益升级。
+- 节点代理分数 Phi_hat_n = sum(alpha_i,n*rho_i(q_i))；类型候选分数为两个节点之和。
+
+资源释放已体现在 q0 降低后的实际占用中，不再增加一份 donation 额度；同一份资源不能重复捐赠。不要把所有 pairwise 互补分数相加代替完整节点容量计算。
+
+6.6 有限性与缓存
+每轮缓存 job/node 网格、q0、升级链、transition；完整组代理可按 (node_id, sorted_member_ids) 缓存。缓存不得跨轮使用带旧合同或旧恢复状态的数据。
+最多 256×2×3=1,536 次完整节点组代理请求/轮；每个组 m 个未锁成员最多 4m 次成功升级，朴素扫描不超过 m(4m+1) 次下一步检查。当前单节点至多 8 作业。记录 requests、实际计算、命中、升级次数与耗时。
+
+七、预筛控制组：只冻结一种定义
+
+CoPack 对候选池按以下键取前 min(4,pool_size) 个有序完整分组：
+(-round(Phi_hat,12), round(total_delay,12), changes, canonical_layout)。
+
+CoPack-Shape 对完全相同的候选池，将排序阶段的所有性能因子设为 1：
+Phi_shape = sum_i max(0,1-delay_i/H)。
+按 (-round(Phi_shape,12), round(total_delay,12), changes, canonical_layout) 取前 min(4,pool_size) 个。
+
+Shape 不计算/读取画像收益用于排序；资源合法域与比例参考合法性检查仍保留。性能因子设为 1 仅指上式的排序计算，不改 Allocation.rho，不篡改真实锁或画像。它最终也调用真实 RepairAllocator 和 evaluate。
+当 delay>H 时，Phi_shape 排序不等同于只比较 total_delay，所以全文和代码都必须使用上面的唯一公式，不能换成随机配组、只比 delay 或其他控制。
+
+两方法共用池、精评上限和预算规则，不代表墙钟完全相等。正式闭环的状态会逐渐分叉，不能要求两个完整运行相同轮号的候选池始终相同；同池公平性应在同输入状态验证。
+
+八、原分配器精评与跨类型合并
+
+1. P 使用独立 RepairAllocator 实例与 trace，清空非锁 plan 的参考物理 node，真实 locks 保留。不要复用 G 的 cache，不要修改原 allocator。对每个已入选有序完整分组的非空节点分别 solve(node_id, ids)，保存 Allocation 与原 RAM repair 轨迹。
+
+2. 每类型最多 4 个已绑定物理方向的分组，每个至多两个节点，因此：
+   P 新增 allocator 请求数 <= sum_t min(4,pool_size_t)*|N_t| <= 24。
+   此上限包括缓存命中，是所有 ram_requests，不只是 cold solves。
+   不先选 4 个无序分组再各试两种方向；不额外做 LOCK_INITIAL 求解；不在合并、验收或 commit 前再次 solve/layout。空节点不请求 allocator。
+   24 仅是 P 的新增上限，不能声称整个 G+P 总共只有 24 次调用。
+
+3. 精评配额必须使用原 evaluate 得到真实 Phi、total_delay、changes。所谓精评仅指原分配器与真实评分，不表示 CPU/RAM 配额全局最优。代理与精评启发式不同，精评 Phi 可能低于代理 Phi，不能把代理结果直接提交或当作精评下界。
+
+4. 各类型最多保留 4 份精评结果；枚举至多 4^3=64 个跨类型组合，直接合并已保存的 Allocation 并用原完整 evaluate 评分，不增加 allocator 请求。
+   canonical combination 定义为按 GPU 类型排序后的各类型 canonical_layout 元组；合并 Allocation 按作业 ID 稳定顺序调用原 evaluate。按该组合顺序，以原 better_complete 折叠选择一份完整 P。生产与审计顺序相同。不要先在每类型用 EPS 选胜者再直接相加；局部容差累积会产生不一致。也不新增一套可调的局部比较器。
+
+5. 全部类型都完成预定筛选/精评/合并后，P 才可被标记 P_COMPLETE。本轮采用明确的 all-or-nothing 预算规则；没有完成全部计划时，已有部分结果只作诊断，不作为在线候选，不用 G 的局部布局补齐。
+
+6. 最后从 G 开始，仅当 P_COMPLETE 且原 better_complete(P.score,G.score) 成立时选 P；否则选 G。完全同分保留 G，不偏爱新算法。
+   带 EPS 的原比较器至多能保证同状态所选 Phi >= Phi(G)-EPS，不能宣称严格无容差单调，也不保证长期 JCT 不退化。
+
+7. 不对 P 再做事后 identity 交换、局部交换或二次构造。物理方向已经参与候选排序和真实费用计算。
+
+九、在线预算与状态
+
+共享 placement 预算为 5 秒，起点见第三节。G 完整走到原返回点后，P 仅使用剩余时间。P 的网格准备、mask 扫描、哈希池维护、代理、精评和组合评分全部计入，不把预计算挪到计时之外。
+
+固定操作上限优先保证可解释性；墙钟检查兜底。至少在每 256 个 masks、每次代理组计算、每次精评请求、每次组合评分的边界检查同一 deadline。每次不可抢占调用结束后也检查；最终标记 P_COMPLETE 及确认其提交资格前再次检查，不能让最后一次调用跨过 deadline 却漏记退出。
+任何阶段检测到 deadline 已到，丢弃 P 的在线资格，使用完整 G；即使部分 P 得分很好也不例外。一次不可抢占调用可能超时，必须记录真实超限。
+5 秒是协作式预算，不是硬实时保证；外部实验控制器负责单元级硬截止。
+
+状态至少包括：
+P_EMPTY_PLAN、P_UNSUPPORTED_SCOPE、P_NOT_STARTED_BUDGET、P_ENUMERATION_BUDGET、P_PROXY_BUDGET、P_EXACT_BUDGET、P_MERGE_BUDGET、P_COMPLETE、P_IMPLEMENTATION_ERROR。
+正常 G 胜出不是预算回退；正常预算退出不是实现错误。可启动域检查已通过但 allocator 出现超配/不合法等，属于正确性错误，不能用宽泛 except 转为普通 G 回退后继续宣称通过。
+若支持范围内扫描完成却没有任何可启动分组，保留现场并核对原 witness/基线保证；不得悄悄删作业凑布局。
+
+记录从必要快照到 commit 结束的完整 decision time，以及互不重复的 GPU、G、P、commit 和快照开销。allocator/proxy 是嵌套耗时，不能重复加总。保留超过 5 秒的次数、比例与最大值。
+
+十、实现组织
+
+建议新增以下清晰模块，允许按项目风格合并，不要求机械凑文件：
+- placement_copack_r8.py：外层 G/P 选择与有序完整分组。
+- proxy_copack_r8.py：联合低资源点、有限升级链、整组代理。
+- runtime_copack_r8.py、runner_copack_r8.py：一次 choose/commit 和完整运行。
+- audit_copack_r8.py：独立候选、资源、费用和训练审计。
+- configs/protocol_copack_r8.json 与冻结 manifest。
+- scripts/run_copack_r8.py、验证/分析入口，tests/test_copack_r8.py。
+- docs/CAPRA_CoPack_R8_DESIGN.md、中文执行报告和总入口。
+
+可以调用旧纯逻辑，新增薄适配层；不要复制整个仓库或改写旧算法。旧 runner/audit 版本断言需要适配时，建立新的 R8 入口，不能降低旧版本断言来让新日志混过。
+
+十一、必要验证：机制与正确性，不追求数量
+
+只运行与新增机制相关的定向测试与下述有限诊断。验证总预算见第十五节，不自动重跑全部旧正式实验。
+
+A. 完整性与碎片
+- 每个被选作业恰好出现一次；GPU 合同和锁不变；物理方向计数正确；空节点、单节点类型、整节点作业正常。
+- 两个 8 GPU 节点，作业 GPU 数 C4,C4,N2,N2,N4：不可撤销配对形成 6、6 后会放不下剩余 4；完整分组域应能表示 8=(4+4)、8=(4+2+2)。C/N 仅是测试说明，不用于生产逻辑。
+
+B. 多成员互补
+- 两个节点各 8 GPU/24 CPU/500 RAM，作业 N4,C4,C2,C2,C2,C2，使用现有 CM 画像。
+- 应能表示 N4+C2+C2 与 C4+C2+C2，也能表示 N4+C4 与四个 C2。
+- 用真实 profile 和相同 allocator 核对两种完整分组的资源与评分，不能用 pairwise 加总替代；无费用 fixture 只检验机制，正式实验保持真实费用。
+- 不要求任何未知真实迁移状态下 P 必然选某组或必胜 G。
+
+C. 联合配额与恢复
+- 构造联合画像中 (4 CPU,12 RAM)、(12 CPU,4 RAM) 合法，而 (4,4) 不能满足性能下界的反例；q0 不得拼出虚假双低点。
+- 不敏感于额外资源，不代表可以安全降低到参考以下；检查原画像中这样的情况。
+- 锁不能释放/升级，remaining 不能清零；alpha=0 的作业不抢占代理正收益升级。
+- 同节点资源不得超配或重复释放；输入画像没有显式“敏感/不敏感”标签也能运行。
+
+D. 有限性与接入
+- 同状态下两方法预筛前的 256 候选池集合/hash、精评上限一致；预筛排序与入选 top4 可以不同。
+- 生产路径不读取 app 名字做分类；代理不调用完整 allocator；请求上限包含 cache hits。
+- 同一完整布局送入原分配器，R8 适配不改变其配额、RAM trace 或真实评分。
+- G 内部选择和原接口一致，封存轨迹不被 P 改写；GPU choose 与 commit 各一次。
+- 固定时钟检查共享起点和 all-or-nothing 回退；预算内未完成不能提交部分 P。
+- 构造接近 EPS 的跨类型得分，核对最多 64 个完整组合的原比较器顺序与最终 G 保护。
+
+E. 两个小规模完整布局枚举诊断
+- 仅使用上述 A、B 两个单 GPU 类型双节点 fixture，每个至多 6 作业；枚举全部合法有序分组，对每个分组使用同一个原 RepairAllocator。
+- 两个状态的枚举精评节点请求合计最多 256；另列运行 G/CoPack/Shape 的有限验证开销，所有开销都计入验证预算。
+- 将 G 的完整实际配额作为已知候选纳入比较，因为 G 可能保留 current，重新分配同一布局并不一定恢复相同配额。
+- 报告可行全集大小、256 池覆盖、代理 top4 覆盖、精评结果和相对最佳已评估候选的差距。
+- 枚举完成只称“同 GPU 合同、当前可启动域及原分配器下的最佳已评估候选”；不是 GPU/CPU/RAM 联合全局最优。未完成写 ORACLE_INCOMPLETE/best_seen，不写无机会。
+- 这两个 fixture 的合法候选均少于 256，完整扫描时池覆盖全部合法分组；它们主要诊断 top4 预筛和分配器兑现，不能据此证明更大候选域中 256 池的召回质量。
+
+F. 三个固定真实状态的放置级诊断
+- R7 G 的 saturn7_dense05_cm 第 83 轮。
+- R7 G 的 saturn8_dense05_cm 第 105 轮。
+- R7 G 的 saturn8_dense05_cm 第 108 轮。
+从固定 R7 原始日志提取完整真实输入，在相同 GPU 合同与真实费用下分别运行两种新增 selector。用存储的 GPU 前 batch/执行证据适配纯输入，不声称恢复了完整 Job 闭环。
+记录 archived G 与本次重算 G 是否一致；不一致必须解释版本/输入/预算原因，不直接替换旧数据。上述状态只解释机制，不计算整体 JCT，不在它们上调参数。缺少必要原始证据时标记 NOT_REPLAYABLE 并说明，不编造。
+
+不增加新的闭环 smoke 矩阵。若正确性验证失败，修复并完成相关复验后才能进入正式实验；预算不足则交付验证状态并停下，不用正式长跑代替排错。
+
+十二、正式输入全部保持原样
+
+以下文件及 SHA-256 必须匹配：
+data/pressure_r4/saturn7_dense05.csv
+44f7ad31cbd3d7b953b547a494c98ae4c9b7258dfcfe98ce5f4e0f82f0a10a4b
+data/pressure_r4/saturn8_dense05.csv
+e1028199a17ef943c03922730e5b59c7f3ece2e83892729742510af74319db75
+data/scenarios_r1/cluster_cpu3.json
+8f88c856b1f229e8c3271327340fe36be9a0dacd5fc8f174d7220420182d4842
+data/scenarios_r1/responses_original.json
+23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3
+data/scenarios_r1/responses_cm.json
+75f4ce5e011ae5dd232be3f2b5122101c2761b833c2b8e2a1c18c2d4a1d60782
+
+同时核对第三方 Sia、训练模型、费用来源、求解器/数值依赖与 R7 的资格证据。不能把“两个输入 CSV 一样”视为所有历史结果自动可比。
+固定 interval=60 秒，H=180 秒，seed=0，线程=1，max_rounds=6000，max_jobs=None；每格实际载入 80 个作业。
+CPU/RAM 画像和到达时间均不修改，不改变 C/M/N 比例，不加重敏感度，不降低迁移费用。CM 是当前构造画像，不能冒称这些应用在真实机器上的普遍实测特性。
+
+十三、正式矩阵：只新增八格
+
+固定顺序如下，串行执行：
+1. saturn7_dense05_original / CAPRA-CoPack
+2. saturn7_dense05_original / CAPRA-CoPack-Shape
+3. saturn7_dense05_cm       / CAPRA-CoPack
+4. saturn7_dense05_cm       / CAPRA-CoPack-Shape
+5. saturn8_dense05_original / CAPRA-CoPack
+6. saturn8_dense05_original / CAPRA-CoPack-Shape
+7. saturn8_dense05_cm       / CAPRA-CoPack
+8. saturn8_dense05_cm       / CAPRA-CoPack-Shape
+
+两方法实现、常量、候选池构造规则、规范序列化和哈希算法、预筛、精评、比较、预算、场景清单与案例选择规则必须在第一格前一起冻结。实际 pool hash 随输入状态变化，逐轮记录，不是预先固定一个全程相同值。保留实际执行 SHA、源码快照/哈希与 manifest。不能跑完一种方法后再改另一种。
+运行中不因结果不好而改变候选池、链长、费用、实验次序或规模。不以“P 被选次数不够”为理由重新运行。
+这些场景已用于开发，报告必须称原场景回归验证，不能声称新保留测试集或统计显著性验证。
+
+十四、历史对照：最多十六行，不自动补跑
+
+可复用：
+- R7 CAPRA-Direct-G 四场景，各一行。
+- R7 已资格审查的历史 CAPRA-FK、CAPRA-FKR、SIA-SMART-P 四场景，各四行。
+共最多 16 条历史结果，加 8 条新结果，主表最多 24 行。本轮不把 GL 加入新运行或主比较。
+
+历史资格来源优先读取 runs/direct_guard_r7/historical_reuse/eligibility_index.json 及对应的原始日志、费用/资源/训练审计、配置和执行源码凭证。
+注意历史存储 method="CAPRA" 对应展示 CAPRA-FKR；保留源字段，不改原目录。
+每行记录 result_origin、source_delivery_commit、source_execution_head、原目录、输入/源码/配置哈希、独立审计凭证和资格结论。R7 G 需从其原正式日志单独核对资格，不能挪用另一方法的凭证。
+历史不合格或缺证据留空并解释，不自动补跑，不把历史行写成 NEW_EXECUTION_R8。历史墙钟只作注明环境的参考，不能用不同主机时间推出严格速度提升。
+
+十五、总时间与停止规则
+
+静态阅读、编码准备时间单独记录。首次执行实际验证命令时启动绝对 5,400 秒窗口（90 分钟），之后修复、等待、重试、验证、正式运行和整理都不能重置该起点。
+
+阶段上限：
+- 定向验证、小枚举和三个状态诊断：累计命令墙钟 300 秒。
+- 历史资格核验：120 秒。
+- 八个正式逻辑单元：每格累计 600 秒，合计最多 4,800 秒。
+- 最终分析、证据封存和进程清理预留：180 秒。
+绝对总窗口始终优先；编码修复占用的绝对时间也会减少可运行的格数。90 分钟是上限，不是八格保证完成的承诺。
+
+每格沿用 R7 的受控生命周期：runner body 最多 540 秒；从格启动至审计/摘要结束最多 570 秒；余下 30 秒清理本格所属进程。开始下一格前至少还剩 780 秒，否则标记 NOT_RUN_BUDGET 并进入交付。
+每格 600 秒包含所有尝试，不给重试重新分配 600 秒。最多一次仅针对明确包装/运行正确性错误的修复重试；负收益、超时、只完成部分作业、P 选择率低均不是重试理由。
+影响算法语义的修复必须生成不可变新源码/manifest 修订，受影响结果失去同版可比资格，修复复验与重跑仍受原预算限制；不能混合不同算法版本凑满八格。
+正式审计发现资源、锁、训练进度、实际 winner、commit 等正确性错误时，立即停止受影响方法后续格；共享模块错误影响两种方法时两者均停止。按上述修复、复验、版本和原预算规则处理。AUDIT_INCOMPLETE 仅表示未在时限内完成核验，不等于已发现错误，可以按冻结顺序继续下一格。
+
+继续沿用 R7 的进展/开销停止语义：所有作业到达后，连续 30 轮未完成作业没有任何实际训练进度增长才判无进展，不能用“没有新作业完成”替代；连续 3 次完整决策超过 30 秒时停止相应格并保留现场。
+超时只终止本次启动且已记录 PID/进程树的进程，不清理用户其他 Python/求解器进程。不要留下后台长跑，不用无限 sleep/poll。
+在每个单元结束、每次预算回退/错误后更新可读状态；长运行期间持续给出简短进度、实际已用墙钟与剩余预算。
+
+十六、独立审计与证据要求
+
+1. 新实际日志始终标真实 R8 方法和真实最终分配，不能伪装成 G 来通过旧整个 audit_records。
+   可创建明确的 guard_candidate_audit_view：method="CAPRA-Direct-G"、selection=封存 G 原轨迹、allocations=G 真实候选的序列化值；plan/current/locks/remaining/started/pre_gpu/指纹等仍来自本轮真实输入。调用原纯 audit_guard 仅验证 G 子候选，该接口不验证实际 commit。该 view 是明示的候选接口适配，不写回真实执行日志。随后由 R8 审计独立验证外层真实 G/P winner、commit、后续训练账本。
+
+2. 新审计不调用生产 selector、GPU 求解器或 allocator 重跑正式调度。用原始状态、独立数学计算和已记录分配/修复轨迹核验：
+- 有序分组覆盖、合法域、锁、规范 mask/hash 池和完成状态。
+- 有限网格、联合 q0、升级链、实际容量扣减、代理分数、控制组公式与 top4。
+- P requests、命中/冷求解、原 RAM repair 轨迹，24 上限和禁止额外方向/重复 layout。
+- 已精评 Allocation 的画像值、性能下界、容量、真实费用，至多 64 个完整合并结果及最终 G/P 选择。
+- 真实 GPU 合同、批量参数、单次 commit、恢复时间、训练分段、rho 作用一次、作业进度与 JCT。
+
+3. 可使用独立审计的精确键数学缓存，但不得把生产日志中的“PASS”当证明，也不得为省时跳过新分组/评分核心检查后仍声称完整审计通过。
+   全量审计超过格预算时标 AUDIT_INCOMPLETE，该格不能进入有效性能结论；保留原始结果供之后核验，不自动延长本轮。
+
+4. 每轮至少保留：
+   外层 G/P winner、G 内部 F/K/C/D winner；G 封存轨迹；GPU 合同和真实状态指纹；P scope/status；共享起点/deadline。
+   每类型 raw masks 上界/已扫描数、比例域可行数、pool 数/哈希、enumeration_complete、pool_limit_hit。
+   代理网格/q0/链及引用、pool 候选分数/排序、代理请求/缓存/升级数。
+   top4 的完整物理成员组、精评分配与 RAM trace、所有 allocator 请求及缓存关系。
+   已完成组合、P 完整分数、G 分数、原始 sumrho、恢复加权损失、选择理由。
+   各阶段墙钟、完整决策墙钟、超预算位置和幅度。
+   可以压缩 JSONL、用每轮唯一表加引用去重，不必重复写相同网格；不能只留最终摘要。
+
+5. 每格保存 start/config、实际执行 SHA、stdout、原始 events.jsonl.gz、per_job、node_resources、independent_audit、termination、summary、输入/输出哈希和进程退出证据。封存后不覆盖原始证据；纠错生成独立修订。
+
+十七、指标与案例分析
+
+仅当 80/80 完成且独立审计通过时填整体 mean/median/P95/P99 JCT、makespan、等待/训练/恢复总量。未完成或审计未通过时整体指标为空，另列已到达/已完成/删失数量、前缀累计量与退出原因，不用已完成子集平均冒充总体。
+JCT=completion_time-original_submission_time；makespan=max(completion)-min(submission)。分位数沿用 numpy.quantile(method="linear")。
+相对改善统一为 100*(baseline-method)/baseline，正值表示耗时降低。每场景分别与 G/FK/FKR/Smart 比较，再比较 CoPack 与 Shape；不能只汇报有利场景。
+
+必要机制指标：
+- P_COMPLETE 轮数、真正 P 胜出轮数、各预算状态数量；同时列 G 内部 winner。
+- 候选池覆盖与截断、top4 代理/精评排序变化、真实请求/冷调用/命中、时间开销。
+- P 相对同状态 G 的 delta(sumrho)、delta Phi、恢复加权损失 L=sumrho-Phi 及原费用模型的新增恢复代价；核对 delta Phi=delta(sumrho)-delta L。L 是评分窗口内的损失量，不冒充实际经过的恢复秒数。
+- 同 GPU 配置下纯节点迁移次数；将首次启动、恢复、GPU/shape/batch 变化和纯节点迁移区分。
+- 完整 decision median/P95/P99/max，5 秒超限频率，G/P/proxy/exact 等组件耗时；同时注明嵌套关系。
+
+资源互补证据用具体节点成员与配额表呈现：每作业 GPU、参考 CPU/RAM、q0、最终实际 CPU/RAM、rho、真实 delay，核对总容量。
+报告某节点存在参考以下用量和其他作业参考以上用量即可，不伪造可追踪的“某个 CPU 一定从某作业转给某作业”。CPU/RAM 的作用可能交互，条件 rho 差值不能无条件相加称独立贡献。
+单纯“敏感与不敏感混放数量”只能是辅助诊断，不是主目标或性能证明。
+
+固定新运行案例选择：每个 CoPack 场景最多两个状态——P_COMPLETE 中 delta Phi 最大者；以及 P_COMPLETE 且 delta(sumrho)>EPS、P 未胜出的状态中 delta(sumrho) 最大者。平分取最小 round，再取 canonical key；不存在就写 NONE。
+另在 CoPack/Shape 都有效的每场景选 JCT 差最有利和最不利作业各一个，平分按 job ID；只阅读实际轨迹，不增加离线布局优化或额外闭环实验。不能只讲成功案例。
+
+十八、如何判断下一步，而不是强行写胜利结论
+
+- CoPack 与 Shape 都相对 G 改善且彼此接近：完整分组搜索可能有作用，但画像预筛的额外价值尚未证明。两者均未相对 G 改善时，本轮尚未证明新完整分组流程的额外收益。
+- CoPack 优于 Shape 且实际配额账本支持：可支持画像引导的贡献，但单种子回归不等于统计显著性。
+- 小枚举有更好布局但 P 没找到：检查候选池覆盖、代理 top4、粗链限制或精评分配路径。
+- 原始 sumrho 提升但净 Phi 未提升：真实恢复/迁移代价可能抵消收益。
+- 同状态 Phi 提升但 JCT 未改善：检查后续闭环、未来 GPU 配置、等待与迁移轨迹；不要把瞬时评分当 JCT 保证。
+- 小枚举本身无机会：只说明这些具体状态、该可启动域和分配器下空间有限，不能推断所有场景无收益。
+- P 因时间常常不完整：报告候选流程实际阶段开销，不能直接归因场景无机会。
+
+结论必须区分：算法实现问题、受限搜索/代理问题、旧分配器兑现问题、恢复成本问题、当前场景机会不足，以及证据尚不足。按已有数据给出下一步建议，但本轮不自行扩大场景或继续调参。
+当前双节点/类型、80 作业、单种子的结果不能支撑大规模扩展性、真实机器实测、统计显著性或可发表性的保证。
+
+十九、交付与版本保留
+
+交付内容：
+1. 新算法及独立入口，简洁设计文档，明确与 G/FK/FKR 的区别和适用范围。
+2. 定向测试、两个小枚举、三个真实状态诊断的完整证据与失败/缺失项。
+3. 冻结协议/manifest、实际执行源码版本、八格矩阵账本与时间账本。
+4. 有效新结果及有资格历史对照主表，全部负结果/部分完成/未运行格。
+5. 可复核的资源、费用、训练独立审计；中文报告、案例表、可复现命令。
+6. 一份总入口，说明如何查看和复现，不覆盖旧入口。
+
+完成后进行一次针对本轮交付的核验：引用文件存在、结果与原始证据一致、旧文件哈希/旧 refs 未被改写、没有遗留本轮子进程；不为“更放心”再跑一轮性能矩阵。
+将本轮新增工作提交到新分支。默认不强推、不合并旧分支；当前执行会话若已明确授权推送，可只推新分支并核对远端 SHA；否则交付本地提交和一条精确 push 命令，不为此阻塞其他已授权工作。
+
+最终回复请用中文直接说明：
+- 实际实现的是何种完整分组算法，是否遵守固定 256 池/4 精评/24 请求/64 组合上限。
+- 原 G 是否保持，GPU 与 commit 是否各一次，旧版本保存情况。
+- 验证、正式运行、独立审计分别完成到哪里；逐格列完成数和有效性。
+- 相对 G/FK/FKR/Shape 的实际结果，含退化；若证据不足就说明不足。
+- P 的构造率、选择率、互补资源证据、迁移代价与调度开销。
+- 代码准备时间与 90 分钟执行窗口实际耗时分别是多少。
+- 分支、提交、总入口和报告路径，尚未验证的范围及下一步建议。
+
+请开始执行，不要停在复述本提示词或列计划。

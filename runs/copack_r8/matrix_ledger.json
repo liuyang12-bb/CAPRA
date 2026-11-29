@@ -1,0 +1,750 @@
+{
+  "version": "CAPRA_V2_COPACK_R8",
+  "algorithm_base_commit": "ef89576c224aeeaeaea71428f1c368697009b6f6",
+  "cells": [
+    {
+      "index": 1,
+      "logical_id": "01",
+      "scenario": "saturn7_dense05_original",
+      "method": "CAPRA-CoPack",
+      "workload": "data/pressure_r4/saturn7_dense05.csv",
+      "cluster": "data/scenarios_r1/cluster_cpu3.json",
+      "responses": "data/scenarios_r1/responses_original.json",
+      "candidate_labels": [
+        "G",
+        "P"
+      ],
+      "output": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn7_dense05_original/CAPRA-CoPack/attempt01",
+      "attempts": [
+        {
+          "attempt": 1,
+          "control": "runs/copack_r8/control/formal_01/attempt01",
+          "raw": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn7_dense05_original/CAPRA-CoPack/attempt01",
+          "process": {
+            "kind": "formal",
+            "cell": 1,
+            "state": "PASS",
+            "start_utc": "2026-11-29T06:01:07.331790+00:00",
+            "start_monotonic": 338363.937,
+            "start_epoch": 1795932067.3317904,
+            "command": [
+              "D:\\科研启航\\CAPRA-copack-r8\\.venv\\Scripts\\python.exe",
+              "-X",
+              "utf8",
+              "-B",
+              "-m",
+              "capra.runner_copack_r8",
+              "--manifest",
+              "configs/experiment_manifest_copack_r8.json",
+              "--cell",
+              "1",
+              "--output",
+              "D:\\科研启航\\CAPRA-copack-r8\\runs\\copack_r8\\CAPRA_V2_COPACK_R8\\saturn7_dense05_original\\CAPRA-CoPack\\attempt01",
+              "--wall-limit",
+              "540",
+              "--global-deadline-epoch",
+              "1795937129.7862005",
+              "--global-deadline-monotonic",
+              "343426.39"
+            ],
+            "outer_hard_seconds": 600.0,
+            "worker_limit_seconds": 570.0,
+            "cleanup_reserve_seconds": 30,
+            "output": "runs/copack_r8/control/formal_01/attempt01",
+            "controller_pid": 5188,
+            "pid": 26504,
+            "exit_code": 0,
+            "external_timeout": false,
+            "cleanup": {
+              "active_before_cleanup": 0,
+              "active_after_cleanup": 0,
+              "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+            },
+            "charged_seconds": 235.28100000001723,
+            "end_utc": "2026-11-29T06:05:02.610327+00:00",
+            "end_monotonic": 338599.218,
+            "end_epoch": 1795932302.610747
+          }
+        }
+      ],
+      "execution_status": "COMPLETE",
+      "audit_status": "PASS",
+      "formal_performance_experiment": "COMPLETE",
+      "reason": "ALL_COMPLETE",
+      "submitted_count": 80,
+      "completed_count": 80,
+      "arrived_count": 80,
+      "sealed_files_sha256": {
+        "attempt_closure.json": "4193ee3017925d671420dcd3544aa3ea31b1654348446ec1b2bf10ee3b695871",
+        "events.jsonl.gz": "ac3e4b056b01d0a46adb6e38b2b09d21df4171fecaab4483c9a59202ae801af0",
+        "evidence_hashes.json": "e7e21d4ad4138377a3237aec47913eb17fac4851dddc710c8f27df0a17fb39a9",
+        "independent_audit.json": "c2175ca97301ae26968be1ea8fb5f5718e27abaed12a64cff6d6f011a9da62ee",
+        "node_resources.csv": "60920d932600353700827c69e5e4456b94c78497836edaa54501b5bb05d8b926",
+        "per_job.csv": "e470bfa132dae9e961e6e565d130f2929b1f550620053e33b4cbeacfc1031eb6",
+        "process.json": "9d12ffb185cb8cb1a1b12dcf4c7c227ac8bf72f1d5e8f99df85ac5e03e20121c",
+        "start.json": "ff5bfaa222897a643a55198b1aa319761423db3fa096917bcb1fdf86c9e0aa9f",
+        "stdout.log": "2cbcae84360d67398b688c66a2b94299720601815df1d2a821fc0bfa20748460",
+        "summary.json": "8f8ff7a8eec0d5a28f8a3ffd740c8f8bab2f7cbeabe11cc703770c61f7d0126c",
+        "termination.json": "c51e99405e399593efbf2f631d122bae741d56267aa7cac46941709462632a44"
+      },
+      "performance_metrics": {
+        "mean_jct": 914.425,
+        "median_jct": 714.75,
+        "p95_jct": 2665.85,
+        "p99_jct": 3743.609999999999,
+        "makespan": 11716.0
+      }
+    },
+    {
+      "index": 2,
+      "logical_id": "02",
+      "scenario": "saturn7_dense05_original",
+      "method": "CAPRA-CoPack-Shape",
+      "workload": "data/pressure_r4/saturn7_dense05.csv",
+      "cluster": "data/scenarios_r1/cluster_cpu3.json",
+      "responses": "data/scenarios_r1/responses_original.json",
+      "candidate_labels": [
+        "G",
+        "P"
+      ],
+      "output": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn7_dense05_original/CAPRA-CoPack-Shape/attempt01",
+      "attempts": [
+        {
+          "attempt": 1,
+          "control": "runs/copack_r8/control/formal_02/attempt01",
+          "raw": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn7_dense05_original/CAPRA-CoPack-Shape/attempt01",
+          "process": {
+            "kind": "formal",
+            "cell": 2,
+            "state": "PASS",
+            "start_utc": "2026-11-29T06:05:02.733152+00:00",
+            "start_monotonic": 338599.343,
+            "start_epoch": 1795932302.7331529,
+            "command": [
+              "D:\\科研启航\\CAPRA-copack-r8\\.venv\\Scripts\\python.exe",
+              "-X",
+              "utf8",
+              "-B",
+              "-m",
+              "capra.runner_copack_r8",
+              "--manifest",
+              "configs/experiment_manifest_copack_r8.json",
+              "--cell",
+              "2",
+              "--output",
+              "D:\\科研启航\\CAPRA-copack-r8\\runs\\copack_r8\\CAPRA_V2_COPACK_R8\\saturn7_dense05_original\\CAPRA-CoPack-Shape\\attempt01",
+              "--wall-limit",
+              "540",
+              "--global-deadline-epoch",
+              "1795937129.7862005",
+              "--global-deadline-monotonic",
+              "343426.39"
+            ],
+            "outer_hard_seconds": 600.0,
+            "worker_limit_seconds": 570.0,
+            "cleanup_reserve_seconds": 30,
+            "output": "runs/copack_r8/control/formal_02/attempt01",
+            "controller_pid": 5188,
+            "pid": 20620,
+            "exit_code": 0,
+            "external_timeout": false,
+            "cleanup": {
+              "active_before_cleanup": 0,
+              "active_after_cleanup": 0,
+              "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+            },
+            "charged_seconds": 230.46899999998277,
+            "end_utc": "2026-11-29T06:08:53.195334+00:00",
+            "end_monotonic": 338829.812,
+            "end_epoch": 1795932533.1953347
+          }
+        }
+      ],
+      "execution_status": "COMPLETE",
+      "audit_status": "PASS",
+      "formal_performance_experiment": "COMPLETE",
+      "reason": "ALL_COMPLETE",
+      "submitted_count": 80,
+      "completed_count": 80,
+      "arrived_count": 80,
+      "sealed_files_sha256": {
+        "attempt_closure.json": "234c75079622b636dd5184fb3e1b0ff30928713eded132a3fcde5be4c848d32f",
+        "events.jsonl.gz": "8b5168cdfa89f7bcd41f40134d7f2924edea6fd6bd50836ec2aa2071bea3d3bd",
+        "evidence_hashes.json": "9f436e5025253b9005b24431fb5d141646ac560990e1f9ee14296cb29c9fbf07",
+        "independent_audit.json": "5e34270f11d91122c4b392e9da6c972683dc940296eae3bc63e01ac195d7bb7d",
+        "node_resources.csv": "60920d932600353700827c69e5e4456b94c78497836edaa54501b5bb05d8b926",
+        "per_job.csv": "e470bfa132dae9e961e6e565d130f2929b1f550620053e33b4cbeacfc1031eb6",
+        "process.json": "50ddef034290b4ae7fa6cdc479d227f3dd48f723f68eb98d1e7f48596e41fcdc",
+        "start.json": "f7e6a4dbbf61802b9e77b1a7f2be0e1fc35fec18248762a81d5057ad9fbeea62",
+        "stdout.log": "3ea096b33ad591abe3f6ab3888d7a7deb42d57ad3bfd56fb3e163fc3bed2515e",
+        "summary.json": "729b55f966f9b14a974744bc4ad2e3580dbc9ce2939a82163c93067be787d265",
+        "termination.json": "dc27dc49bf6f67b2e56b7eff3b0a9c10d1fa30c1c745244e929977fe05b28001"
+      },
+      "performance_metrics": {
+        "mean_jct": 914.425,
+        "median_jct": 714.75,
+        "p95_jct": 2665.85,
+        "p99_jct": 3743.609999999999,
+        "makespan": 11716.0
+      }
+    },
+    {
+      "index": 3,
+      "logical_id": "03",
+      "scenario": "saturn7_dense05_cm",
+      "method": "CAPRA-CoPack",
+      "workload": "data/pressure_r4/saturn7_dense05.csv",
+      "cluster": "data/scenarios_r1/cluster_cpu3.json",
+      "responses": "data/scenarios_r1/responses_cm.json",
+      "candidate_labels": [
+        "G",
+        "P"
+      ],
+      "output": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn7_dense05_cm/CAPRA-CoPack/attempt01",
+      "attempts": [
+        {
+          "attempt": 1,
+          "control": "runs/copack_r8/control/formal_03/attempt01",
+          "raw": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn7_dense05_cm/CAPRA-CoPack/attempt01",
+          "process": {
+            "kind": "formal",
+            "cell": 3,
+            "state": "PASS",
+            "start_utc": "2026-11-29T06:08:53.313674+00:00",
+            "start_monotonic": 338829.921,
+            "start_epoch": 1795932533.3136742,
+            "command": [
+              "D:\\科研启航\\CAPRA-copack-r8\\.venv\\Scripts\\python.exe",
+              "-X",
+              "utf8",
+              "-B",
+              "-m",
+              "capra.runner_copack_r8",
+              "--manifest",
+              "configs/experiment_manifest_copack_r8.json",
+              "--cell",
+              "3",
+              "--output",
+              "D:\\科研启航\\CAPRA-copack-r8\\runs\\copack_r8\\CAPRA_V2_COPACK_R8\\saturn7_dense05_cm\\CAPRA-CoPack\\attempt01",
+              "--wall-limit",
+              "540",
+              "--global-deadline-epoch",
+              "1795937129.7862005",
+              "--global-deadline-monotonic",
+              "343426.39"
+            ],
+            "outer_hard_seconds": 600.0,
+            "worker_limit_seconds": 570.0,
+            "cleanup_reserve_seconds": 30,
+            "output": "runs/copack_r8/control/formal_03/attempt01",
+            "controller_pid": 5188,
+            "pid": 16588,
+            "exit_code": 0,
+            "external_timeout": false,
+            "cleanup": {
+              "active_before_cleanup": 0,
+              "active_after_cleanup": 0,
+              "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+            },
+            "charged_seconds": 247.39100000000326,
+            "end_utc": "2026-11-29T06:13:00.701874+00:00",
+            "end_monotonic": 339077.312,
+            "end_epoch": 1795932780.7018747
+          }
+        }
+      ],
+      "execution_status": "COMPLETE",
+      "audit_status": "PASS",
+      "formal_performance_experiment": "COMPLETE",
+      "reason": "ALL_COMPLETE",
+      "submitted_count": 80,
+      "completed_count": 80,
+      "arrived_count": 80,
+      "sealed_files_sha256": {
+        "attempt_closure.json": "71474d1e163d93b5f11aeee19d6d65b1d030c9ddc1e1c883c12152e30ac54721",
+        "events.jsonl.gz": "43e181cfe0028366dca6f8d92075ed9c5d953eafcbd3bb65524ade0957caf791",
+        "evidence_hashes.json": "da65b50ad77520f1dffde6eeb146d14d41476e3dbb5172b179e9f6cf84e6fc2f",
+        "independent_audit.json": "5faa43df2f784e23dc38db81dcba66a058df00a02782a770c7f3d55c7776dfb0",
+        "node_resources.csv": "9b3ea46b70218d1ec45f90622656c38ff71742a95f61f7bc9a4c3613f628cb5d",
+        "per_job.csv": "f3105675da394263b4225102222ff8ab09b4d98b16fc39b2684006f0b8ed7f31",
+        "process.json": "a274cf8bd06c834a5338e6b4596dfc2cf17e48d7ce9676fdccd7450e38032394",
+        "start.json": "2e316fbeca414293e5b8a2601df7b31d2aa773dab5bca188702b90af5f503cc6",
+        "stdout.log": "74e945bc704ff46af498cb81967aace5a3caf8cabc02e30c45a2c01a00de1299",
+        "summary.json": "6aa6bf00011e5702527d88cf626851b5eed03524af7c329f4f8eb6e67a30bf2f",
+        "termination.json": "6d3154f16325003d35388d9f75bedf9fd20983df6f7f25b54b351b2f552aaf66"
+      },
+      "performance_metrics": {
+        "mean_jct": 903.125,
+        "median_jct": 733.75,
+        "p95_jct": 2361.524999999999,
+        "p99_jct": 3484.2899999999977,
+        "makespan": 11716.0
+      }
+    },
+    {
+      "index": 4,
+      "logical_id": "04",
+      "scenario": "saturn7_dense05_cm",
+      "method": "CAPRA-CoPack-Shape",
+      "workload": "data/pressure_r4/saturn7_dense05.csv",
+      "cluster": "data/scenarios_r1/cluster_cpu3.json",
+      "responses": "data/scenarios_r1/responses_cm.json",
+      "candidate_labels": [
+        "G",
+        "P"
+      ],
+      "output": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn7_dense05_cm/CAPRA-CoPack-Shape/attempt01",
+      "attempts": [
+        {
+          "attempt": 1,
+          "control": "runs/copack_r8/control/formal_04/attempt01",
+          "raw": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn7_dense05_cm/CAPRA-CoPack-Shape/attempt01",
+          "process": {
+            "kind": "formal",
+            "cell": 4,
+            "state": "PASS",
+            "start_utc": "2026-11-29T06:13:00.817984+00:00",
+            "start_monotonic": 339077.421,
+            "start_epoch": 1795932780.8179846,
+            "command": [
+              "D:\\科研启航\\CAPRA-copack-r8\\.venv\\Scripts\\python.exe",
+              "-X",
+              "utf8",
+              "-B",
+              "-m",
+              "capra.runner_copack_r8",
+              "--manifest",
+              "configs/experiment_manifest_copack_r8.json",
+              "--cell",
+              "4",
+              "--output",
+              "D:\\科研启航\\CAPRA-copack-r8\\runs\\copack_r8\\CAPRA_V2_COPACK_R8\\saturn7_dense05_cm\\CAPRA-CoPack-Shape\\attempt01",
+              "--wall-limit",
+              "540",
+              "--global-deadline-epoch",
+              "1795937129.7862005",
+              "--global-deadline-monotonic",
+              "343426.39"
+            ],
+            "outer_hard_seconds": 600.0,
+            "worker_limit_seconds": 570.0,
+            "cleanup_reserve_seconds": 30,
+            "output": "runs/copack_r8/control/formal_04/attempt01",
+            "controller_pid": 5188,
+            "pid": 4048,
+            "exit_code": 0,
+            "external_timeout": false,
+            "cleanup": {
+              "active_before_cleanup": 0,
+              "active_after_cleanup": 0,
+              "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+            },
+            "charged_seconds": 246.1720000000205,
+            "end_utc": "2026-11-29T06:17:06.983242+00:00",
+            "end_monotonic": 339323.593,
+            "end_epoch": 1795933026.9832423
+          }
+        }
+      ],
+      "execution_status": "COMPLETE",
+      "audit_status": "PASS",
+      "formal_performance_experiment": "COMPLETE",
+      "reason": "ALL_COMPLETE",
+      "submitted_count": 80,
+      "completed_count": 80,
+      "arrived_count": 80,
+      "sealed_files_sha256": {
+        "attempt_closure.json": "76f9d5ac987a489d8abf6772e633af6853c4249df68b18101845aae55e46382b",
+        "events.jsonl.gz": "edd6ffd5fb76979590f7db152898d5a493db190d62a328aa91860ecdf1cae7eb",
+        "evidence_hashes.json": "524a0e3535c64d8a477142ed5f836b461e11cb83e6bf36b2dbec846ca0605a33",
+        "independent_audit.json": "aabff4b8fdf87817fe3399189af390ecf8c502ef10466ba3ea1c6e2a7e12375f",
+        "node_resources.csv": "4c93faa5bd51e4ffcc07a9f0c00481b744b28607f1a94d0522aab8031ac8250d",
+        "per_job.csv": "788db80416363a202490a737d24a19f1d8098a5e1cd063ca9c56b954aae9dbd0",
+        "process.json": "795ececc4732fd2066ccd3605dba8cfdfe652d4caaf35764659f14ac60286a99",
+        "start.json": "04047ca26b342c65ad32b4993671bc45eefc97e2e0960becee802eb754e6135f",
+        "stdout.log": "f4abaef9a72d5804be578902d63a3db7d9c8c020d34834939d5c68884d6597ce",
+        "summary.json": "d20154fb94d54a692ce0ace1ea5be1b3a5ef79d408fe1e3b66bc1a0994646696",
+        "termination.json": "2b5d1124a23f0dffe7f79ab03f6c0624bbafdb4a2006a7e6da158fdb58183229"
+      },
+      "performance_metrics": {
+        "mean_jct": 912.1875,
+        "median_jct": 749.75,
+        "p95_jct": 2361.524999999999,
+        "p99_jct": 3484.579999999997,
+        "makespan": 11716.0
+      }
+    },
+    {
+      "index": 5,
+      "logical_id": "05",
+      "scenario": "saturn8_dense05_original",
+      "method": "CAPRA-CoPack",
+      "workload": "data/pressure_r4/saturn8_dense05.csv",
+      "cluster": "data/scenarios_r1/cluster_cpu3.json",
+      "responses": "data/scenarios_r1/responses_original.json",
+      "candidate_labels": [
+        "G",
+        "P"
+      ],
+      "output": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn8_dense05_original/CAPRA-CoPack/attempt01",
+      "attempts": [
+        {
+          "attempt": 1,
+          "control": "runs/copack_r8/control/formal_05/attempt01",
+          "raw": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn8_dense05_original/CAPRA-CoPack/attempt01",
+          "process": {
+            "kind": "formal",
+            "cell": 5,
+            "state": "PASS",
+            "start_utc": "2026-11-29T06:17:07.095222+00:00",
+            "start_monotonic": 339323.703,
+            "start_epoch": 1795933027.0952227,
+            "command": [
+              "D:\\科研启航\\CAPRA-copack-r8\\.venv\\Scripts\\python.exe",
+              "-X",
+              "utf8",
+              "-B",
+              "-m",
+              "capra.runner_copack_r8",
+              "--manifest",
+              "configs/experiment_manifest_copack_r8.json",
+              "--cell",
+              "5",
+              "--output",
+              "D:\\科研启航\\CAPRA-copack-r8\\runs\\copack_r8\\CAPRA_V2_COPACK_R8\\saturn8_dense05_original\\CAPRA-CoPack\\attempt01",
+              "--wall-limit",
+              "540",
+              "--global-deadline-epoch",
+              "1795937129.7862005",
+              "--global-deadline-monotonic",
+              "343426.39"
+            ],
+            "outer_hard_seconds": 600.0,
+            "worker_limit_seconds": 570.0,
+            "cleanup_reserve_seconds": 30,
+            "output": "runs/copack_r8/control/formal_05/attempt01",
+            "controller_pid": 5188,
+            "pid": 14196,
+            "exit_code": 0,
+            "external_timeout": false,
+            "cleanup": {
+              "active_before_cleanup": 0,
+              "active_after_cleanup": 0,
+              "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+            },
+            "charged_seconds": 253.14000000001397,
+            "end_utc": "2026-11-29T06:21:20.227183+00:00",
+            "end_monotonic": 339576.843,
+            "end_epoch": 1795933280.227183
+          }
+        }
+      ],
+      "execution_status": "COMPLETE",
+      "audit_status": "PASS",
+      "formal_performance_experiment": "COMPLETE",
+      "reason": "ALL_COMPLETE",
+      "submitted_count": 80,
+      "completed_count": 80,
+      "arrived_count": 80,
+      "sealed_files_sha256": {
+        "attempt_closure.json": "c0dd68e3217e7da8e87f37283554c0527c2ca36a5ec4bc43262298ebc27676c0",
+        "events.jsonl.gz": "53e068ddac9f2e65c5e96d3c1a9016056c94f31b91351e6f88d343bac7c263de",
+        "evidence_hashes.json": "a672be6bf89e0a808417d5821dc548641bfccc548fd04263e2cd45e1ceaa5903",
+        "independent_audit.json": "dc85dc018ebd7eb804752bddb91b76d3749c3d87aeed67f498afb648eff0fe88",
+        "node_resources.csv": "903ce249b4398f70fab8a1a6b8c04308d805875dec75c4af1fdc5bc06e6c8567",
+        "per_job.csv": "03a950ef039287a9f110a8d5c3c3beb49a9e210378a3c046d5283aca7d21b24d",
+        "process.json": "65722c5ee2d70ef1f32c66a836943e4396d8c4ea903ca268a247889e309b777a",
+        "start.json": "489b4453d09ec386763e0230453be683c3588b06f0b0c0cbd21799295990269c",
+        "stdout.log": "4f89a4d04d872db8fbd083a45209799bc25e71ab0e8f12ab57d390434ee1b1f4",
+        "summary.json": "007a4094c276317dd4f2ba4256c23a92808a08c9381552cad05baf5705434b96",
+        "termination.json": "134627f623ec52a399c9223069e42d265b3b19357aa27d3a3f0e15116584429a"
+      },
+      "performance_metrics": {
+        "mean_jct": 1098.425,
+        "median_jct": 856.0,
+        "p95_jct": 3160.249999999999,
+        "p99_jct": 4331.744999999995,
+        "makespan": 11671.0
+      }
+    },
+    {
+      "index": 6,
+      "logical_id": "06",
+      "scenario": "saturn8_dense05_original",
+      "method": "CAPRA-CoPack-Shape",
+      "workload": "data/pressure_r4/saturn8_dense05.csv",
+      "cluster": "data/scenarios_r1/cluster_cpu3.json",
+      "responses": "data/scenarios_r1/responses_original.json",
+      "candidate_labels": [
+        "G",
+        "P"
+      ],
+      "output": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn8_dense05_original/CAPRA-CoPack-Shape/attempt01",
+      "attempts": [
+        {
+          "attempt": 1,
+          "control": "runs/copack_r8/control/formal_06/attempt01",
+          "raw": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn8_dense05_original/CAPRA-CoPack-Shape/attempt01",
+          "process": {
+            "kind": "formal",
+            "cell": 6,
+            "state": "PASS",
+            "start_utc": "2026-11-29T06:21:20.349875+00:00",
+            "start_monotonic": 339576.953,
+            "start_epoch": 1795933280.349876,
+            "command": [
+              "D:\\科研启航\\CAPRA-copack-r8\\.venv\\Scripts\\python.exe",
+              "-X",
+              "utf8",
+              "-B",
+              "-m",
+              "capra.runner_copack_r8",
+              "--manifest",
+              "configs/experiment_manifest_copack_r8.json",
+              "--cell",
+              "6",
+              "--output",
+              "D:\\科研启航\\CAPRA-copack-r8\\runs\\copack_r8\\CAPRA_V2_COPACK_R8\\saturn8_dense05_original\\CAPRA-CoPack-Shape\\attempt01",
+              "--wall-limit",
+              "540",
+              "--global-deadline-epoch",
+              "1795937129.7862005",
+              "--global-deadline-monotonic",
+              "343426.39"
+            ],
+            "outer_hard_seconds": 600.0,
+            "worker_limit_seconds": 570.0,
+            "cleanup_reserve_seconds": 30,
+            "output": "runs/copack_r8/control/formal_06/attempt01",
+            "controller_pid": 5188,
+            "pid": 32388,
+            "exit_code": 0,
+            "external_timeout": false,
+            "cleanup": {
+              "active_before_cleanup": 0,
+              "active_after_cleanup": 0,
+              "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+            },
+            "charged_seconds": 246.39100000000326,
+            "end_utc": "2026-11-29T06:25:26.743504+00:00",
+            "end_monotonic": 339823.359,
+            "end_epoch": 1795933526.7435045
+          }
+        }
+      ],
+      "execution_status": "COMPLETE",
+      "audit_status": "PASS",
+      "formal_performance_experiment": "COMPLETE",
+      "reason": "ALL_COMPLETE",
+      "submitted_count": 80,
+      "completed_count": 80,
+      "arrived_count": 80,
+      "sealed_files_sha256": {
+        "attempt_closure.json": "cee749089fff1df876565f2b43f3ebfd0511f3236bb319f6551bfeb5a232ab04",
+        "events.jsonl.gz": "51724694fb0f816b7c1bf7b6e38e182ad0388ea8ddf1bbb528faf1ed094f6aa1",
+        "evidence_hashes.json": "df9cd256fcd1f023fd0345f2bb3fdee65f5ee180e11167a2130c3cbed4939dbe",
+        "independent_audit.json": "f0f6584738d32f7ec648cc79c8bf9f4ad3509b57b0b64ec265a47d720cb8e927",
+        "node_resources.csv": "903ce249b4398f70fab8a1a6b8c04308d805875dec75c4af1fdc5bc06e6c8567",
+        "per_job.csv": "03a950ef039287a9f110a8d5c3c3beb49a9e210378a3c046d5283aca7d21b24d",
+        "process.json": "3d44d7dad9293c676e654746634861c95dd90c1a28de7e14b7d8f616af67418a",
+        "start.json": "b0c2f00274ef7e927dfba6fd0f87894a1ab7fbdb38417a59cad9505df0828b4b",
+        "stdout.log": "d283ee2660538335b3aab9e255717cdb28a90267e81721a6846bf6084d42b5c9",
+        "summary.json": "b948e3459fe246824f6f8a9ae837d7aa8da76dfad827466c21cf34387e8a874a",
+        "termination.json": "d7e6db0983de71258735e86e263e3f2eedcb288b5e94b35eaccd04dc3c7a2d83"
+      },
+      "performance_metrics": {
+        "mean_jct": 1098.425,
+        "median_jct": 856.0,
+        "p95_jct": 3160.249999999999,
+        "p99_jct": 4331.744999999995,
+        "makespan": 11671.0
+      }
+    },
+    {
+      "index": 7,
+      "logical_id": "07",
+      "scenario": "saturn8_dense05_cm",
+      "method": "CAPRA-CoPack",
+      "workload": "data/pressure_r4/saturn8_dense05.csv",
+      "cluster": "data/scenarios_r1/cluster_cpu3.json",
+      "responses": "data/scenarios_r1/responses_cm.json",
+      "candidate_labels": [
+        "G",
+        "P"
+      ],
+      "output": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn8_dense05_cm/CAPRA-CoPack/attempt01",
+      "attempts": [
+        {
+          "attempt": 1,
+          "control": "runs/copack_r8/control/formal_07/attempt01",
+          "raw": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn8_dense05_cm/CAPRA-CoPack/attempt01",
+          "process": {
+            "kind": "formal",
+            "cell": 7,
+            "state": "PASS",
+            "start_utc": "2026-11-29T06:25:26.857467+00:00",
+            "start_monotonic": 339823.468,
+            "start_epoch": 1795933526.8574677,
+            "command": [
+              "D:\\科研启航\\CAPRA-copack-r8\\.venv\\Scripts\\python.exe",
+              "-X",
+              "utf8",
+              "-B",
+              "-m",
+              "capra.runner_copack_r8",
+              "--manifest",
+              "configs/experiment_manifest_copack_r8.json",
+              "--cell",
+              "7",
+              "--output",
+              "D:\\科研启航\\CAPRA-copack-r8\\runs\\copack_r8\\CAPRA_V2_COPACK_R8\\saturn8_dense05_cm\\CAPRA-CoPack\\attempt01",
+              "--wall-limit",
+              "540",
+              "--global-deadline-epoch",
+              "1795937129.7862005",
+              "--global-deadline-monotonic",
+              "343426.39"
+            ],
+            "outer_hard_seconds": 600.0,
+            "worker_limit_seconds": 570.0,
+            "cleanup_reserve_seconds": 30,
+            "output": "runs/copack_r8/control/formal_07/attempt01",
+            "controller_pid": 5188,
+            "pid": 14032,
+            "exit_code": 0,
+            "external_timeout": false,
+            "cleanup": {
+              "active_before_cleanup": 0,
+              "active_after_cleanup": 0,
+              "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+            },
+            "charged_seconds": 249.78200000000652,
+            "end_utc": "2026-11-29T06:29:36.642412+00:00",
+            "end_monotonic": 340073.25,
+            "end_epoch": 1795933776.6424122
+          }
+        }
+      ],
+      "execution_status": "COMPLETE",
+      "audit_status": "PASS",
+      "formal_performance_experiment": "COMPLETE",
+      "reason": "ALL_COMPLETE",
+      "submitted_count": 80,
+      "completed_count": 80,
+      "arrived_count": 80,
+      "sealed_files_sha256": {
+        "attempt_closure.json": "b575f147a40d9a89927226d86f52eb413135f2d377d7f72372aeff50099e625a",
+        "events.jsonl.gz": "5bbfa66ad715039a4897a97f689af69297c5cc1f416468821ac710fbd20f4611",
+        "evidence_hashes.json": "b86caab3d074c457e213a2b9bf5ab0352f424fdd26e987c7bc263d2e3f85e564",
+        "independent_audit.json": "1d054cf5596a3934b7c2c631f7387ed44387d44ef46703e04e63e4c7560fc344",
+        "node_resources.csv": "e9d2e1f662e6d32fc0b426960a894d42c750a8a9861b02e617c2acc2f301a5c9",
+        "per_job.csv": "04b0ebae6d51fa17a9746a40a28f084f7e89e05d5dde55c2a4fcbbe1c0f3ba68",
+        "process.json": "8a6e7cc51d357ce254da52f4438f5dba6b60f8ade307526fd5e9dd86c5d2a491",
+        "start.json": "550add91a41a2489ebd1f6fe11c775b903faf4793752dac35012955fb6aa9ecf",
+        "stdout.log": "4364eaf7fa99216d52ce62299c739751d16e1328dd1ad6f7f64615be22088a5c",
+        "summary.json": "c0cce109e19b390c0edcf50c7d08905e752dc3181723174a08c181684539ff87",
+        "termination.json": "dba3740aa1eee94cbe5475f9d6bf352752c0a472f313b9c128bcabc8328a61e1"
+      },
+      "performance_metrics": {
+        "mean_jct": 1014.05,
+        "median_jct": 834.0,
+        "p95_jct": 2720.25,
+        "p99_jct": 3575.374999999995,
+        "makespan": 11671.0
+      }
+    },
+    {
+      "index": 8,
+      "logical_id": "08",
+      "scenario": "saturn8_dense05_cm",
+      "method": "CAPRA-CoPack-Shape",
+      "workload": "data/pressure_r4/saturn8_dense05.csv",
+      "cluster": "data/scenarios_r1/cluster_cpu3.json",
+      "responses": "data/scenarios_r1/responses_cm.json",
+      "candidate_labels": [
+        "G",
+        "P"
+      ],
+      "output": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn8_dense05_cm/CAPRA-CoPack-Shape/attempt01",
+      "attempts": [
+        {
+          "attempt": 1,
+          "control": "runs/copack_r8/control/formal_08/attempt01",
+          "raw": "runs/copack_r8/CAPRA_V2_COPACK_R8/saturn8_dense05_cm/CAPRA-CoPack-Shape/attempt01",
+          "process": {
+            "kind": "formal",
+            "cell": 8,
+            "state": "PASS",
+            "start_utc": "2026-11-29T06:29:36.765124+00:00",
+            "start_monotonic": 340073.375,
+            "start_epoch": 1795933776.7651248,
+            "command": [
+              "D:\\科研启航\\CAPRA-copack-r8\\.venv\\Scripts\\python.exe",
+              "-X",
+              "utf8",
+              "-B",
+              "-m",
+              "capra.runner_copack_r8",
+              "--manifest",
+              "configs/experiment_manifest_copack_r8.json",
+              "--cell",
+              "8",
+              "--output",
+              "D:\\科研启航\\CAPRA-copack-r8\\runs\\copack_r8\\CAPRA_V2_COPACK_R8\\saturn8_dense05_cm\\CAPRA-CoPack-Shape\\attempt01",
+              "--wall-limit",
+              "540",
+              "--global-deadline-epoch",
+              "1795937129.7862005",
+              "--global-deadline-monotonic",
+              "343426.39"
+            ],
+            "outer_hard_seconds": 600.0,
+            "worker_limit_seconds": 570.0,
+            "cleanup_reserve_seconds": 30,
+            "output": "runs/copack_r8/control/formal_08/attempt01",
+            "controller_pid": 5188,
+            "pid": 33124,
+            "exit_code": 0,
+            "external_timeout": false,
+            "cleanup": {
+              "active_before_cleanup": 0,
+              "active_after_cleanup": 0,
+              "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+            },
+            "charged_seconds": 246.96799999999348,
+            "end_utc": "2026-11-29T06:33:43.731966+00:00",
+            "end_monotonic": 340320.343,
+            "end_epoch": 1795934023.731967
+          }
+        }
+      ],
+      "execution_status": "COMPLETE",
+      "audit_status": "PASS",
+      "formal_performance_experiment": "COMPLETE",
+      "reason": "ALL_COMPLETE",
+      "submitted_count": 80,
+      "completed_count": 80,
+      "arrived_count": 80,
+      "sealed_files_sha256": {
+        "attempt_closure.json": "05e167d5f4cb05648771e7195ff2f336e8a93b8599c215d7779b3572ecc052b0",
+        "events.jsonl.gz": "36ce23d22a11680211a947c54ffb3163da804778ab403b5c9de4209ca873d005",
+        "evidence_hashes.json": "cf0f82028469e4dc5cad1f3773783edb1d7213df69d558ebe1330ceb1f02c412",
+        "independent_audit.json": "04c93cce9eaf5705aa6e991b4a3a15252f817198fe7030ce883d725e68333157",
+        "node_resources.csv": "e9d2e1f662e6d32fc0b426960a894d42c750a8a9861b02e617c2acc2f301a5c9",
+        "per_job.csv": "04b0ebae6d51fa17a9746a40a28f084f7e89e05d5dde55c2a4fcbbe1c0f3ba68",
+        "process.json": "9b4443be7aca700f90a026ab0eef5a005e17a835874f4932d956a7d72cfafd90",
+        "start.json": "16cd727653451ba042ceaa5d4800e80ff966e9e9e4546a0c5b18d429624b9b1d",
+        "stdout.log": "9e9f1e13e874ad7f810504bac1299acb2b221257805a9bc0b50225122da0b2a5",
+        "summary.json": "78ac0d32de56f6734db7301b507a5b83e49da57c6b935ee53184e14afcd3b348",
+        "termination.json": "593df68c011faf1349c0fd0dcb4731bd2c7e1a7af8d1f62574e23fe057f752f1"
+      },
+      "performance_metrics": {
+        "mean_jct": 1014.05,
+        "median_jct": 834.0,
+        "p95_jct": 2720.25,
+        "p99_jct": 3575.374999999995,
+        "makespan": 11671.0
+      }
+    }
+  ]
+}

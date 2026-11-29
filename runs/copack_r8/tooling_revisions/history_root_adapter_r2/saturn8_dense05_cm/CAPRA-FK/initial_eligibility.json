@@ -1,0 +1,12 @@
+{
+  "scenario": "saturn8_dense05_cm",
+  "method": "CAPRA-FK",
+  "display_method": "CAPRA-FK",
+  "result_origin": "REUSED_R4",
+  "source_delivery_commit": "ffa953fb9cd12773992559512d85065bbd26b7b2",
+  "source_execution_head": null,
+  "source_directory": "runs/pressure_r4/CAPRA_V2_PRESSURE_R4/saturn8_dense05_cm/CAPRA-FK",
+  "state": "INCOMPATIBLE",
+  "reason": "KeyError('median_jct')",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\科研启航\\CAPRA-copack-r8\\runs\\copack_r8\\tooling_revisions\\history_root_adapter_r1\\repair_r8_history.py\", line 30, in worker\n    for key in ('mean_jct','median_jct','p95_jct','p99_jct','makespan','total_waiting','total_training','total_recovery'):assert abs(s[key]-stored[key])<1e-7\nKeyError: 'median_jct'\n"
+}

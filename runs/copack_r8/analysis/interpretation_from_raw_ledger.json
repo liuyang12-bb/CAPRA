@@ -1,0 +1,80 @@
+{
+  "JCT_component_differences_CoPack_minus_G": [
+    {
+      "scenario": "saturn7_dense05_original",
+      "delta_waiting": -180.0,
+      "delta_training": 510.0,
+      "delta_recovery": -900.0,
+      "delta_total_JCT": -570.0,
+      "delta_mean_JCT": -7.125
+    },
+    {
+      "scenario": "saturn7_dense05_cm",
+      "delta_waiting": 120.0,
+      "delta_training": 927.0,
+      "delta_recovery": -305.0,
+      "delta_total_JCT": 742.0,
+      "delta_mean_JCT": 9.274999999999977
+    },
+    {
+      "scenario": "saturn8_dense05_original",
+      "delta_waiting": 120.0,
+      "delta_training": -1750.0,
+      "delta_recovery": -150.0,
+      "delta_total_JCT": -1780.0,
+      "delta_mean_JCT": -22.25
+    },
+    {
+      "scenario": "saturn8_dense05_cm",
+      "delta_waiting": -120.0,
+      "delta_training": 850.0,
+      "delta_recovery": 425.0,
+      "delta_total_JCT": 1155.0,
+      "delta_mean_JCT": 14.4375
+    }
+  ],
+  "selected_P_score_differences": [
+    {
+      "scenario": "saturn7_dense05_original",
+      "P_wins": 9,
+      "raw_rho_positive": 5,
+      "raw_rho_equal": 4,
+      "raw_rho_negative": 0,
+      "sum_deltaR": 1.6016666666666666,
+      "sum_deltaPhi": 3.519259259259263,
+      "sum_deltaL": -1.9175925925925963
+    },
+    {
+      "scenario": "saturn7_dense05_cm",
+      "P_wins": 8,
+      "raw_rho_positive": 7,
+      "raw_rho_equal": 1,
+      "raw_rho_negative": 0,
+      "sum_deltaR": 1.9366666666666674,
+      "sum_deltaPhi": 2.132499999999998,
+      "sum_deltaL": -0.19583333333333064
+    },
+    {
+      "scenario": "saturn8_dense05_original",
+      "P_wins": 10,
+      "raw_rho_positive": 0,
+      "raw_rho_equal": 9,
+      "raw_rho_negative": 1,
+      "sum_deltaR": -0.33333333333333215,
+      "sum_deltaPhi": 6.328703703703713,
+      "sum_deltaL": -6.662037037037045
+    },
+    {
+      "scenario": "saturn8_dense05_cm",
+      "P_wins": 14,
+      "raw_rho_positive": 5,
+      "raw_rho_equal": 9,
+      "raw_rho_negative": 0,
+      "sum_deltaR": 2.4766666666666506,
+      "sum_deltaPhi": 5.612314814814825,
+      "sum_deltaL": -3.1356481481481744
+    }
+  ],
+  "warning": "Score sums across rounds are descriptive diagnostics, not integrated goodput or elapsed recovery seconds",
+  "no_new_scheduler_allocator_or_profile_queries": true
+}

@@ -1,0 +1,12 @@
+{
+  "scenario": "saturn8_dense05_original",
+  "method": "SIA-SMART-P",
+  "display_method": "SIA-SMART-P",
+  "result_origin": "REUSED_R4",
+  "source_delivery_commit": "ffa953fb9cd12773992559512d85065bbd26b7b2",
+  "source_execution_head": null,
+  "source_directory": "runs/pressure_r4/CAPRA_V2_PRESSURE_R4/saturn8_dense05_original/SIA-SMART-P",
+  "state": "INCOMPATIBLE",
+  "reason": "KeyError('ROOT')",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\科研启航\\CAPRA-copack-r8\\scripts\\reuse_copack_r8.py\", line 24, in main\n    assert error is None,error;start=load(d/'start.json');stored=load(d/'summary.json');proc=load(d/'process.json');spec=next(c for c in m['cells'] if c['scenario']==scenario);recorded_imports_owned(start)\n  File \"D:\\科研启航\\CAPRA-copack-r8\\scripts\\verify_direct_eval_r6.py\", line 9, in recorded_imports_owned\n    info=start['import_audit'];original=info['ROOT'];cls=PureWindowsPath if PureWindowsPath(original).drive else Path;root=cls(original)\nKeyError: 'ROOT'\n"
+}

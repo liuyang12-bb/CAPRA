@@ -1,0 +1,35 @@
+{
+  "kind": "final_verify",
+  "cell": null,
+  "state": "PASS",
+  "start_utc": "2026-11-29T06:34:09.473746+00:00",
+  "start_monotonic": 340346.078,
+  "start_epoch": 1795934049.4737465,
+  "command": [
+    "D:\\科研启航\\CAPRA-copack-r8\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "scripts/verify_copack_r8.py",
+    "--manifest",
+    "configs/experiment_manifest_copack_r8.json",
+    "--budgeted"
+  ],
+  "outer_hard_seconds": 180.0,
+  "worker_limit_seconds": 150.0,
+  "cleanup_reserve_seconds": 30,
+  "output": "runs/copack_r8/development/final_verify/attempt01",
+  "controller_pid": 5188,
+  "pid": 12484,
+  "exit_code": 0,
+  "external_timeout": false,
+  "cleanup": {
+    "active_before_cleanup": 0,
+    "active_after_cleanup": 0,
+    "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+  },
+  "charged_seconds": 3.75,
+  "end_utc": "2026-11-29T06:34:13.214347+00:00",
+  "end_monotonic": 340349.828,
+  "end_epoch": 1795934053.2143476
+}

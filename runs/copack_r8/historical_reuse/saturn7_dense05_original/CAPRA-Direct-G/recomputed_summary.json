@@ -1,0 +1,195 @@
+{
+  "version": "CAPRA_V2_DIRECT_GUARD_R7",
+  "phase": "FORMAL",
+  "method": "CAPRA-Direct-G",
+  "scenario": "saturn7_dense05_original",
+  "execution_status": "COMPLETE",
+  "audit_status": "PASS",
+  "formal_performance_experiment": "COMPLETE",
+  "termination_reason": "ALL_COMPLETE",
+  "expected_job_count": 80,
+  "jobs_loaded_count": 80,
+  "submitted_count": 80,
+  "arrived_count": 80,
+  "completed_count": 80,
+  "censored_count": 0,
+  "mean_jct": 921.55,
+  "median_jct": 724.75,
+  "p95_jct": 2673.4249999999993,
+  "p99_jct": 3839.619999999999,
+  "makespan": 11716.0,
+  "total_waiting": 2369.0,
+  "total_training": 54120.0,
+  "total_recovery": 17235.0,
+  "observed_prefix_totals": {
+    "waiting": 2369.0,
+    "training": 54120.0,
+    "recovery": 17235.0
+  },
+  "rounds": 200,
+  "decision_distribution": {
+    "n": 196,
+    "median": 0.06820044998312369,
+    "p95": 0.2437226250040112,
+    "p99": 0.28418407000426704,
+    "max": 0.35120390000520274
+  },
+  "decision_all_rounds": {
+    "n": 200,
+    "median": 0.0674293499905616,
+    "p95": 0.24209820500982446,
+    "p99": 0.2828646540042243,
+    "max": 0.35120390000520274
+  },
+  "component_times": {
+    "f_reference": {
+      "n": 196,
+      "median": 0.0005748000112362206,
+      "p95": 0.0014305749937193468,
+      "p99": 0.0018043550167931256,
+      "max": 0.002421800047159195
+    },
+    "f_quota": {
+      "n": 196,
+      "median": 0.005422750022262335,
+      "p95": 0.017086625011870638,
+      "p99": 0.01955580502108208,
+      "max": 0.022554099967237562
+    },
+    "D": {
+      "n": 196,
+      "median": 0.012524349964223802,
+      "p95": 0.09367325001221616,
+      "p99": 0.14103920501947903,
+      "max": 0.17355430003954098
+    },
+    "completion_checks_nested": {
+      "n": 196,
+      "median": 0.002396250085439533,
+      "p95": 0.012604274903424084,
+      "p99": 0.015598635101923723,
+      "max": 0.0560828999732621
+    },
+    "allocator_nested": {
+      "n": 196,
+      "median": 0.012461350066587329,
+      "p95": 0.08737502494477667,
+      "p99": 0.13478171021270133,
+      "max": 0.16212980006821454
+    },
+    "scoring_nested": {
+      "n": 196,
+      "median": 0.000245749979512766,
+      "p95": 0.000879899860592559,
+      "p99": 0.0009822649066336458,
+      "max": 0.0010474001755937934
+    },
+    "K": {
+      "n": 196,
+      "median": 0.0058242000231985,
+      "p95": 0.02161615001386963,
+      "p99": 0.028121700030169457,
+      "max": 0.03190649999305606
+    },
+    "C": {
+      "n": 196,
+      "median": 9.150011464953423e-06,
+      "p95": 0.00019622502441052347,
+      "p99": 0.00028953995497431724,
+      "max": 0.0004585999995470047
+    },
+    "gpu_stage_seconds": {
+      "n": 196,
+      "median": 0.036059450008906424,
+      "p95": 0.10391200003505219,
+      "p99": 0.13026194996491555,
+      "max": 0.15204940002877265
+    },
+    "commit_seconds": {
+      "n": 196,
+      "median": 0.002428149979095906,
+      "p95": 0.0065356000122847036,
+      "p99": 0.009852129992214033,
+      "max": 0.011143799987621605
+    }
+  },
+  "selection_all_rounds": {
+    "F": 128,
+    "D": 16,
+    "K": 56
+  },
+  "selection_nonempty_rounds": {
+    "F": 124,
+    "D": 16,
+    "K": 56
+  },
+  "counts": {
+    "D_COMPLETE": 200,
+    "nonempty_rounds": 196,
+    "nonempty_D_COMPLETE": 196,
+    "new_transition_cost_seconds": 17235.0,
+    "configuration_or_combined_changes": 248,
+    "pure_node_migrations": 17
+  },
+  "transitions": {
+    "start": 80,
+    "migration": 194,
+    "reconfigure": 71,
+    "aux_update": 43
+  },
+  "actual_recovery_by_last_transition": {
+    "none": 0.0,
+    "first_start": 4155.0,
+    "GPU_type_shape_or_batch_with_node_change": 12255.0,
+    "pure_node_migration": 825.0
+  },
+  "node_allocated_resource_seconds": {
+    "aws:0": [
+      9540.0,
+      40860.0,
+      573748.2
+    ],
+    "aws:1": [
+      12480.0,
+      38520.0,
+      772499.4
+    ],
+    "dgx-ext:0": [
+      58894.0,
+      225054.0,
+      3506194.3600000003
+    ],
+    "dgx-ext:1": [
+      57438.0,
+      201608.0,
+      3317019.840000001
+    ],
+    "rtx:0": [
+      60676.0,
+      185448.0,
+      3792250.0
+    ],
+    "rtx:1": [
+      47064.0,
+      142632.0,
+      2941500.0
+    ]
+  },
+  "segment_checks": 8548,
+  "training_auxiliary_metrics": {
+    "rho_seconds": 1.1457206208425723,
+    "above_proportion_seconds": 0.1688839615668884,
+    "CPU_conditional_rho_seconds": 0.14572062084257215,
+    "RAM_conditional_rho_seconds": 0.0,
+    "CPU_positive_training_seconds": 0.1688839615668884,
+    "RAM_positive_training_seconds": 0.0
+  },
+  "actual_training_seconds": 54120.0,
+  "decision_wall_charged_to_JCT": false,
+  "quantile_definition": "numpy.quantile(method=linear), q=.5/.95/.99",
+  "runner_body_wall_seconds": 211.81013850000454,
+  "audit_recompute_wall_seconds": 2.3325127999996766,
+  "result_origin": "REUSED_R7",
+  "algorithm_base_commit": "46b4d891a0fd7fd6466f1ed0bd1e3ab5a01f66ea",
+  "actual_execution_head": "d32239aa088727bfa75232322e24859fcc152679"
+}
