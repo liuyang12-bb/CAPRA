@@ -1,0 +1,615 @@
+{
+  "id": "P3",
+  "family": "philly",
+  "source": "third_party/sia/sia-simulator/workloads/philly/workload-3.csv",
+  "source_sha256": "1ef283bcd56f4635a9def33790ee4aabe63b0739239d48846751e96cec0453a2",
+  "retained_indices_sha256": "fd96be85c7e0a74b8ac9a324e6313eaacf8b95631f66ec9ba02195c1939d52fd",
+  "expected": 75,
+  "eligible": 75,
+  "source_rows": 160,
+  "composition": {
+    "cifar10": 63,
+    "bert": 6,
+    "deepspeech2": 6
+  },
+  "input": "data/copack_eval_r9_phase1/P3.csv",
+  "generated_sha256": "2ea258f9fd9a193d9eab3b2d201d975b939f88d4780e1fafbcea6bb1948b6c1e",
+  "retained_zero_based_indices": [
+    0,
+    4,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    20,
+    21,
+    25,
+    29,
+    31,
+    34,
+    36,
+    38,
+    40,
+    42,
+    47,
+    48,
+    51,
+    52,
+    55,
+    56,
+    57,
+    58,
+    60,
+    63,
+    65,
+    66,
+    70,
+    71,
+    73,
+    74,
+    75,
+    77,
+    79,
+    80,
+    87,
+    89,
+    91,
+    94,
+    97,
+    104,
+    110,
+    112,
+    113,
+    114,
+    115,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    126,
+    128,
+    129,
+    131,
+    132,
+    133,
+    135,
+    136,
+    141,
+    142,
+    145,
+    147,
+    151,
+    154,
+    155,
+    156,
+    158,
+    159
+  ],
+  "filtered": [
+    {
+      "row": 1,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 2,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 3,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 5,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 6,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 8,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 13,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 17,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 18,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 19,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 22,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 23,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 24,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 26,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 27,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 28,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 30,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 32,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 33,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 35,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 37,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 39,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 41,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 43,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 44,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 45,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 46,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 49,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 50,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 53,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 54,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 59,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 61,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 62,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 64,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 67,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 68,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 69,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 72,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 76,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 78,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 81,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 82,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 83,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 84,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 85,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 86,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 88,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 90,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 92,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 93,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 95,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 96,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 98,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 99,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 100,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 101,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 102,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 103,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 105,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 106,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 107,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 108,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 109,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 111,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 116,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 117,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 118,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 125,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 127,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 130,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 134,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 137,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 138,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 139,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 140,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 143,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 144,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 146,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 148,
+      "reasons": [
+        "APPLICATION_OUTSIDE_DECLARED_FOUR"
+      ]
+    },
+    {
+      "row": 149,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 150,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 152,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 153,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    },
+    {
+      "row": 157,
+      "reasons": [
+        "REQUEST_GPU_OUTSIDE_1_8"
+      ]
+    }
+  ],
+  "eligible_not_retained_indices": [],
+  "worktree_source_sha256": "1ef283bcd56f4635a9def33790ee4aabe63b0739239d48846751e96cec0453a2",
+  "worktree_byte_difference": false,
+  "first_time": "791",
+  "last_time": "28739",
+  "arrival_scale": 1.0,
+  "time_shift": 0,
+  "imagenet_count": 0,
+  "claim": "Algorithm-frozen additional evaluation workloads; strict holdout not established"
+}

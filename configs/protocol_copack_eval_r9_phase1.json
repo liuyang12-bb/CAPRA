@@ -1,0 +1,140 @@
+{
+  "version": "CAPRA_COPACK_EVAL_R9_PHASE1",
+  "phase": "FORMAL",
+  "algorithm_base_commit": "513f17245cb94c1a1c7cf7cdda264588606a2f51",
+  "methods": [
+    "SIA-SMART-P",
+    "CAPRA-CoPack",
+    "SIA-SMART-AUX"
+  ],
+  "formal_cells": 24,
+  "main_pairs": 10,
+  "AUX_instances": [
+    "N1",
+    "N2",
+    "P1",
+    "P2"
+  ],
+  "seed": 0,
+  "interval": 60,
+  "horizon": 180,
+  "EPS": 1e-09,
+  "resource_tolerance": 1e-07,
+  "numerical_JCT_comparison_tolerance_seconds": 1e-07,
+  "max_jobs": null,
+  "max_rounds": 6000,
+  "neutral": false,
+  "cluster": "configs/cluster.json",
+  "responses": "data/scenarios_r1/responses_original.json",
+  "response_anchor": {
+    "cpu_per_GPU": 3,
+    "host_RAM_GB_per_GPU": 62.5
+  },
+  "arrival_scale": 1.0,
+  "time_shift": 0,
+  "job_identity_unchanged": true,
+  "training_epoch_batch_and_MIP_unchanged": true,
+  "decision_wall_added_to_JCT": false,
+  "scope": {
+    "gpu_types": 3,
+    "nodes_per_type": 2,
+    "max_gpu_per_node": 8,
+    "max_selected_jobs_per_type": 16,
+    "single_node_jobs": true
+  },
+  "copack_inherited": {
+    "mask_limit_per_type": 65536,
+    "pool_limit": 256,
+    "exact_per_type": 4,
+    "P_exact_requests": 24,
+    "combination_limit": 64,
+    "chain_upgrades": 4,
+    "pool_salt": "COPACK_R8_POOL_V1",
+    "shared_placement_seconds": 5,
+    "budget_kind": "COOPERATIVE_NOT_HARD_REALTIME"
+  },
+  "method_contracts": {
+    "SIA-SMART-P": {
+      "stage": "SmartGpuStage",
+      "runtime": "Original runner_r4 choose/reference/create_placement none/commit path",
+      "allocator": "proportional real rho query",
+      "candidates": [
+        "P"
+      ],
+      "resource_replacement_search": false
+    },
+    "SIA-SMART-AUX": {
+      "stage": "SmartGpuStage",
+      "runtime": "runtime_direct_eval_r6.decide_f",
+      "allocator": "RepairAllocator ram_slack_v1",
+      "candidates": [
+        "F"
+      ],
+      "fixed_stable_reference_nodes": true,
+      "hard_5s_preemption": false
+    },
+    "CAPRA-CoPack": {
+      "stage": "GpuStage",
+      "runtime": "runtime_copack_r8.decide",
+      "candidates": [
+        "G",
+        "P"
+      ],
+      "old_algorithm_bytes_unchanged": true
+    }
+  },
+  "preparation_limit_seconds": 7200,
+  "validation_cumulative_command_seconds": 1200,
+  "formal_limit_seconds": 21600,
+  "formal_closing_reserve_seconds": 1200,
+  "task_limit_seconds": 28800,
+  "cell_simulation_cumulative_seconds": 1200,
+  "cell_audit_external_seconds": 180,
+  "cleanup_grace_in_budget_seconds": 30,
+  "new_cell_minimum_available_seconds": 120,
+  "default_auto_simulation_retries": 0,
+  "startup_before_training_max_additional_attempts": 1,
+  "formal_retry_reasons_excluded": [
+    "negative gain",
+    "timeout",
+    "partial completion",
+    "low P win rate",
+    "tail regression"
+  ],
+  "stop_policy": {
+    "no_progress": "After all arrivals, 30 consecutive rounds without actual unfinished-training progress increase",
+    "control": "3 consecutive complete decisions >30 seconds"
+  },
+  "quantile": "numpy.quantile(method=linear)",
+  "mean_JCT_improvement": "100*(Sia-method)/Sia",
+  "makespan": "max(completion)-min(original_submission)",
+  "aggregate": "Equal instance geometric speedup; no pooled-job mean",
+  "bootstrap": {
+    "only_if_all_ten_pairs_complete": true,
+    "replicates": 10000,
+    "seed": 20261129,
+    "stratification": [
+      "newtrace6",
+      "philly4"
+    ],
+    "unit": "complete workload instance",
+    "interpretation": "descriptive derived-instance variation"
+  },
+  "worst_best_cases": "Per qualified main pair max/min CoPack-Sia JCT difference, tie original jobID; actual trajectories only",
+  "historical_performance_substitution": false,
+  "source_claim": "Algorithm-frozen additional evaluation workloads, strict holdout not established",
+  "imagenet_count": 0,
+  "remaining_plan": {
+    "capacity16": "NOT_RUN",
+    "arrival8": "NOT_RUN",
+    "long_sequence8": "NOT_RUN",
+    "profile_error": "NOT_RUN",
+    "hardware": "NOT_RUN",
+    "external_Synergy_TUNE": "NOT_RUN"
+  },
+  "resume": "Only not-started cells in same manifest and original task/formal clocks; no round checkpoint or new window",
+  "push_authorized": true,
+  "push_branch": "capra/copack-evaluation-r9",
+  "no_force_push": true,
+  "observed_other_ref_changes": "Record, never rollback"
+}
