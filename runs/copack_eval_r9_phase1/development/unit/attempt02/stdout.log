@@ -1,0 +1,38 @@
+test_03_real_smart_same_state_reference_AUX_and_once (test_copack_eval_r9.R9Tests) ... D:\科研启航\CAPRA-copack-evaluation-r9\.venv\lib\site-packages\cvxpy\reductions\solvers\solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.303s
+
+OK
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: cifar10-0 --> 0.7058823529411765, age: 120.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-1 --> 0.5454545454545454, age: 60.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 23.97ms = 1.49ms (setup) + 22.47ms (solve)
+Optimization metrics: optimal objective value = 2.0000, effective ngpus = 2.0
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: cifar10-0 --> 0.7058823529411765, age: 120.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-1 --> 0.5454545454545454, age: 60.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 13.23ms = 3.45ms (setup) + 9.78ms (solve)
+Optimization metrics: optimal objective value = 2.0000, effective ngpus = 2.0
+Realloc factor: cifar10-0 --> 0.782608695652174, age: 180.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-1 --> 0.7058823529411765, age: 120.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['cifar10-0', 'cifar10-1']}
+Solver took: 104.42ms = 6.81ms (setup) + 97.61ms (solve)
+Optimization metrics: optimal objective value = 2.0000, effective ngpus = 2.0
+Realloc factor: cifar10-0 --> 0.782608695652174, age: 180.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-1 --> 0.7058823529411765, age: 120.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['cifar10-0', 'cifar10-1']}
+Solver took: 90.31ms = 9.32ms (setup) + 81.00ms (solve)
+Optimization metrics: optimal objective value = 2.0000, effective ngpus = 2.0

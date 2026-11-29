@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "valid_cells": 23,
+  "failed_cells": 1,
+  "not_started": 0,
+  "valid_main_pairs": 9,
+  "expected_main_pairs": 10,
+  "valid_main_jobs_per_method": 714,
+  "all_ten_aggregate_available": false,
+  "conditional_nine_reduction_pct": 8.052816601464773,
+  "P_wins": 31,
+  "nonempty_CoPack_rounds": 4156,
+  "P_win_fraction": 0.007459095283926853,
+  "P_status_counts": {
+    "P_EMPTY_PLAN": 442,
+    "P_COMPLETE": 4156
+  },
+  "tail_regression_counts": {
+    "p95_jct": 5,
+    "p99_jct": 5
+  },
+  "paired_nine_cost_totals": {
+    "SIA-SMART-P": {
+      "total_waiting": 22016.049168000005,
+      "total_training": 666949.0,
+      "total_recovery": 158185.0
+    },
+    "CAPRA-CoPack": {
+      "total_waiting": 21836.049168000005,
+      "total_training": 614574.0,
+      "total_recovery": 147760.0
+    }
+  },
+  "training_auxiliary_metrics_by_CoPack_cell": [
+    {
+      "instance": "N1",
+      "rho_seconds": 1.1417408762834207,
+      "above_proportion_seconds": 0.15408661177188168,
+      "CPU_conditional_rho_seconds": 0.14174087628341975,
+      "RAM_conditional_rho_seconds": 3.385858568542716e-20,
+      "CPU_positive_training_seconds": 0.15408661177188168,
+      "RAM_positive_training_seconds": 0.0
+    },
+    {
+      "instance": "P1",
+      "rho_seconds": 1.2876003153243183,
+      "above_proportion_seconds": 0.3037328181555748,
+      "CPU_conditional_rho_seconds": 0.28760031532431757,
+      "RAM_conditional_rho_seconds": 0.0,
+      "CPU_positive_training_seconds": 0.3037328181555748,
+      "RAM_positive_training_seconds": 0.0
+    },
+    {
+      "instance": "N2",
+      "rho_seconds": 1.0817275028346955,
+      "above_proportion_seconds": 0.09708971378176862,
+      "CPU_conditional_rho_seconds": 0.08172750283469445,
+      "RAM_conditional_rho_seconds": 1.1444156202112458e-18,
+      "CPU_positive_training_seconds": 0.09708971378176862,
+      "RAM_positive_training_seconds": 0.0
+    },
+    {
+      "instance": "P2",
+      "rho_seconds": 1.260497304748715,
+      "above_proportion_seconds": 0.29596395060765074,
+      "CPU_conditional_rho_seconds": 0.26049730474871385,
+      "RAM_conditional_rho_seconds": 1.1261845245207681e-18,
+      "CPU_positive_training_seconds": 0.29596395060765074,
+      "RAM_positive_training_seconds": 0.0
+    },
+    {
+      "instance": "N3",
+      "rho_seconds": 1.1104870643414917,
+      "above_proportion_seconds": 0.13208592171244668,
+      "CPU_conditional_rho_seconds": 0.11048706434149143,
+      "RAM_conditional_rho_seconds": 0.0,
+      "CPU_positive_training_seconds": 0.13208592171244668,
+      "RAM_positive_training_seconds": 0.0
+    },
+    {
+      "instance": "P3",
+      "rho_seconds": 1.4073199114728352,
+      "above_proportion_seconds": 0.41443563932319555,
+      "CPU_conditional_rho_seconds": 0.4073199114728349,
+      "RAM_conditional_rho_seconds": 0.0,
+      "CPU_positive_training_seconds": 0.41443563932319555,
+      "RAM_positive_training_seconds": 0.0
+    },
+    {
+      "instance": "N4",
+      "rho_seconds": 1.0844365523262693,
+      "above_proportion_seconds": 0.0952201214699928,
+      "CPU_conditional_rho_seconds": 0.08443655232626862,
+      "RAM_conditional_rho_seconds": 0.0,
+      "CPU_positive_training_seconds": 0.0952201214699928,
+      "RAM_positive_training_seconds": 0.0
+    },
+    {
+      "instance": "P4",
+      "rho_seconds": 1.2815657543391188,
+      "above_proportion_seconds": 0.30022251891410767,
+      "CPU_conditional_rho_seconds": 0.28156575433911857,
+      "RAM_conditional_rho_seconds": 2.964547462283462e-19,
+      "CPU_positive_training_seconds": 0.30022251891410767,
+      "RAM_positive_training_seconds": 0.0
+    },
+    {
+      "instance": "N5",
+      "rho_seconds": 1.0761208560277915,
+      "above_proportion_seconds": 0.08147488956555303,
+      "CPU_conditional_rho_seconds": 0.07612085602779091,
+      "RAM_conditional_rho_seconds": 9.570477675072112e-19,
+      "CPU_positive_training_seconds": 0.08147488956555303,
+      "RAM_positive_training_seconds": 0.0
+    },
+    {
+      "instance": "N6",
+      "rho_seconds": 1.1027400324445373,
+      "above_proportion_seconds": 0.12272259921858934,
+      "CPU_conditional_rho_seconds": 0.10274003244453592,
+      "RAM_conditional_rho_seconds": 5.783600649222832e-19,
+      "CPU_positive_training_seconds": 0.12272259921858934,
+      "RAM_positive_training_seconds": 0.0
+    }
+  ],
+  "max_complete_decision_seconds": 0.3294641999527812,
+  "max_complete_decision_fraction_of_60s": 0.00549106999921302,
+  "max_selected_per_type": 8,
+  "mixed_application_type_rounds": 2138,
+  "nonempty_selected_type_rounds": 7119,
+  "note": "Mixed applications alone do not demonstrate response complementarity. Conditional component metrics remain model based.",
+  "no_new_optimizer_or_simulation": true
+}

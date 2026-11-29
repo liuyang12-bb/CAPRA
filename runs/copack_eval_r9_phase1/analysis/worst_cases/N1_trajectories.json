@@ -1,0 +1,5184 @@
+[
+  {
+    "method": "SIA-SMART-P",
+    "round": 360,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": null,
+    "execution": {
+      "job": "bert-121",
+      "start": 21606.666263,
+      "end": 21660.0,
+      "allocation": null,
+      "progress_before": 0.0,
+      "progress_after": 0.0,
+      "training": 0.0,
+      "recovery": 0.0,
+      "waiting": 53.33373700000084,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 0,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 361,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "aws",
+      "gpus": 1,
+      "node": "aws:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 21660.0,
+      "end": 21720.0,
+      "allocation": {
+        "node": "aws:0",
+        "gpu_type": "aws",
+        "gpus": 1,
+        "cpu": 3.0,
+        "ram": 62.5,
+        "rho": 1.0
+      },
+      "progress_before": 0.0,
+      "progress_after": 0.0,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 12,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 60.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 362,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "aws",
+      "gpus": 1,
+      "node": "aws:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 21720.0,
+      "end": 21780.0,
+      "allocation": {
+        "node": "aws:0",
+        "gpu_type": "aws",
+        "gpus": 1,
+        "cpu": 3.0,
+        "ram": 62.5,
+        "rho": 1.0
+      },
+      "progress_before": 0.0,
+      "progress_after": 0.0,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 12,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 363,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "aws",
+      "gpus": 1,
+      "node": "aws:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 21780.0,
+      "end": 21840.0,
+      "allocation": {
+        "node": "aws:0",
+        "gpu_type": "aws",
+        "gpus": 1,
+        "cpu": 3.0,
+        "ram": 62.5,
+        "rho": 1.0
+      },
+      "progress_before": 0.0,
+      "progress_after": 54.258436881032225,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 21780.0,
+          "seconds": 60.0,
+          "raw_rate": 0.9043072813505371,
+          "rho": 1.0,
+          "before": 0.0,
+          "after": 54.258436881032225,
+          "rounding": false,
+          "atomic_bsz": 12,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 12,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 364,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 6,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 21840.0,
+      "end": 21900.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 54.258436881032225,
+      "progress_after": 54.258436881032225,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 6,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 60.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 365,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 6,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 21900.0,
+      "end": 21960.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 54.258436881032225,
+      "progress_after": 54.258436881032225,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 6,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 366,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 6,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 21960.0,
+      "end": 22020.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 54.258436881032225,
+      "progress_after": 437.5391860153949,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 21960.0,
+          "seconds": 60.0,
+          "raw_rate": 6.388012485572711,
+          "rho": 1.0,
+          "before": 54.258436881032225,
+          "after": 437.5391860153949,
+          "rounding": false,
+          "atomic_bsz": 6,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 47,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 367,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 47,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22020.0,
+      "end": 22080.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 437.5391860153949,
+      "progress_after": 1598.3935543867406,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22020.0,
+          "seconds": 60.0,
+          "raw_rate": 19.347572806189092,
+          "rho": 1.0,
+          "before": 437.5391860153949,
+          "after": 1598.3935543867406,
+          "rounding": false,
+          "atomic_bsz": 47,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 47,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 368,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 47,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22080.0,
+      "end": 22140.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 1598.3935543867406,
+      "progress_after": 2759.247922758086,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22080.0,
+          "seconds": 60.0,
+          "raw_rate": 19.347572806189092,
+          "rho": 1.0,
+          "before": 1598.3935543867406,
+          "after": 2759.247922758086,
+          "rounding": false,
+          "atomic_bsz": 47,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 47,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 369,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22140.0,
+      "end": 22200.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "progress_before": 2759.247922758086,
+      "progress_after": 2759.247922758086,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 60.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 370,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22200.0,
+      "end": 22260.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "progress_before": 2759.247922758086,
+      "progress_after": 2759.247922758086,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 371,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22260.0,
+      "end": 22320.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "progress_before": 2759.247922758086,
+      "progress_after": 5024.759517894205,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22260.0,
+          "seconds": 60.0,
+          "raw_rate": 37.75852658560197,
+          "rho": 1.0,
+          "before": 2759.247922758086,
+          "after": 5024.759517894205,
+          "rounding": false,
+          "atomic_bsz": 48,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 372,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22320.0,
+      "end": 22380.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "progress_before": 5024.759517894205,
+      "progress_after": 7290.271113030323,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22320.0,
+          "seconds": 60.0,
+          "raw_rate": 37.75852658560197,
+          "rho": 1.0,
+          "before": 5024.759517894205,
+          "after": 7290.271113030323,
+          "rounding": false,
+          "atomic_bsz": 48,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 373,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22380.0,
+      "end": 22440.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "progress_before": 7290.271113030323,
+      "progress_after": 9613.557654688002,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22380.0,
+          "seconds": 3.0,
+          "raw_rate": 37.75852658560197,
+          "rho": 1.0,
+          "before": 7290.271113030323,
+          "after": 7387.0,
+          "rounding": true,
+          "atomic_bsz": 48,
+          "accum_steps": 0
+        },
+        {
+          "start": 22383.0,
+          "seconds": 57.0,
+          "raw_rate": 39.06241499452636,
+          "rho": 1.0,
+          "before": 7387.0,
+          "after": 9613.557654688002,
+          "rounding": false,
+          "atomic_bsz": 48,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 1
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 374,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 1,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22440.0,
+      "end": 22500.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "progress_before": 9613.557654688002,
+      "progress_after": 11954.562353148245,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22440.0,
+          "seconds": 60.0,
+          "raw_rate": 39.01674497433738,
+          "rho": 1.0,
+          "before": 9613.557654688002,
+          "after": 11954.562353148245,
+          "rounding": false,
+          "atomic_bsz": 48,
+          "accum_steps": 1
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 1
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 375,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 1,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22500.0,
+      "end": 22560.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "progress_before": 11954.562353148245,
+      "progress_after": 14295.567051608488,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22500.0,
+          "seconds": 60.0,
+          "raw_rate": 39.01674497433738,
+          "rho": 1.0,
+          "before": 11954.562353148245,
+          "after": 14295.567051608488,
+          "rounding": false,
+          "atomic_bsz": 48,
+          "accum_steps": 1
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 1
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 376,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 1,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22560.0,
+      "end": 22572.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "progress_before": 14295.567051608488,
+      "progress_after": 14774.0,
+      "training": 12.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": 22572.0,
+      "segments": [
+        {
+          "start": 22560.0,
+          "seconds": 12.0,
+          "raw_rate": 39.01674497433738,
+          "rho": 1.0,
+          "before": 14295.567051608488,
+          "after": 14774.0,
+          "rounding": true,
+          "atomic_bsz": 48,
+          "accum_steps": 1
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 1
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 376,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": null,
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22616.666608,
+      "end": 22620.0,
+      "allocation": null,
+      "progress_before": 0.0,
+      "progress_after": 0.0,
+      "training": 0.0,
+      "recovery": 0.0,
+      "waiting": 3.333392000000458,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 0,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 377,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "aws",
+      "gpus": 1,
+      "node": "aws:0",
+      "atomic_bsz": 128,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22620.0,
+      "end": 22680.0,
+      "allocation": {
+        "node": "aws:0",
+        "gpu_type": "aws",
+        "gpus": 1,
+        "cpu": 3.0,
+        "ram": 62.5,
+        "rho": 1.0
+      },
+      "progress_before": 0.0,
+      "progress_after": 53.877109390306906,
+      "training": 10.0,
+      "recovery": 50.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22670.0,
+          "seconds": 10.0,
+          "raw_rate": 5.387710939030691,
+          "rho": 1.0,
+          "before": 0.0,
+          "after": 53.877109390306906,
+          "rounding": false,
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 128,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 378,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 64,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22680.0,
+      "end": 22740.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 53.877109390306906,
+      "progress_after": 239.54858445133686,
+      "training": 10.0,
+      "recovery": 50.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22730.0,
+          "seconds": 10.0,
+          "raw_rate": 18.567147506102994,
+          "rho": 1.0,
+          "before": 53.877109390306906,
+          "after": 239.54858445133686,
+          "rounding": false,
+          "atomic_bsz": 64,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 64,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 379,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 64,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22740.0,
+      "end": 22800.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 239.54858445133686,
+      "progress_after": 1364.2947596256172,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22740.0,
+          "seconds": 8.0,
+          "raw_rate": 18.567147506102994,
+          "rho": 1.0,
+          "before": 239.54858445133686,
+          "after": 390.71438596642224,
+          "rounding": true,
+          "atomic_bsz": 64,
+          "accum_steps": 0
+        },
+        {
+          "start": 22748.0,
+          "seconds": 21.0,
+          "raw_rate": 18.567147506102994,
+          "rho": 1.0,
+          "before": 390.71438596642224,
+          "after": 781.5989447399924,
+          "rounding": true,
+          "atomic_bsz": 64,
+          "accum_steps": 0
+        },
+        {
+          "start": 22769.0,
+          "seconds": 21.0,
+          "raw_rate": 18.567147506102994,
+          "rho": 1.0,
+          "before": 781.5989447399924,
+          "after": 1171.963531940041,
+          "rounding": true,
+          "atomic_bsz": 64,
+          "accum_steps": 0
+        },
+        {
+          "start": 22790.0,
+          "seconds": 10.0,
+          "raw_rate": 19.2331227685576,
+          "rho": 1.0,
+          "before": 1171.963531940041,
+          "after": 1364.2947596256172,
+          "rounding": false,
+          "atomic_bsz": 69,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 113,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 380,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 113,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22800.0,
+      "end": 22860.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 1364.2947596256172,
+      "progress_after": 3697.9947116003823,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22800.0,
+          "seconds": 8.0,
+          "raw_rate": 24.22993710042315,
+          "rho": 1.0,
+          "before": 1364.2947596256172,
+          "after": 1563.0,
+          "rounding": true,
+          "atomic_bsz": 113,
+          "accum_steps": 0
+        },
+        {
+          "start": 22808.0,
+          "seconds": 11.0,
+          "raw_rate": 34.92105745820276,
+          "rho": 1.0,
+          "before": 1563.0,
+          "after": 1953.736821751556,
+          "rounding": true,
+          "atomic_bsz": 264,
+          "accum_steps": 0
+        },
+        {
+          "start": 22819.0,
+          "seconds": 10.0,
+          "raw_rate": 38.863995743497654,
+          "rho": 1.0,
+          "before": 1953.736821751556,
+          "after": 2344.0,
+          "rounding": true,
+          "atomic_bsz": 350,
+          "accum_steps": 0
+        },
+        {
+          "start": 22829.0,
+          "seconds": 9.0,
+          "raw_rate": 41.16546924236851,
+          "rho": 1.0,
+          "before": 2344.0,
+          "after": 2735.0,
+          "rounding": true,
+          "atomic_bsz": 403,
+          "accum_steps": 0
+        },
+        {
+          "start": 22838.0,
+          "seconds": 9.0,
+          "raw_rate": 43.55946938655657,
+          "rho": 1.0,
+          "before": 2735.0,
+          "after": 3125.0,
+          "rounding": true,
+          "atomic_bsz": 433,
+          "accum_steps": 0
+        },
+        {
+          "start": 22847.0,
+          "seconds": 9.0,
+          "raw_rate": 44.3939050926051,
+          "rho": 1.0,
+          "before": 3125.0,
+          "after": 3515.800661611316,
+          "rounding": true,
+          "atomic_bsz": 498,
+          "accum_steps": 0
+        },
+        {
+          "start": 22856.0,
+          "seconds": 4.0,
+          "raw_rate": 45.54851249726649,
+          "rho": 1.0,
+          "before": 3515.800661611316,
+          "after": 3697.9947116003823,
+          "rounding": false,
+          "atomic_bsz": 498,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 535,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 381,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 535,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22860.0,
+      "end": 22920.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 3697.9947116003823,
+      "progress_after": 6617.5389137517195,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22860.0,
+          "seconds": 5.0,
+          "raw_rate": 45.71169356356747,
+          "rho": 1.0,
+          "before": 3697.9947116003823,
+          "after": 3906.9539834614734,
+          "rounding": true,
+          "atomic_bsz": 535,
+          "accum_steps": 0
+        },
+        {
+          "start": 22865.0,
+          "seconds": 8.0,
+          "raw_rate": 46.93355183368621,
+          "rho": 1.0,
+          "before": 3906.9539834614734,
+          "after": 4297.0,
+          "rounding": true,
+          "atomic_bsz": 535,
+          "accum_steps": 0
+        },
+        {
+          "start": 22873.0,
+          "seconds": 8.0,
+          "raw_rate": 47.287473419987215,
+          "rho": 1.0,
+          "before": 4297.0,
+          "after": 4688.0,
+          "rounding": true,
+          "atomic_bsz": 535,
+          "accum_steps": 0
+        },
+        {
+          "start": 22881.0,
+          "seconds": 8.0,
+          "raw_rate": 48.6827803508523,
+          "rho": 1.0,
+          "before": 4688.0,
+          "after": 5078.350105975832,
+          "rounding": true,
+          "atomic_bsz": 574,
+          "accum_steps": 0
+        },
+        {
+          "start": 22889.0,
+          "seconds": 8.0,
+          "raw_rate": 49.88429910478352,
+          "rho": 1.0,
+          "before": 5078.350105975832,
+          "after": 5469.0,
+          "rounding": true,
+          "atomic_bsz": 574,
+          "accum_steps": 0
+        },
+        {
+          "start": 22897.0,
+          "seconds": 8.0,
+          "raw_rate": 50.85994299908585,
+          "rho": 1.0,
+          "before": 5469.0,
+          "after": 5860.0,
+          "rounding": true,
+          "atomic_bsz": 616,
+          "accum_steps": 0
+        },
+        {
+          "start": 22905.0,
+          "seconds": 8.0,
+          "raw_rate": 51.739393380730554,
+          "rho": 1.0,
+          "before": 5860.0,
+          "after": 6250.0,
+          "rounding": true,
+          "atomic_bsz": 661,
+          "accum_steps": 0
+        },
+        {
+          "start": 22913.0,
+          "seconds": 7.0,
+          "raw_rate": 52.50555910738854,
+          "rho": 1.0,
+          "before": 6250.0,
+          "after": 6617.5389137517195,
+          "rounding": false,
+          "atomic_bsz": 709,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 709,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 382,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 709,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22920.0,
+      "end": 22980.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 6617.5389137517195,
+      "progress_after": 9997.410513254306,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22920.0,
+          "seconds": 0.0,
+          "raw_rate": 52.50555910738854,
+          "rho": 1.0,
+          "before": 6617.5389137517195,
+          "after": 6641.0,
+          "rounding": true,
+          "atomic_bsz": 709,
+          "accum_steps": 0
+        },
+        {
+          "start": 22920.0,
+          "seconds": 7.0,
+          "raw_rate": 53.47248574804457,
+          "rho": 1.0,
+          "before": 6641.0,
+          "after": 7032.0,
+          "rounding": true,
+          "atomic_bsz": 709,
+          "accum_steps": 0
+        },
+        {
+          "start": 22927.0,
+          "seconds": 7.0,
+          "raw_rate": 53.49949582141616,
+          "rho": 1.0,
+          "before": 7032.0,
+          "after": 7421.893309474653,
+          "rounding": true,
+          "atomic_bsz": 761,
+          "accum_steps": 0
+        },
+        {
+          "start": 22934.0,
+          "seconds": 7.0,
+          "raw_rate": 54.49093181690564,
+          "rho": 1.0,
+          "before": 7421.893309474653,
+          "after": 7813.0,
+          "rounding": true,
+          "atomic_bsz": 761,
+          "accum_steps": 0
+        },
+        {
+          "start": 22941.0,
+          "seconds": 7.0,
+          "raw_rate": 54.85580066302772,
+          "rho": 1.0,
+          "before": 7813.0,
+          "after": 8203.8102962127,
+          "rounding": true,
+          "atomic_bsz": 761,
+          "accum_steps": 0
+        },
+        {
+          "start": 22948.0,
+          "seconds": 7.0,
+          "raw_rate": 55.881066716204785,
+          "rho": 1.0,
+          "before": 8203.8102962127,
+          "after": 8593.97395809596,
+          "rounding": true,
+          "atomic_bsz": 761,
+          "accum_steps": 0
+        },
+        {
+          "start": 22955.0,
+          "seconds": 7.0,
+          "raw_rate": 56.51772665915907,
+          "rho": 1.0,
+          "before": 8593.97395809596,
+          "after": 8985.0,
+          "rounding": true,
+          "atomic_bsz": 817,
+          "accum_steps": 0
+        },
+        {
+          "start": 22962.0,
+          "seconds": 7.0,
+          "raw_rate": 56.64200651573881,
+          "rho": 1.0,
+          "before": 8985.0,
+          "after": 9375.0,
+          "rounding": true,
+          "atomic_bsz": 817,
+          "accum_steps": 0
+        },
+        {
+          "start": 22969.0,
+          "seconds": 7.0,
+          "raw_rate": 57.1875365090611,
+          "rho": 1.0,
+          "before": 9375.0,
+          "after": 9766.0,
+          "rounding": true,
+          "atomic_bsz": 817,
+          "accum_steps": 0
+        },
+        {
+          "start": 22976.0,
+          "seconds": 4.0,
+          "raw_rate": 57.852628313576794,
+          "rho": 1.0,
+          "before": 9766.0,
+          "after": 9997.410513254306,
+          "rounding": false,
+          "atomic_bsz": 817,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 877,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 383,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 877,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22980.0,
+      "end": 23040.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 9997.410513254306,
+      "progress_after": 13735.990280805781,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22980.0,
+          "seconds": 3.0,
+          "raw_rate": 58.337236559898265,
+          "rho": 1.0,
+          "before": 9997.410513254306,
+          "after": 10156.978821867848,
+          "rounding": true,
+          "atomic_bsz": 877,
+          "accum_steps": 0
+        },
+        {
+          "start": 22983.0,
+          "seconds": 7.0,
+          "raw_rate": 58.021017851012914,
+          "rho": 1.0,
+          "before": 10156.978821867848,
+          "after": 10547.0,
+          "rounding": true,
+          "atomic_bsz": 877,
+          "accum_steps": 0
+        },
+        {
+          "start": 22990.0,
+          "seconds": 7.0,
+          "raw_rate": 59.71429155184855,
+          "rho": 1.0,
+          "before": 10547.0,
+          "after": 10938.0,
+          "rounding": true,
+          "atomic_bsz": 877,
+          "accum_steps": 0
+        },
+        {
+          "start": 22997.0,
+          "seconds": 6.0,
+          "raw_rate": 60.60185603142763,
+          "rho": 1.0,
+          "before": 10938.0,
+          "after": 11328.365733772256,
+          "rounding": true,
+          "atomic_bsz": 941,
+          "accum_steps": 0
+        },
+        {
+          "start": 23003.0,
+          "seconds": 6.0,
+          "raw_rate": 60.56167838287635,
+          "rho": 1.0,
+          "before": 11328.365733772256,
+          "after": 11719.0,
+          "rounding": true,
+          "atomic_bsz": 941,
+          "accum_steps": 0
+        },
+        {
+          "start": 23009.0,
+          "seconds": 6.0,
+          "raw_rate": 60.864063225181624,
+          "rho": 1.0,
+          "before": 11719.0,
+          "after": 12109.849790689872,
+          "rounding": true,
+          "atomic_bsz": 941,
+          "accum_steps": 0
+        },
+        {
+          "start": 23015.0,
+          "seconds": 6.0,
+          "raw_rate": 61.32179480397426,
+          "rho": 1.0,
+          "before": 12109.849790689872,
+          "after": 12500.0,
+          "rounding": true,
+          "atomic_bsz": 941,
+          "accum_steps": 0
+        },
+        {
+          "start": 23021.0,
+          "seconds": 6.0,
+          "raw_rate": 61.421844827452354,
+          "rho": 1.0,
+          "before": 12500.0,
+          "after": 12891.0,
+          "rounding": true,
+          "atomic_bsz": 1010,
+          "accum_steps": 0
+        },
+        {
+          "start": 23027.0,
+          "seconds": 6.0,
+          "raw_rate": 61.55959738493659,
+          "rho": 1.0,
+          "before": 12891.0,
+          "after": 13281.546793428948,
+          "rounding": true,
+          "atomic_bsz": 941,
+          "accum_steps": 0
+        },
+        {
+          "start": 23033.0,
+          "seconds": 6.0,
+          "raw_rate": 61.88329450658195,
+          "rho": 1.0,
+          "before": 13281.546793428948,
+          "after": 13672.0,
+          "rounding": true,
+          "atomic_bsz": 1010,
+          "accum_steps": 0
+        },
+        {
+          "start": 23039.0,
+          "seconds": 1.0,
+          "raw_rate": 63.99028080578124,
+          "rho": 1.0,
+          "before": 13672.0,
+          "after": 13735.990280805781,
+          "rounding": false,
+          "atomic_bsz": 1010,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 1084,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 384,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 1084,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 23040.0,
+      "end": 23100.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 13735.990280805781,
+      "progress_after": 17644.988404638218,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 23040.0,
+          "seconds": 5.0,
+          "raw_rate": 64.05887443959132,
+          "rho": 1.0,
+          "before": 13735.990280805781,
+          "after": 14062.80983456139,
+          "rounding": true,
+          "atomic_bsz": 1084,
+          "accum_steps": 0
+        },
+        {
+          "start": 23045.0,
+          "seconds": 6.0,
+          "raw_rate": 63.67876281880373,
+          "rho": 1.0,
+          "before": 14062.80983456139,
+          "after": 14453.895299866388,
+          "rounding": true,
+          "atomic_bsz": 1084,
+          "accum_steps": 0
+        },
+        {
+          "start": 23051.0,
+          "seconds": 6.0,
+          "raw_rate": 62.90084034084347,
+          "rho": 1.0,
+          "before": 14453.895299866388,
+          "after": 14844.0,
+          "rounding": true,
+          "atomic_bsz": 1084,
+          "accum_steps": 0
+        },
+        {
+          "start": 23057.0,
+          "seconds": 6.0,
+          "raw_rate": 64.7395000776592,
+          "rho": 1.0,
+          "before": 14844.0,
+          "after": 15234.767082358258,
+          "rounding": true,
+          "atomic_bsz": 1084,
+          "accum_steps": 0
+        },
+        {
+          "start": 23063.0,
+          "seconds": 6.0,
+          "raw_rate": 65.25572344868034,
+          "rho": 1.0,
+          "before": 15234.767082358258,
+          "after": 15625.0,
+          "rounding": true,
+          "atomic_bsz": 1164,
+          "accum_steps": 0
+        },
+        {
+          "start": 23069.0,
+          "seconds": 6.0,
+          "raw_rate": 65.7529607859444,
+          "rho": 1.0,
+          "before": 15625.0,
+          "after": 16016.0,
+          "rounding": true,
+          "atomic_bsz": 1164,
+          "accum_steps": 0
+        },
+        {
+          "start": 23075.0,
+          "seconds": 6.0,
+          "raw_rate": 65.20007052132618,
+          "rho": 1.0,
+          "before": 16016.0,
+          "after": 16407.0,
+          "rounding": true,
+          "atomic_bsz": 1249,
+          "accum_steps": 0
+        },
+        {
+          "start": 23081.0,
+          "seconds": 6.0,
+          "raw_rate": 66.25591566103138,
+          "rho": 1.0,
+          "before": 16407.0,
+          "after": 16797.0,
+          "rounding": true,
+          "atomic_bsz": 1164,
+          "accum_steps": 0
+        },
+        {
+          "start": 23087.0,
+          "seconds": 6.0,
+          "raw_rate": 66.24561888309474,
+          "rho": 1.0,
+          "before": 16797.0,
+          "after": 17187.842572158137,
+          "rounding": true,
+          "atomic_bsz": 1249,
+          "accum_steps": 0
+        },
+        {
+          "start": 23093.0,
+          "seconds": 6.0,
+          "raw_rate": 66.76381792900533,
+          "rho": 1.0,
+          "before": 17187.842572158137,
+          "after": 17578.1601739022,
+          "rounding": true,
+          "atomic_bsz": 1249,
+          "accum_steps": 0
+        },
+        {
+          "start": 23099.0,
+          "seconds": 1.0,
+          "raw_rate": 66.82823073601661,
+          "rho": 1.0,
+          "before": 17578.1601739022,
+          "after": 17644.988404638218,
+          "rounding": false,
+          "atomic_bsz": 1249,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 1249,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 385,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 1249,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 23100.0,
+      "end": 23160.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 17644.988404638218,
+      "progress_after": 21702.7982212794,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 23100.0,
+          "seconds": 5.0,
+          "raw_rate": 66.82823073601661,
+          "rho": 1.0,
+          "before": 17644.988404638218,
+          "after": 17969.0,
+          "rounding": true,
+          "atomic_bsz": 1249,
+          "accum_steps": 0
+        },
+        {
+          "start": 23105.0,
+          "seconds": 6.0,
+          "raw_rate": 68.65803360810668,
+          "rho": 1.0,
+          "before": 17969.0,
+          "after": 18360.0,
+          "rounding": true,
+          "atomic_bsz": 1249,
+          "accum_steps": 0
+        },
+        {
+          "start": 23111.0,
+          "seconds": 6.0,
+          "raw_rate": 66.71226634929438,
+          "rho": 1.0,
+          "before": 18360.0,
+          "after": 18750.0,
+          "rounding": true,
+          "atomic_bsz": 1438,
+          "accum_steps": 0
+        },
+        {
+          "start": 23117.0,
+          "seconds": 6.0,
+          "raw_rate": 67.0044246128202,
+          "rho": 1.0,
+          "before": 18750.0,
+          "after": 19141.0,
+          "rounding": true,
+          "atomic_bsz": 1249,
+          "accum_steps": 0
+        },
+        {
+          "start": 23123.0,
+          "seconds": 6.0,
+          "raw_rate": 69.08118320877918,
+          "rho": 1.0,
+          "before": 19141.0,
+          "after": 19531.47641169285,
+          "rounding": true,
+          "atomic_bsz": 1249,
+          "accum_steps": 0
+        },
+        {
+          "start": 23129.0,
+          "seconds": 6.0,
+          "raw_rate": 69.50648444006472,
+          "rho": 1.0,
+          "before": 19531.47641169285,
+          "after": 19922.0,
+          "rounding": true,
+          "atomic_bsz": 1438,
+          "accum_steps": 0
+        },
+        {
+          "start": 23135.0,
+          "seconds": 6.0,
+          "raw_rate": 70.41299687936123,
+          "rho": 1.0,
+          "before": 19922.0,
+          "after": 20312.87407781201,
+          "rounding": true,
+          "atomic_bsz": 1438,
+          "accum_steps": 0
+        },
+        {
+          "start": 23141.0,
+          "seconds": 5.0,
+          "raw_rate": 71.07644934012242,
+          "rho": 1.0,
+          "before": 20312.87407781201,
+          "after": 20703.172111302345,
+          "rounding": true,
+          "atomic_bsz": 1544,
+          "accum_steps": 0
+        },
+        {
+          "start": 23146.0,
+          "seconds": 6.0,
+          "raw_rate": 70.58315845246457,
+          "rho": 1.0,
+          "before": 20703.172111302345,
+          "after": 21094.0,
+          "rounding": true,
+          "atomic_bsz": 1657,
+          "accum_steps": 0
+        },
+        {
+          "start": 23152.0,
+          "seconds": 5.0,
+          "raw_rate": 71.83454841109324,
+          "rho": 1.0,
+          "before": 21094.0,
+          "after": 21485.0,
+          "rounding": true,
+          "atomic_bsz": 1544,
+          "accum_steps": 0
+        },
+        {
+          "start": 23157.0,
+          "seconds": 3.0,
+          "raw_rate": 72.5994070931335,
+          "rho": 1.0,
+          "before": 21485.0,
+          "after": 21702.7982212794,
+          "rounding": false,
+          "atomic_bsz": 1778,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 1778,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 386,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 1778,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 23160.0,
+      "end": 23220.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "progress_before": 21702.7982212794,
+      "progress_after": 26407.18181939951,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 23160.0,
+          "seconds": 2.0,
+          "raw_rate": 72.5994070931335,
+          "rho": 1.0,
+          "before": 21702.7982212794,
+          "after": 21875.0,
+          "rounding": true,
+          "atomic_bsz": 1778,
+          "accum_steps": 0
+        },
+        {
+          "start": 23162.0,
+          "seconds": 5.0,
+          "raw_rate": 73.00296339523494,
+          "rho": 1.0,
+          "before": 21875.0,
+          "after": 22265.632854450192,
+          "rounding": true,
+          "atomic_bsz": 1778,
+          "accum_steps": 0
+        },
+        {
+          "start": 23167.0,
+          "seconds": 5.0,
+          "raw_rate": 72.94580668482007,
+          "rho": 1.0,
+          "before": 22265.632854450192,
+          "after": 22656.881178555534,
+          "rounding": true,
+          "atomic_bsz": 1909,
+          "accum_steps": 0
+        },
+        {
+          "start": 23172.0,
+          "seconds": 5.0,
+          "raw_rate": 73.85234541874826,
+          "rho": 1.0,
+          "before": 22656.881178555534,
+          "after": 23047.0,
+          "rounding": true,
+          "atomic_bsz": 1778,
+          "accum_steps": 0
+        },
+        {
+          "start": 23177.0,
+          "seconds": 5.0,
+          "raw_rate": 73.80910007453141,
+          "rho": 1.0,
+          "before": 23047.0,
+          "after": 23438.0,
+          "rounding": true,
+          "atomic_bsz": 1909,
+          "accum_steps": 0
+        },
+        {
+          "start": 23182.0,
+          "seconds": 5.0,
+          "raw_rate": 74.14227539628013,
+          "rho": 1.0,
+          "before": 23438.0,
+          "after": 23828.282388062253,
+          "rounding": true,
+          "atomic_bsz": 1909,
+          "accum_steps": 0
+        },
+        {
+          "start": 23187.0,
+          "seconds": 5.0,
+          "raw_rate": 75.46272815974976,
+          "rho": 1.0,
+          "before": 23828.282388062253,
+          "after": 24219.0,
+          "rounding": true,
+          "atomic_bsz": 1909,
+          "accum_steps": 0
+        },
+        {
+          "start": 23192.0,
+          "seconds": 5.0,
+          "raw_rate": 76.06499984387376,
+          "rho": 1.0,
+          "before": 24219.0,
+          "after": 24609.918795151523,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 23197.0,
+          "seconds": 5.0,
+          "raw_rate": 77.25986503687592,
+          "rho": 1.0,
+          "before": 24609.918795151523,
+          "after": 25000.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 23202.0,
+          "seconds": 5.0,
+          "raw_rate": 77.47111509986844,
+          "rho": 1.0,
+          "before": 25000.0,
+          "after": 25390.81365470367,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 23207.0,
+          "seconds": 5.0,
+          "raw_rate": 77.51969146759292,
+          "rho": 1.0,
+          "before": 25390.81365470367,
+          "after": 25781.74793989932,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 23212.0,
+          "seconds": 5.0,
+          "raw_rate": 77.26150738080008,
+          "rho": 1.0,
+          "before": 25781.74793989932,
+          "after": 26172.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 23217.0,
+          "seconds": 3.0,
+          "raw_rate": 78.39393979983643,
+          "rho": 1.0,
+          "before": 26172.0,
+          "after": 26407.18181939951,
+          "rounding": false,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 2048,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 387,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 1024,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 23220.0,
+      "end": 23280.0,
+      "allocation": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "progress_before": 26407.18181939951,
+      "progress_after": 27734.91547135527,
+      "training": 10.0,
+      "recovery": 50.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 23270.0,
+          "seconds": 1.0,
+          "raw_rate": 142.7208372736297,
+          "rho": 1.0,
+          "before": 26407.18181939951,
+          "after": 26562.76879491081,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23271.0,
+          "seconds": 3.0,
+          "raw_rate": 143.76812868910713,
+          "rho": 1.0,
+          "before": 26562.76879491081,
+          "after": 26953.85671659374,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23274.0,
+          "seconds": 3.0,
+          "raw_rate": 146.0269350311073,
+          "rho": 1.0,
+          "before": 26953.85671659374,
+          "after": 27344.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23277.0,
+          "seconds": 3.0,
+          "raw_rate": 145.84783910078323,
+          "rho": 1.0,
+          "before": 27344.0,
+          "after": 27734.91547135527,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 1024,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 388,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 1024,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 23280.0,
+      "end": 23340.0,
+      "allocation": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "progress_before": 27734.91547135527,
+      "progress_after": 35547.0,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 23280.0,
+          "seconds": 3.0,
+          "raw_rate": 144.49139491125385,
+          "rho": 1.0,
+          "before": 27734.91547135527,
+          "after": 28125.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23283.0,
+          "seconds": 3.0,
+          "raw_rate": 144.83542117288633,
+          "rho": 1.0,
+          "before": 28125.0,
+          "after": 28516.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23286.0,
+          "seconds": 3.0,
+          "raw_rate": 146.06858674839913,
+          "rho": 1.0,
+          "before": 28516.0,
+          "after": 28907.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23289.0,
+          "seconds": 3.0,
+          "raw_rate": 144.0184657140039,
+          "rho": 1.0,
+          "before": 28907.0,
+          "after": 29297.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23292.0,
+          "seconds": 3.0,
+          "raw_rate": 144.7342503846491,
+          "rho": 1.0,
+          "before": 29297.0,
+          "after": 29687.776137799192,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23295.0,
+          "seconds": 3.0,
+          "raw_rate": 147.45859367920954,
+          "rho": 1.0,
+          "before": 29687.776137799192,
+          "after": 30079.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23298.0,
+          "seconds": 3.0,
+          "raw_rate": 148.48511362574112,
+          "rho": 1.0,
+          "before": 30079.0,
+          "after": 30469.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23301.0,
+          "seconds": 3.0,
+          "raw_rate": 147.7429851297321,
+          "rho": 1.0,
+          "before": 30469.0,
+          "after": 30859.422250423897,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23304.0,
+          "seconds": 3.0,
+          "raw_rate": 147.0338603924422,
+          "rho": 1.0,
+          "before": 30859.422250423897,
+          "after": 31250.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23307.0,
+          "seconds": 3.0,
+          "raw_rate": 147.6285574323487,
+          "rho": 1.0,
+          "before": 31250.0,
+          "after": 31641.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23310.0,
+          "seconds": 3.0,
+          "raw_rate": 148.75135350261792,
+          "rho": 1.0,
+          "before": 31641.0,
+          "after": 32031.678612578635,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23313.0,
+          "seconds": 3.0,
+          "raw_rate": 148.34084867411147,
+          "rho": 1.0,
+          "before": 32031.678612578635,
+          "after": 32421.93435699924,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23316.0,
+          "seconds": 3.0,
+          "raw_rate": 147.67944724140423,
+          "rho": 1.0,
+          "before": 32421.93435699924,
+          "after": 32813.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23319.0,
+          "seconds": 3.0,
+          "raw_rate": 147.62416494183893,
+          "rho": 1.0,
+          "before": 32813.0,
+          "after": 33203.52009228242,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23322.0,
+          "seconds": 3.0,
+          "raw_rate": 148.51547033293596,
+          "rho": 1.0,
+          "before": 33203.52009228242,
+          "after": 33594.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23325.0,
+          "seconds": 3.0,
+          "raw_rate": 148.66604557306854,
+          "rho": 1.0,
+          "before": 33594.0,
+          "after": 33984.870347249314,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23328.0,
+          "seconds": 3.0,
+          "raw_rate": 145.53413108067554,
+          "rho": 1.0,
+          "before": 33984.870347249314,
+          "after": 34375.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23331.0,
+          "seconds": 3.0,
+          "raw_rate": 146.5010065754667,
+          "rho": 1.0,
+          "before": 34375.0,
+          "after": 34766.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23334.0,
+          "seconds": 3.0,
+          "raw_rate": 147.26404793939955,
+          "rho": 1.0,
+          "before": 34766.0,
+          "after": 35157.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23337.0,
+          "seconds": 3.0,
+          "raw_rate": 148.41092908713082,
+          "rho": 1.0,
+          "before": 35157.0,
+          "after": 35547.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 1024,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "SIA-SMART-P",
+    "round": 389,
+    "selection": "P",
+    "P_status": null,
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 1024,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 23340.0,
+      "end": 23367.0,
+      "allocation": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "progress_before": 35547.0,
+      "progress_after": 39062.90816659533,
+      "training": 27.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": 23367.0,
+      "segments": [
+        {
+          "start": 23340.0,
+          "seconds": 3.0,
+          "raw_rate": 148.07915050213856,
+          "rho": 1.0,
+          "before": 35547.0,
+          "after": 35938.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23343.0,
+          "seconds": 3.0,
+          "raw_rate": 148.98862288920157,
+          "rho": 1.0,
+          "before": 35938.0,
+          "after": 36328.39017713815,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23346.0,
+          "seconds": 3.0,
+          "raw_rate": 147.7704501642466,
+          "rho": 1.0,
+          "before": 36328.39017713815,
+          "after": 36719.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23349.0,
+          "seconds": 3.0,
+          "raw_rate": 147.16834681370156,
+          "rho": 1.0,
+          "before": 36719.0,
+          "after": 37109.88067170767,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23352.0,
+          "seconds": 3.0,
+          "raw_rate": 147.50165317375354,
+          "rho": 1.0,
+          "before": 37109.88067170767,
+          "after": 37500.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23355.0,
+          "seconds": 3.0,
+          "raw_rate": 145.71501044803128,
+          "rho": 1.0,
+          "before": 37500.0,
+          "after": 37891.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23358.0,
+          "seconds": 3.0,
+          "raw_rate": 147.1395093530665,
+          "rho": 1.0,
+          "before": 37891.0,
+          "after": 38281.746182708936,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23361.0,
+          "seconds": 3.0,
+          "raw_rate": 148.21622379794945,
+          "rho": 1.0,
+          "before": 38281.746182708936,
+          "after": 38672.0,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        },
+        {
+          "start": 23364.0,
+          "seconds": 3.0,
+          "raw_rate": 148.23384627800618,
+          "rho": 1.0,
+          "before": 38672.0,
+          "after": 39062.90816659533,
+          "rounding": true,
+          "atomic_bsz": 1024,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 1024,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 360,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": null,
+    "execution": {
+      "job": "bert-121",
+      "start": 21606.666263,
+      "end": 21660.0,
+      "allocation": null,
+      "progress_before": 0.0,
+      "progress_after": 0.0,
+      "training": 0.0,
+      "recovery": 0.0,
+      "waiting": 53.33373700000084,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 0,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 361,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "aws",
+      "gpus": 1,
+      "node": "aws:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 21660.0,
+      "end": 21720.0,
+      "allocation": {
+        "node": "aws:0",
+        "gpu_type": "aws",
+        "gpus": 1,
+        "cpu": 1.0,
+        "ram": 20.83,
+        "rho": 1.0
+      },
+      "progress_before": 0.0,
+      "progress_after": 0.0,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 12,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 60.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 362,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "aws",
+      "gpus": 1,
+      "node": "aws:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 21720.0,
+      "end": 21780.0,
+      "allocation": {
+        "node": "aws:0",
+        "gpu_type": "aws",
+        "gpus": 1,
+        "cpu": 1.0,
+        "ram": 20.83,
+        "rho": 1.0
+      },
+      "progress_before": 0.0,
+      "progress_after": 0.0,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 12,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 363,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "aws",
+      "gpus": 1,
+      "node": "aws:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 21780.0,
+      "end": 21840.0,
+      "allocation": {
+        "node": "aws:0",
+        "gpu_type": "aws",
+        "gpus": 1,
+        "cpu": 1.0,
+        "ram": 20.83,
+        "rho": 1.0
+      },
+      "progress_before": 0.0,
+      "progress_after": 54.258436881032225,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 21780.0,
+          "seconds": 60.0,
+          "raw_rate": 0.9043072813505371,
+          "rho": 1.0,
+          "before": 0.0,
+          "after": 54.258436881032225,
+          "rounding": false,
+          "atomic_bsz": 12,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 12,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 364,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 6,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 21840.0,
+      "end": 21900.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 2.0,
+        "ram": 41.66,
+        "rho": 1.0
+      },
+      "progress_before": 54.258436881032225,
+      "progress_after": 54.258436881032225,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 6,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 60.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 365,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 6,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 21900.0,
+      "end": 21960.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 2.0,
+        "ram": 41.66,
+        "rho": 1.0
+      },
+      "progress_before": 54.258436881032225,
+      "progress_after": 54.258436881032225,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 6,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 366,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 6,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 21960.0,
+      "end": 22020.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 2.0,
+        "ram": 41.66,
+        "rho": 1.0
+      },
+      "progress_before": 54.258436881032225,
+      "progress_after": 437.5391860153949,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 21960.0,
+          "seconds": 60.0,
+          "raw_rate": 6.388012485572711,
+          "rho": 1.0,
+          "before": 54.258436881032225,
+          "after": 437.5391860153949,
+          "rounding": false,
+          "atomic_bsz": 6,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 47,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 367,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 47,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22020.0,
+      "end": 22080.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 2.0,
+        "ram": 41.66,
+        "rho": 1.0
+      },
+      "progress_before": 437.5391860153949,
+      "progress_after": 1598.3935543867406,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22020.0,
+          "seconds": 60.0,
+          "raw_rate": 19.347572806189092,
+          "rho": 1.0,
+          "before": 437.5391860153949,
+          "after": 1598.3935543867406,
+          "rounding": false,
+          "atomic_bsz": 47,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 47,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 368,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22080.0,
+      "end": 22140.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 4.0,
+        "ram": 83.32,
+        "rho": 1.0
+      },
+      "progress_before": 1598.3935543867406,
+      "progress_after": 1598.3935543867406,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 60.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 369,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22140.0,
+      "end": 22200.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 4.0,
+        "ram": 83.32,
+        "rho": 1.0
+      },
+      "progress_before": 1598.3935543867406,
+      "progress_after": 1598.3935543867406,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 370,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22200.0,
+      "end": 22260.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 4.0,
+        "ram": 83.32,
+        "rho": 1.0
+      },
+      "progress_before": 1598.3935543867406,
+      "progress_after": 3863.9051495228587,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22200.0,
+          "seconds": 60.0,
+          "raw_rate": 37.75852658560197,
+          "rho": 1.0,
+          "before": 1598.3935543867406,
+          "after": 3863.9051495228587,
+          "rounding": false,
+          "atomic_bsz": 48,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 371,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 47,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22260.0,
+      "end": 22320.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 2.0,
+        "ram": 41.66,
+        "rho": 1.0
+      },
+      "progress_before": 3863.9051495228587,
+      "progress_after": 3863.9051495228587,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 47,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 60.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 372,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 47,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22320.0,
+      "end": 22380.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 2.0,
+        "ram": 41.66,
+        "rho": 1.0
+      },
+      "progress_before": 3863.9051495228587,
+      "progress_after": 3863.9051495228587,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 47,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 373,
+    "selection": "P",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 47,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22380.0,
+      "end": 22440.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 2.0,
+        "ram": 41.66,
+        "rho": 1.0
+      },
+      "progress_before": 3863.9051495228587,
+      "progress_after": 5024.759517894205,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22380.0,
+          "seconds": 60.0,
+          "raw_rate": 19.347572806189092,
+          "rho": 1.0,
+          "before": 3863.9051495228587,
+          "after": 5024.759517894205,
+          "rounding": false,
+          "atomic_bsz": 47,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 47,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 374,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 47,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22440.0,
+      "end": 22500.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 2.0,
+        "ram": 41.66,
+        "rho": 1.0
+      },
+      "progress_before": 5024.759517894205,
+      "progress_after": 6185.61388626555,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22440.0,
+          "seconds": 60.0,
+          "raw_rate": 19.347572806189092,
+          "rho": 1.0,
+          "before": 5024.759517894205,
+          "after": 6185.61388626555,
+          "rounding": false,
+          "atomic_bsz": 47,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 47,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 375,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 47,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22500.0,
+      "end": 22560.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 2.0,
+        "ram": 41.66,
+        "rho": 1.0
+      },
+      "progress_before": 6185.61388626555,
+      "progress_after": 7346.468254636895,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22500.0,
+          "seconds": 60.0,
+          "raw_rate": 19.347572806189092,
+          "rho": 1.0,
+          "before": 6185.61388626555,
+          "after": 7346.468254636895,
+          "rounding": false,
+          "atomic_bsz": 47,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 47,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 376,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 47,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22560.0,
+      "end": 22620.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 2.0,
+        "ram": 41.66,
+        "rho": 1.0
+      },
+      "progress_before": 7346.468254636895,
+      "progress_after": 8537.713300297453,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22560.0,
+          "seconds": 2.0,
+          "raw_rate": 19.347572806189092,
+          "rho": 1.0,
+          "before": 7346.468254636895,
+          "after": 7387.0,
+          "rounding": true,
+          "atomic_bsz": 47,
+          "accum_steps": 0
+        },
+        {
+          "start": 22562.0,
+          "seconds": 58.0,
+          "raw_rate": 19.839884487887137,
+          "rho": 1.0,
+          "before": 7387.0,
+          "after": 8537.713300297453,
+          "rounding": false,
+          "atomic_bsz": 47,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 1
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 376,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": null,
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22616.666608,
+      "end": 22620.0,
+      "allocation": null,
+      "progress_before": 0.0,
+      "progress_after": 0.0,
+      "training": 0.0,
+      "recovery": 0.0,
+      "waiting": 3.333392000000458,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 0,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 377,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 1,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22620.0,
+      "end": 22680.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 2.0,
+        "ram": 41.66,
+        "rho": 1.0
+      },
+      "progress_before": 8537.713300297453,
+      "progress_after": 9757.800192311224,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22620.0,
+          "seconds": 60.0,
+          "raw_rate": 20.334781533562836,
+          "rho": 1.0,
+          "before": 8537.713300297453,
+          "after": 9757.800192311224,
+          "rounding": false,
+          "atomic_bsz": 48,
+          "accum_steps": 1
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 3
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 377,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 1,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 128,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22620.0,
+      "end": 22680.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "cpu": 9.0,
+        "ram": 62.5,
+        "rho": 2.4
+      },
+      "progress_before": 0.0,
+      "progress_after": 344.8333908379778,
+      "training": 10.0,
+      "recovery": 50.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22670.0,
+          "seconds": 10.0,
+          "raw_rate": 14.36805795158241,
+          "rho": 2.4,
+          "before": 0.0,
+          "after": 344.8333908379778,
+          "rounding": false,
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 128,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 378,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 48,
+      "accum_steps": 1,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22680.0,
+      "end": 22740.0,
+      "allocation": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 4.0,
+        "ram": 83.32,
+        "rho": 1.0
+      },
+      "progress_before": 9757.800192311224,
+      "progress_after": 9757.800192311224,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 1
+      },
+      "rescale_remaining": 60.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 378,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 1,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 128,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22680.0,
+      "end": 22740.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "cpu": 9.0,
+        "ram": 62.5,
+        "rho": 2.4
+      },
+      "progress_before": 344.8333908379778,
+      "progress_after": 2481.933356335191,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22680.0,
+          "seconds": 1.0,
+          "raw_rate": 14.36805795158241,
+          "rho": 2.4,
+          "before": 344.8333908379778,
+          "after": 390.71438596642224,
+          "rounding": true,
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        },
+        {
+          "start": 22681.0,
+          "seconds": 11.0,
+          "raw_rate": 14.36805795158241,
+          "rho": 2.4,
+          "before": 390.71438596642224,
+          "after": 781.5989447399924,
+          "rounding": true,
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        },
+        {
+          "start": 22692.0,
+          "seconds": 11.0,
+          "raw_rate": 14.36805795158241,
+          "rho": 2.4,
+          "before": 781.5989447399924,
+          "after": 1171.963531940041,
+          "rounding": true,
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        },
+        {
+          "start": 22703.0,
+          "seconds": 11.0,
+          "raw_rate": 14.36805795158241,
+          "rho": 2.4,
+          "before": 1171.963531940041,
+          "after": 1563.0,
+          "rounding": true,
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        },
+        {
+          "start": 22714.0,
+          "seconds": 11.0,
+          "raw_rate": 14.36805795158241,
+          "rho": 2.4,
+          "before": 1563.0,
+          "after": 1953.736821751556,
+          "rounding": true,
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        },
+        {
+          "start": 22725.0,
+          "seconds": 11.0,
+          "raw_rate": 14.36805795158241,
+          "rho": 2.4,
+          "before": 1953.736821751556,
+          "after": 2344.0,
+          "rounding": true,
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        },
+        {
+          "start": 22736.0,
+          "seconds": 4.0,
+          "raw_rate": 14.36805795158241,
+          "rho": 2.4,
+          "before": 2344.0,
+          "after": 2481.933356335191,
+          "rounding": false,
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 128,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 379,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 48,
+      "accum_steps": 1,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22740.0,
+      "end": 22800.0,
+      "allocation": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 4.0,
+        "ram": 83.32,
+        "rho": 1.0
+      },
+      "progress_before": 9757.800192311224,
+      "progress_after": 9757.800192311224,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 1
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 379,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 161,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22740.0,
+      "end": 22800.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 18.0,
+        "ram": 125.0,
+        "rho": 2.4
+      },
+      "progress_before": 2481.933356335191,
+      "progress_after": 3112.603328247486,
+      "training": 10.0,
+      "recovery": 50.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22790.0,
+          "seconds": 3.0,
+          "raw_rate": 33.394088717352,
+          "rho": 2.4,
+          "before": 2481.933356335191,
+          "after": 2735.0,
+          "rounding": true,
+          "atomic_bsz": 161,
+          "accum_steps": 0
+        },
+        {
+          "start": 22793.0,
+          "seconds": 7.0,
+          "raw_rate": 22.47638858615987,
+          "rho": 2.4,
+          "before": 2735.0,
+          "after": 3112.603328247486,
+          "rounding": false,
+          "atomic_bsz": 85,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 150,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 380,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 48,
+      "accum_steps": 1,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22800.0,
+      "end": 22860.0,
+      "allocation": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 4.0,
+        "ram": 83.32,
+        "rho": 1.0
+      },
+      "progress_before": 9757.800192311224,
+      "progress_after": 12098.804890771467,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22800.0,
+          "seconds": 60.0,
+          "raw_rate": 39.01674497433738,
+          "rho": 1.0,
+          "before": 9757.800192311224,
+          "after": 12098.804890771467,
+          "rounding": false,
+          "atomic_bsz": 48,
+          "accum_steps": 1
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 1
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 380,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 150,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22800.0,
+      "end": 22860.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 18.0,
+        "ram": 125.0,
+        "rho": 2.4
+      },
+      "progress_before": 3112.603328247486,
+      "progress_after": 10692.301619683438,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22800.0,
+          "seconds": 0.0,
+          "raw_rate": 32.862716740524355,
+          "rho": 2.4,
+          "before": 3112.603328247486,
+          "after": 3125.0,
+          "rounding": true,
+          "atomic_bsz": 150,
+          "accum_steps": 0
+        },
+        {
+          "start": 22800.0,
+          "seconds": 4.0,
+          "raw_rate": 44.495825802341464,
+          "rho": 2.4,
+          "before": 3125.0,
+          "after": 3515.800661611316,
+          "rounding": true,
+          "atomic_bsz": 535,
+          "accum_steps": 0
+        },
+        {
+          "start": 22804.0,
+          "seconds": 4.0,
+          "raw_rate": 45.54851249726649,
+          "rho": 2.4,
+          "before": 3515.800661611316,
+          "after": 3906.9539834614734,
+          "rounding": true,
+          "atomic_bsz": 498,
+          "accum_steps": 0
+        },
+        {
+          "start": 22808.0,
+          "seconds": 3.0,
+          "raw_rate": 46.93355183368621,
+          "rho": 2.4,
+          "before": 3906.9539834614734,
+          "after": 4297.0,
+          "rounding": true,
+          "atomic_bsz": 535,
+          "accum_steps": 0
+        },
+        {
+          "start": 22811.0,
+          "seconds": 3.0,
+          "raw_rate": 47.287473419987215,
+          "rho": 2.4,
+          "before": 4297.0,
+          "after": 4688.0,
+          "rounding": true,
+          "atomic_bsz": 535,
+          "accum_steps": 0
+        },
+        {
+          "start": 22814.0,
+          "seconds": 3.0,
+          "raw_rate": 48.6827803508523,
+          "rho": 2.4,
+          "before": 4688.0,
+          "after": 5078.350105975832,
+          "rounding": true,
+          "atomic_bsz": 574,
+          "accum_steps": 0
+        },
+        {
+          "start": 22817.0,
+          "seconds": 3.0,
+          "raw_rate": 50.13066033573936,
+          "rho": 2.4,
+          "before": 5078.350105975832,
+          "after": 5469.0,
+          "rounding": true,
+          "atomic_bsz": 616,
+          "accum_steps": 0
+        },
+        {
+          "start": 22820.0,
+          "seconds": 3.0,
+          "raw_rate": 50.85994299908585,
+          "rho": 2.4,
+          "before": 5469.0,
+          "after": 5860.0,
+          "rounding": true,
+          "atomic_bsz": 616,
+          "accum_steps": 0
+        },
+        {
+          "start": 22823.0,
+          "seconds": 3.0,
+          "raw_rate": 51.739393380730554,
+          "rho": 2.4,
+          "before": 5860.0,
+          "after": 6250.0,
+          "rounding": true,
+          "atomic_bsz": 661,
+          "accum_steps": 0
+        },
+        {
+          "start": 22826.0,
+          "seconds": 3.0,
+          "raw_rate": 52.323853431202586,
+          "rho": 2.4,
+          "before": 6250.0,
+          "after": 6641.0,
+          "rounding": true,
+          "atomic_bsz": 661,
+          "accum_steps": 0
+        },
+        {
+          "start": 22829.0,
+          "seconds": 3.0,
+          "raw_rate": 53.16391633426374,
+          "rho": 2.4,
+          "before": 6641.0,
+          "after": 7032.0,
+          "rounding": true,
+          "atomic_bsz": 661,
+          "accum_steps": 0
+        },
+        {
+          "start": 22832.0,
+          "seconds": 3.0,
+          "raw_rate": 53.12971380687714,
+          "rho": 2.4,
+          "before": 7032.0,
+          "after": 7421.893309474653,
+          "rounding": true,
+          "atomic_bsz": 709,
+          "accum_steps": 0
+        },
+        {
+          "start": 22835.0,
+          "seconds": 3.0,
+          "raw_rate": 54.180780801477184,
+          "rho": 2.4,
+          "before": 7421.893309474653,
+          "after": 7813.0,
+          "rounding": true,
+          "atomic_bsz": 709,
+          "accum_steps": 0
+        },
+        {
+          "start": 22838.0,
+          "seconds": 3.0,
+          "raw_rate": 54.85580066302772,
+          "rho": 2.4,
+          "before": 7813.0,
+          "after": 8203.8102962127,
+          "rounding": true,
+          "atomic_bsz": 761,
+          "accum_steps": 0
+        },
+        {
+          "start": 22841.0,
+          "seconds": 3.0,
+          "raw_rate": 56.38487369290857,
+          "rho": 2.4,
+          "before": 8203.8102962127,
+          "after": 8593.97395809596,
+          "rounding": true,
+          "atomic_bsz": 817,
+          "accum_steps": 0
+        },
+        {
+          "start": 22844.0,
+          "seconds": 3.0,
+          "raw_rate": 56.51772665915907,
+          "rho": 2.4,
+          "before": 8593.97395809596,
+          "after": 8985.0,
+          "rounding": true,
+          "atomic_bsz": 817,
+          "accum_steps": 0
+        },
+        {
+          "start": 22847.0,
+          "seconds": 3.0,
+          "raw_rate": 56.64200651573881,
+          "rho": 2.4,
+          "before": 8985.0,
+          "after": 9375.0,
+          "rounding": true,
+          "atomic_bsz": 817,
+          "accum_steps": 0
+        },
+        {
+          "start": 22850.0,
+          "seconds": 3.0,
+          "raw_rate": 57.1875365090611,
+          "rho": 2.4,
+          "before": 9375.0,
+          "after": 9766.0,
+          "rounding": true,
+          "atomic_bsz": 817,
+          "accum_steps": 0
+        },
+        {
+          "start": 22853.0,
+          "seconds": 3.0,
+          "raw_rate": 57.852628313576794,
+          "rho": 2.4,
+          "before": 9766.0,
+          "after": 10156.978821867848,
+          "rounding": true,
+          "atomic_bsz": 817,
+          "accum_steps": 0
+        },
+        {
+          "start": 22856.0,
+          "seconds": 3.0,
+          "raw_rate": 58.021017851012914,
+          "rho": 2.4,
+          "before": 10156.978821867848,
+          "after": 10547.0,
+          "rounding": true,
+          "atomic_bsz": 877,
+          "accum_steps": 0
+        },
+        {
+          "start": 22859.0,
+          "seconds": 1.0,
+          "raw_rate": 60.54234153476543,
+          "rho": 2.4,
+          "before": 10547.0,
+          "after": 10692.301619683438,
+          "rounding": false,
+          "atomic_bsz": 941,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 941,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 381,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 1,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22860.0,
+      "end": 22920.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 4.0,
+        "ram": 83.32,
+        "rho": 1.0
+      },
+      "progress_before": 12098.804890771467,
+      "progress_after": 12098.804890771467,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 1
+      },
+      "rescale_remaining": 60.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 381,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 941,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22860.0,
+      "end": 22920.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 18.0,
+        "ram": 125.0,
+        "rho": 2.4
+      },
+      "progress_before": 10692.301619683438,
+      "progress_after": 20090.991192510468,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22860.0,
+          "seconds": 2.0,
+          "raw_rate": 60.54234153476543,
+          "rho": 2.4,
+          "before": 10692.301619683438,
+          "after": 10938.0,
+          "rounding": true,
+          "atomic_bsz": 941,
+          "accum_steps": 0
+        },
+        {
+          "start": 22862.0,
+          "seconds": 3.0,
+          "raw_rate": 60.60185603142763,
+          "rho": 2.4,
+          "before": 10938.0,
+          "after": 11328.365733772256,
+          "rounding": true,
+          "atomic_bsz": 941,
+          "accum_steps": 0
+        },
+        {
+          "start": 22865.0,
+          "seconds": 3.0,
+          "raw_rate": 60.56167838287635,
+          "rho": 2.4,
+          "before": 11328.365733772256,
+          "after": 11719.0,
+          "rounding": true,
+          "atomic_bsz": 941,
+          "accum_steps": 0
+        },
+        {
+          "start": 22868.0,
+          "seconds": 3.0,
+          "raw_rate": 60.864063225181624,
+          "rho": 2.4,
+          "before": 11719.0,
+          "after": 12109.849790689872,
+          "rounding": true,
+          "atomic_bsz": 941,
+          "accum_steps": 0
+        },
+        {
+          "start": 22871.0,
+          "seconds": 3.0,
+          "raw_rate": 61.32179480397426,
+          "rho": 2.4,
+          "before": 12109.849790689872,
+          "after": 12500.0,
+          "rounding": true,
+          "atomic_bsz": 941,
+          "accum_steps": 0
+        },
+        {
+          "start": 22874.0,
+          "seconds": 3.0,
+          "raw_rate": 61.248699049092444,
+          "rho": 2.4,
+          "before": 12500.0,
+          "after": 12891.0,
+          "rounding": true,
+          "atomic_bsz": 941,
+          "accum_steps": 0
+        },
+        {
+          "start": 22877.0,
+          "seconds": 3.0,
+          "raw_rate": 61.55959738493659,
+          "rho": 2.4,
+          "before": 12891.0,
+          "after": 13281.546793428948,
+          "rounding": true,
+          "atomic_bsz": 941,
+          "accum_steps": 0
+        },
+        {
+          "start": 22880.0,
+          "seconds": 3.0,
+          "raw_rate": 61.88329450658195,
+          "rho": 2.4,
+          "before": 13281.546793428948,
+          "after": 13672.0,
+          "rounding": true,
+          "atomic_bsz": 1010,
+          "accum_steps": 0
+        },
+        {
+          "start": 22883.0,
+          "seconds": 3.0,
+          "raw_rate": 63.99028080578124,
+          "rho": 2.4,
+          "before": 13672.0,
+          "after": 14062.80983456139,
+          "rounding": true,
+          "atomic_bsz": 1010,
+          "accum_steps": 0
+        },
+        {
+          "start": 22886.0,
+          "seconds": 3.0,
+          "raw_rate": 63.67876281880373,
+          "rho": 2.4,
+          "before": 14062.80983456139,
+          "after": 14453.895299866388,
+          "rounding": true,
+          "atomic_bsz": 1084,
+          "accum_steps": 0
+        },
+        {
+          "start": 22889.0,
+          "seconds": 3.0,
+          "raw_rate": 62.8133591090941,
+          "rho": 2.4,
+          "before": 14453.895299866388,
+          "after": 14844.0,
+          "rounding": true,
+          "atomic_bsz": 1164,
+          "accum_steps": 0
+        },
+        {
+          "start": 22892.0,
+          "seconds": 3.0,
+          "raw_rate": 64.7395000776592,
+          "rho": 2.4,
+          "before": 14844.0,
+          "after": 15234.767082358258,
+          "rounding": true,
+          "atomic_bsz": 1084,
+          "accum_steps": 0
+        },
+        {
+          "start": 22895.0,
+          "seconds": 2.0,
+          "raw_rate": 65.25572344868034,
+          "rho": 2.4,
+          "before": 15234.767082358258,
+          "after": 15625.0,
+          "rounding": true,
+          "atomic_bsz": 1164,
+          "accum_steps": 0
+        },
+        {
+          "start": 22897.0,
+          "seconds": 2.0,
+          "raw_rate": 65.7529607859444,
+          "rho": 2.4,
+          "before": 15625.0,
+          "after": 16016.0,
+          "rounding": true,
+          "atomic_bsz": 1164,
+          "accum_steps": 0
+        },
+        {
+          "start": 22899.0,
+          "seconds": 2.0,
+          "raw_rate": 65.37277312161957,
+          "rho": 2.4,
+          "before": 16016.0,
+          "after": 16407.0,
+          "rounding": true,
+          "atomic_bsz": 1164,
+          "accum_steps": 0
+        },
+        {
+          "start": 22901.0,
+          "seconds": 2.0,
+          "raw_rate": 66.25591566103138,
+          "rho": 2.4,
+          "before": 16407.0,
+          "after": 16797.0,
+          "rounding": true,
+          "atomic_bsz": 1164,
+          "accum_steps": 0
+        },
+        {
+          "start": 22903.0,
+          "seconds": 2.0,
+          "raw_rate": 66.24561888309474,
+          "rho": 2.4,
+          "before": 16797.0,
+          "after": 17187.842572158137,
+          "rounding": true,
+          "atomic_bsz": 1249,
+          "accum_steps": 0
+        },
+        {
+          "start": 22905.0,
+          "seconds": 2.0,
+          "raw_rate": 66.76381792900533,
+          "rho": 2.4,
+          "before": 17187.842572158137,
+          "after": 17578.1601739022,
+          "rounding": true,
+          "atomic_bsz": 1249,
+          "accum_steps": 0
+        },
+        {
+          "start": 22907.0,
+          "seconds": 2.0,
+          "raw_rate": 66.82823073601661,
+          "rho": 2.4,
+          "before": 17578.1601739022,
+          "after": 17969.0,
+          "rounding": true,
+          "atomic_bsz": 1249,
+          "accum_steps": 0
+        },
+        {
+          "start": 22909.0,
+          "seconds": 2.0,
+          "raw_rate": 68.65803360810668,
+          "rho": 2.4,
+          "before": 17969.0,
+          "after": 18360.0,
+          "rounding": true,
+          "atomic_bsz": 1249,
+          "accum_steps": 0
+        },
+        {
+          "start": 22911.0,
+          "seconds": 2.0,
+          "raw_rate": 66.71226634929438,
+          "rho": 2.4,
+          "before": 18360.0,
+          "after": 18750.0,
+          "rounding": true,
+          "atomic_bsz": 1438,
+          "accum_steps": 0
+        },
+        {
+          "start": 22913.0,
+          "seconds": 2.0,
+          "raw_rate": 67.07288385787086,
+          "rho": 2.4,
+          "before": 18750.0,
+          "after": 19141.0,
+          "rounding": true,
+          "atomic_bsz": 1340,
+          "accum_steps": 0
+        },
+        {
+          "start": 22915.0,
+          "seconds": 2.0,
+          "raw_rate": 69.12146968374853,
+          "rho": 2.4,
+          "before": 19141.0,
+          "after": 19531.47641169285,
+          "rounding": true,
+          "atomic_bsz": 1340,
+          "accum_steps": 0
+        },
+        {
+          "start": 22917.0,
+          "seconds": 2.0,
+          "raw_rate": 69.50648444006472,
+          "rho": 2.4,
+          "before": 19531.47641169285,
+          "after": 19922.0,
+          "rounding": true,
+          "atomic_bsz": 1438,
+          "accum_steps": 0
+        },
+        {
+          "start": 22919.0,
+          "seconds": 1.0,
+          "raw_rate": 70.41299687936123,
+          "rho": 2.4,
+          "before": 19922.0,
+          "after": 20090.991192510468,
+          "rounding": false,
+          "atomic_bsz": 1438,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 1544,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 382,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 1,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22920.0,
+      "end": 22980.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 4.0,
+        "ram": 83.32,
+        "rho": 1.0
+      },
+      "progress_before": 12098.804890771467,
+      "progress_after": 12098.804890771467,
+      "training": 0.0,
+      "recovery": 60.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 1
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 382,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 1544,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22920.0,
+      "end": 22980.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 18.0,
+        "ram": 125.0,
+        "rho": 2.4
+      },
+      "progress_before": 20090.991192510468,
+      "progress_after": 31837.095340375916,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22920.0,
+          "seconds": 1.0,
+          "raw_rate": 70.4605136535579,
+          "rho": 2.4,
+          "before": 20090.991192510468,
+          "after": 20312.87407781201,
+          "rounding": true,
+          "atomic_bsz": 1544,
+          "accum_steps": 0
+        },
+        {
+          "start": 22921.0,
+          "seconds": 2.0,
+          "raw_rate": 71.07644934012242,
+          "rho": 2.4,
+          "before": 20312.87407781201,
+          "after": 20703.172111302345,
+          "rounding": true,
+          "atomic_bsz": 1544,
+          "accum_steps": 0
+        },
+        {
+          "start": 22923.0,
+          "seconds": 2.0,
+          "raw_rate": 70.58315845246457,
+          "rho": 2.4,
+          "before": 20703.172111302345,
+          "after": 21094.0,
+          "rounding": true,
+          "atomic_bsz": 1657,
+          "accum_steps": 0
+        },
+        {
+          "start": 22925.0,
+          "seconds": 2.0,
+          "raw_rate": 71.83454841109324,
+          "rho": 2.4,
+          "before": 21094.0,
+          "after": 21485.0,
+          "rounding": true,
+          "atomic_bsz": 1544,
+          "accum_steps": 0
+        },
+        {
+          "start": 22927.0,
+          "seconds": 2.0,
+          "raw_rate": 72.49703199001976,
+          "rho": 2.4,
+          "before": 21485.0,
+          "after": 21875.0,
+          "rounding": true,
+          "atomic_bsz": 1657,
+          "accum_steps": 0
+        },
+        {
+          "start": 22929.0,
+          "seconds": 2.0,
+          "raw_rate": 73.00296339523494,
+          "rho": 2.4,
+          "before": 21875.0,
+          "after": 22265.632854450192,
+          "rounding": true,
+          "atomic_bsz": 1778,
+          "accum_steps": 0
+        },
+        {
+          "start": 22931.0,
+          "seconds": 2.0,
+          "raw_rate": 73.12814986370982,
+          "rho": 2.4,
+          "before": 22265.632854450192,
+          "after": 22656.881178555534,
+          "rounding": true,
+          "atomic_bsz": 1778,
+          "accum_steps": 0
+        },
+        {
+          "start": 22933.0,
+          "seconds": 2.0,
+          "raw_rate": 73.96153936894498,
+          "rho": 2.4,
+          "before": 22656.881178555534,
+          "after": 23047.0,
+          "rounding": true,
+          "atomic_bsz": 1909,
+          "accum_steps": 0
+        },
+        {
+          "start": 22935.0,
+          "seconds": 2.0,
+          "raw_rate": 73.80910007453141,
+          "rho": 2.4,
+          "before": 23047.0,
+          "after": 23438.0,
+          "rounding": true,
+          "atomic_bsz": 1909,
+          "accum_steps": 0
+        },
+        {
+          "start": 22937.0,
+          "seconds": 2.0,
+          "raw_rate": 74.14227539628013,
+          "rho": 2.4,
+          "before": 23438.0,
+          "after": 23828.282388062253,
+          "rounding": true,
+          "atomic_bsz": 1909,
+          "accum_steps": 0
+        },
+        {
+          "start": 22939.0,
+          "seconds": 2.0,
+          "raw_rate": 75.46272815974976,
+          "rho": 2.4,
+          "before": 23828.282388062253,
+          "after": 24219.0,
+          "rounding": true,
+          "atomic_bsz": 1909,
+          "accum_steps": 0
+        },
+        {
+          "start": 22941.0,
+          "seconds": 2.0,
+          "raw_rate": 76.06499984387376,
+          "rho": 2.4,
+          "before": 24219.0,
+          "after": 24609.918795151523,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22943.0,
+          "seconds": 2.0,
+          "raw_rate": 77.25986503687592,
+          "rho": 2.4,
+          "before": 24609.918795151523,
+          "after": 25000.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22945.0,
+          "seconds": 2.0,
+          "raw_rate": 77.47111509986844,
+          "rho": 2.4,
+          "before": 25000.0,
+          "after": 25390.81365470367,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22947.0,
+          "seconds": 2.0,
+          "raw_rate": 77.51969146759292,
+          "rho": 2.4,
+          "before": 25390.81365470367,
+          "after": 25781.74793989932,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22949.0,
+          "seconds": 2.0,
+          "raw_rate": 77.26150738080008,
+          "rho": 2.4,
+          "before": 25781.74793989932,
+          "after": 26172.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22951.0,
+          "seconds": 2.0,
+          "raw_rate": 78.39393979983643,
+          "rho": 2.4,
+          "before": 26172.0,
+          "after": 26562.76879491081,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22953.0,
+          "seconds": 2.0,
+          "raw_rate": 78.9691977772011,
+          "rho": 2.4,
+          "before": 26562.76879491081,
+          "after": 26953.85671659374,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22955.0,
+          "seconds": 2.0,
+          "raw_rate": 80.20991869628284,
+          "rho": 2.4,
+          "before": 26953.85671659374,
+          "after": 27344.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22957.0,
+          "seconds": 2.0,
+          "raw_rate": 80.11154458463646,
+          "rho": 2.4,
+          "before": 27344.0,
+          "after": 27734.91547135527,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22959.0,
+          "seconds": 2.0,
+          "raw_rate": 79.36647465534554,
+          "rho": 2.4,
+          "before": 27734.91547135527,
+          "after": 28125.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22961.0,
+          "seconds": 2.0,
+          "raw_rate": 79.55544197475855,
+          "rho": 2.4,
+          "before": 28125.0,
+          "after": 28516.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22963.0,
+          "seconds": 2.0,
+          "raw_rate": 80.23279722110311,
+          "rho": 2.4,
+          "before": 28516.0,
+          "after": 28907.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22965.0,
+          "seconds": 2.0,
+          "raw_rate": 79.10670331622623,
+          "rho": 2.4,
+          "before": 28907.0,
+          "after": 29297.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22967.0,
+          "seconds": 2.0,
+          "raw_rate": 79.49987071526988,
+          "rho": 2.4,
+          "before": 29297.0,
+          "after": 29687.776137799192,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22969.0,
+          "seconds": 2.0,
+          "raw_rate": 80.99630254896485,
+          "rho": 2.4,
+          "before": 29687.776137799192,
+          "after": 30079.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22971.0,
+          "seconds": 2.0,
+          "raw_rate": 81.56015113918467,
+          "rho": 2.4,
+          "before": 30079.0,
+          "after": 30469.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22973.0,
+          "seconds": 2.0,
+          "raw_rate": 81.15251355975866,
+          "rho": 2.4,
+          "before": 30469.0,
+          "after": 30859.422250423897,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22975.0,
+          "seconds": 2.0,
+          "raw_rate": 80.76300434002856,
+          "rho": 2.4,
+          "before": 30859.422250423897,
+          "after": 31250.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22977.0,
+          "seconds": 2.0,
+          "raw_rate": 81.08966052307905,
+          "rho": 2.4,
+          "before": 31250.0,
+          "after": 31641.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22979.0,
+          "seconds": 1.0,
+          "raw_rate": 81.70639182329852,
+          "rho": 2.4,
+          "before": 31641.0,
+          "after": 31837.095340375916,
+          "rounding": false,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 2048,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 383,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 48,
+      "accum_steps": 1,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 22980.0,
+      "end": 23040.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 4.0,
+        "ram": 83.32,
+        "rho": 1.0
+      },
+      "progress_before": 12098.804890771467,
+      "progress_after": 14439.80958923171,
+      "training": 60.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": null,
+      "segments": [
+        {
+          "start": 22980.0,
+          "seconds": 60.0,
+          "raw_rate": 39.01674497433738,
+          "rho": 1.0,
+          "before": 12098.804890771467,
+          "after": 14439.80958923171,
+          "rounding": false,
+          "atomic_bsz": 48,
+          "accum_steps": 1
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 1
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 383,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "cifar10-132",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 2048,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "cifar10-132",
+      "start": 22980.0,
+      "end": 23017.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 18.0,
+        "ram": 125.0,
+        "rho": 2.4
+      },
+      "progress_before": 31837.095340375916,
+      "progress_after": 39062.90816659533,
+      "training": 37.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": 23017.0,
+      "segments": [
+        {
+          "start": 22980.0,
+          "seconds": 1.0,
+          "raw_rate": 81.70639182329852,
+          "rho": 2.4,
+          "before": 31837.095340375916,
+          "after": 32031.678612578635,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22981.0,
+          "seconds": 2.0,
+          "raw_rate": 81.48090904567313,
+          "rho": 2.4,
+          "before": 32031.678612578635,
+          "after": 32421.93435699924,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22983.0,
+          "seconds": 2.0,
+          "raw_rate": 81.1176133623682,
+          "rho": 2.4,
+          "before": 32421.93435699924,
+          "after": 32813.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22985.0,
+          "seconds": 2.0,
+          "raw_rate": 81.08724780855765,
+          "rho": 2.4,
+          "before": 32813.0,
+          "after": 33203.52009228242,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22987.0,
+          "seconds": 2.0,
+          "raw_rate": 81.57682552199952,
+          "rho": 2.4,
+          "before": 33203.52009228242,
+          "after": 33594.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22989.0,
+          "seconds": 2.0,
+          "raw_rate": 81.65953374131627,
+          "rho": 2.4,
+          "before": 33594.0,
+          "after": 33984.870347249314,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22991.0,
+          "seconds": 2.0,
+          "raw_rate": 79.93923051955078,
+          "rho": 2.4,
+          "before": 33984.870347249314,
+          "after": 34375.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22993.0,
+          "seconds": 2.0,
+          "raw_rate": 80.47031750572978,
+          "rho": 2.4,
+          "before": 34375.0,
+          "after": 34766.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22995.0,
+          "seconds": 2.0,
+          "raw_rate": 80.88944214016736,
+          "rho": 2.4,
+          "before": 34766.0,
+          "after": 35157.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22997.0,
+          "seconds": 2.0,
+          "raw_rate": 81.51940293195027,
+          "rho": 2.4,
+          "before": 35157.0,
+          "after": 35547.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 22999.0,
+          "seconds": 2.0,
+          "raw_rate": 81.33716303681223,
+          "rho": 2.4,
+          "before": 35547.0,
+          "after": 35938.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 23001.0,
+          "seconds": 2.0,
+          "raw_rate": 81.83671954813187,
+          "rho": 2.4,
+          "before": 35938.0,
+          "after": 36328.39017713815,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 23003.0,
+          "seconds": 2.0,
+          "raw_rate": 81.16759959977539,
+          "rho": 2.4,
+          "before": 36328.39017713815,
+          "after": 36719.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 23005.0,
+          "seconds": 2.0,
+          "raw_rate": 80.83687526605102,
+          "rho": 2.4,
+          "before": 36719.0,
+          "after": 37109.88067170767,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 23007.0,
+          "seconds": 2.0,
+          "raw_rate": 81.01995434002478,
+          "rho": 2.4,
+          "before": 37109.88067170767,
+          "after": 37500.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 23009.0,
+          "seconds": 2.0,
+          "raw_rate": 80.03858424046774,
+          "rho": 2.4,
+          "before": 37500.0,
+          "after": 37891.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 23011.0,
+          "seconds": 2.0,
+          "raw_rate": 80.82103537752324,
+          "rho": 2.4,
+          "before": 37891.0,
+          "after": 38281.746182708936,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 23013.0,
+          "seconds": 2.0,
+          "raw_rate": 81.41245488560767,
+          "rho": 2.4,
+          "before": 38281.746182708936,
+          "after": 38672.0,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        },
+        {
+          "start": 23015.0,
+          "seconds": 2.0,
+          "raw_rate": 81.42213459087763,
+          "rho": 2.4,
+          "before": 38672.0,
+          "after": 39062.90816659533,
+          "rounding": true,
+          "atomic_bsz": 2048,
+          "accum_steps": 0
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 2048,
+        "accum_steps": 0
+      },
+      "rescale_remaining": 0.0
+    }
+  },
+  {
+    "method": "CAPRA-CoPack",
+    "round": 384,
+    "selection": "G",
+    "P_status": "P_COMPLETE",
+    "GPU_contract": {
+      "name": "bert-121",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 48,
+      "accum_steps": 1,
+      "nodes": 1
+    },
+    "execution": {
+      "job": "bert-121",
+      "start": 23040.0,
+      "end": 23049.0,
+      "allocation": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 4.0,
+        "ram": 83.32,
+        "rho": 1.0
+      },
+      "progress_before": 14439.80958923171,
+      "progress_after": 14774.0,
+      "training": 9.0,
+      "recovery": 0.0,
+      "waiting": 0.0,
+      "completion_time": 23049.0,
+      "segments": [
+        {
+          "start": 23040.0,
+          "seconds": 9.0,
+          "raw_rate": 39.01674497433738,
+          "rho": 1.0,
+          "before": 14439.80958923171,
+          "after": 14774.0,
+          "rounding": true,
+          "atomic_bsz": 48,
+          "accum_steps": 1
+        }
+      ],
+      "batch_after": {
+        "atomic_bsz": 48,
+        "accum_steps": 1
+      },
+      "rescale_remaining": 0.0
+    }
+  }
+]

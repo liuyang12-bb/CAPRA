@@ -1,0 +1,632 @@
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+{"instance": "P3", "method": "SIA-SMART-P", "round": 0, "completed": 0, "total": 75, "arrived": 0, "simulated_seconds": 60.0, "wall_seconds": 2.0782748999772593, "last_decision_seconds": 0.0007052000146359205, "P_status": "NOT_COPACK", "training_started": false}
+Realloc factor: cifar10-0 --> 0.494949494949495, age: 49.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 29.03ms = 0.00ms (setup) + 29.03ms (solve)
+Optimization metrics: optimal objective value = 1.0000, effective ngpus = 1.0
+Realloc factor: cifar10-0 --> 0.6855345911949685, age: 109.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 8.73ms = 1.12ms (setup) + 7.61ms (solve)
+Optimization metrics: optimal objective value = 0.4000, effective ngpus = 9.210768699645996
+Realloc factor: cifar10-0 --> 0.54337899543379, age: 169.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.96ms = 1.05ms (setup) + 8.91ms (solve)
+Optimization metrics: optimal objective value = 0.5400, effective ngpus = 3.4331295490264893
+Realloc factor: cifar10-0 --> 0.6415770609318996, age: 229.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 6.03ms = 1.01ms (setup) + 5.02ms (solve)
+Optimization metrics: optimal objective value = 0.5100, effective ngpus = 3.7856972217559814
+Realloc factor: cifar10-0 --> 0.7050147492625368, age: 289.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 15.50ms = 5.03ms (setup) + 10.47ms (solve)
+Optimization metrics: optimal objective value = 0.3500, effective ngpus = 11.329408645629883
+Realloc factor: cifar10-0 --> 0.6240601503759399, age: 349.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.66ms = 0.00ms (setup) + 10.66ms (solve)
+Optimization metrics: optimal objective value = 0.2900, effective ngpus = 11.879711151123047
+Realloc factor: cifar10-0 --> 0.673202614379085, age: 409.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.73ms = 1.01ms (setup) + 8.72ms (solve)
+Optimization metrics: optimal objective value = 0.2800, effective ngpus = 12.932394981384277
+{"instance": "P3", "method": "SIA-SMART-P", "round": 20, "completed": 0, "total": 75, "arrived": 1, "simulated_seconds": 1260.0, "wall_seconds": 4.705264299991541, "last_decision_seconds": 0.018206299981102347, "P_status": "NOT_COPACK", "training_started": true}
+Realloc factor: cifar10-0 --> 0.7109826589595376, age: 469.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.81ms = 0.00ms (setup) + 11.81ms (solve)
+Optimization metrics: optimal objective value = 0.2700, effective ngpus = 13.292683601379395
+Realloc factor: cifar10-0 --> 0.7409326424870466, age: 529.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.67ms = 1.00ms (setup) + 8.67ms (solve)
+Optimization metrics: optimal objective value = 0.2600, effective ngpus = 19.341922760009766
+Realloc factor: cifar10-0 --> 0.6870109546165885, age: 589.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.71ms = 1.56ms (setup) + 9.15ms (solve)
+Optimization metrics: optimal objective value = 0.2400, effective ngpus = 17.305891036987305
+Realloc factor: cifar10-0 --> 0.7138769670958512, age: 649.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Realloc factor: deepspeech2-4 --> 0.6835443037974683, age: 54.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.93ms = 0.00ms (setup) + 10.93ms (solve)
+Optimization metrics: optimal objective value = 1.2400, effective ngpus = 18.305889129638672
+Realloc factor: deepspeech2-4 --> 0.8201438848920863, age: 114.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.83ms = 0.00ms (setup) + 11.83ms (solve)
+Optimization metrics: optimal objective value = 0.6100, effective ngpus = 3.2826528549194336
+Realloc factor: deepspeech2-4 --> 0.7487437185929648, age: 174.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.22ms = 1.83ms (setup) + 9.39ms (solve)
+Optimization metrics: optimal objective value = 0.6600, effective ngpus = 3.022380828857422
+Realloc factor: deepspeech2-4 --> 0.7104247104247104, age: 234.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.22ms = 1.52ms (setup) + 8.69ms (solve)
+Optimization metrics: optimal objective value = 0.8100, effective ngpus = 1.5055556297302246
+Realloc factor: deepspeech2-4 --> 0.7648902821316614, age: 294.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.19ms = 1.50ms (setup) + 8.69ms (solve)
+Optimization metrics: optimal objective value = 0.8000, effective ngpus = 2.049543619155884
+Realloc factor: deepspeech2-4 --> 0.7361477572559367, age: 354.0, restart penalty: 25.0, lost seconds: 75.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.96ms = 1.57ms (setup) + 9.39ms (solve)
+Optimization metrics: optimal objective value = 0.8000, effective ngpus = 1.5597628355026245
+Realloc factor: deepspeech2-4 --> 0.7722095671981777, age: 414.0, restart penalty: 25.0, lost seconds: 75.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.05ms = 1.01ms (setup) + 9.05ms (solve)
+Optimization metrics: optimal objective value = 0.7900, effective ngpus = 1.587450623512268
+Realloc factor: deepspeech2-4 --> 0.7995991983967936, age: 474.0, restart penalty: 25.0, lost seconds: 75.0, num restarts: 3
+Realloc factor: cifar10-7 --> 0.09090909090909091, age: 5.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.59ms = 1.59ms (setup) + 8.00ms (solve)
+Optimization metrics: optimal objective value = 1.7900, effective ngpus = 2.589592933654785
+Realloc factor: deepspeech2-4 --> 0.8211091234347049, age: 534.0, restart penalty: 25.0, lost seconds: 75.0, num restarts: 3
+Realloc factor: cifar10-7 --> 0.5652173913043478, age: 65.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 8.21ms = 0.00ms (setup) + 8.21ms (solve)
+Optimization metrics: optimal objective value = 1.2200, effective ngpus = 11.190105199813843
+Realloc factor: deepspeech2-4 --> 0.7980613893376414, age: 594.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-7 --> 0.42857142857142855, age: 125.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-9 --> 0.3333333333333333, age: 25.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 13.16ms = 2.16ms (setup) + 11.00ms (solve)
+Optimization metrics: optimal objective value = 2.2500, effective ngpus = 6.396594166755676
+Realloc factor: deepspeech2-4 --> 0.8159057437407953, age: 654.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-7 --> 0.574468085106383, age: 185.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-9 --> 0.6296296296296297, age: 85.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.71ms = 1.57ms (setup) + 10.15ms (solve)
+Optimization metrics: optimal objective value = 1.5000, effective ngpus = 16.074368238449097
+Realloc factor: deepspeech2-4 --> 0.8308525033829499, age: 714.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-7 --> 0.6610169491525424, age: 245.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-9 --> 0.48717948717948717, age: 145.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.80ms = 0.00ms (setup) + 9.80ms (solve)
+Optimization metrics: optimal objective value = 1.4200, effective ngpus = 14.600368738174438
+Realloc factor: deepspeech2-4 --> 0.8435544430538173, age: 774.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-7 --> 0.7183098591549296, age: 305.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-9 --> 0.6078431372549019, age: 205.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.40ms = 0.98ms (setup) + 11.42ms (solve)
+Optimization metrics: optimal objective value = 1.2700, effective ngpus = 21.77214503288269
+Realloc factor: deepspeech2-4 --> 0.8544819557625145, age: 834.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-7 --> 0.6385542168674698, age: 365.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-9 --> 0.6825396825396826, age: 265.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 7.25ms = 0.00ms (setup) + 7.25ms (solve)
+Optimization metrics: optimal objective value = 1.0200, effective ngpus = 30.97308111190796
+Realloc factor: deepspeech2-4 --> 0.8639825897714908, age: 894.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-7 --> 0.6842105263157895, age: 425.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-9 --> 0.6, age: 325.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.24ms = 1.44ms (setup) + 9.80ms (solve)
+Optimization metrics: optimal objective value = 0.9200, effective ngpus = 32.735084533691406
+Realloc factor: deepspeech2-4 --> 0.8723186925434117, age: 954.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-7 --> 0.719626168224299, age: 485.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-9 --> 0.6551724137931034, age: 385.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.70ms = 1.52ms (setup) + 10.18ms (solve)
+Optimization metrics: optimal objective value = 0.8900, effective ngpus = 34.77230262756348
+Realloc factor: deepspeech2-4 --> 0.8796920115495669, age: 1014.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-7 --> 0.7478991596638656, age: 545.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-9 --> 0.696969696969697, age: 445.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 7.30ms = 1.74ms (setup) + 5.56ms (solve)
+Optimization metrics: optimal objective value = 0.8800, effective ngpus = 35.271013259887695
+{"instance": "P3", "method": "SIA-SMART-P", "round": 40, "completed": 1, "total": 75, "arrived": 4, "simulated_seconds": 2460.0, "wall_seconds": 12.486871799977962, "last_decision_seconds": 0.025445399980526417, "P_status": "NOT_COPACK", "training_started": true}
+D:\科研启航\CAPRA-copack-evaluation-r9\.venv\lib\site-packages\cvxpy\reductions\solvers\solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+D:\科研启航\CAPRA-copack-evaluation-r9\.venv\lib\site-packages\cvxpy\reductions\solvers\solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+D:\科研启航\CAPRA-copack-evaluation-r9\.venv\lib\site-packages\cvxpy\reductions\solvers\solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+Realloc factor: deepspeech2-4 --> 0.8862602365787079, age: 1074.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-7 --> 0.7709923664122137, age: 605.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-9 --> 0.7297297297297297, age: 505.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 14.32ms = 0.00ms (setup) + 14.32ms (solve)
+Optimization metrics: optimal objective value = 0.8800, effective ngpus = 35.42716884613037
+Realloc factor: deepspeech2-4 --> 0.8921484037963762, age: 1134.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-9 --> 0.7560975609756098, age: 565.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.84ms = 2.09ms (setup) + 10.74ms (solve)
+Optimization metrics: optimal objective value = 0.5900, effective ngpus = 28.436704635620117
+Realloc factor: deepspeech2-4 --> 0.8974569319114027, age: 1194.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-9 --> 0.7037037037037037, age: 625.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.50ms = 2.68ms (setup) + 9.83ms (solve)
+Optimization metrics: optimal objective value = 0.5700, effective ngpus = 26.58644676208496
+Realloc factor: deepspeech2-4 --> 0.9022673964034402, age: 1254.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.30ms = 0.00ms (setup) + 12.30ms (solve)
+Optimization metrics: optimal objective value = 0.3300, effective ngpus = 9.39003849029541
+Realloc factor: deepspeech2-4 --> 0.9066467513069455, age: 1314.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.10ms = 1.54ms (setup) + 8.56ms (solve)
+Optimization metrics: optimal objective value = 0.3200, effective ngpus = 9.520136833190918
+Realloc factor: deepspeech2-4 --> 0.910650464617584, age: 1374.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.39ms = 1.58ms (setup) + 10.81ms (solve)
+Optimization metrics: optimal objective value = 0.3200, effective ngpus = 9.708446502685547
+Realloc factor: deepspeech2-4 --> 0.914324880054832, age: 1434.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.25ms = 2.01ms (setup) + 9.24ms (solve)
+Optimization metrics: optimal objective value = 0.3200, effective ngpus = 9.763715744018555
+Realloc factor: deepspeech2-4 --> 0.9177090190915076, age: 1494.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.21ms = 2.01ms (setup) + 8.21ms (solve)
+Optimization metrics: optimal objective value = 0.3200, effective ngpus = 9.904959678649902
+Realloc factor: deepspeech2-4 --> 0.9208359721342622, age: 1554.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 4.78ms = 0.00ms (setup) + 4.78ms (solve)
+Optimization metrics: optimal objective value = 0.3200, effective ngpus = 9.96914291381836
+Realloc factor: deepspeech2-4 --> 0.9237339841366687, age: 1614.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: bert-10 --> 0.26380368098159507, age: 43.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 7.99ms = 0.00ms (setup) + 7.99ms (solve)
+Optimization metrics: optimal objective value = 1.3200, effective ngpus = 10.95455265045166
+Realloc factor: deepspeech2-4 --> 0.9264273101824603, age: 1674.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: bert-10 --> 0.4618834080717489, age: 103.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['bert-10']}
+Solver took: 73.20ms = 6.99ms (setup) + 66.21ms (solve)
+Optimization metrics: optimal objective value = 1.3200, effective ngpus = 11.021270751953125
+Realloc factor: deepspeech2-4 --> 0.9289368959636157, age: 1734.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: bert-10 --> 0.5759717314487632, age: 163.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-11 --> 0.10714285714285714, age: 6.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.78ms = 0.00ms (setup) + 12.78ms (solve)
+Optimization metrics: optimal objective value = 2.3100, effective ngpus = 12.140682220458984
+Realloc factor: deepspeech2-4 --> 0.9312809235843871, age: 1794.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: bert-10 --> 0.6501457725947521, age: 223.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-11 --> 0.5689655172413793, age: 66.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-12 --> 0.42528735632183906, age: 37.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.40ms = 1.64ms (setup) + 10.76ms (solve)
+Optimization metrics: optimal objective value = 2.0200, effective ngpus = 41.45736217498779
+Realloc factor: deepspeech2-4 --> 0.9334752527940394, age: 1854.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: bert-10 --> 0.4044665012406948, age: 283.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: cifar10-11 --> 0.4318181818181818, age: 126.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-12 --> 0.6598639455782312, age: 97.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-14 --> 0.504950495049505, age: 51.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['bert-10']}
+Solver took: 79.93ms = 11.25ms (setup) + 68.68ms (solve)
+Optimization metrics: optimal objective value = 2.4500, effective ngpus = 42.61935353279114
+Realloc factor: deepspeech2-4 --> 0.9355337802991233, age: 1914.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: bert-10 --> 0.4816414686825054, age: 343.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: cifar10-11 --> 0.576271186440678, age: 186.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-12 --> 0.7584541062801933, age: 157.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-14 --> 0.6894409937888198, age: 111.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.54ms = 0.00ms (setup) + 11.54ms (solve)
+Optimization metrics: optimal objective value = 1.8100, effective ngpus = 53.881725549697876
+Realloc factor: deepspeech2-4 --> 0.9374687343671836, age: 1974.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: bert-10 --> 0.5411089866156787, age: 403.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: cifar10-11 --> 0.6621621621621622, age: 246.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-12 --> 0.6254681647940075, age: 217.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-14 --> 0.5475113122171946, age: 171.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.94ms = 1.02ms (setup) + 11.92ms (solve)
+Optimization metrics: optimal objective value = 1.6400, effective ngpus = 47.00532674789429
+Realloc factor: deepspeech2-4 --> 0.939290917921321, age: 2034.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: bert-10 --> 0.5883361921097771, age: 463.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: cifar10-11 --> 0.7191011235955056, age: 306.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-12 --> 0.6941896024464832, age: 277.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-14 --> 0.6441281138790036, age: 231.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 18.77ms = 4.85ms (setup) + 13.92ms (solve)
+Optimization metrics: optimal objective value = 1.5000, effective ngpus = 60.4761004447937
+Realloc factor: deepspeech2-4 --> 0.9410099103350638, age: 2094.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: bert-10 --> 0.6267496111975117, age: 523.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: cifar10-11 --> 0.7596153846153846, age: 366.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-12 --> 0.7416020671834626, age: 337.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-14 --> 0.7067448680351907, age: 291.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 24.68ms = 1.23ms (setup) + 23.46ms (solve)
+Optimization metrics: optimal objective value = 1.4200, effective ngpus = 103.9680528640747
+Realloc factor: deepspeech2-4 --> 0.9311610830656264, age: 2154.0, restart penalty: 25.0, lost seconds: 125.0, num restarts: 5
+Realloc factor: bert-10 --> 0.4879089615931721, age: 583.0, restart penalty: 120.0, lost seconds: 240.0, num restarts: 2
+Realloc factor: cifar10-11 --> 0.6848739495798319, age: 426.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-12 --> 0.6644295302013423, age: 397.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-14 --> 0.6259351620947631, age: 351.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['bert-10']}
+Solver took: 72.75ms = 1.17ms (setup) + 71.58ms (solve)
+Optimization metrics: optimal objective value = 1.2700, effective ngpus = 104.9279522895813
+Realloc factor: deepspeech2-4 --> 0.9218401071907102, age: 2214.0, restart penalty: 25.0, lost seconds: 150.0, num restarts: 6
+Realloc factor: bert-10 --> 0.528178243774574, age: 643.0, restart penalty: 120.0, lost seconds: 240.0, num restarts: 2
+Realloc factor: cifar10-11 --> 0.7201492537313433, age: 486.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-12 --> 0.7041420118343196, age: 457.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-14 --> 0.6746203904555315, age: 411.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 14.27ms = 0.00ms (setup) + 14.27ms (solve)
+Optimization metrics: optimal objective value = 1.2000, effective ngpus = 105.25857925415039
+{"instance": "P3", "method": "SIA-SMART-P", "round": 60, "completed": 3, "total": 75, "arrived": 8, "simulated_seconds": 3660.0, "wall_seconds": 22.348097299982328, "last_decision_seconds": 0.038801300048362464, "P_status": "NOT_COPACK", "training_started": true}
+D:\科研启航\CAPRA-copack-evaluation-r9\.venv\lib\site-packages\cvxpy\reductions\solvers\solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+Realloc factor: deepspeech2-4 --> 0.9238799478033928, age: 2274.0, restart penalty: 25.0, lost seconds: 150.0, num restarts: 6
+Realloc factor: bert-10 --> 0.5625759416767923, age: 703.0, restart penalty: 120.0, lost seconds: 240.0, num restarts: 2
+Realloc factor: cifar10-11 --> 0.7483221476510067, age: 546.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-12 --> 0.7354497354497355, age: 517.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-14 --> 0.7120921305182342, age: 471.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 13.49ms = 0.00ms (setup) + 13.49ms (solve)
+Optimization metrics: optimal objective value = 1.2000, effective ngpus = 109.05893611907959
+Realloc factor: deepspeech2-4 --> 0.9258160237388724, age: 2334.0, restart penalty: 25.0, lost seconds: 150.0, num restarts: 6
+Realloc factor: bert-10 --> 0.5922989807474519, age: 763.0, restart penalty: 120.0, lost seconds: 240.0, num restarts: 2
+Realloc factor: cifar10-11 --> 0.7713414634146342, age: 606.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-12 --> 0.7607655502392344, age: 577.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-14 --> 0.7418244406196214, age: 531.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-15 --> 0.2753623188405797, age: 19.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.90ms = 0.00ms (setup) + 12.90ms (solve)
+Optimization metrics: optimal objective value = 2.2000, effective ngpus = 109.52434730529785
+Realloc factor: deepspeech2-4 --> 0.9276560562215792, age: 2394.0, restart penalty: 25.0, lost seconds: 150.0, num restarts: 6
+Realloc factor: bert-10 --> 0.6182396606574762, age: 823.0, restart penalty: 120.0, lost seconds: 240.0, num restarts: 2
+Realloc factor: cifar10-12 --> 0.7816593886462883, age: 637.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-14 --> 0.765990639625585, age: 591.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-15 --> 0.6124031007751938, age: 79.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 15.22ms = 0.00ms (setup) + 15.22ms (solve)
+Optimization metrics: optimal objective value = 1.3300, effective ngpus = 107.00569248199463
+Realloc factor: deepspeech2-4 --> 0.9294070189592578, age: 2454.0, restart penalty: 25.0, lost seconds: 150.0, num restarts: 6
+Realloc factor: bert-10 --> 0.6410767696909272, age: 883.0, restart penalty: 120.0, lost seconds: 240.0, num restarts: 2
+Realloc factor: cifar10-15 --> 0.4708994708994709, age: 139.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-16 --> 0.504950495049505, age: 51.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.24ms = 1.01ms (setup) + 11.23ms (solve)
+Optimization metrics: optimal objective value = 2.0200, effective ngpus = 90.08921360969543
+Realloc factor: deepspeech2-4 --> 0.931075226467113, age: 2514.0, restart penalty: 25.0, lost seconds: 150.0, num restarts: 6
+Realloc factor: bert-10 --> 0.548447789275635, age: 943.0, restart penalty: 120.0, lost seconds: 360.0, num restarts: 3
+Realloc factor: cifar10-15 --> 0.5983935742971888, age: 199.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-16 --> 0.6894409937888198, age: 111.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['bert-10']}
+Solver took: 84.79ms = 7.42ms (setup) + 77.36ms (solve)
+Optimization metrics: optimal objective value = 1.3400, effective ngpus = 96.3410427570343
+Realloc factor: deepspeech2-4 --> 0.932666410157753, age: 2574.0, restart penalty: 25.0, lost seconds: 150.0, num restarts: 6
+Realloc factor: bert-10 --> 0.572573463935886, age: 1003.0, restart penalty: 120.0, lost seconds: 360.0, num restarts: 3
+Realloc factor: cifar10-15 --> 0.6763754045307443, age: 259.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-16 --> 0.7737556561085973, age: 171.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 13.45ms = 1.32ms (setup) + 12.13ms (solve)
+Optimization metrics: optimal objective value = 1.1800, effective ngpus = 106.57358455657959
+Realloc factor: deepspeech2-4 --> 0.9341857841293719, age: 2634.0, restart penalty: 25.0, lost seconds: 150.0, num restarts: 6
+Realloc factor: cifar10-15 --> 0.5934959349593496, age: 319.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-16 --> 0.6441281138790036, age: 231.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.29ms = 1.00ms (setup) + 8.28ms (solve)
+Optimization metrics: optimal objective value = 0.9500, effective ngpus = 30.337223052978516
+Realloc factor: deepspeech2-4 --> 0.9356381022434719, age: 2694.0, restart penalty: 25.0, lost seconds: 150.0, num restarts: 6
+Realloc factor: cifar10-15 --> 0.6503496503496503, age: 379.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-16 --> 0.7067448680351907, age: 291.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 8.00ms = 0.00ms (setup) + 8.00ms (solve)
+Optimization metrics: optimal objective value = 0.9000, effective ngpus = 39.463637351989746
+Realloc factor: deepspeech2-4 --> 0.9370277078085643, age: 2754.0, restart penalty: 25.0, lost seconds: 150.0, num restarts: 6
+Realloc factor: cifar10-15 --> 0.6932515337423313, age: 439.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-16 --> 0.6259351620947631, age: 351.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 14.53ms = 3.78ms (setup) + 10.75ms (solve)
+Optimization metrics: optimal objective value = 0.8200, effective ngpus = 43.593668937683105
+Realloc factor: deepspeech2-4 --> 0.9383585769637196, age: 2814.0, restart penalty: 25.0, lost seconds: 150.0, num restarts: 6
+Realloc factor: cifar10-15 --> 0.726775956284153, age: 499.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-16 --> 0.6746203904555315, age: 411.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.32ms = 1.19ms (setup) + 11.13ms (solve)
+Optimization metrics: optimal objective value = 0.8200, effective ngpus = 50.793307304382324
+Realloc factor: cifar10-15 --> 0.6715927750410509, age: 559.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Realloc factor: cifar10-16 --> 0.7120921305182342, age: 471.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.80ms = 0.00ms (setup) + 12.80ms (solve)
+Optimization metrics: optimal objective value = 0.4400, effective ngpus = 51.50911903381348
+Realloc factor: cifar10-15 --> 0.7010463378176383, age: 619.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Realloc factor: cifar10-16 --> 0.6557659208261618, age: 531.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.47ms = 2.12ms (setup) + 10.34ms (solve)
+Optimization metrics: optimal objective value = 0.4100, effective ngpus = 51.28241729736328
+Realloc factor: cifar10-16 --> 0.6879875195007801, age: 591.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.94ms = 1.60ms (setup) + 9.34ms (solve)
+Optimization metrics: optimal objective value = 0.1700, effective ngpus = 33.97652053833008
+{"instance": "P3", "method": "SIA-SMART-P", "round": 80, "completed": 10, "total": 75, "arrived": 10, "simulated_seconds": 4860.0, "wall_seconds": 29.043019199976698, "last_decision_seconds": 0.0006021999870426953, "P_status": "NOT_COPACK", "training_started": true}
+Realloc factor: cifar10-20 --> 0.21875, age: 14.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.54ms = 0.00ms (setup) + 11.54ms (solve)
+Optimization metrics: optimal objective value = 1.0000, effective ngpus = 1.0
+Realloc factor: cifar10-20 --> 0.5967741935483871, age: 74.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-21 --> 0.4845360824742268, age: 47.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 13.93ms = 0.00ms (setup) + 13.93ms (solve)
+Optimization metrics: optimal objective value = 1.4300, effective ngpus = 10.210768699645996
+Realloc factor: cifar10-20 --> 0.45652173913043476, age: 134.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-21 --> 0.6815286624203821, age: 107.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.26ms = 0.00ms (setup) + 10.26ms (solve)
+Optimization metrics: optimal objective value = 0.9400, effective ngpus = 12.643898248672485
+Realloc factor: cifar10-20 --> 0.5901639344262295, age: 194.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-21 --> 0.5391705069124424, age: 167.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.39ms = 1.01ms (setup) + 8.39ms (solve)
+Optimization metrics: optimal objective value = 1.0500, effective ngpus = 7.218826770782471
+Realloc factor: cifar10-20 --> 0.6710526315789473, age: 254.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-21 --> 0.6389891696750902, age: 227.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.72ms = 1.01ms (setup) + 10.72ms (solve)
+Optimization metrics: optimal objective value = 0.8700, effective ngpus = 15.115105867385864
+Realloc factor: cifar10-20 --> 0.5879120879120879, age: 314.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-21 --> 0.7032640949554896, age: 287.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 8.28ms = 1.01ms (setup) + 7.27ms (solve)
+Optimization metrics: optimal objective value = 0.6400, effective ngpus = 23.20911979675293
+Realloc factor: cifar10-20 --> 0.6462264150943396, age: 374.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-21 --> 0.6221662468513854, age: 347.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.88ms = 1.71ms (setup) + 9.17ms (solve)
+Optimization metrics: optimal objective value = 0.5700, effective ngpus = 24.812106132507324
+Realloc factor: cifar10-20 --> 0.6900826446280992, age: 434.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-21 --> 0.6717724288840262, age: 407.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.65ms = 1.01ms (setup) + 8.64ms (solve)
+Optimization metrics: optimal objective value = 0.5500, effective ngpus = 26.225078582763672
+Realloc factor: cifar10-20 --> 0.7242647058823529, age: 494.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-21 --> 0.7098646034816247, age: 467.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 13.31ms = 1.98ms (setup) + 11.33ms (solve)
+Optimization metrics: optimal objective value = 0.5400, effective ngpus = 32.63460636138916
+Realloc factor: cifar10-20 --> 0.6688741721854304, age: 554.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Realloc factor: cifar10-21 --> 0.7400346620450606, age: 527.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 14.32ms = 0.00ms (setup) + 14.32ms (solve)
+Optimization metrics: optimal objective value = 0.5000, effective ngpus = 36.64781379699707
+Realloc factor: cifar10-20 --> 0.6987951807228916, age: 614.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Realloc factor: cifar10-21 --> 0.6860282574568289, age: 587.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.75ms = 0.00ms (setup) + 11.75ms (solve)
+Optimization metrics: optimal objective value = 0.4800, effective ngpus = 34.61178016662598
+Realloc factor: cifar10-21 --> 0.7130559540889526, age: 647.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.63ms = 0.00ms (setup) + 10.63ms (solve)
+Optimization metrics: optimal objective value = 0.2400, effective ngpus = 17.305889129638672
+Realloc factor: cifar10-25 --> 0.12280701754385964, age: 7.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.36ms = 2.10ms (setup) + 7.26ms (solve)
+Optimization metrics: optimal objective value = 1.0000, effective ngpus = 1.0
+Realloc factor: cifar10-25 --> 0.5726495726495726, age: 67.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 8.82ms = 0.86ms (setup) + 7.97ms (solve)
+Optimization metrics: optimal objective value = 0.4400, effective ngpus = 9.210768699645996
+Realloc factor: cifar10-25 --> 0.4350282485875706, age: 127.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.70ms = 3.45ms (setup) + 8.24ms (solve)
+Optimization metrics: optimal objective value = 0.5400, effective ngpus = 3.4331295490264893
+Realloc factor: cifar10-25 --> 0.5780590717299579, age: 187.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.96ms = 0.00ms (setup) + 10.96ms (solve)
+Optimization metrics: optimal objective value = 0.5100, effective ngpus = 3.7856972217559814
+Realloc factor: cifar10-25 --> 0.6632996632996633, age: 247.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.94ms = 1.06ms (setup) + 8.89ms (solve)
+Optimization metrics: optimal objective value = 0.3600, effective ngpus = 11.329408645629883
+Realloc factor: cifar10-25 --> 0.5798319327731093, age: 307.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.67ms = 2.04ms (setup) + 8.63ms (solve)
+Optimization metrics: optimal objective value = 0.2900, effective ngpus = 11.879711151123047
+{"instance": "P3", "method": "SIA-SMART-P", "round": 100, "completed": 12, "total": 75, "arrived": 13, "simulated_seconds": 6060.0, "wall_seconds": 36.96837849996518, "last_decision_seconds": 0.018307200050912797, "P_status": "NOT_COPACK", "training_started": true}
+Realloc factor: cifar10-25 --> 0.6402877697841727, age: 367.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.61ms = 1.56ms (setup) + 10.05ms (solve)
+Optimization metrics: optimal objective value = 0.2800, effective ngpus = 12.932394981384277
+Realloc factor: cifar10-25 --> 0.6855345911949685, age: 427.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 14.56ms = 0.00ms (setup) + 14.56ms (solve)
+Optimization metrics: optimal objective value = 0.2700, effective ngpus = 13.292683601379395
+Realloc factor: cifar10-25 --> 0.7206703910614525, age: 487.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.51ms = 0.00ms (setup) + 12.51ms (solve)
+Optimization metrics: optimal objective value = 0.2700, effective ngpus = 19.341922760009766
+Realloc factor: cifar10-25 --> 0.6649916247906198, age: 547.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.48ms = 0.00ms (setup) + 9.48ms (solve)
+Optimization metrics: optimal objective value = 0.2400, effective ngpus = 17.305891036987305
+Realloc factor: cifar10-25 --> 0.69558599695586, age: 607.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.78ms = 0.00ms (setup) + 10.78ms (solve)
+Optimization metrics: optimal objective value = 0.2400, effective ngpus = 17.305889129638672
+Realloc factor: deepspeech2-29 --> 0.5454545454545454, age: 30.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.47ms = 0.00ms (setup) + 10.47ms (solve)
+Optimization metrics: optimal objective value = 1.0000, effective ngpus = 1.0
+Realloc factor: deepspeech2-29 --> 0.782608695652174, age: 90.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.21ms = 0.00ms (setup) + 11.21ms (solve)
+Optimization metrics: optimal objective value = 0.6200, effective ngpus = 3.2826528549194336
+Realloc factor: deepspeech2-29 --> 0.7142857142857143, age: 150.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.19ms = 1.01ms (setup) + 9.18ms (solve)
+Optimization metrics: optimal objective value = 0.6800, effective ngpus = 3.022380828857422
+Realloc factor: deepspeech2-29 --> 0.6808510638297872, age: 210.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: cifar10-31 --> 0.4897959183673469, age: 48.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 14.97ms = 2.01ms (setup) + 12.96ms (solve)
+Optimization metrics: optimal objective value = 1.8100, effective ngpus = 2.5055556297302246
+Realloc factor: deepspeech2-29 --> 0.7457627118644068, age: 270.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: cifar10-31 --> 0.6835443037974683, age: 108.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.77ms = 1.02ms (setup) + 8.74ms (solve)
+Optimization metrics: optimal objective value = 1.2100, effective ngpus = 11.26031231880188
+Realloc factor: deepspeech2-29 --> 0.7183098591549296, age: 330.0, restart penalty: 25.0, lost seconds: 75.0, num restarts: 3
+Realloc factor: cifar10-31 --> 0.5412844036697247, age: 168.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.83ms = 1.45ms (setup) + 10.38ms (solve)
+Optimization metrics: optimal objective value = 1.3400, effective ngpus = 4.992892384529114
+Realloc factor: deepspeech2-29 --> 0.7590361445783133, age: 390.0, restart penalty: 25.0, lost seconds: 75.0, num restarts: 3
+Realloc factor: cifar10-31 --> 0.6402877697841727, age: 228.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 18.52ms = 0.00ms (setup) + 18.52ms (solve)
+Optimization metrics: optimal objective value = 1.3000, effective ngpus = 5.3731478452682495
+Realloc factor: deepspeech2-29 --> 0.7894736842105263, age: 450.0, restart penalty: 25.0, lost seconds: 75.0, num restarts: 3
+Realloc factor: cifar10-31 --> 0.7041420118343196, age: 288.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.28ms = 1.00ms (setup) + 10.28ms (solve)
+Optimization metrics: optimal objective value = 1.1400, effective ngpus = 12.919001579284668
+Realloc factor: deepspeech2-29 --> 0.8130841121495327, age: 510.0, restart penalty: 25.0, lost seconds: 75.0, num restarts: 3
+Realloc factor: cifar10-31 --> 0.6231155778894473, age: 348.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 14.27ms = 1.01ms (setup) + 13.26ms (solve)
+Optimization metrics: optimal objective value = 1.0800, effective ngpus = 13.469304084777832
+Realloc factor: deepspeech2-29 --> 0.8319327731092437, age: 570.0, restart penalty: 25.0, lost seconds: 75.0, num restarts: 3
+Realloc factor: cifar10-31 --> 0.6724890829694323, age: 408.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.35ms = 0.00ms (setup) + 12.35ms (solve)
+Optimization metrics: optimal objective value = 1.0600, effective ngpus = 14.911731481552124
+Realloc factor: deepspeech2-29 --> 0.8091603053435115, age: 630.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-31 --> 0.7104247104247104, age: 468.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 8.00ms = 1.92ms (setup) + 6.07ms (solve)
+Optimization metrics: optimal objective value = 0.8400, effective ngpus = 16.370585918426514
+{"instance": "P3", "method": "SIA-SMART-P", "round": 120, "completed": 13, "total": 75, "arrived": 15, "simulated_seconds": 7260.0, "wall_seconds": 42.29624180000974, "last_decision_seconds": 0.02624039998045191, "P_status": "NOT_COPACK", "training_started": true}
+Realloc factor: deepspeech2-29 --> 0.8251748251748252, age: 690.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-31 --> 0.740484429065744, age: 528.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.35ms = 1.23ms (setup) + 10.12ms (solve)
+Optimization metrics: optimal objective value = 0.7700, effective ngpus = 23.169185161590576
+Realloc factor: deepspeech2-29 --> 0.8387096774193549, age: 750.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-31 --> 0.6865203761755486, age: 588.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.67ms = 2.29ms (setup) + 9.38ms (solve)
+Optimization metrics: optimal objective value = 0.6600, effective ngpus = 23.058976650238037
+Realloc factor: deepspeech2-29 --> 0.8502994011976048, age: 810.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-31 --> 0.7134670487106017, age: 648.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Realloc factor: cifar10-34 --> 0.4897959183673469, age: 48.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.19ms = 1.39ms (setup) + 9.80ms (solve)
+Optimization metrics: optimal objective value = 1.6200, effective ngpus = 25.310980319976807
+Realloc factor: deepspeech2-29 --> 0.8603351955307262, age: 870.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-34 --> 0.6835443037974683, age: 108.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 14.97ms = 3.57ms (setup) + 11.40ms (solve)
+Optimization metrics: optimal objective value = 0.7500, effective ngpus = 17.588690757751465
+Realloc factor: deepspeech2-29 --> 0.8691099476439791, age: 930.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-34 --> 0.5412844036697247, age: 168.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.37ms = 1.46ms (setup) + 9.90ms (solve)
+Optimization metrics: optimal objective value = 0.6500, effective ngpus = 18.735976219177246
+Realloc factor: deepspeech2-29 --> 0.8768472906403941, age: 990.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-34 --> 0.6402877697841727, age: 228.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 13.04ms = 1.67ms (setup) + 11.37ms (solve)
+Optimization metrics: optimal objective value = 0.6600, effective ngpus = 18.516037940979004
+Realloc factor: deepspeech2-29 --> 0.8837209302325582, age: 1050.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-34 --> 0.7041420118343196, age: 288.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.19ms = 1.33ms (setup) + 9.85ms (solve)
+Optimization metrics: optimal objective value = 0.5900, effective ngpus = 29.99445343017578
+Realloc factor: deepspeech2-29 --> 0.8898678414096917, age: 1110.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-34 --> 0.6231155778894473, age: 348.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.05ms = 0.00ms (setup) + 12.05ms (solve)
+Optimization metrics: optimal objective value = 0.5500, effective ngpus = 30.63772201538086
+Realloc factor: deepspeech2-29 --> 0.895397489539749, age: 1170.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-34 --> 0.6724890829694323, age: 408.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.96ms = 2.01ms (setup) + 8.95ms (solve)
+Optimization metrics: optimal objective value = 0.5400, effective ngpus = 31.75087547302246
+Realloc factor: deepspeech2-29 --> 0.900398406374502, age: 1230.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-34 --> 0.7104247104247104, age: 468.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.35ms = 1.05ms (setup) + 9.30ms (solve)
+Optimization metrics: optimal objective value = 0.5300, effective ngpus = 43.949551582336426
+Realloc factor: deepspeech2-29 --> 0.9049429657794676, age: 1290.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-34 --> 0.6539792387543253, age: 528.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.69ms = 1.34ms (setup) + 9.35ms (solve)
+Optimization metrics: optimal objective value = 0.4900, effective ngpus = 43.44170665740967
+Realloc factor: deepspeech2-29 --> 0.9090909090909091, age: 1350.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: cifar10-34 --> 0.6865203761755486, age: 588.0, restart penalty: 50.0, lost seconds: 150.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.32ms = 1.33ms (setup) + 9.99ms (solve)
+Optimization metrics: optimal objective value = 0.4900, effective ngpus = 43.63001251220703
+Realloc factor: deepspeech2-29 --> 0.9128919860627178, age: 1410.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.14ms = 2.01ms (setup) + 9.14ms (solve)
+Optimization metrics: optimal objective value = 0.3200, effective ngpus = 9.763715744018555
+Realloc factor: deepspeech2-29 --> 0.9163879598662207, age: 1470.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.50ms = 1.08ms (setup) + 11.41ms (solve)
+Optimization metrics: optimal objective value = 0.3200, effective ngpus = 9.904959678649902
+Realloc factor: deepspeech2-29 --> 0.9196141479099679, age: 1530.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.90ms = 3.44ms (setup) + 9.46ms (solve)
+Optimization metrics: optimal objective value = 0.3200, effective ngpus = 9.96914291381836
+Realloc factor: deepspeech2-29 --> 0.9226006191950464, age: 1590.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.94ms = 2.01ms (setup) + 7.93ms (solve)
+Optimization metrics: optimal objective value = 0.3200, effective ngpus = 9.952201843261719
+Realloc factor: deepspeech2-29 --> 0.9253731343283582, age: 1650.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.19ms = 1.07ms (setup) + 9.12ms (solve)
+Optimization metrics: optimal objective value = 0.3200, effective ngpus = 10.021270751953125
+Realloc factor: deepspeech2-29 --> 0.9279538904899135, age: 1710.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: deepspeech2-36 --> 0.32432432432432434, age: 12.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.67ms = 1.10ms (setup) + 9.58ms (solve)
+Optimization metrics: optimal objective value = 1.3100, effective ngpus = 11.140682220458984
+Realloc factor: deepspeech2-29 --> 0.9303621169916435, age: 1770.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: deepspeech2-36 --> 0.7422680412371134, age: 72.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 13.47ms = 1.02ms (setup) + 12.45ms (solve)
+Optimization metrics: optimal objective value = 0.9500, effective ngpus = 13.538498878479004
+Realloc factor: deepspeech2-29 --> 0.9326145552560647, age: 1830.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: deepspeech2-36 --> 0.6815286624203821, age: 132.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 10.12ms = 1.00ms (setup) + 9.12ms (solve)
+Optimization metrics: optimal objective value = 1.0100, effective ngpus = 13.310896873474121
+{"instance": "P3", "method": "SIA-SMART-P", "round": 140, "completed": 15, "total": 75, "arrived": 17, "simulated_seconds": 8460.0, "wall_seconds": 47.43209879996721, "last_decision_seconds": 0.024540400016121566, "P_status": "NOT_COPACK", "training_started": true}
+Realloc factor: deepspeech2-29 --> 0.9347258485639687, age: 1890.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: deepspeech2-36 --> 0.6543778801843319, age: 192.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 9.06ms = 1.06ms (setup) + 8.00ms (solve)
+Optimization metrics: optimal objective value = 1.1200, effective ngpus = 11.813891887664795
+Realloc factor: deepspeech2-29 --> 0.9367088607594937, age: 1950.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: deepspeech2-36 --> 0.7292418772563177, age: 252.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 11.57ms = 1.00ms (setup) + 10.56ms (solve)
+Optimization metrics: optimal objective value = 1.1200, effective ngpus = 11.823240756988525
+Realloc factor: deepspeech2-29 --> 0.9385749385749386, age: 2010.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: deepspeech2-36 --> 0.7774480712166172, age: 312.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 7.71ms = 2.03ms (setup) + 5.67ms (solve)
+Optimization metrics: optimal objective value = 1.1000, effective ngpus = 12.369108438491821
+Realloc factor: deepspeech2-29 --> 0.9403341288782816, age: 2070.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: deepspeech2-36 --> 0.7481108312342569, age: 372.0, restart penalty: 25.0, lost seconds: 75.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 12.42ms = 0.00ms (setup) + 12.42ms (solve)
+Optimization metrics: optimal objective value = 1.1000, effective ngpus = 11.902075409889221
+Realloc factor: deepspeech2-29 --> 0.9419953596287703, age: 2130.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: deepspeech2-36 --> 0.7811816192560175, age: 432.0, restart penalty: 25.0, lost seconds: 75.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 14.83ms = 7.55ms (setup) + 7.27ms (solve)
+Optimization metrics: optimal objective value = 1.1000, effective ngpus = 11.913002967834473
+Realloc factor: deepspeech2-29 --> 0.9435665914221218, age: 2190.0, restart penalty: 25.0, lost seconds: 100.0, num restarts: 4
+Realloc factor: deepspeech2-36 --> 0.8065764023210832, age: 492.0, restart penalty: 25.0, lost seconds: 75.0, num restarts: 3
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 13.66ms = 0.00ms (setup) + 13.66ms (solve)
+Optimization metrics: optimal objective value = 1.1000, effective ngpus = 12.307714223861694
+R9_SIMULATION_ENDED IMPLEMENTATION_ERROR 147

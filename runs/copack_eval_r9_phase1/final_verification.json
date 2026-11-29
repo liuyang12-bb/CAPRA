@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "algorithm_base_commit": "513f17245cb94c1a1c7cf7cdda264588606a2f51",
+  "frozen_execution_code_commit": "f283858fb775bf836b3383870c4f6d712f537451",
+  "valid_cells": 23,
+  "expected_cells": 24,
+  "main_pairs": 9,
+  "old_algorithm_files_unchanged": true,
+  "old_base_files_unchanged": 4103,
+  "old_local_ref_changes_observed_not_rolled_back": [],
+  "all_owned_job_objects_closed_zero": true,
+  "verification": {
+    "status": "PASS",
+    "path": "runs/copack_eval_r9_phase1/verification/1795950437348520600/verification.json",
+    "sha256": "7276c2720962cf3e7c453052895cf325d1b398111751427717f15e6341e75576",
+    "valid_cells": 23
+  },
+  "source_fingerprint": "92c01b9179d968359a1da16bb77b7c16903186fb795295fb3b7fb429bd124ace",
+  "source_snapshot_sha256": "e382dfe0dcb84d47a849caba130de0bf93eda7f74aa1f926c29561cd0380e4ac",
+  "figure_review": {
+    "status": "PASS",
+    "review": "Viewed all three actual PNGs through view_image: readable axes/units/legends, complete ten-input order, family boundary on main chart, four AUX controls, absent P3 baseline marked missing rather than zero, visible P95/P99 regressions, actual recovery and complete-decision wall reported separately. SVG/PDF generated from identical figure objects; all nine artifacts hashed.",
+    "files_sha256": {
+      "runs/copack_eval_r9_phase1/figures/main_JCT_and_improvement.png": "811fcfdf339d99f68b7b4afdeaf12681cea638a5ea78f608b11f0460d45483c0",
+      "runs/copack_eval_r9_phase1/figures/main_JCT_and_improvement.svg": "ec979e49fbe58d9ed5df9396a998fd6d8a480ae01d54373f576f4b2833be9fb2",
+      "runs/copack_eval_r9_phase1/figures/main_JCT_and_improvement.pdf": "5eb6c689847acf2626e0dadcf358665c323f32af9642bd41e871edc9a0a31e4b",
+      "runs/copack_eval_r9_phase1/figures/AUX_ablation.png": "94aefa34610faa197a48658e77e331a2a6521b991010616454e8b8d2d3185bb6",
+      "runs/copack_eval_r9_phase1/figures/AUX_ablation.svg": "e3817fcf5fd0436f7e79c22f3b796cd3b74e928159d5fb7c2014939c1d937baf",
+      "runs/copack_eval_r9_phase1/figures/AUX_ablation.pdf": "1dc72d5cec6193679b1b8e4a474dfdc3c3e70fab9408512868325fe72c5ca47f",
+      "runs/copack_eval_r9_phase1/figures/tails_overhead_actual_recovery.png": "5d9aa1c7f80f6439ea3249f042874db42dd6609d64822037138a4fefff49b7e0",
+      "runs/copack_eval_r9_phase1/figures/tails_overhead_actual_recovery.svg": "5a255abb0858420fc931f6cdc51d85c28c9de8815a843311ce9f791d4afe6d35",
+      "runs/copack_eval_r9_phase1/figures/tails_overhead_actual_recovery.pdf": "ccba2756b74fc5ccaffc0126cdbb783bd87d2438ae389eef888712702c9aad28"
+    },
+    "review_epoch": 1795950478.94077,
+    "main_comparison_coverage": "9/10; failed P3 Smart-P not a valid bar or comparison"
+  },
+  "preparation_elapsed_seconds": 1934.6164744999842,
+  "validation_command_seconds": 157.95200000004843,
+  "formal_simulation_seconds": 4889.325000000012,
+  "formal_audit_seconds": 82.78100000001723,
+  "analysis_command_seconds": 58.98399999999674,
+  "formal_elapsed_at_seal": 5563.4370000000345,
+  "task_elapsed_at_seal": 7498.053474500019,
+  "push_pending": true,
+  "orchestration_revision": {
+    "orchestration_execution_commit": "06e9a174249d57f93fbf61891a14dbf1e14ba963",
+    "original_algorithm_worker_execution_commit": "f283858fb775bf836b3383870c4f6d712f537451",
+    "original_manifest_sha256": "6a597eed0b8be113dc705f99138f38174637d145b01ef380dc97afe5e6dba627",
+    "revision_manifest_sha256": "3fd737e31dfb223b3984042d432181fab2ec0c9c3a5f5de52af0387282d36042",
+    "worker_source_files_unchanged": 420,
+    "clocks_not_reset": true,
+    "no_failed_cell_retry": true,
+    "utc": "2026-11-29T10:24:08.842680+00:00"
+  },
+  "failed_cell12_preserved_without_retry": true,
+  "io_continuation_scope": "Continue only the twelve never-started cells 13..24; preserve failed cell12 and all passed cells. No algorithm, worker, source420, configuration, input, seed, metrics, solver, or original clocks changed."
+}

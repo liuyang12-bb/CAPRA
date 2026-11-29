@@ -1,0 +1,2582 @@
+[
+  {
+    "index": 1,
+    "instance": "N1",
+    "method": "SIA-SMART-P",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 441,
+      "nonempty_rounds": 414,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "P": 441
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "deepspeech2": {
+        "allocation_samples": 728,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "cifar10": {
+        "allocation_samples": 510,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 330,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 441,
+        "p50": 0.02942919998895377,
+        "p95": 0.10753129998920485,
+        "p99": 0.12675923999631777,
+        "max": 0.1711930999881588
+      },
+      "reference_seconds": {
+        "n": 441,
+        "p50": 0.00046579999616369605,
+        "p95": 0.0009409000049345195,
+        "p99": 0.001250660000368953,
+        "max": 0.001791600021533668
+      },
+      "commit_seconds": {
+        "n": 441,
+        "p50": 0.00012499996228143573,
+        "p95": 0.0041244999738410115,
+        "p99": 0.005534580012317757,
+        "max": 0.007188000017777085
+      },
+      "decision_seconds": {
+        "n": 441,
+        "p50": 0.03248959995107725,
+        "p95": 0.10948560002725571,
+        "p99": 0.13177715999772774,
+        "max": 0.17855420004343614
+      },
+      "decision_fraction_of_60s": {
+        "n": 441,
+        "p50": 0.0005414933325179542,
+        "p95": 0.001824760000454262,
+        "p99": 0.0021962859999621292,
+        "max": 0.002975903334057269
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 441,
+        "p50": 0.0015489000943489373,
+        "p95": 0.0027750999433919787,
+        "p99": 0.003304859984200448,
+        "max": 0.003875399997923523
+      },
+      "candidate_seconds": {
+        "n": 441,
+        "p50": 0.0004589000018313527,
+        "p95": 0.0009661000221967697,
+        "p99": 0.001295659993775189,
+        "max": 0.001660600013565272
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 2,
+    "instance": "N1",
+    "method": "CAPRA-CoPack",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 442,
+      "nonempty_rounds": 409,
+      "P_EMPTY_PLAN": 33,
+      "P_wins": 3,
+      "G_wins": 439,
+      "P_requests": 2505,
+      "P_combinations": 1846,
+      "P_max_requests": 18,
+      "P_max_combinations": 32,
+      "full_decision_over_5s": 0,
+      "P_COMPLETE": 409
+    },
+    "selection": {
+      "G": 439,
+      "P": 3
+    },
+    "G_internal": {
+      "F": 409,
+      "D": 6,
+      "K": 27
+    },
+    "pool": {
+      "scanned_masks": 4402,
+      "feasible_layouts": 2267,
+      "retained_layouts": 2267,
+      "truncated_type_rounds": 0,
+      "top4_exact_layouts": 2080
+    },
+    "quota_relative_reference_by_application": {
+      "deepspeech2": {
+        "allocation_samples": 723,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "cifar10": {
+        "allocation_samples": 404,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 278,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 328,
+        "cpu_below_reference": 328,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 328,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 442,
+        "p50": 0.027433100010966882,
+        "p95": 0.10730303996824657,
+        "p99": 0.13512841200630646,
+        "max": 0.19621160003589466
+      },
+      "commit_seconds": {
+        "n": 442,
+        "p50": 0.00012084998888894916,
+        "p95": 0.004364865025854669,
+        "p99": 0.006326900009880771,
+        "max": 0.008166899962816387
+      },
+      "decision_seconds": {
+        "n": 442,
+        "p50": 0.061245149991009384,
+        "p95": 0.16725067998340817,
+        "p99": 0.22748985101759886,
+        "max": 0.2516911000129767
+      },
+      "decision_fraction_of_60s": {
+        "n": 442,
+        "p50": 0.0010207524998501563,
+        "p95": 0.002787511333056803,
+        "p99": 0.003791497516959981,
+        "max": 0.004194851666882945
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 442,
+        "p50": 0.0288392000074964,
+        "p95": 0.08241152499394956,
+        "p99": 0.11147142504865767,
+        "max": 0.17552069999510422
+      },
+      "candidate_seconds": {
+        "n": 442,
+        "p50": 0.025470349995885044,
+        "p95": 0.07670755000435747,
+        "p99": 0.10570535000297239,
+        "max": 0.1667180000222288
+      },
+      "CoPack_G": {
+        "n": 442,
+        "p50": 0.013185149990022182,
+        "p95": 0.03954948999162297,
+        "p99": 0.05819840400887188,
+        "max": 0.12046970002120361
+      },
+      "CoPack_P": {
+        "n": 442,
+        "p50": 0.00812359998235479,
+        "p95": 0.029317210015142335,
+        "p99": 0.043059449999127475,
+        "max": 0.07345899997744709
+      },
+      "CoPack_proxy_nested": {
+        "n": 442,
+        "p50": 0.0012097000144422054,
+        "p95": 0.0037649250269168972,
+        "p99": 0.005041471003787589,
+        "max": 0.006197100039571524
+      },
+      "CoPack_exact_nested": {
+        "n": 442,
+        "p50": 0.0055751000181771815,
+        "p95": 0.02349306496034842,
+        "p99": 0.03225477601576128,
+        "max": 0.07007529999827966
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 3,
+    "instance": "P1",
+    "method": "CAPRA-CoPack",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 493,
+      "nonempty_rounds": 401,
+      "P_EMPTY_PLAN": 92,
+      "P_wins": 1,
+      "G_wins": 492,
+      "P_requests": 1911,
+      "P_combinations": 1399,
+      "P_max_requests": 14,
+      "P_max_combinations": 16,
+      "full_decision_over_5s": 0,
+      "P_COMPLETE": 401
+    },
+    "selection": {
+      "G": 492,
+      "P": 1
+    },
+    "G_internal": {
+      "F": 468,
+      "D": 12,
+      "K": 13
+    },
+    "pool": {
+      "scanned_masks": 3493,
+      "feasible_layouts": 2097,
+      "retained_layouts": 2097,
+      "truncated_type_rounds": 0,
+      "top4_exact_layouts": 1943
+    },
+    "quota_relative_reference_by_application": {
+      "cifar10": {
+        "allocation_samples": 610,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 393,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 379,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 30,
+        "cpu_below_reference": 30,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 30,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 493,
+        "p50": 0.019175399967934936,
+        "p95": 0.04189309999346732,
+        "p99": 0.08958064401522278,
+        "max": 0.15261689998442307
+      },
+      "commit_seconds": {
+        "n": 493,
+        "p50": 8.38999985717237e-05,
+        "p95": 0.0036130399908870453,
+        "p99": 0.0052700920496135915,
+        "max": 0.007002799946349114
+      },
+      "decision_seconds": {
+        "n": 493,
+        "p50": 0.04167429998051375,
+        "p95": 0.10532064002472902,
+        "p99": 0.13544996000360668,
+        "max": 0.19236719998298213
+      },
+      "decision_fraction_of_60s": {
+        "n": 493,
+        "p50": 0.0006945716663418959,
+        "p95": 0.0017553440004121504,
+        "p99": 0.0022574993333934444,
+        "max": 0.0032061199997163686
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 493,
+        "p50": 0.02022700000088662,
+        "p95": 0.062270659953355754,
+        "p99": 0.07603898001834748,
+        "max": 0.1304929000325501
+      },
+      "candidate_seconds": {
+        "n": 493,
+        "p50": 0.017732399981468916,
+        "p95": 0.05719805996632199,
+        "p99": 0.07083157998044043,
+        "max": 0.12576150003587827
+      },
+      "CoPack_G": {
+        "n": 493,
+        "p50": 0.009565000014845282,
+        "p95": 0.029052080004475983,
+        "p99": 0.03830073595279822,
+        "max": 0.09157950000371784
+      },
+      "CoPack_P": {
+        "n": 493,
+        "p50": 0.005429100012406707,
+        "p95": 0.02343481999123468,
+        "p99": 0.02849007598822934,
+        "max": 0.037522400030866265
+      },
+      "CoPack_proxy_nested": {
+        "n": 493,
+        "p50": 0.0008256000000983477,
+        "p95": 0.003117680002469569,
+        "p99": 0.003967403962742536,
+        "max": 0.0056211999617516994
+      },
+      "CoPack_exact_nested": {
+        "n": 493,
+        "p50": 0.0036879999679513276,
+        "p95": 0.01843502002302557,
+        "p99": 0.0228417719923891,
+        "max": 0.02947960002347827
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 4,
+    "instance": "P1",
+    "method": "SIA-SMART-P",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 491,
+      "nonempty_rounds": 424,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "P": 491
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "cifar10": {
+        "allocation_samples": 759,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 377,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 31,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 491,
+        "p50": 0.0214951999951154,
+        "p95": 0.042817600013222545,
+        "p99": 0.09200844999868428,
+        "max": 0.11660950002260506
+      },
+      "reference_seconds": {
+        "n": 491,
+        "p50": 0.00038219999987632036,
+        "p95": 0.0007026000239420682,
+        "p99": 0.0009845399996265781,
+        "max": 0.0012849000049754977
+      },
+      "commit_seconds": {
+        "n": 491,
+        "p50": 7.239996921271086e-05,
+        "p95": 0.0032648500346112996,
+        "p99": 0.004532120010117074,
+        "max": 0.005573600006755441
+      },
+      "decision_seconds": {
+        "n": 491,
+        "p50": 0.023398499994073063,
+        "p95": 0.04776045001926832,
+        "p99": 0.09547130996943452,
+        "max": 0.12262229999760166
+      },
+      "decision_fraction_of_60s": {
+        "n": 491,
+        "p50": 0.0003899749999012177,
+        "p95": 0.0007960075003211387,
+        "p99": 0.0015911884994905753,
+        "max": 0.0020437049999600275
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 491,
+        "p50": 0.0012941000168211758,
+        "p95": 0.0022971500584390014,
+        "p99": 0.0027988900488708185,
+        "max": 0.003433199948631227
+      },
+      "candidate_seconds": {
+        "n": 491,
+        "p50": 0.0003545999643392861,
+        "p95": 0.0007054999878164381,
+        "p99": 0.0010633799829520292,
+        "max": 0.001505599997472018
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 5,
+    "instance": "N2",
+    "method": "SIA-SMART-P",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 416,
+      "nonempty_rounds": 399,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "P": 416
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "cifar10": {
+        "allocation_samples": 541,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 172,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 1146,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 416,
+        "p50": 0.03409420000389218,
+        "p95": 0.10333195002749562,
+        "p99": 0.12376408498967066,
+        "max": 0.16434399998979643
+      },
+      "reference_seconds": {
+        "n": 416,
+        "p50": 0.0005365499819163233,
+        "p95": 0.001001099997665733,
+        "p99": 0.0014511550019960864,
+        "max": 0.0019487999961711466
+      },
+      "commit_seconds": {
+        "n": 416,
+        "p50": 0.00010260002454742789,
+        "p95": 0.004753699991852045,
+        "p99": 0.006435250010690653,
+        "max": 0.009887700027320534
+      },
+      "decision_seconds": {
+        "n": 416,
+        "p50": 0.03744039998855442,
+        "p95": 0.10512122500222176,
+        "p99": 0.13076963997154964,
+        "max": 0.16743469994980842
+      },
+      "decision_fraction_of_60s": {
+        "n": 416,
+        "p50": 0.000624006666475907,
+        "p95": 0.001752020416703696,
+        "p99": 0.0021794939995258274,
+        "max": 0.002790578332496807
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 416,
+        "p50": 0.0017544999718666077,
+        "p95": 0.0028622250247281045,
+        "p99": 0.003239605022827164,
+        "max": 0.004056400037370622
+      },
+      "candidate_seconds": {
+        "n": 416,
+        "p50": 0.0005281500052660704,
+        "p95": 0.0010575999913271517,
+        "p99": 0.0014012249943334617,
+        "max": 0.001595200039446354
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 6,
+    "instance": "N2",
+    "method": "CAPRA-CoPack",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 420,
+      "nonempty_rounds": 403,
+      "P_EMPTY_PLAN": 17,
+      "P_wins": 3,
+      "G_wins": 417,
+      "P_requests": 3040,
+      "P_combinations": 2254,
+      "P_max_requests": 18,
+      "P_max_combinations": 32,
+      "full_decision_over_5s": 0,
+      "P_COMPLETE": 403
+    },
+    "selection": {
+      "G": 417,
+      "P": 3
+    },
+    "G_internal": {
+      "F": 382,
+      "K": 37,
+      "D": 1
+    },
+    "pool": {
+      "scanned_masks": 5907,
+      "feasible_layouts": 2514,
+      "retained_layouts": 2514,
+      "truncated_type_rounds": 0,
+      "top4_exact_layouts": 2160
+    },
+    "quota_relative_reference_by_application": {
+      "cifar10": {
+        "allocation_samples": 449,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 237,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 170,
+        "cpu_below_reference": 170,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 170,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 1145,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 420,
+        "p50": 0.031109549978282303,
+        "p95": 0.09907265500514756,
+        "p99": 0.12240493897814304,
+        "max": 0.1609364000032656
+      },
+      "commit_seconds": {
+        "n": 420,
+        "p50": 0.00014275001012720168,
+        "p95": 0.0052541599929099864,
+        "p99": 0.00742313202819787,
+        "max": 0.014016499975696206
+      },
+      "decision_seconds": {
+        "n": 420,
+        "p50": 0.07136354999965988,
+        "p95": 0.15890614002128128,
+        "p99": 0.2158268240164034,
+        "max": 0.3294641999527812
+      },
+      "decision_fraction_of_60s": {
+        "n": 420,
+        "p50": 0.0011893924999943314,
+        "p95": 0.0026484356670213546,
+        "p99": 0.0035971137336067234,
+        "max": 0.00549106999921302
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 420,
+        "p50": 0.033940750028705224,
+        "p95": 0.09312948498118198,
+        "p99": 0.1491814639954828,
+        "max": 0.1948343999683857
+      },
+      "candidate_seconds": {
+        "n": 420,
+        "p50": 0.03011744999093935,
+        "p95": 0.08640886002976912,
+        "p99": 0.14185836497985294,
+        "max": 0.18659699999261647
+      },
+      "CoPack_G": {
+        "n": 420,
+        "p50": 0.01530649999040179,
+        "p95": 0.04491012500075156,
+        "p99": 0.07623350099951495,
+        "max": 0.11298380000516772
+      },
+      "CoPack_P": {
+        "n": 420,
+        "p50": 0.009210949996486306,
+        "p95": 0.032109805016079886,
+        "p99": 0.055694328020326804,
+        "max": 0.07065939996391535
+      },
+      "CoPack_proxy_nested": {
+        "n": 420,
+        "p50": 0.0014694500132463872,
+        "p95": 0.004277685031411238,
+        "p99": 0.008086485993117095,
+        "max": 0.013289299968164414
+      },
+      "CoPack_exact_nested": {
+        "n": 420,
+        "p50": 0.006453100009821355,
+        "p95": 0.024418910001986656,
+        "p99": 0.040295901962090284,
+        "max": 0.06555810000281781
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 7,
+    "instance": "P2",
+    "method": "CAPRA-CoPack",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 478,
+      "nonempty_rounds": 379,
+      "P_EMPTY_PLAN": 99,
+      "P_wins": 5,
+      "G_wins": 473,
+      "P_requests": 2182,
+      "P_combinations": 1774,
+      "P_max_requests": 16,
+      "P_max_combinations": 16,
+      "full_decision_over_5s": 0,
+      "P_COMPLETE": 379
+    },
+    "selection": {
+      "G": 473,
+      "P": 5
+    },
+    "G_internal": {
+      "F": 432,
+      "D": 12,
+      "K": 34
+    },
+    "pool": {
+      "scanned_masks": 4424,
+      "feasible_layouts": 2318,
+      "retained_layouts": 2318,
+      "truncated_type_rounds": 0,
+      "top4_exact_layouts": 1966
+    },
+    "quota_relative_reference_by_application": {
+      "cifar10": {
+        "allocation_samples": 578,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 416,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 496,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 66,
+        "cpu_below_reference": 66,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 66,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 478,
+        "p50": 0.019858499988913536,
+        "p95": 0.05699346999172119,
+        "p99": 0.11784333502291708,
+        "max": 0.1453668000176549
+      },
+      "commit_seconds": {
+        "n": 478,
+        "p50": 8.624998736195266e-05,
+        "p95": 0.00437290497648064,
+        "p99": 0.005932511986466126,
+        "max": 0.009526900015771389
+      },
+      "decision_seconds": {
+        "n": 478,
+        "p50": 0.04300974999205209,
+        "p95": 0.1495666850067209,
+        "p99": 0.2439497270080029,
+        "max": 0.26738719997229055
+      },
+      "decision_fraction_of_60s": {
+        "n": 478,
+        "p50": 0.0007168291665342016,
+        "p95": 0.002492778083445349,
+        "p99": 0.004065828783466715,
+        "max": 0.004456453332871509
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 478,
+        "p50": 0.020540850004181266,
+        "p95": 0.0841626949928468,
+        "p99": 0.14034655999392281,
+        "max": 0.17177329998230562
+      },
+      "candidate_seconds": {
+        "n": 478,
+        "p50": 0.018010549974860623,
+        "p95": 0.07857154498051383,
+        "p99": 0.1347028370248155,
+        "max": 0.1638802999514155
+      },
+      "CoPack_G": {
+        "n": 478,
+        "p50": 0.00938610002049245,
+        "p95": 0.03987013002042659,
+        "p99": 0.07101500801916702,
+        "max": 0.10120189998997375
+      },
+      "CoPack_P": {
+        "n": 478,
+        "p50": 0.005418499989900738,
+        "p95": 0.03272737499501088,
+        "p99": 0.04950197497091722,
+        "max": 0.09254809998674318
+      },
+      "CoPack_proxy_nested": {
+        "n": 478,
+        "p50": 0.0008606499759480357,
+        "p95": 0.0038889299816219124,
+        "p99": 0.006362458982621321,
+        "max": 0.009826400026213378
+      },
+      "CoPack_exact_nested": {
+        "n": 478,
+        "p50": 0.0036442500131670386,
+        "p95": 0.02579183496709447,
+        "p99": 0.036332272018771636,
+        "max": 0.08629110001493245
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 8,
+    "instance": "P2",
+    "method": "SIA-SMART-P",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 478,
+      "nonempty_rounds": 402,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "P": 478
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "cifar10": {
+        "allocation_samples": 741,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 497,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 64,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 478,
+        "p50": 0.02144524999312125,
+        "p95": 0.06088265001017133,
+        "p99": 0.10826536701759325,
+        "max": 0.19143149995943531
+      },
+      "reference_seconds": {
+        "n": 478,
+        "p50": 0.0003305999853182584,
+        "p95": 0.0009709199919598177,
+        "p99": 0.0013094099861336887,
+        "max": 0.0017210000078193843
+      },
+      "commit_seconds": {
+        "n": 478,
+        "p50": 7.54999928176403e-05,
+        "p95": 0.0039150900323875245,
+        "p99": 0.005731816989718939,
+        "max": 0.01016250002430752
+      },
+      "decision_seconds": {
+        "n": 478,
+        "p50": 0.023191649990621954,
+        "p95": 0.06736602501187006,
+        "p99": 0.1115226139832521,
+        "max": 0.1995382999884896
+      },
+      "decision_fraction_of_60s": {
+        "n": 478,
+        "p50": 0.0003865274998436992,
+        "p95": 0.0011227670835311674,
+        "p99": 0.0018587102330542018,
+        "max": 0.0033256383331414932
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 478,
+        "p50": 0.001239150034962222,
+        "p95": 0.002712849984527565,
+        "p99": 0.0037215459730941818,
+        "max": 0.004463100049179047
+      },
+      "candidate_seconds": {
+        "n": 478,
+        "p50": 0.00031849998049438,
+        "p95": 0.0009906200168188657,
+        "p99": 0.0015265439962968248,
+        "max": 0.0018274000030942261
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 9,
+    "instance": "N3",
+    "method": "SIA-SMART-P",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 444,
+      "nonempty_rounds": 428,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "P": 444
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "bert": {
+        "allocation_samples": 216,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "cifar10": {
+        "allocation_samples": 606,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 716,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 444,
+        "p50": 0.027682050014846027,
+        "p95": 0.09881618001963935,
+        "p99": 0.11637997500190975,
+        "max": 0.1409105999628082
+      },
+      "reference_seconds": {
+        "n": 444,
+        "p50": 0.0004589500022120774,
+        "p95": 0.0008365849673282356,
+        "p99": 0.0011861730186501515,
+        "max": 0.0013294999953359365
+      },
+      "commit_seconds": {
+        "n": 444,
+        "p50": 9.24500054679811e-05,
+        "p95": 0.003986409999197346,
+        "p99": 0.005504691998357884,
+        "max": 0.008384999993722886
+      },
+      "decision_seconds": {
+        "n": 444,
+        "p50": 0.030149899976095185,
+        "p95": 0.10053789000376122,
+        "p99": 0.1206602909846697,
+        "max": 0.14567120000720024
+      },
+      "decision_fraction_of_60s": {
+        "n": 444,
+        "p50": 0.0005024983329349197,
+        "p95": 0.001675631500062687,
+        "p99": 0.002011004849744495,
+        "max": 0.002427853333453337
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 444,
+        "p50": 0.001511049980763346,
+        "p95": 0.0026551049784757194,
+        "p99": 0.002931670037796721,
+        "max": 0.003553600050508976
+      },
+      "candidate_seconds": {
+        "n": 444,
+        "p50": 0.00044750000233761966,
+        "p95": 0.000893174999509938,
+        "p99": 0.0012592740094987676,
+        "max": 0.0013827999937348068
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 10,
+    "instance": "N3",
+    "method": "CAPRA-CoPack",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 442,
+      "nonempty_rounds": 419,
+      "P_EMPTY_PLAN": 23,
+      "P_wins": 2,
+      "G_wins": 440,
+      "P_requests": 2561,
+      "P_combinations": 1932,
+      "P_max_requests": 16,
+      "P_max_combinations": 32,
+      "full_decision_over_5s": 0,
+      "P_COMPLETE": 419
+    },
+    "selection": {
+      "G": 440,
+      "P": 2
+    },
+    "G_internal": {
+      "F": 394,
+      "D": 11,
+      "K": 37
+    },
+    "pool": {
+      "scanned_masks": 5948,
+      "feasible_layouts": 2799,
+      "retained_layouts": 2799,
+      "truncated_type_rounds": 0,
+      "top4_exact_layouts": 2140
+    },
+    "quota_relative_reference_by_application": {
+      "bert": {
+        "allocation_samples": 215,
+        "cpu_below_reference": 215,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 215,
+        "RAM_above_reference": 0
+      },
+      "cifar10": {
+        "allocation_samples": 515,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 246,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 721,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 442,
+        "p50": 0.026607400010107085,
+        "p95": 0.09547894002753309,
+        "p99": 0.11828562099661209,
+        "max": 0.1629251999547705
+      },
+      "commit_seconds": {
+        "n": 442,
+        "p50": 0.00012454998795874417,
+        "p95": 0.004761790027259848,
+        "p99": 0.006408606985351063,
+        "max": 0.007752700010314584
+      },
+      "decision_seconds": {
+        "n": 442,
+        "p50": 0.05753379999077879,
+        "p95": 0.14711175998381804,
+        "p99": 0.2221770660148467,
+        "max": 0.31193600001279265
+      },
+      "decision_fraction_of_60s": {
+        "n": 442,
+        "p50": 0.0009588966665129798,
+        "p95": 0.0024518626663969675,
+        "p99": 0.0037029511002474452,
+        "max": 0.005198933333546544
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 442,
+        "p50": 0.027131549984915182,
+        "p95": 0.08568915998621378,
+        "p99": 0.14082841101975643,
+        "max": 0.25933159998385236
+      },
+      "candidate_seconds": {
+        "n": 442,
+        "p50": 0.023930600000312552,
+        "p95": 0.08090101003763266,
+        "p99": 0.1350635569740552,
+        "max": 0.25447290000738576
+      },
+      "CoPack_G": {
+        "n": 442,
+        "p50": 0.01240034998045303,
+        "p95": 0.040996450019883925,
+        "p99": 0.08202490499126716,
+        "max": 0.13574459997471422
+      },
+      "CoPack_P": {
+        "n": 442,
+        "p50": 0.007233699987409636,
+        "p95": 0.029557709969230926,
+        "p99": 0.04911801396694495,
+        "max": 0.11063869995996356
+      },
+      "CoPack_proxy_nested": {
+        "n": 442,
+        "p50": 0.001030800020089373,
+        "p95": 0.004127664954285137,
+        "p99": 0.007352064009755842,
+        "max": 0.0421102000400424
+      },
+      "CoPack_exact_nested": {
+        "n": 442,
+        "p50": 0.0049949999956879765,
+        "p95": 0.02298026495845988,
+        "p99": 0.03746752503619061,
+        "max": 0.07432880002306774
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 11,
+    "instance": "P3",
+    "method": "CAPRA-CoPack",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 487,
+      "nonempty_rounds": 423,
+      "P_EMPTY_PLAN": 64,
+      "P_wins": 1,
+      "G_wins": 486,
+      "P_requests": 1779,
+      "P_combinations": 1347,
+      "P_max_requests": 12,
+      "P_max_combinations": 8,
+      "full_decision_over_5s": 0,
+      "P_COMPLETE": 423
+    },
+    "selection": {
+      "G": 486,
+      "P": 1
+    },
+    "G_internal": {
+      "F": 468,
+      "D": 12,
+      "K": 7
+    },
+    "pool": {
+      "scanned_masks": 2846,
+      "feasible_layouts": 2149,
+      "retained_layouts": 2149,
+      "truncated_type_rounds": 0,
+      "top4_exact_layouts": 2013
+    },
+    "quota_relative_reference_by_application": {
+      "cifar10": {
+        "allocation_samples": 522,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 437,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 280,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 92,
+        "cpu_below_reference": 92,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 92,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 487,
+        "p50": 0.019740100018680096,
+        "p95": 0.041399469983298326,
+        "p99": 0.10563484596787019,
+        "max": 0.16021699999691918
+      },
+      "commit_seconds": {
+        "n": 487,
+        "p50": 8.679996244609356e-05,
+        "p95": 0.003697260009357705,
+        "p99": 0.005002380015794182,
+        "max": 0.009049400046933442
+      },
+      "decision_seconds": {
+        "n": 487,
+        "p50": 0.04250879999017343,
+        "p95": 0.10684081999934278,
+        "p99": 0.14498444602009836,
+        "max": 0.20243219996336848
+      },
+      "decision_fraction_of_60s": {
+        "n": 487,
+        "p50": 0.0007084799998362238,
+        "p95": 0.0017806803333223797,
+        "p99": 0.002416407433668306,
+        "max": 0.0033738699993894746
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 487,
+        "p50": 0.020400899986270815,
+        "p95": 0.055660149990580964,
+        "p99": 0.0883537220128346,
+        "max": 0.10705919994506985
+      },
+      "candidate_seconds": {
+        "n": 487,
+        "p50": 0.017607700021471828,
+        "p95": 0.051970839983550815,
+        "p99": 0.08500590998562982,
+        "max": 0.10320620000129566
+      },
+      "CoPack_G": {
+        "n": 487,
+        "p50": 0.009431300044525415,
+        "p95": 0.026543220016174016,
+        "p99": 0.04328944599954411,
+        "max": 0.08211809996282682
+      },
+      "CoPack_P": {
+        "n": 487,
+        "p50": 0.005205399997066706,
+        "p95": 0.019728519994532685,
+        "p99": 0.032127913980511916,
+        "max": 0.07452219998231158
+      },
+      "CoPack_proxy_nested": {
+        "n": 487,
+        "p50": 0.0008382000378333032,
+        "p95": 0.0025011199875734744,
+        "p99": 0.0039031759754288896,
+        "max": 0.005038400006014854
+      },
+      "CoPack_exact_nested": {
+        "n": 487,
+        "p50": 0.003485799999907613,
+        "p95": 0.01589669000240974,
+        "p99": 0.026453159995144204,
+        "max": 0.07205249997787178
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 12,
+    "instance": "P3",
+    "method": "SIA-SMART-P",
+    "qualification": "IMPLEMENTATION_ERROR",
+    "counts": {
+      "rounds": 147,
+      "nonempty_rounds": 120,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "P": 147
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "cifar10": {
+        "allocation_samples": 140,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 93,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 17,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 147,
+        "p50": 0.0191983999684453,
+        "p95": 0.037122639996232464,
+        "p99": 0.0974830539827235,
+        "max": 0.10425679996842518
+      },
+      "reference_seconds": {
+        "n": 147,
+        "p50": 0.00031319999834522605,
+        "p95": 0.0007140399538911874,
+        "p99": 0.0009424519853200763,
+        "max": 0.0010238999966531992
+      },
+      "commit_seconds": {
+        "n": 147,
+        "p50": 6.320001557469368e-05,
+        "p95": 0.0023779899929650124,
+        "p99": 0.002831393991364166,
+        "max": 0.008125799999106675
+      },
+      "decision_seconds": {
+        "n": 147,
+        "p50": 0.021541699999943376,
+        "p95": 0.03977287998422979,
+        "p99": 0.10053020199411548,
+        "max": 0.10614340001484379
+      },
+      "decision_fraction_of_60s": {
+        "n": 147,
+        "p50": 0.0003590283333323896,
+        "p95": 0.0006628813330704965,
+        "p99": 0.0016755033665685913,
+        "max": 0.0017690566669140632
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 147,
+        "p50": 0.0010855000000447035,
+        "p95": 0.0019144500489346676,
+        "p99": 0.0025177859445102506,
+        "max": 0.0025872000260278583
+      },
+      "candidate_seconds": {
+        "n": 147,
+        "p50": 0.0002940000267699361,
+        "p95": 0.0005911799729801712,
+        "p99": 0.0009762479912023986,
+        "max": 0.001060499984305352
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 13,
+    "instance": "N4",
+    "method": "SIA-SMART-P",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 399,
+      "nonempty_rounds": 387,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "P": 399
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "bert": {
+        "allocation_samples": 236,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "cifar10": {
+        "allocation_samples": 477,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 1175,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 399,
+        "p50": 0.03802650002762675,
+        "p95": 0.10648959003738126,
+        "p99": 0.1378220039675941,
+        "max": 0.15905079996446148
+      },
+      "reference_seconds": {
+        "n": 399,
+        "p50": 0.0005448000156320632,
+        "p95": 0.0009662199649028477,
+        "p99": 0.0013594419893343,
+        "max": 0.0015673000016249716
+      },
+      "commit_seconds": {
+        "n": 399,
+        "p50": 0.000993099994957447,
+        "p95": 0.004445299971848726,
+        "p99": 0.006134700002148744,
+        "max": 0.007610200031194836
+      },
+      "decision_seconds": {
+        "n": 399,
+        "p50": 0.04108970001107082,
+        "p95": 0.1094425899907946,
+        "p99": 0.14402055597049168,
+        "max": 0.16364629997406155
+      },
+      "decision_fraction_of_60s": {
+        "n": 399,
+        "p50": 0.000684828333517847,
+        "p95": 0.0018240431665132433,
+        "p99": 0.0024003425995081946,
+        "max": 0.0027274383329010258
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 399,
+        "p50": 0.0017942999256774783,
+        "p95": 0.0028233000542968504,
+        "p99": 0.00322744600707665,
+        "max": 0.0035217999247834086
+      },
+      "candidate_seconds": {
+        "n": 399,
+        "p50": 0.0005403999821282923,
+        "p95": 0.0010506600141525265,
+        "p99": 0.0014589900104328942,
+        "max": 0.0018338999943807721
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 14,
+    "instance": "N4",
+    "method": "CAPRA-CoPack",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 395,
+      "nonempty_rounds": 380,
+      "P_EMPTY_PLAN": 15,
+      "P_wins": 2,
+      "G_wins": 393,
+      "P_requests": 3079,
+      "P_combinations": 2297,
+      "P_max_requests": 16,
+      "P_max_combinations": 24,
+      "full_decision_over_5s": 0,
+      "P_COMPLETE": 380
+    },
+    "selection": {
+      "G": 393,
+      "P": 2
+    },
+    "G_internal": {
+      "F": 368,
+      "D": 4,
+      "K": 23
+    },
+    "pool": {
+      "scanned_masks": 4920,
+      "feasible_layouts": 2250,
+      "retained_layouts": 2250,
+      "truncated_type_rounds": 0,
+      "top4_exact_layouts": 2106
+    },
+    "quota_relative_reference_by_application": {
+      "bert": {
+        "allocation_samples": 239,
+        "cpu_below_reference": 239,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 239,
+        "RAM_above_reference": 0
+      },
+      "cifar10": {
+        "allocation_samples": 392,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 231,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 1154,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 395,
+        "p50": 0.03524759999709204,
+        "p95": 0.10486272998386993,
+        "p99": 0.13444505403749646,
+        "max": 0.16387950000353158
+      },
+      "commit_seconds": {
+        "n": 395,
+        "p50": 0.0014423999818973243,
+        "p95": 0.004744210024364288,
+        "p99": 0.005722092003561556,
+        "max": 0.008280900015961379
+      },
+      "decision_seconds": {
+        "n": 395,
+        "p50": 0.08048579999012873,
+        "p95": 0.16573981999536044,
+        "p99": 0.19458586802356878,
+        "max": 0.24574349995236844
+      },
+      "decision_fraction_of_60s": {
+        "n": 395,
+        "p50": 0.0013414299998354788,
+        "p95": 0.0027623303332560073,
+        "p99": 0.0032430978003928127,
+        "max": 0.004095724999206141
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 395,
+        "p50": 0.03893509996123612,
+        "p95": 0.08403055000235322,
+        "p99": 0.10447999995201827,
+        "max": 0.12768119998509064
+      },
+      "candidate_seconds": {
+        "n": 395,
+        "p50": 0.03494349995162338,
+        "p95": 0.07847428998211395,
+        "p99": 0.09828416200354696,
+        "max": 0.12031279999064282
+      },
+      "CoPack_G": {
+        "n": 395,
+        "p50": 0.017983999976422638,
+        "p95": 0.038755829998990514,
+        "p99": 0.05468590800766834,
+        "max": 0.06468910002149642
+      },
+      "CoPack_P": {
+        "n": 395,
+        "p50": 0.011165100033394992,
+        "p95": 0.030993320001289227,
+        "p99": 0.03773546001990326,
+        "max": 0.06800179998390377
+      },
+      "CoPack_proxy_nested": {
+        "n": 395,
+        "p50": 0.0016061000060290098,
+        "p95": 0.003815469983965156,
+        "p99": 0.004836292017716915,
+        "max": 0.007050500018522143
+      },
+      "CoPack_exact_nested": {
+        "n": 395,
+        "p50": 0.007743199996184558,
+        "p95": 0.02297266997629776,
+        "p99": 0.030368741996353494,
+        "max": 0.06572230003075674
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 15,
+    "instance": "P4",
+    "method": "CAPRA-CoPack",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 497,
+      "nonempty_rounds": 434,
+      "P_EMPTY_PLAN": 63,
+      "P_wins": 5,
+      "G_wins": 492,
+      "P_requests": 1967,
+      "P_combinations": 1424,
+      "P_max_requests": 12,
+      "P_max_combinations": 16,
+      "full_decision_over_5s": 0,
+      "P_COMPLETE": 434
+    },
+    "selection": {
+      "G": 492,
+      "P": 5
+    },
+    "G_internal": {
+      "F": 475,
+      "D": 7,
+      "K": 15
+    },
+    "pool": {
+      "scanned_masks": 3370,
+      "feasible_layouts": 2212,
+      "retained_layouts": 2212,
+      "truncated_type_rounds": 0,
+      "top4_exact_layouts": 2060
+    },
+    "quota_relative_reference_by_application": {
+      "bert": {
+        "allocation_samples": 86,
+        "cpu_below_reference": 86,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 86,
+        "RAM_above_reference": 0
+      },
+      "cifar10": {
+        "allocation_samples": 584,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 381,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 375,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 497,
+        "p50": 0.020941800030414015,
+        "p95": 0.041392020031344144,
+        "p99": 0.09848006801912562,
+        "max": 0.11664100002963096
+      },
+      "commit_seconds": {
+        "n": 497,
+        "p50": 8.820003131404519e-05,
+        "p95": 0.0035549800377339125,
+        "p99": 0.005164484025444836,
+        "max": 0.008330399985425174
+      },
+      "decision_seconds": {
+        "n": 497,
+        "p50": 0.04449830000521615,
+        "p95": 0.09879496000939979,
+        "p99": 0.12996504398994152,
+        "max": 0.19539090001489967
+      },
+      "decision_fraction_of_60s": {
+        "n": 497,
+        "p50": 0.0007416383334202692,
+        "p95": 0.0016465826668233298,
+        "p99": 0.0021660840664990254,
+        "max": 0.003256515000248328
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 497,
+        "p50": 0.02095589996315539,
+        "p95": 0.05717964001232758,
+        "p99": 0.07319967590970922,
+        "max": 0.09482940001180395
+      },
+      "candidate_seconds": {
+        "n": 497,
+        "p50": 0.017985799990128726,
+        "p95": 0.052809020003769545,
+        "p99": 0.06867389600491153,
+        "max": 0.09082469996064901
+      },
+      "CoPack_G": {
+        "n": 497,
+        "p50": 0.00957699998980388,
+        "p95": 0.028051399986725296,
+        "p99": 0.035590388008859025,
+        "max": 0.07462769997073337
+      },
+      "CoPack_P": {
+        "n": 497,
+        "p50": 0.005439899978227913,
+        "p95": 0.020677519985474645,
+        "p99": 0.029411440051626415,
+        "max": 0.03666990000056103
+      },
+      "CoPack_proxy_nested": {
+        "n": 497,
+        "p50": 0.0008221000316552818,
+        "p95": 0.002875219960696995,
+        "p99": 0.0038623080449178833,
+        "max": 0.005134600040037185
+      },
+      "CoPack_exact_nested": {
+        "n": 497,
+        "p50": 0.003689600038342178,
+        "p95": 0.016828220011666412,
+        "p99": 0.024168724045157436,
+        "max": 0.03019219997804612
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 16,
+    "instance": "P4",
+    "method": "SIA-SMART-P",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 498,
+      "nonempty_rounds": 459,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "P": 498
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "bert": {
+        "allocation_samples": 83,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "cifar10": {
+        "allocation_samples": 730,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 373,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 498,
+        "p50": 0.022766799986129627,
+        "p95": 0.04014245498110536,
+        "p99": 0.09588139002094975,
+        "max": 0.10467060003429651
+      },
+      "reference_seconds": {
+        "n": 498,
+        "p50": 0.0003797999816015363,
+        "p95": 0.0007382949668681246,
+        "p99": 0.0010738979629240921,
+        "max": 0.0016644999850541353
+      },
+      "commit_seconds": {
+        "n": 498,
+        "p50": 7.949996506795287e-05,
+        "p95": 0.003163735003909094,
+        "p99": 0.004570157972048034,
+        "max": 0.006226699973922223
+      },
+      "decision_seconds": {
+        "n": 498,
+        "p50": 0.02507964998949319,
+        "p95": 0.04643951503385324,
+        "p99": 0.09840797201497477,
+        "max": 0.10814480000408366
+      },
+      "decision_fraction_of_60s": {
+        "n": 498,
+        "p50": 0.00041799416649155317,
+        "p95": 0.0007739919172308873,
+        "p99": 0.0016401328669162463,
+        "max": 0.0018024133334013945
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 498,
+        "p50": 0.0012906999909318984,
+        "p95": 0.0021377549390308556,
+        "p99": 0.002392685991362668,
+        "max": 0.0032680000294931233
+      },
+      "candidate_seconds": {
+        "n": 498,
+        "p50": 0.00036330000148154795,
+        "p95": 0.000709299978916533,
+        "p99": 0.0009578100120415904,
+        "max": 0.0015696999616920948
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 17,
+    "instance": "N5",
+    "method": "SIA-SMART-P",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 491,
+      "nonempty_rounds": 483,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "P": 491
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "deepspeech2": {
+        "allocation_samples": 1272,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 182,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "cifar10": {
+        "allocation_samples": 502,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 491,
+        "p50": 0.030899900011718273,
+        "p95": 0.09693130003870465,
+        "p99": 0.132692169985967,
+        "max": 0.2109684000024572
+      },
+      "reference_seconds": {
+        "n": 491,
+        "p50": 0.0005040999967604876,
+        "p95": 0.0009968499944079667,
+        "p99": 0.0014458800200372948,
+        "max": 0.001916399982292205
+      },
+      "commit_seconds": {
+        "n": 491,
+        "p50": 8.889997843652964e-05,
+        "p95": 0.004084149986738339,
+        "p99": 0.005544350034324453,
+        "max": 0.007949399994686246
+      },
+      "decision_seconds": {
+        "n": 491,
+        "p50": 0.03385469998465851,
+        "p95": 0.09970185000565834,
+        "p99": 0.13641296997084298,
+        "max": 0.2172926000203006
+      },
+      "decision_fraction_of_60s": {
+        "n": 491,
+        "p50": 0.0005642449997443085,
+        "p95": 0.0016616975000943058,
+        "p99": 0.00227354949951405,
+        "max": 0.0036215433336716767
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 491,
+        "p50": 0.001595799985807389,
+        "p95": 0.0028295500378590077,
+        "p99": 0.0035230499925091863,
+        "max": 0.0037121999775990844
+      },
+      "candidate_seconds": {
+        "n": 491,
+        "p50": 0.00046640000073239207,
+        "p95": 0.0010692999931052327,
+        "p99": 0.0013292099756654358,
+        "max": 0.0017102999845519662
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 18,
+    "instance": "N5",
+    "method": "CAPRA-CoPack",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 490,
+      "nonempty_rounds": 478,
+      "P_EMPTY_PLAN": 12,
+      "P_wins": 2,
+      "G_wins": 488,
+      "P_requests": 3209,
+      "P_combinations": 2405,
+      "P_max_requests": 20,
+      "P_max_combinations": 32,
+      "full_decision_over_5s": 0,
+      "P_COMPLETE": 478
+    },
+    "selection": {
+      "G": 488,
+      "P": 2
+    },
+    "G_internal": {
+      "F": 460,
+      "K": 28,
+      "D": 2
+    },
+    "pool": {
+      "scanned_masks": 6741,
+      "feasible_layouts": 2918,
+      "retained_layouts": 2918,
+      "truncated_type_rounds": 0,
+      "top4_exact_layouts": 2465
+    },
+    "quota_relative_reference_by_application": {
+      "deepspeech2": {
+        "allocation_samples": 1271,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 187,
+        "cpu_below_reference": 187,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 187,
+        "RAM_above_reference": 0
+      },
+      "cifar10": {
+        "allocation_samples": 411,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 219,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 490,
+        "p50": 0.030312450020574033,
+        "p95": 0.09680840999353672,
+        "p99": 0.1168396699690493,
+        "max": 0.16113269998459145
+      },
+      "commit_seconds": {
+        "n": 490,
+        "p50": 0.00010165001731365919,
+        "p95": 0.0048876099725021025,
+        "p99": 0.005947022030595691,
+        "max": 0.008999800018500537
+      },
+      "decision_seconds": {
+        "n": 490,
+        "p50": 0.06546299997717142,
+        "p95": 0.15472924499481439,
+        "p99": 0.2271474170021249,
+        "max": 0.30005340004572645
+      },
+      "decision_fraction_of_60s": {
+        "n": 490,
+        "p50": 0.0010910499996195236,
+        "p95": 0.002578820749913573,
+        "p99": 0.0037857902833687484,
+        "max": 0.005000890000762107
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 490,
+        "p50": 0.03152464999584481,
+        "p95": 0.08930763499811284,
+        "p99": 0.15467473305936447,
+        "max": 0.19467800005804747
+      },
+      "candidate_seconds": {
+        "n": 490,
+        "p50": 0.027755249990150332,
+        "p95": 0.08454208501207176,
+        "p99": 0.14836112897261053,
+        "max": 0.18568080000113696
+      },
+      "CoPack_G": {
+        "n": 490,
+        "p50": 0.014350849960464984,
+        "p95": 0.04518021499388849,
+        "p99": 0.08945878400118105,
+        "max": 0.11241890001110733
+      },
+      "CoPack_P": {
+        "n": 490,
+        "p50": 0.008483299985527992,
+        "p95": 0.030525930016301543,
+        "p99": 0.05360404399922123,
+        "max": 0.0684758999850601
+      },
+      "CoPack_proxy_nested": {
+        "n": 490,
+        "p50": 0.001213999988976866,
+        "p95": 0.003713770015747286,
+        "p99": 0.008109956988482736,
+        "max": 0.012549700040835887
+      },
+      "CoPack_exact_nested": {
+        "n": 490,
+        "p50": 0.0057552499929443,
+        "p95": 0.022616539982846,
+        "p99": 0.03913330299896189,
+        "max": 0.06507630000123754
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 19,
+    "instance": "N6",
+    "method": "CAPRA-CoPack",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 454,
+      "nonempty_rounds": 430,
+      "P_EMPTY_PLAN": 24,
+      "P_wins": 7,
+      "G_wins": 447,
+      "P_requests": 2737,
+      "P_combinations": 2084,
+      "P_max_requests": 16,
+      "P_max_combinations": 16,
+      "full_decision_over_5s": 0,
+      "P_COMPLETE": 430
+    },
+    "selection": {
+      "G": 447,
+      "P": 7
+    },
+    "G_internal": {
+      "F": 413,
+      "K": 36,
+      "D": 5
+    },
+    "pool": {
+      "scanned_masks": 5413,
+      "feasible_layouts": 2703,
+      "retained_layouts": 2703,
+      "truncated_type_rounds": 0,
+      "top4_exact_layouts": 2222
+    },
+    "quota_relative_reference_by_application": {
+      "cifar10": {
+        "allocation_samples": 431,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 254,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 857,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 271,
+        "cpu_below_reference": 271,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 271,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 454,
+        "p50": 0.028114199987612665,
+        "p95": 0.10483748499536885,
+        "p99": 0.1267400620254919,
+        "max": 0.16194780002115294
+      },
+      "commit_seconds": {
+        "n": 454,
+        "p50": 0.00010489998385310173,
+        "p95": 0.004052590014180165,
+        "p99": 0.006267434010514987,
+        "max": 0.0073714000172913074
+      },
+      "decision_seconds": {
+        "n": 454,
+        "p50": 0.05986835001385771,
+        "p95": 0.16445205000054547,
+        "p99": 0.22337762400740746,
+        "max": 0.24492030002875254
+      },
+      "decision_fraction_of_60s": {
+        "n": 454,
+        "p50": 0.0009978058335642951,
+        "p95": 0.002740867500009091,
+        "p99": 0.003722960400123458,
+        "max": 0.004082005000479209
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 454,
+        "p50": 0.028567800007294863,
+        "p95": 0.09804813999508041,
+        "p99": 0.12816075997892765,
+        "max": 0.1998600999941118
+      },
+      "candidate_seconds": {
+        "n": 454,
+        "p50": 0.02513080000062473,
+        "p95": 0.09225312503403983,
+        "p99": 0.12268663800088686,
+        "max": 0.19527430000016466
+      },
+      "CoPack_G": {
+        "n": 454,
+        "p50": 0.013143799995305017,
+        "p95": 0.04438679503509773,
+        "p99": 0.07288476801069918,
+        "max": 0.10777509998297319
+      },
+      "CoPack_P": {
+        "n": 454,
+        "p50": 0.007962299976497889,
+        "p95": 0.03603510500397531,
+        "p99": 0.042168794975732435,
+        "max": 0.08341239998117089
+      },
+      "CoPack_proxy_nested": {
+        "n": 454,
+        "p50": 0.0011412500170990825,
+        "p95": 0.004379035008605569,
+        "p99": 0.006451340996427461,
+        "max": 0.05330690002301708
+      },
+      "CoPack_exact_nested": {
+        "n": 454,
+        "p50": 0.00535664998460561,
+        "p95": 0.026592305002850477,
+        "p99": 0.03279316999949515,
+        "max": 0.06447769998339936
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 20,
+    "instance": "N6",
+    "method": "SIA-SMART-P",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 455,
+      "nonempty_rounds": 435,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "P": 455
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "cifar10": {
+        "allocation_samples": 516,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 854,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 270,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 455,
+        "p50": 0.029220600030384958,
+        "p95": 0.1025823700241744,
+        "p99": 0.12871327999397178,
+        "max": 0.14841800002614036
+      },
+      "reference_seconds": {
+        "n": 455,
+        "p50": 0.0004558999789878726,
+        "p95": 0.0009061900142114605,
+        "p99": 0.0012232660013251006,
+        "max": 0.0016774999676272273
+      },
+      "commit_seconds": {
+        "n": 455,
+        "p50": 9.410001803189516e-05,
+        "p95": 0.003957270010141655,
+        "p99": 0.005949035992380229,
+        "max": 0.010216600028797984
+      },
+      "decision_seconds": {
+        "n": 455,
+        "p50": 0.031802500016056,
+        "p95": 0.10647577999625354,
+        "p99": 0.13230955002829425,
+        "max": 0.1536249000346288
+      },
+      "decision_fraction_of_60s": {
+        "n": 455,
+        "p50": 0.0005300416669342667,
+        "p95": 0.0017745963332708922,
+        "p99": 0.0022051591671382377,
+        "max": 0.0025604150005771468
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 455,
+        "p50": 0.0015370000037364662,
+        "p95": 0.002608449972467497,
+        "p99": 0.003125422023003921,
+        "max": 0.003944800060708076
+      },
+      "candidate_seconds": {
+        "n": 455,
+        "p50": 0.0004417000454850495,
+        "p95": 0.0009407000034116206,
+        "p99": 0.0014901099691633133,
+        "max": 0.0018568999948911369
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 21,
+    "instance": "N1",
+    "method": "SIA-SMART-AUX",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 444,
+      "nonempty_rounds": 413,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "F": 444
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "deepspeech2": {
+        "allocation_samples": 734,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "cifar10": {
+        "allocation_samples": 421,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 241,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 341,
+        "cpu_below_reference": 341,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 341,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 444,
+        "p50": 0.02747405000263825,
+        "p95": 0.11075410501507572,
+        "p99": 0.15709973602497482,
+        "max": 0.1797421000082977
+      },
+      "commit_seconds": {
+        "n": 444,
+        "p50": 8.940001134760678e-05,
+        "p95": 0.0042779900046298275,
+        "p99": 0.006039497015299274,
+        "max": 0.007651099993381649
+      },
+      "decision_seconds": {
+        "n": 444,
+        "p50": 0.03511399996932596,
+        "p95": 0.120077845006017,
+        "p99": 0.17369822201842908,
+        "max": 0.24620819999836385
+      },
+      "decision_fraction_of_60s": {
+        "n": 444,
+        "p50": 0.0005852333328220993,
+        "p95": 0.00200129741676695,
+        "p99": 0.002894970366973818,
+        "max": 0.004103469999972731
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 444,
+        "p50": 0.005643650045385584,
+        "p95": 0.013676759973168369,
+        "p99": 0.017876690983539445,
+        "max": 0.07295019994489849
+      },
+      "candidate_seconds": {
+        "n": 444,
+        "p50": 0.004455249989405274,
+        "p95": 0.011857245006831357,
+        "p99": 0.016082690003095194,
+        "max": 0.0707595000276342
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 22,
+    "instance": "P1",
+    "method": "SIA-SMART-AUX",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 491,
+      "nonempty_rounds": 400,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "F": 491
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "cifar10": {
+        "allocation_samples": 666,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 304,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 372,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 30,
+        "cpu_below_reference": 30,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 30,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 491,
+        "p50": 0.020223499974235892,
+        "p95": 0.043052349996287376,
+        "p99": 0.08462503001792364,
+        "max": 0.1140711999614723
+      },
+      "commit_seconds": {
+        "n": 491,
+        "p50": 7.160002132877707e-05,
+        "p95": 0.003494050004519522,
+        "p99": 0.005020039976807319,
+        "max": 0.00715309998486191
+      },
+      "decision_seconds": {
+        "n": 491,
+        "p50": 0.025648900016676635,
+        "p95": 0.05451185000129044,
+        "p99": 0.0897033299552278,
+        "max": 0.13090179994469509
+      },
+      "decision_fraction_of_60s": {
+        "n": 491,
+        "p50": 0.00042748166694461055,
+        "p95": 0.0009085308333548407,
+        "p99": 0.0014950554992537966,
+        "max": 0.0021816966657449183
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 491,
+        "p50": 0.004611799959093332,
+        "p95": 0.0101228499552235,
+        "p99": 0.01207252998137847,
+        "max": 0.014869999955408275
+      },
+      "candidate_seconds": {
+        "n": 491,
+        "p50": 0.00349209998967126,
+        "p95": 0.008720400015590712,
+        "p99": 0.010485139960655943,
+        "max": 0.013254699995741248
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 23,
+    "instance": "N2",
+    "method": "SIA-SMART-AUX",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 419,
+      "nonempty_rounds": 402,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "F": 419
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "cifar10": {
+        "allocation_samples": 458,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 228,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 174,
+        "cpu_below_reference": 174,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 174,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 1142,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 419,
+        "p50": 0.031305800017435104,
+        "p95": 0.09548683997127223,
+        "p99": 0.12345632201759144,
+        "max": 0.14975589996902272
+      },
+      "commit_seconds": {
+        "n": 419,
+        "p50": 0.00011490000179037452,
+        "p95": 0.00489020996028557,
+        "p99": 0.0071782879938837125,
+        "max": 0.010441099992021918
+      },
+      "decision_seconds": {
+        "n": 419,
+        "p50": 0.03961219999473542,
+        "p95": 0.10110239997738965,
+        "p99": 0.13361655803630126,
+        "max": 0.16697419999400154
+      },
+      "decision_fraction_of_60s": {
+        "n": 419,
+        "p50": 0.0006602033332455904,
+        "p95": 0.0016850399996231609,
+        "p99": 0.0022269426339383545,
+        "max": 0.002782903333233359
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 419,
+        "p50": 0.0066225999617017806,
+        "p95": 0.012789909989805889,
+        "p99": 0.016864050022559238,
+        "max": 0.021196999994572252
+      },
+      "candidate_seconds": {
+        "n": 419,
+        "p50": 0.005367599951568991,
+        "p95": 0.011042750021442768,
+        "p99": 0.014932663979707285,
+        "max": 0.01919550000457093
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  },
+  {
+    "index": 24,
+    "instance": "P2",
+    "method": "SIA-SMART-AUX",
+    "qualification": "COMPLETE_PASS",
+    "counts": {
+      "rounds": 479,
+      "nonempty_rounds": 379,
+      "full_decision_over_5s": 0
+    },
+    "selection": {
+      "F": 479
+    },
+    "G_internal": {},
+    "pool": {},
+    "quota_relative_reference_by_application": {
+      "cifar10": {
+        "allocation_samples": 606,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 322,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "deepspeech2": {
+        "allocation_samples": 497,
+        "cpu_below_reference": 0,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 0,
+        "RAM_above_reference": 0
+      },
+      "bert": {
+        "allocation_samples": 62,
+        "cpu_below_reference": 62,
+        "cpu_above_reference": 0,
+        "RAM_below_reference": 62,
+        "RAM_above_reference": 0
+      }
+    },
+    "timing": {
+      "gpu_stage_seconds": {
+        "n": 479,
+        "p50": 0.019659099983982742,
+        "p95": 0.05221910995314823,
+        "p99": 0.11755715798120944,
+        "max": 0.1699083999847062
+      },
+      "commit_seconds": {
+        "n": 479,
+        "p50": 6.839999696239829e-05,
+        "p95": 0.003984459978528319,
+        "p99": 0.00562802601372822,
+        "max": 0.00695760000962764
+      },
+      "decision_seconds": {
+        "n": 479,
+        "p50": 0.025109699985478073,
+        "p95": 0.06934664001455529,
+        "p99": 0.12911720198928367,
+        "max": 0.18254070001421496
+      },
+      "decision_fraction_of_60s": {
+        "n": 479,
+        "p50": 0.00041849499975796787,
+        "p95": 0.0011557773335759214,
+        "p99": 0.0021519533664880607,
+        "max": 0.003042345000236916
+      },
+      "non_GPU_or_commit_including_snapshots": {
+        "n": 479,
+        "p50": 0.004231299972161651,
+        "p95": 0.011724420037353411,
+        "p99": 0.015990279968827962,
+        "max": 0.01715390000026673
+      },
+      "candidate_seconds": {
+        "n": 479,
+        "p50": 0.0030263999942690134,
+        "p95": 0.010026089986786245,
+        "p99": 0.013991620043525464,
+        "max": 0.015270400035660714
+      }
+    },
+    "timing_nested_note": "CoPack proxy/exact are inside P, P is inside complete decision; do not add nested values twice",
+    "quota_not_hardware_utilization": true
+  }
+]

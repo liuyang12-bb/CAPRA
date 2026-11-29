@@ -1,0 +1,162 @@
+{
+  "version": "CAPRA_COPACK_EVAL_R9_PHASE1",
+  "phase": "SMOKE",
+  "method": "CAPRA-CoPack",
+  "scenario": "DEVELOPMENT_SMOKE",
+  "execution_status": "PARTIAL",
+  "audit_status": "PASS",
+  "formal_performance_experiment": "PARTIAL",
+  "termination_reason": "MAX_ROUNDS",
+  "expected_job_count": 8,
+  "jobs_loaded_count": 8,
+  "submitted_count": 4,
+  "arrived_count": 4,
+  "completed_count": 2,
+  "censored_count": 6,
+  "mean_jct": null,
+  "median_jct": null,
+  "p95_jct": null,
+  "p99_jct": null,
+  "makespan": null,
+  "total_waiting": null,
+  "total_training": null,
+  "total_recovery": null,
+  "observed_prefix_totals": {
+    "waiting": 57.5,
+    "training": 832.0,
+    "recovery": 450.0
+  },
+  "rounds": 16,
+  "decision_distribution": {
+    "n": 12,
+    "median": 0.06026469997595996,
+    "p95": 0.09114762002136556,
+    "p99": 0.11003752402495595,
+    "max": 0.11476000002585351
+  },
+  "decision_all_rounds": {
+    "n": 16,
+    "median": 0.04893689998425543,
+    "p95": 0.08256130001973361,
+    "p99": 0.10832026002462952,
+    "max": 0.11476000002585351
+  },
+  "component_times": {
+    "G": {
+      "n": 12,
+      "median": 0.01738959999056533,
+      "p95": 0.023545284979627466,
+      "p99": 0.02462297696445603,
+      "max": 0.02489239996066317
+    },
+    "P": {
+      "n": 12,
+      "median": 0.014198999997461215,
+      "p95": 0.03392837497522121,
+      "p99": 0.04779959497624078,
+      "max": 0.05126739997649565
+    },
+    "proxy_nested": {
+      "n": 12,
+      "median": 0.0016629000310786068,
+      "p95": 0.006846360015333623,
+      "p99": 0.011090071981889202,
+      "max": 0.012150999973528087
+    },
+    "exact_nested": {
+      "n": 12,
+      "median": 0.012020250025670975,
+      "p95": 0.025792714973795212,
+      "p99": 0.03527766299841461,
+      "max": 0.03764890000456944
+    },
+    "gpu_stage_seconds": {
+      "n": 12,
+      "median": 0.02079889999004081,
+      "p95": 0.027097209999919866,
+      "p99": 0.02869520200241823,
+      "max": 0.029094700003042817
+    },
+    "commit_seconds": {
+      "n": 12,
+      "median": 0.0018559999880380929,
+      "p95": 0.0029152899718610566,
+      "p99": 0.003026257971650921,
+      "max": 0.0030539999715983868
+    }
+  },
+  "selection_all_rounds": {
+    "G": 16
+  },
+  "selection_nonempty_rounds": {
+    "G": 12
+  },
+  "counts": {
+    "P_EMPTY_PLAN": 4,
+    "P_COMPLETE": 12,
+    "nonempty_rounds": 12,
+    "nonempty_P_P_COMPLETE": 12,
+    "new_transition_cost_seconds": 450.0,
+    "configuration_or_combined_changes": 6
+  },
+  "transitions": {
+    "start": 3,
+    "migration": 3,
+    "reconfigure": 3,
+    "aux_update": 3
+  },
+  "actual_recovery_by_last_transition": {
+    "none": 0.0,
+    "first_start": 150.0,
+    "GPU_type_shape_or_batch_with_node_change": 300.0
+  },
+  "node_allocated_resource_seconds": {
+    "aws:0": [
+      120.0,
+      1080.0,
+      7500.0
+    ],
+    "aws:1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dgx-ext:0": [
+      2044.0,
+      13692.0,
+      127750.0
+    ],
+    "dgx-ext:1": [
+      1284.0,
+      8064.0,
+      80250.0
+    ],
+    "rtx:0": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rtx:1": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "segment_checks": 308,
+  "training_auxiliary_metrics": {
+    "rho_seconds": 2.0252403846153846,
+    "above_proportion_seconds": 0.9987980769230769,
+    "CPU_conditional_rho_seconds": 1.0252403846153846,
+    "RAM_conditional_rho_seconds": 0.0,
+    "CPU_positive_training_seconds": 0.9987980769230769,
+    "RAM_positive_training_seconds": 0.0
+  },
+  "actual_training_seconds": 832.0,
+  "decision_wall_charged_to_JCT": false,
+  "quantile_definition": "numpy.quantile(method=linear), q=.5/.95/.99",
+  "runner_body_wall_seconds": 9.897138400003314,
+  "audit_recompute_wall_seconds": 0.17324400000507012,
+  "result_origin": "NEW_EXECUTION_R9",
+  "algorithm_base_commit": "513f17245cb94c1a1c7cf7cdda264588606a2f51",
+  "actual_execution_head": "513f17245cb94c1a1c7cf7cdda264588606a2f51"
+}

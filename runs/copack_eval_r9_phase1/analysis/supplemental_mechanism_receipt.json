@@ -1,0 +1,72 @@
+{
+  "active_definition": "Arrived unfinished jobs holding a current allocation immediately before this decision; includes recovering jobs. Not the full compatible eligible queue.",
+  "selected_definition": "Jobs with a GPU contract in this round final plan, including recovery locks.",
+  "mixed_application_note": "Two or more applications on the same GPU type in this round; mixed applications alone do not establish complementary response sensitivity.",
+  "quota_note": "Allocated fractions of simulated capacities, not measured hardware utilization. RAM is host memory.",
+  "qualification": "Rows retain their cell qualification; partial cells do not supply valid whole-workload JCT.",
+  "no_optimizer_or_training_replay": true,
+  "raw_files_sha256": {
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/01_N1/SIA-SMART-P/attempt01/events.jsonl.gz": "e1f153e347e00ae45d4a47541c742c31201bf80a7bdeab4788ad9287bdf1196d",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/02_N1/CAPRA-CoPack/attempt01/events.jsonl.gz": "cbbbbb3d2fbf4a3c31e6d4a68d90e57a462dde9730e8064f08537e187d804dad",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/03_P1/CAPRA-CoPack/attempt01/events.jsonl.gz": "8663d9e86b4cb0b8eaa31cec22ddac1da9c5d4a0612d6394605c8cf2c7c77533",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/04_P1/SIA-SMART-P/attempt01/events.jsonl.gz": "97fcc66c442d70e47d77db782f112ea173f71ae1903d54e8cf065e2e6ef82e5b",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/05_N2/SIA-SMART-P/attempt01/events.jsonl.gz": "df9fe7b5838213d37c45d1646b46d4eb2a8969f409d0a524025b092540faa279",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/06_N2/CAPRA-CoPack/attempt01/events.jsonl.gz": "e38f7e62c5e5a35c2fccf083fd3aeec7e86e170fc4a8139c63c8765f03c94860",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/07_P2/CAPRA-CoPack/attempt01/events.jsonl.gz": "54aa0178bf33171e3ca88e55e9b775ef427fc032aa0843bb095e879d3be2cd29",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/08_P2/SIA-SMART-P/attempt01/events.jsonl.gz": "3ecc3da9cfca0c788c9316223cbe7e19465ce5edec086e41f39e2e02869bac16",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/09_N3/SIA-SMART-P/attempt01/events.jsonl.gz": "b787e681c061b7d2e22c90afb8830524bbdc56907fa12a33ccb32d5110670553",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/10_N3/CAPRA-CoPack/attempt01/events.jsonl.gz": "67c1ca4290cc9cb8496cc53ba5a3e3800dda354808823b062281282a067143ad",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/11_P3/CAPRA-CoPack/attempt01/events.jsonl.gz": "ea091cc318ad0a05affb1d8905d790233de60ade1a119988a6603f4526789e88",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/12_P3/SIA-SMART-P/attempt01/events.jsonl.gz": "ae176855cfd172c70e45a0ccff8e96941daf35624ce3a53e414a7cf7a0eb4954",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/13_N4/SIA-SMART-P/attempt01/events.jsonl.gz": "506920a8cc604846f364f2daa98c3c274766a99dacf4273fd8ee988ff27aa4b7",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/14_N4/CAPRA-CoPack/attempt01/events.jsonl.gz": "c21da09d966999142c7c96d2b1ad9d256b729a84b640465a31dd6d1f1d018726",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/15_P4/CAPRA-CoPack/attempt01/events.jsonl.gz": "57676ad4d0ecf5ea0eefb8e6c13beda56b7cae2040d350177fdd5accb663adf2",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/16_P4/SIA-SMART-P/attempt01/events.jsonl.gz": "3a76537257ec1b10875e1833e641806a2b1567c90963cc706d4d7e8fb2374562",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/17_N5/SIA-SMART-P/attempt01/events.jsonl.gz": "3eb47dccf534f15c1c27d33e8086266ab7c45ccfd46333ab29092ea81f61716d",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/18_N5/CAPRA-CoPack/attempt01/events.jsonl.gz": "3501e32b6eb49b873e7e7bbc22abb3019b0736ecf3ebcc1a624382cf028a3d01",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/19_N6/CAPRA-CoPack/attempt01/events.jsonl.gz": "5e3b197b626062b5f03574a02495ac7c382b4cdc6b0f45de8b1f61329f1947d7",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/20_N6/SIA-SMART-P/attempt01/events.jsonl.gz": "dcce5f8fbeab48f63da8ae491105d8ff2d377a45a571cdeb37e06468a156e51a",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/21_N1/SIA-SMART-AUX/attempt01/events.jsonl.gz": "c67b0834d2fb701b3ac33a09ab4d700bafecb32a79cc10ec7a8480086b740465",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/22_P1/SIA-SMART-AUX/attempt01/events.jsonl.gz": "a6d543aef1582c6b9d94afeb82da0886bc49b64ea52875e671e5ea8c536837e5",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/23_N2/SIA-SMART-AUX/attempt01/events.jsonl.gz": "53a742be55bec07ee81df4ad0a60143bdda99f03951a7345989a1f926490575e",
+    "runs/copack_eval_r9_phase1/CAPRA_COPACK_EVAL_R9_PHASE1/24_P2/SIA-SMART-AUX/attempt01/events.jsonl.gz": "79a60ee616d7fe37dbca8d61e620ad09f4af80ac64ac4de3be3cc173cf34df4c"
+  },
+  "round_counts_by_method": {
+    "SIA-SMART-P": 4260,
+    "CAPRA-CoPack": 4598,
+    "SIA-SMART-AUX": 1833
+  },
+  "derived_wall_seconds": 14.703000000037719,
+  "P_wins_comparator_by_instance": {
+    "N1": {
+      "primary_phi": 3
+    },
+    "P1": {
+      "primary_phi": 1
+    },
+    "N2": {
+      "primary_phi": 3
+    },
+    "P2": {
+      "primary_phi": 5
+    },
+    "N3": {
+      "primary_phi": 2
+    },
+    "P3": {
+      "primary_phi": 1
+    },
+    "N4": {
+      "primary_phi": 2
+    },
+    "P4": {
+      "primary_phi": 5
+    },
+    "N5": {
+      "primary_phi": 2
+    },
+    "N6": {
+      "primary_phi": 7
+    }
+  }
+}

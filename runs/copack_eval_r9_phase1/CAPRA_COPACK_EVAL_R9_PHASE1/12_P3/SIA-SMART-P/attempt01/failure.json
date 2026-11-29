@@ -1,0 +1,7 @@
+{
+  "error": "PermissionError(13, '拒绝访问。')",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\科研启航\\CAPRA-copack-evaluation-r9\\src\\capra\\runner_copack_eval_r9.py\", line 42, in run\n    progress=dict(instance=spec['instance'],method=method,round=rid,completed=completed,total=expected,arrived=sum(j.submission_time<=now for j in jobs),simulated_seconds=now,wall_seconds=time.perf_counter()-begin,last_decision_seconds=r['decision_seconds'],P_status=r['selection'].get('P_status','NOT_COPACK'),training_started=training_started);dump(out/'progress.json',progress)\n  File \"D:\\科研启航\\CAPRA-copack-evaluation-r9\\src\\capra\\protocol_copack_eval_r9.py\", line 22, in dump\n    p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_name(p.name+f'.{os.getpid()}.tmp');tmp.write_bytes((json.dumps(x,ensure_ascii=False,indent=2)+'\\n').encode('utf8'));os.replace(tmp,p)\nPermissionError: [WinError 5] 拒绝访问。: 'D:\\\\科研启航\\\\CAPRA-copack-evaluation-r9\\\\runs\\\\copack_eval_r9_phase1\\\\CAPRA_COPACK_EVAL_R9_PHASE1\\\\12_P3\\\\SIA-SMART-P\\\\attempt01\\\\progress.json.19344.tmp' -> 'D:\\\\科研启航\\\\CAPRA-copack-evaluation-r9\\\\runs\\\\copack_eval_r9_phase1\\\\CAPRA_COPACK_EVAL_R9_PHASE1\\\\12_P3\\\\SIA-SMART-P\\\\attempt01\\\\progress.json'\n",
+  "training_started": true,
+  "copack_diagnostic": null,
+  "direct_diagnostic": null
+}

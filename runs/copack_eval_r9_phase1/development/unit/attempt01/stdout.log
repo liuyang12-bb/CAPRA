@@ -1,0 +1,62 @@
+test_01_independent_blob_rows_indices_fields_and_support (test_copack_eval_r9.R9Tests) ... ok
+test_02_frozen_old_files_environment_and_topology (test_copack_eval_r9.R9Tests) ... ok
+test_03_real_smart_same_state_reference_AUX_and_once (test_copack_eval_r9.R9Tests) ... FAIL
+test_04_proportional_forbids_optimizer_AUX_forbids_replacement (test_copack_eval_r9.R9Tests) ... ok
+test_05_copack_is_original_runtime (test_copack_eval_r9.R9Tests) ... ok
+test_06_dynamic_N_complete_partial_and_audit_fail_metrics (test_copack_eval_r9.R9Tests) ... ok
+test_07_new_reader_one_old_completed_log_regression (test_copack_eval_r9.R9Tests) ... ok
+
+======================================================================
+FAIL: test_03_real_smart_same_state_reference_AUX_and_once (test_copack_eval_r9.R9Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\科研启航\CAPRA-copack-evaluation-r9\tests\test_copack_eval_r9.py", line 66, in test_03_real_smart_same_state_reference_AUX_and_once
+    jobs=copy.deepcopy(recovering);stage=SmartGpuStage(nodes,60,True);a,rec=decide(stage,jobs,now+60,cur,cur,{k:15. for k in cur},apps,nodes,V2Responses(ROOT/RESPONSE),costs,set(cur),method);self.assertEqual(a,cur);self.assertTrue(all(x['delay']==15. and x['new_cost']==0 for k,x in rec['commit_predictions'].items() if k in cur));locked_results.append(rec)
+  File "D:\科研启航\CAPRA-copack-evaluation-r9\src\capra\runtime_copack_eval_r9.py", line 22, in decide
+    t=time.perf_counter();witness,meta=wrapped.choose(jobs,now,current,locks,response);gpu=time.perf_counter()-t;t=time.perf_counter();plan,ref=reference(witness,nodes,current,locks,remaining,apps,costs,started,response);ref_seconds=time.perf_counter()-t
+  File "D:\科研启航\CAPRA-copack-evaluation-r9\src\capra\runtime_copack_eval_r9.py", line 14, in choose
+    before=live_snapshot(jobs);self.calls+=1;value=self.base.choose(jobs,*args);assert live_snapshot(jobs)==before,'GPU_STAGE_MUTATED_LIVE_JOB';return value
+  File "D:\科研启航\CAPRA-copack-evaluation-r9\src\capra\gpu_stage_r3.py", line 90, in choose
+    original=self.policy.optimize(info,ni,prev)
+  File "D:\科研启航\CAPRA-copack-evaluation-r9\third_party\sia\sia-simulator\sia.py", line 1152, in optimize
+    return self.optimize_mip(jobs, nodes, base_allocations)
+  File "D:\科研启航\CAPRA-copack-evaluation-r9\src\capra\smart_r3.py", line 29, in optimize_mip
+    return super().optimize_mip(*args,**kwargs)
+  File "D:\科研启航\CAPRA-copack-evaluation-r9\third_party\sia\sia-simulator\sia.py", line 801, in optimize_mip
+    job_allocs, cluster_allocs = self.__solve_mip_rescaled(optim_params, num_gpus,
+  File "D:\科研启航\CAPRA-copack-evaluation-r9\third_party\sia\sia-simulator\sia.py", line 1031, in __solve_mip_rescaled
+    assert job_config_idx is not None, f"job not found in prev_allocs: {jobname}, prev_allocs: {self.prev_allocs_v2}"
+AssertionError: job not found in prev_allocs: cifar10-0, prev_allocs: {'rigid': {}, 'adaptive': {}}
+
+----------------------------------------------------------------------
+Ran 7 tests in 54.189s
+
+FAILED (failures=1)
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: cifar10-0 --> 0.7058823529411765, age: 120.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-1 --> 0.5454545454545454, age: 60.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 50.93ms = 2.35ms (setup) + 48.58ms (solve)
+Optimization metrics: optimal objective value = 2.0000, effective ngpus = 2.0
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: cifar10-0 --> 0.7058823529411765, age: 120.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-1 --> 0.5454545454545454, age: 60.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 7.45ms = 0.66ms (setup) + 6.79ms (solve)
+Optimization metrics: optimal objective value = 2.0000, effective ngpus = 2.0
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: cifar10-0 --> 0.782608695652174, age: 180.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-1 --> 0.7058823529411765, age: 120.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['cifar10-0', 'cifar10-1']}

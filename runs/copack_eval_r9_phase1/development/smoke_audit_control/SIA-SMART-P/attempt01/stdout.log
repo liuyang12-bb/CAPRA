@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "D:\科研启航\CAPRA-copack-evaluation-r9\scripts\audit_copack_eval_r9.py", line 8, in <module>
+    s,j,n,ch=audit_records(a.directory);write_table(out/'per_job.csv',j,list(j[0]));write_table(out/'node_resources.csv',n,['round','time','node','gpus','cpu','ram']);dump(out/'summary.json',s);dump(out/'independent_audit.json',ch);dump(out/'audit_complete.json',dict(status='PASS',files_sha256={p:sha(out/p) for p in ('summary.json','per_job.csv','node_resources.csv','independent_audit.json')},raw_files_sha256={p:sha(Path(a.directory)/p) for p in ('start.json','events.jsonl.gz','termination.json')}));print('R9_AUDIT_PASS',s['method'],s['completed_count'],s['audit_status'],s['mean_jct'],flush=True)
+  File "D:\科研启航\CAPRA-copack-evaluation-r9\src\capra\audit_copack_eval_r9.py", line 42, in audit_records
+    assert start['max_jobs'] is None and start['max_rounds']==6000
+AssertionError

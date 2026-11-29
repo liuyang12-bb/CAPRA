@@ -1,0 +1,6 @@
+from pathlib import Path
+import json,hashlib,time,shutil
+R=Path('D:/科研启航/CAPRA-copack-evaluation-r9');run=R/'runs/copack_eval_r9_phase1';b=json.loads((run/'budget_ledger.json').read_text('utf8'));assert not any(a['state']=='RUNNING' for a in b['attempts'])
+files={p.relative_to(R).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for n in ('main_JCT_and_improvement','AUX_ablation','tails_overhead_actual_recovery') for e in ('png','svg','pdf') for p in [run/f'figures/{n}.{e}']};assert len(files)==9
+record=dict(status='PASS',review='Viewed all three actual PNGs through view_image: readable axes/units/legends, complete ten-input order, family boundary on main chart, four AUX controls, absent P3 baseline marked missing rather than zero, visible P95/P99 regressions, actual recovery and complete-decision wall reported separately. SVG/PDF generated from identical figure objects; all nine artifacts hashed.',files_sha256=files,review_epoch=time.time(),main_comparison_coverage='9/10; failed P3 Smart-P not a valid bar or comparison')
+(run/'figure_review.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf8');own=run/'analysis_tools';own.mkdir(exist_ok=True);shutil.copyfile(__file__,own/Path(__file__).name);print(json.dumps({'status':'PASS','figure_files':len(files)}))

@@ -1,0 +1,19 @@
+{
+  "python": "3.10.10",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "cvxpy": "1.6.5"
+  },
+  "numeric_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0"
+  },
+  "solver": "CVXPY SCIPY/HiGHS time_limit10 mip_rel_gap1e-4 threads1",
+  "highs_wrapper_sha256": "a8ab9dff47afdfb53af97be4905dbb9f1f085b391747bd9f5110cd1a62b14c7f",
+  "dependency_lock_sha256": "41a56d4fcc6b54b90f535cbbfc1789f28fb19892879e03e04281cfe826a8de78",
+  "base_commit": "513f17245cb94c1a1c7cf7cdda264588606a2f51"
+}

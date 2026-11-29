@@ -1,0 +1,543 @@
+CAPRA-CoPack R9：首批整体效果验证——Codex 执行提示词
+版本：2026-11-29
+适用任务：实现实验入口和必要对照，实际执行首批 24 格，审计并交付；不是再设计新的调度算法。
+
+请在我的 CAPRA 仓库中完成以下工作。请直接实施、验证、运行、分析并交付，不要只返回计划。正常步骤不需要逐项向我确认。遇到明确的资源/时间上限，按本提示词保存结果并如实交付。
+
+一、目标和本次工作边界
+
+研究主线：验证完整 CAPRA-CoPack 相对 Sia smart placement + GPU 比例式 CPU/主机内存分配的整体收益，并在四个预定实例上用真正的“固定 smart 布局、只优化节点内资源”对照解释收益来源。
+
+本次只运行首批 24 个正式格：
+1. 十个冻结工作负载实例 × 两个主方法，共 20 格。
+2. 四个冻结实例上的 SIA-SMART-AUX，共 4 格。
+
+本次不启动上一轮方案中其余 32 格的容量、到达压力、160/320 作业实验，也不启动画像误差实验、实机测量或外部 Synergy-TUNE 基线接入。可以在 NEXT_PLAN 中保留那些计划，但不能作为本次自动执行任务。
+不新增算法搜索、不改变评分、不调画像、不扩大候选池，不以必须战胜 FK/FKR/G/Shape 或达到某个收益百分比作为验收条件。已有负收益、平局和未完成结果全部保留。
+
+二、代码起点、工作目录与历史保护
+
+仓库：https://github.com/liuyang12-bb/CAPRA
+R8 分支：capra/copack-r8
+固定算法交付提交：513f17245cb94c1a1c7cf7cdda264588606a2f51
+建议新分支：capra/copack-evaluation-r9
+
+1. 定位已有仓库，核实 origin 和固定提交。不得把 main 或远端最新 HEAD 自动替换为本提示词起点。
+2. 先读取适用的仓库说明和 AGENTS.md。保留我已有的未提交修改；必要时从固定提交建立独立 worktree。
+3. 只在新分支和本次输出目录工作。不重置、删除、强推、改写旧分支或标签。记录开始时旧远端引用及 SHA，交付时对照；对其他人产生的正常远端变化记录事实，不回滚。
+4. 新分支已经存在时：若是本次任务的合规未完成工作，可以按同一 manifest 续批；若是其他工作，建立带时间后缀的新分支，不覆盖。
+5. 保留 R8 原有源码、配置、报告和结果。优先只新增 R9 runner、adapter、audit、protocol、manifest、数据生成与报告文件。不得为迎合新实验直接编辑旧 R8 白名单或把旧 80 作业协议放宽后称作原实验。
+6. 记录算法起点、实际执行源码提交、源码快照哈希和最终交付提交，分别注明；交付提交可能晚于执行提交，不得混为一个。
+7. 本轮授权在完成验证与封账后，把代码、结果和报告提交并推送到上述新分支。只推送本次新分支；不合并 main，不强推。若真实权限或网络问题阻止推送，保留本地提交和完整交付，报告具体错误，不绕过访问控制。
+
+三、先读这些已有实现，确定可复用入口
+
+至少检查：
+- CAPRA_COPACK_R8_START_HERE.md
+- docs/CAPRA_COPACK_R8_DESIGN.md
+- docs/CAPRA_COPACK_R8_RESULTS.md
+- configs/protocol_copack_r8.json
+- configs/cluster.json
+- data/scenarios_r1/responses_original.json
+- src/capra/runtime_copack_r8.py
+- src/capra/placement_copack_r8.py
+- src/capra/pool_copack_r8.py
+- src/capra/proxy_copack_r8.py
+- src/capra/runtime_direct_eval_r6.py
+- src/capra/placement_direct_r5.py
+- src/capra/gpu_stage.py、gpu_stage_r3.py、smart_r3.py
+- src/capra/runner_r4.py
+- src/capra/identity.py、ram_slack.py、node_allocator.py
+- src/capra/response.py、response_v2.py、costs.py、execution.py
+- src/capra/protocol_copack_r8.py、runner_copack_r8.py、audit_copack_r8.py
+- 现有 smart 审计、资源审计、费用审计、训练进展和 JCT 账本核验工具。
+
+无需重跑全部历史实验，也不要创建一套与已有核验重复的大型测试工程。只补本轮新增接口的必要验证。
+
+四、冻结集群、算法和运行语义
+
+1. 使用基准提交的 configs/cluster.json，不改容量：
+   aws:0、aws:1：各 4 GPU、12 CPU、250 GB 主机内存；
+   dgx-ext:0、dgx-ext:1：各 8 GPU、24 CPU、500 GB；
+   rtx:0、rtx:1：各 8 GPU、24 CPU、500 GB；
+   共 6 节点、40 GPU。
+   CPU/内存是模拟资源配额；RAM 指主机内存，不是 GPU 显存。
+
+2. 当前 R8 范围保持：
+   最多 3 GPU 类型；每类型最多 2 节点；每节点最多 8 GPU；
+   每个作业本轮配置只占一个节点；
+   每类型本轮被选中的作业不超过 16。
+   队列中的累计作业数与本轮被选中数分开记录。不要删除范围断言来让不支持的配置通过。
+
+3. 响应画像固定为 data/scenarios_r1/responses_original.json，使用真实表查询，neutral=False。
+   固定归一化锚点为 3 CPU/GPU、62.5 GB/GPU。
+   不修改表格、映射、插值、CPU/RAM 轴或参考值；不把比例基线 rho 直接硬编码成 1。
+   清楚注明：Original 是公开模板向应用的映射和模型假设，不是本轮新硬件测量；本轮不使用 CM 构造画像。
+
+4. 保持 interval=60 秒、H=180 秒、EPS 及资源/费用容差沿用基准。
+   保持原 Sia 配置约束、MIP 目标、求解器参数、原 batch 处理、训练终止规则、GPU/节点重配置费用。
+   CPU/RAM-only 更新沿用原零新增恢复费用假设。
+   决策墙钟不加入模拟 JCT，另行完整报告。
+
+5. CoPack 原有参数原样继承，包括：
+   mask_limit_per_type=65536；
+   pool_limit=256；
+   exact_per_type=4；
+   新增 P exact requests 上限 24；
+   combination_limit=64；
+   chain_upgrades=4；
+   pool_salt=COPACK_R8_POOL_V1；
+   G 与 P 共用原 5 秒协作式放置预算。
+   不得在计时外生成 P 候选或在进入 P 时重新计时。
+   协作式预算不是硬实时抢占保证。
+
+6. 实验使用固定 runtime seed=0。十个输入是十个工作负载实例，不写成十个随机种子重复。
+   数值线程环境和求解器使用固定配置，优先复用基准的 NUMERIC/依赖锁/求解器包装并记录真实值。
+   若目标环境缺少求解器，先按仓库依赖恢复同类环境，不静默换用另一种算法或近似求解器。
+   同一时刻只启动一个正式仿真进程，避免 CPU 争抢影响求解、预算回退与耗时。
+   每格使用独立 Job、Stage、Response 和缓存，不跨方法共享 live job、MIP 状态或响应缓存。
+
+五、三个方法的精确实现合同
+
+A. SIA-SMART-P：主基线
+
+使用原 SmartGpuStage；沿用基准 runner_r4 中的真实 smart 输出、同一次 MIP 的锁修复、identity.reference、比例分配、commit_v2 路径。
+非锁作业：
+  CPU = node.cpu * job.gpus / node.gpus
+  RAM = node.ram * job.gpus / node.gpus
+  rho 由固定 Original 响应查询。
+锁内作业保留原配额和真实剩余恢复状态。
+不得调用 CPU/RAM 优化分配器、RAM slack、K/R/D 或 CoPack 新增分组 P 的搜索，也不增加资源驱动重放置。原 SIA-SMART-P 的单一比例候选内部同样可能名为 P，该原有标签及其原流程保留；不要因为名称相同而删除或重写比例路径。
+不得把该适配基线写成完整官方 Sia 系统的实机实现。
+新 adapter 只统一日志/计时/接口，沿用原方法行为。
+
+B. SIA-SMART-AUX：新建的项目内消融控制
+
+优先复用已有函数，无需另写放置算法：
+
+  from capra.gpu_stage_r3 import SmartGpuStage
+  from capra.runtime_direct_eval_r6 import decide_f, advance_jobs
+  stage = SmartGpuStage(nodes, 60, uniform_costs=True)
+  allocations, record = decide_f(
+      stage, jobs, now, current, locks, remaining,
+      apps, nodes, response, costs, started
+  )
+
+先核实当前基准的函数签名后按原入口调用。其应当实现：
+  原 SmartGpuStage.choose 一次
+  → 原 DirectPlacement.prepare_f 中的 identity.reference
+  → 固定本轮稳定参考节点成员
+  → 原 RepairAllocator/ram_slack_v1
+  → 原 commit_v2 一次。
+
+“固定节点”指本轮 smart/锁修复/identity 结束后固定；不禁止未来轮的 Sia 根据进度重新选择 GPU 配置。
+每个未锁作业最终 node 必须等于本轮 stable reference 的 node；锁内作业整份配置保持不变。必须额外审计节点相等，不能只调用通用 contracts.validate。
+GPU 类型、数量、节点数和 GPU 阶段实际 atomic_bsz/accum_steps 合同保持不变。
+节点内优化之后不再调用 identity 交换、K/R/D/P 或其他节点替换。
+沿用 decide_f 的唯一 F 候选、零 D 构造、零 preferred 查询、零可完成性 DP 等约束。
+decide_f 里 budget_seconds=5 的历史字段不表示它具有硬 5 秒抢占或真实在线回退，不夸大此能力；受本轮格级时限约束。
+
+日志真实方法名必须是 SIA-SMART-AUX，保留真实 smart engine 与 smart_records。
+不能仅把 fast F-only 历史结果改名，也不能用 G/FK/FKR 替代。
+若路径不可行或出现错误，记录失败；不得悄悄换用其他策略仍以 AUX 名义汇总。
+
+C. CAPRA-CoPack：原 R8 完整系统
+
+实例化原 GpuStage，调用原 src/capra/runtime_copack_r8.decide。
+保留原 fast 参考 stage、完整 G、完整 P、最终选择与 commit。
+不要为了统一 runner 把 CoPack 的 stage 改成 SmartGpuStage，也不要只跑 P 或删掉 G。
+原方法逻辑与共享分配、费用、执行模块字节保持不变，记录继承模块校验信息。
+
+D. 共同执行要求
+
+每轮至多一次 GPU choose 与一次 commit；空轮允许原实现不求解 MIP。
+先从 current 去掉已完成作业，再按真实 job.rescale_time>EPS 建立 locks 与 remaining。
+锁内配置、CPU、RAM、rho 和剩余恢复时间保持原语义，不把剩余时间重置为完整恢复时间。
+共用原 advance_jobs/Job.step 执行链和独立账本核验；rho 对训练进展只作用一次。
+各方法闭环进度不同，未来的 GPU 决策可以自然分叉，不强行回放同一条未来 GPU 轨迹。
+在同一冻结输入状态下验证 Smart-P 与 Smart-AUX 的 GPU/smart/锁修复/stable reference 一致；这项验证不要求不同闭环轨迹永远相同。
+
+六、输入生成：十个固定工作负载
+
+源目录：
+  third_party/sia/sia-simulator/workloads/
+
+固定实例：
+  N1 = newtrace/workload-1.csv，取前 80 个合格作业
+  N2 = newtrace/workload-2.csv，取前 80 个合格作业
+  N3 = newtrace/workload-3.csv，取前 80 个合格作业
+  N4 = newtrace/workload-4.csv，取前 80 个合格作业
+  N5 = newtrace/workload-5.csv，取前 80 个合格作业
+  N6 = newtrace/workload-6.csv，取前 80 个合格作业
+  P1 = philly/workload-1.csv，取全部 78 个合格作业
+  P2 = philly/workload-2.csv，取全部 78 个合格作业
+  P3 = philly/workload-3.csv，取全部 75 个合格作业
+  P4 = philly/workload-4.csv，取全部 78 个合格作业
+
+资格：
+  application 属于 cifar10、imagenet、bert、deepspeech2；
+  num_replicas 为精确整数，且在 [1,8] 内；
+  必要字段合法，name 唯一；
+  应用在本集群 GPU 类型的既有训练模型与响应表中有支持。
+对固定源不应出现附加过滤；若存在支持异常，先报告来源/环境不一致，不能静默删作业或换输入。
+
+排序：
+  (Decimal(原 time 文本), 原始数据行号)
+CSV header 后首条数据行为 0。
+newtrace 排序后取前 80 个合格记录；Philly 取全部。
+保存全部被保留行号、被过滤行号与原因，记录生成后文件 SHA256。
+生成目录建议 data/copack_eval_r9_phase1/，不覆盖旧源文件。
+
+严格保留每条选中记录的原字段值：
+  name、time、application、num_replicas、batch_size。
+不重命名、不加 job ID 前缀、不重新编号；job ID 会影响候选池哈希和排序。
+time 保留原始小数及非零初值，arrival_scale=1.0。
+不把首个提交平移到 0，不四舍五入到整数，不压缩时间。
+不同 trace 单独执行，其 job ID 之间重名没有问题。
+不替换模型，不添加 ImageNet 以凑模型类别，不重复作业把 Philly 凑到 80。
+冻结请求 batch 字段，同时允许原 Sia 链路按原规则确定实际 batch；不能额外关闭或重写原 batch 逻辑。
+不缩短 epoch、进度目标或训练数据来加速完成。
+
+本次最终输入中 ImageNet 实际数量为 0，报告中如实说明实际三类应用。
+
+期望构成（CIFAR10/BERT/DeepSpeech2）：
+  N1: 80 = 45/20/15
+  N2: 80 = 46/11/23
+  N3: 80 = 52/13/15
+  N4: 80 = 42/15/23
+  N5: 80 = 43/11/26
+  N6: 80 = 46/16/18
+  P1: 78 = 68/2/8
+  P2: 78 = 64/4/10
+  P3: 75 = 63/6/6
+  P4: 78 = 65/5/8
+
+期望合格总数（取前 80 之前）：
+  N1..N6: 502、512、506、510、510、521；
+  P1..P4: 78、78、75、78。
+源数据行数：每个 newtrace 960，每个 Philly 160。
+
+查现有历史使用记录。只有能证实未用于设计/调参且源窗口条件合适，才称严格 holdout；无法核实则写“算法冻结后的新增评估负载”。
+不能把派生并过滤后的 CSV 写成未经处理的生产原始记录，也不能默认多个文件是互不重叠的生产集群观测。
+
+七、数据校验值
+
+以下源 SHA256 以固定提交中对应 Git 对象的原始文件字节计算。若 Windows 工作树 CRLF 转换造成字节差异，读取固定提交的文件字节生成新输入，并单独记录换行差异；不要因此修改数据内容或取消核对。
+
+source_csv_sha256：
+  N1 57464732e9312955814270871ff5b74698fc5008c74b776e7a4eff2d7e031b5a
+  N2 4c470d8930a9f26486a6921e65ed30824d51171bf64f63b67cae4d6070613f47
+  N3 5b53b2c362f614dd6fd55601e7ae6c0debf30cc388504f686aeb0aab6c59bf67
+  N4 44bf2d9867d9acdafb9be712279c113840a7e8d0b28b5547321d937bb91f6afd
+  N5 a7e8617149bf06e34c99c8021658ba2dc187bb6ba8a35f748e32dbe80ed23e3c
+  N6 d5784170a1f0fa0607a9dabf902523b7d1a28a1b91df69803ead629884852933
+  P1 4e1b05a28dd0bbe8c281e75421ddd56344530f7a597907ec4ce73d11a8839039
+  P2 41e72fc2e3575cde258a553aca2ffdbdafe988cecc8f959a98ef2abaa8344fa6
+  P3 1ef283bcd56f4635a9def33790ee4aabe63b0739239d48846751e96cec0453a2
+  P4 e02b9e7e2a23b996eaa125c91265d224fe581328aed9dd075b2b1da57748e8d6
+
+retained_indices_sha256：
+  N1 ccd47875a2091bbeef8d9b8453befec48c2683a94d671e4362aa44c6e10bb9ec
+  N2 57d52da533a6a0d6c90701c20910ba647ffe413106b121a8f15f2af1d3b0fef8
+  N3 b8d357d04c4acd5cdd7385260f5134073368516882d3377e1c71aa00f2890b83
+  N4 7479b726c78101ead26732420c30b9c113fee28b0a54d47ec9bc820860ad78e2
+  N5 419e8c2a7981ef12f6031dfe64aa827c1db95620199a102548932900d3f27407
+  N6 b4d319240f8d02da52b9c7cb5a3addce96b6fdd8d302cc878e85181167c41652
+  P1 c73ab9ce3f0a9dd7044474b1cd3ca0ac0262155c15f0b6597db1cca00782545b
+  P2 8df9d3ed5c34c18d0819d86245ff06335ab20487b1b1fd4088afa52c4dccd013
+  P3 fd96be85c7e0a74b8ac9a324e6313eaacf8b95631f66ec9ba02195c1939d52fd
+  P4 f622bd2611f113d70ed39750fcd32b2035961a2e87fed71fd356d31a2a58d1ea
+
+索引哈希定义：
+  hashlib.sha256(
+      json.dumps(retained_zero_based_indices,
+                 ensure_ascii=False,separators=(",",":")).encode("utf-8")
+  ).hexdigest()
+无尾换行、无空格。
+
+用独立读取核验源行号、原字段、数量、组成和时间，不能让生成器与审计器仅调用同一个筛选函数自证正确。
+若上述值与固定提交不符，定位差异并报告，不能试别的 trace 直到获得预期数值。
+
+八、固定 24 格与顺序
+
+先运行 20 格主比较，以完整成对输入为单位交替方法顺序；再运行四格 AUX。固定顺序：
+
+  01 N1 SIA-SMART-P
+  02 N1 CAPRA-CoPack
+  03 P1 CAPRA-CoPack
+  04 P1 SIA-SMART-P
+  05 N2 SIA-SMART-P
+  06 N2 CAPRA-CoPack
+  07 P2 CAPRA-CoPack
+  08 P2 SIA-SMART-P
+  09 N3 SIA-SMART-P
+  10 N3 CAPRA-CoPack
+  11 P3 CAPRA-CoPack
+  12 P3 SIA-SMART-P
+  13 N4 SIA-SMART-P
+  14 N4 CAPRA-CoPack
+  15 P4 CAPRA-CoPack
+  16 P4 SIA-SMART-P
+  17 N5 SIA-SMART-P
+  18 N5 CAPRA-CoPack
+  19 N6 CAPRA-CoPack
+  20 N6 SIA-SMART-P
+  21 N1 SIA-SMART-AUX
+  22 P1 SIA-SMART-AUX
+  23 N2 SIA-SMART-AUX
+  24 P2 SIA-SMART-AUX
+
+不能按收益、运行快慢或 P 胜出率调整顺序，不能跳过不利输入。
+每格完成必要独立审计后，在预算内自动进入下一格，不反复请求确认。
+S7/S8 历史结果只能作为开发背景或审计回归材料，不能充当以上新输入的 Sia 基线。
+所有 24 格预先进入 matrix ledger，即使没有启动也要保留对应状态。
+
+九、新实验壳与正式冻结
+
+建议新增以下文件或同等清晰命名：
+  src/capra/runtime_copack_eval_r9.py
+  src/capra/runner_copack_eval_r9.py
+  src/capra/audit_copack_eval_r9.py
+  src/capra/protocol_copack_eval_r9.py
+  scripts/prepare_copack_eval_r9.py
+  scripts/run_copack_eval_r9.py
+  scripts/analyze_copack_eval_r9.py
+  scripts/verify_copack_eval_r9.py
+  configs/protocol_copack_eval_r9_phase1.json
+  configs/experiment_manifest_copack_eval_r9_phase1.json
+
+这些名称是要创建的目标，不代表仓库已经存在。
+
+新壳统一 expected_job_count，以 manifest 和实际 CSV 相互核验。特别检查：
+- 原 input_rows 的 EXACT_80_INPUT_REQUIRED；
+- runner 中 len(jobs)、total、完成判定、metadata、termination；
+- 独立 audit 中 expected、arrived、completed、censored 和汇总。
+全部使用本格实际 N。P3 是 75，其他 Philly 是 78。不能复制任务、伪报 80 或放过不一致来复用旧断言。
+原始请求 name 唯一数量、jobs_loaded、expected、submitted、arrived、completed 必须有明确含义。
+
+正式前冻结：
+- 24 格及顺序；
+- 每格输入、集群、响应文件哈希；
+- 三方法接口合同；
+- 原算法模块和新壳的实际执行源码指纹；
+- Python、依赖版本、求解器参数和数值线程环境；
+- seed、interval、H、原 CoPack 预算、格级和总时限；
+- 停止与重试规则；
+- 指标定义和统计规则；
+- 真实复现命令及源码快照。
+
+代码、输入和 manifest 冻结后再开始正式矩阵。不要把自己的交付提交 SHA 写进同一个正在生成的提交以制造循环哈希。
+封存原算法继承信息，用 git diff 和执行源码哈希证明本轮改的是实验工具和对照入口，不是 R8 算法。
+
+十、最小必要验证
+
+只验证本轮新增风险，复用已有数学核验，不新增全量历史搜索。
+
+至少完成：
+1. 十个输入的源字节、行索引、原字段和计数独立核验。
+2. 同一状态下 Smart-P 与 Smart-AUX 的 smart/锁修复/stable reference 相同；AUX 最终节点保持 reference。
+3. 恢复锁、CPU/RAM 配额、GPU/batch 合同、辅助资源零新增恢复费和实际节点迁移费正确。
+4. 新 CoPack adapter 调用原 R8 decide，原算法文件不变；没有多次 choose/commit。
+5. 动态 N=75/78/80 的输入、计数、全部完成与未完成汇总逻辑正确；不得通过大规模闭环重复来测几个计数字段。
+6. 独立账本核验 waiting+training+recovery 与 JCT、训练 rho 只作用一次。
+7. 用已用于开发的一个小负载（至多 8 作业）做三方法各一次的闭环 smoke，设置有限轮数和时限。smoke 独立目录、明确非正式；部分 smoke 只能验证已运行链路，不能报告完整总体 JCT。对未覆盖的终止分支用小型确定性记录测试。
+8. 新读者在现有已完成日志上做有限只读回归，核对关键指标和统计口径。不要重跑旧正式性能矩阵。
+必要验证累计命令耗时上限 20 分钟，计入下面的准备阶段预算。若验证不通过，不启动正式矩阵，不伪造 PASS。
+
+旧 smart 审计可能只认可 SIA-SMART-P，旧 R8 审计可能只认可固定版本和 80 作业。新审计要显式支持真实 R9 方法/版本及 N：
+- 允许复用独立数学核验段；
+- 不把磁盘中的 SIA-SMART-AUX 改标为 SIA-SMART-P；
+- 不给旧审计伪造 job 数或删除必要字段；
+- 不调用生产选择器/分配器重新生成所谓“独立真值”；
+- 审计资源容量、锁、GPU/batch 合同、费用、训练进展与 JCT。
+
+十一、时间预算、进度与停止规则
+
+时间上限是资源政策，不是预计完成时间。目标是 24 格全部完成，但不能承诺最坏情况下都能在窗口内完成。
+
+A. 预算
+
+- 本次准备和必要验证合计最多 2 小时。
+- 正式执行窗口最多 6 小时，包含正式格执行、逐格独立审计、分析与封账。
+- 正式窗口最后 20 分钟预留收尾，停止继续推进仿真。
+- 每个正式格累计仿真子进程耗时最多 20 分钟；独立审计计入正式总预算，并设置最多 3 分钟的外部上限。
+- 本次连续任务总上限 8 小时。
+- 准备、验证、正式执行、审计、分析分别记账，不能通过新目录或重启进程重置累计预算。
+
+正式开始时固定：
+  formal_deadline = min(formal_start + 6小时, task_start + 8小时)
+  simulation_deadline = formal_deadline - 20分钟
+  cell_deadline = min(该格累计20分钟剩余对应的截止, simulation_deadline)
+
+接近截止时不再启动明显无法获得有意义执行窗口的新格，写 NOT_STARTED_BUDGET。清理与最终封账仍受任务总截止约束。
+使用单调时钟监督，同步保存 UTC 开始/结束时间，处理重启时不能借系统时钟倒退延长预算。
+优先沿用已有受控进程方案；Windows 用 Job Object 或等效进程树控制，其他系统用独立进程组。
+
+每格 max_rounds=6000，保持原无进展/控制超限规则：
+- 所有作业到达后，连续 30 轮未完成工作的实际训练进展没有增加才算无进展；不以完成数量未变代替。
+- 连续 3 次完整决策超过 30 秒，按原规则记录并停止该格。
+- 正常 P 未胜出、JCT 退化或候选池较小不是停止条件。
+
+B. 进度
+
+仿真每轮刷新原始日志。控制器至少每 60 秒更新：
+  已完成并通过审计格数/24；
+  当前实例与方法；
+  当前轮数、已完成作业/实际 N、模拟时间；
+  当前格墙钟、累计正式墙钟、剩余预算；
+  最近决策耗时与是否进入预算回退。
+用户可见进度也至少每分钟给一条简短状态；每个主比较配对完成后给阶段结果。未全部完成时不报整体平均 JCT。
+依据已运行格更新耗时估计并标注不确定性，不把“还需多少模拟秒”直接当真实运行秒。
+
+C. 超时与清理
+
+区分：
+  COMPLETE_PASS
+  COMPLETE_AUDIT_FAIL
+  CELL_TIMEOUT
+  GLOBAL_BUDGET_STOP
+  NO_PROGRESS_STOP
+  CONTROL_OVERHEAD_STOP
+  IMPLEMENTATION_ERROR
+  AUDIT_TIMEOUT
+  NOT_STARTED
+  NOT_STARTED_BUDGET
+
+到期先请求协作退出，最多 30 秒清理宽限（必须包含在剩余总时间内），仍未退出则终止该格整个进程树。
+保留原始日志、最后已刷新轮、已完成作业、实际进展与终止原因。
+不得有遗留仿真/求解器后台进程。审计超时不是 PASS。
+单格超时记录后，在总预算内推进下一格；全局截止时本批封账。
+不得因为前一格超时而无限提高下一格时限。
+
+十二、错误修复、重试、续批和结果复用
+
+1. 性能不佳、P 胜出少、单格超时、尾部变差，不是自动重试或调参理由。
+2. 首次训练推进前的明确环境/启动包装错误，可在记录根因和修复后重试一次；同一逻辑格累计时间不重置，旧 attempt 保留。
+3. 若发现算法输入、资源或训练账本正确性错误，受影响结果无效。修复共享语义必须新建不可变执行修订、重做有限定向验证，明确所有受影响格，不能把修复前后结果无说明拼在一起。
+4. 若正确修复需要改变被冻结的 R8 算法，停止受影响实验，交付问题定位；不在本任务内悄悄进入算法优化。
+5. “续批”默认是继续执行未启动的实验格。没有验证过的全状态 checkpoint，就不能宣称从某个中断 round 继续。
+6. COMPLETE_PASS 且输入、配置、算法、执行语义、求解器与预算资格完全一致的本轮结果，可直接复用。必须检查原始日志与哈希。
+7. NOT_STARTED 格可在后续明确的续批任务中首次运行。超时/部分格需要后续明确的新尝试政策，创建新 attempt，保留旧时间成本；本次不自动启动第二个 6 小时窗口。
+8. 不覆盖目录，不删除超时/负结果，不从多个重复结果中择优。
+9. 输出可用的 --resume 命令、剩余格清单和资格检查。resume 不能静默放宽预算或重跑已通过的格。
+10. 新工作负载基线必须实际运行；不能借用 R4/R8 的其他 trace 结果替代。
+
+十三、指标与统计
+
+A. 每格指标
+
+只有所有 N 个作业完成且独立审计 PASS，才写正式总体：
+  mean JCT、median JCT、P95、P99；
+  makespan=max(completion)-min(original submission)；
+  total waiting、total training、total actual recovery；
+  arrived/completed/censored；
+  真实迁移次数、辅助资源更新次数；
+  完整决策墙钟 P50/P95/P99/max；
+  GPU 阶段、后续放置的分项耗时。
+分位数使用 numpy.quantile(method="linear")，与历史口径一致。
+
+JCT = completion_time - 原始 submission_time。
+逐作业核验 JCT ≈ waiting + training + recovery。
+恢复量来自真正执行片段，不能把各轮候选预测 delay 相加充当实际恢复时间。
+决策墙钟另报，不直接叠加给每个作业 JCT。
+
+部分格保留逐作业可用记录、完成数量、未完成集合与执行前缀，完整总体 JCT 字段置空并明确原因。
+COMPLETE_AUDIT_FAIL 的指标不得放进有效性能比较。
+
+B. 配对与跨实例汇总
+
+每个完整合格配对：
+  improvement_pct = 100 * (JCT_Sia - JCT_method) / JCT_Sia
+正值表示改善，负值表示退化。
+
+主比较共十对；分别报告 newtrace 六对和 Philly 四对。
+跨十个实例主汇总采用实例等权的几何平均加速比：
+  speedup_w = mean_JCT_Sia_w / mean_JCT_CoPack_w
+  geometric_speedup = exp(mean(log(speedup_w)))
+  corresponding_reduction_pct = 100 * (1 - 1/geometric_speedup)
+同时给每实例散点/柱、胜/平/负个数、最差退化和两负载族结果。
+比较符号使用数值容差，另列实际幅度；不把极小数值差称作实质收益。
+
+若十对都完整，可做按负载族分层、以完整实例为单位的 10000 次 bootstrap，固定分析种子 20261129，报告描述性的 95% 区间。
+说明区间反映这些派生实例的变化，不证明独立生产集群总体泛化。
+不对同一 trace 内作业或调度轮做“独立样本”自举。不同负载族作业数量不同也不能靠合并全部作业来扩大样本数。
+若配对不足，明确 n/10、缺失原因和条件性；不能把已完成子集包装成计划中的完整主结果。
+
+AUX 只比较预定 N1/N2/P1/P2 四例：Sia→AUX、Sia→CoPack、AUX→CoPack 分别报告。
+不从四例外推其余六例；差值不强行解释为精确的组件因果百分比。
+
+C. 尾部和个体
+
+平均 JCT 为主指标，P95 为主要尾部指标，P99 完整披露。
+75–80 作业下 P99 主要由最慢少数作业决定，不因一两个值就宣称稳定尾部优化。
+输出每作业 CoPack/Sia 的 JCT 比值、等待/训练/恢复变化、按模型与原请求 GPU 数分组的描述统计。
+列出每个完整主配对中退化最大和受益最大的各一个作业（按差值选，平局 job ID 排序），只分析已有日志，不追加离线优化或新闭环试验。
+
+十四、机制与开销解释
+
+从本轮真实日志提取：
+- 每类型的同时活跃/被选中作业数及应用组成；
+- 非空调度轮数、P_COMPLETE、P 胜出、G 胜出；
+- P_UNSUPPORTED_SCOPE、预算回退、构造异常等状态；
+- 候选池/预筛/精评数量；
+- 实际最终 CPU/RAM 配额相对比例值的变化；
+- 节点 CPU/RAM 配额占用、已分配 GPU 比例；
+- 每类应用实际训练、等待和恢复变化；
+- 完整决策耗时相对 60 秒周期的比例。
+
+不要将配额占用写成真实硬件 CPU/SM 利用率；不要把不同模型的 sumrho 直接称为 samples/s。
+整体模型混合不等于同种 GPU 内每轮都有互补机会，应依据日志解释。
+若 CoPack 和 AUX 接近，如实说明节点内优化可能贡献主要收益；若收益仅出现在某类输入，说明适用条件。
+不能把相对 Sia 的所有改善归给 R8 的画像分组；本轮评估的是完整系统。
+R8 保护的是同一状态的评分选择，不是全程 JCT 的不退化保证。
+
+十五、最终文件、图表与复现交付
+
+建议总入口：
+  CAPRA_COPACK_EVAL_R9_PHASE1_START_HERE.md
+
+至少交付：
+1. 本提示词的原文归档。
+2. 中文设计与实际执行报告，说明范围、三方法、支持边界和来源假设。
+3. 固定 protocol、manifest、源与派生数据校验表。
+4. 源码快照、实际执行源码指纹、环境与命令。
+5. 全部 24 格 matrix ledger、attempt ledger、budget ledger；含未启动/超时/错误状态。
+6. 每格原始压缩日志、start/termination、独立 audit、summary、per_job。
+7. analysis/main_results.csv：24 行状态及可用指标，失败/未完成字段正确留空。
+8. analysis/comparisons_vs_sia.csv：十个主实例及其配对资格。
+9. analysis/aux_comparisons.csv：四个固定消融实例。
+10. analysis/per_job_comparisons.csv、mechanisms、timing、worst_cases。
+11. 至少三类图，保留 SVG/PDF 和 PNG：
+    a. 十实例 CoPack vs Sia 的平均 JCT 和改进率，按负载族分组；
+    b. 四实例 Sia/AUX/CoPack 的消融；
+    c. P95/P99 与决策耗时/真实恢复成本的补充图。
+    未完成格在图中明确缺失，不画成 0；不截掉负收益；坐标、单位、误差条含义完整。
+12. 一条实际可执行的准备/冻结命令、运行命令、只读核验命令及续批命令。
+13. NEXT_PLAN：把未执行的容量16、到达8、长序列8等保留为后续计划，标记 NOT_RUN；不要生成它们的伪结果。
+14. 本地提交与新远端分支链接，远端新分支 SHA 核验、旧引用变化说明。
+
+原始日志可 gzip，避免重复封装旧大目录、虚拟环境和缓存。若单文件超过 GitHub 单文件限制，做可复原的分卷或使用仓库已配置的合适方式，并提供索引与哈希；不能为了上传删除审计依据或只留下截图。
+源码交付中不带凭证、令牌或私有环境文件。
+最终 verify 以必要的只读核验为主，不启动另一次正式实验，也不再次运行全部生产优化器。
+
+十六、最后回复我的内容
+
+用中文直接汇报：
+
+1. 新分支、实际执行源码提交、最终交付提交和远端核验结果。
+2. 是否保持 R8 算法逻辑；新增了哪些实验工具和 AUX 对照路径。
+3. 24 格中 COMPLETE_PASS、未完成、失败、未启动各多少；各原因是什么。
+4. 十个主实例逐项的 Sia/CoPack 平均 JCT、改进率、P95/P99，以及配对覆盖率。
+5. 四个 AUX 消融结果，明确整体收益和放置附加价值的证据范围。
+6. 完整决策开销、预算回退、真实恢复成本与明显退化作业。
+7. 准备、验证、正式执行、审计、收尾分别耗时多少，有没有遗留进程。
+8. 完整文件位置、复现/续批命令；未完成时明确还差哪些格。
+9. 根据真实结果建议接下来优先做什么；不把论文可发表性当成已验证事实，不因结果不理想自行开启下一轮算法修改。
+
+工程正确性和性能表现分别评价：
+- 只有 24 格全部 COMPLETE_PASS，才能称“首批正式实验全部完成并通过审计”。
+- 只有部分完成时，称“首批部分完成”，完整交付状态与缺口。
+- 正收益不等于审计通过，审计通过也不要求正收益。
+
+请现在开始：核实固定提交和工作树 → 新分支 → 输入与适配入口 → 必要验证 → 冻结 → 串行首批 24 格 → 独立审计与报告 → 提交推送新分支。
+本次不需要等待我逐项批准正常步骤；达到明确的上限或遇到真正阻塞时，保留完整证据并按本提示词交付。

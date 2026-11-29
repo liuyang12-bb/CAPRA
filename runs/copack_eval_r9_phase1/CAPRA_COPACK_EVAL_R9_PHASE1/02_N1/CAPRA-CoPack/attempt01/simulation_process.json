@@ -1,0 +1,43 @@
+{
+  "kind": "formal_simulation",
+  "cell": 2,
+  "state": "PASS",
+  "command": [
+    "D:\\科研启航\\CAPRA-copack-evaluation-r9\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "capra.runner_copack_eval_r9",
+    "--manifest",
+    "configs/experiment_manifest_copack_eval_r9_phase1.json",
+    "--cell",
+    "2",
+    "--output",
+    "D:\\科研启航\\CAPRA-copack-evaluation-r9\\runs\\copack_eval_r9_phase1\\CAPRA_COPACK_EVAL_R9_PHASE1\\02_N1\\CAPRA-CoPack\\attempt01",
+    "--deadline-monotonic",
+    "352789.671",
+    "--stop-file",
+    "D:\\科研启航\\CAPRA-copack-evaluation-r9\\runs\\copack_eval_r9_phase1\\control\\02\\simulation_attempt01\\cooperative_stop.json"
+  ],
+  "output": "runs/copack_eval_r9_phase1/control/02/simulation_attempt01",
+  "start_monotonic": 351619.671,
+  "start_epoch": 1795945323.0616353,
+  "start_utc": "2026-11-29T09:42:03.061635+00:00",
+  "hard_seconds": 1200,
+  "soft_deadline_monotonic": 352789.671,
+  "controller_pid": 35096,
+  "pid": 5392,
+  "exit_code": 0,
+  "external_timeout": false,
+  "cooperative_stop_requested": false,
+  "cleanup": {
+    "active_before_cleanup": 0,
+    "active_after_cleanup": 0,
+    "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+  },
+  "charged_seconds": 196.0470000000205,
+  "end_monotonic": 351815.718,
+  "end_epoch": 1795945519.1145742,
+  "end_utc": "2026-11-29T09:45:19.114574+00:00"
+}
