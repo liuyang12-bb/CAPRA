@@ -1,0 +1,136 @@
+{
+  "version": "CAPRA_V2_COPACK_R8",
+  "phase": "FORMAL",
+  "algorithm_base_commit": "ef89576c224aeeaeaea71428f1c368697009b6f6",
+  "inherited_direct_parent": "ffa953fb9cd12773992559512d85065bbd26b7b2",
+  "methods": [
+    "CAPRA-CoPack",
+    "CAPRA-CoPack-Shape"
+  ],
+  "candidate_labels": [
+    "G",
+    "P"
+  ],
+  "seed": 0,
+  "interval": 60,
+  "horizon": 180,
+  "EPS": 1e-09,
+  "EPS_source": "src/capra/costs.py",
+  "resource_tolerance": 1e-07,
+  "pair_JCT_tolerance_seconds": 1e-07,
+  "allocation_numeric_tolerance": 1e-07,
+  "allocator_mode": "ram_slack_v1",
+  "placement_budget_seconds": 5,
+  "placement_budget_kind": "COOPERATIVE_NOT_HARD",
+  "max_jobs": null,
+  "expected_jobs_per_cell": 80,
+  "max_rounds": 6000,
+  "total_execution_window_seconds": 5400,
+  "validation_total_command_seconds": 300,
+  "history_qualification_total_seconds": 120,
+  "logical_cell_total_attempt_seconds": 600,
+  "logical_cell_max_attempts": 2,
+  "runner_body_wall_seconds": 540,
+  "worker_audit_summary_limit_seconds": 570,
+  "owned_cleanup_reserve_seconds": 30,
+  "global_analysis_cleanup_reserve_seconds": 180,
+  "new_cell_admission_remaining_seconds": 780,
+  "retry_policy": "Only explicit runtime packaging correctness fix; no retries for loss, timeout, partial completion or low D rate; cumulative 600s per logical cell",
+  "progress_stop": "After all jobs arrived, 30 consecutive rounds with no actual unfinished-work progress increase; completion count is not used",
+  "control_stop": "Three consecutive full decisions >30s",
+  "quantile_definition": "numpy.quantile(method=linear), q=.5,.95,.99",
+  "improvement_definition": "100*(baseline-method)/baseline; positive means lower elapsed metric",
+  "JCT_definition": "completion_time-original_submission_time",
+  "makespan_definition": "max(completion_time)-min(submission_time)",
+  "decision_wall_added_to_JCT": false,
+  "historical_origin": "REUSED_R7 / REUSED_R4 only after qualification",
+  "new_origin": "NEW_EXECUTION_R8",
+  "case_rules": [
+    "Per CoPack scenario P_COMPLETE largest deltaPhi; tie smallest round/canonical key",
+    "Per CoPack scenario raw-rho gain but P not selected: largest deltaR; tie smallest round/canonical key",
+    "Per complete CoPack/Shape pair most favorable and unfavorable job JCT delta; tie job ID; read trajectories only"
+  ],
+  "no_offline_layout_search": "Only two <=6 job exact-layout fixture enumerations, <=256 exact node requests total; no additional offline optimization",
+  "no_additional_formal_cells": true,
+  "no_remote_push": true,
+  "R5_zero_cost_fixture_note": "All transition costs, including migrations, were zero; mechanism test only, never actual-cost performance evidence",
+  "development_scope": "Original-scenario development regression; not new holdout",
+  "candidate_order": [
+    "G",
+    "P"
+  ],
+  "new_formal_cells": 8,
+  "history_max_rows": 16,
+  "static_implementation_before_validation_clock_separate": true,
+  "new_closed_loop_smokes": 0,
+  "formal_order": [
+    [
+      "saturn7_dense05_original",
+      "CAPRA-CoPack"
+    ],
+    [
+      "saturn7_dense05_original",
+      "CAPRA-CoPack-Shape"
+    ],
+    [
+      "saturn7_dense05_cm",
+      "CAPRA-CoPack"
+    ],
+    [
+      "saturn7_dense05_cm",
+      "CAPRA-CoPack-Shape"
+    ],
+    [
+      "saturn8_dense05_original",
+      "CAPRA-CoPack"
+    ],
+    [
+      "saturn8_dense05_original",
+      "CAPRA-CoPack-Shape"
+    ],
+    [
+      "saturn8_dense05_cm",
+      "CAPRA-CoPack"
+    ],
+    [
+      "saturn8_dense05_cm",
+      "CAPRA-CoPack-Shape"
+    ]
+  ],
+  "source_revision_policy": "After formal start, correctness repairs require immutable source/manifest revision and affected directed revalidation within original 300s; invalidate affected cells; do not reset any budget",
+  "pool_salt": "COPACK_R8_POOL_V1",
+  "pool_limit": 256,
+  "exact_per_type": 4,
+  "exact_requests_limit": 24,
+  "combination_limit": 64,
+  "chain_upgrades": 4,
+  "mask_limit_per_type": 65536,
+  "mask_bit_definition": "Full mask bit i=1 assigns sorted type job i to sorted physical node1; free bits scanned in increasing binary integer, locks fixed; single node mask0",
+  "canonical_json": "sort_keys=True,separators=(comma,colon),ensure_ascii=False,UTF8",
+  "pool_hash_fields": [
+    "salt",
+    "gpu_type",
+    "contract",
+    "nodes",
+    "jobs",
+    "locks_without_rho",
+    "mask"
+  ],
+  "proxy_shape_formula": "sum max(0,1-delay/H), every performance factor=1",
+  "proxy_grid": "axis*g plus proportional reference only; legal joint points rho>=rho_ref-EPS",
+  "budget_P": "all-or-nothing, shared first real clock call in original G + 5 seconds; no reset",
+  "fixed_diagnostics": [
+    [
+      "saturn7_dense05_cm",
+      83
+    ],
+    [
+      "saturn8_dense05_cm",
+      105
+    ],
+    [
+      "saturn8_dense05_cm",
+      108
+    ]
+  ]
+}
