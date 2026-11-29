@@ -1,0 +1,46 @@
+{
+  "revision": "ORCHESTRATION_IO_CONTINUATION_02",
+  "scope": "Continue only the twelve never-started cells 13..24; preserve failed cell12 and all passed cells. No algorithm, worker, source420, configuration, input, seed, metrics, solver, or original clocks changed.",
+  "original_execution_code_commit": "f283858fb775bf836b3383870c4f6d712f537451",
+  "original_source_fingerprint": "92c01b9179d968359a1da16bb77b7c16903186fb795295fb3b7fb429bd124ace",
+  "original_manifest_sha256": "6a597eed0b8be113dc705f99138f38174637d145b01ef380dc97afe5e6dba627",
+  "original_controller_sha256": "84a0c2f9196a3816490127b805db6697f9e2f2c0342e090879b30a463f11063f",
+  "failed_cell": 12,
+  "failed_cell_failure_sha256": "cebe184d8ab1c3b581b8c28844a3a914b0c491263479dd47473ddd7bd03402da",
+  "failure_cause": "Windows atomic progress.json replacement denied. A concurrent ordinary reader without FILE_SHARE_DELETE can cause this; exact holding process not identified. Failure at ~55s command heartbeat is consistent with controller progress reading. Coordinator reads also had the same latent risk.",
+  "failed_attempt_retry": false,
+  "allowed_first_execution_indices": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "clocks_preserved": {
+    "task_start_monotonic": 349492.8365255,
+    "task_start_epoch": 1795943195.4543614,
+    "task_deadline_monotonic": 378292.8365255,
+    "task_deadline_epoch": 1795971995.4543614,
+    "preparation_deadline_monotonic": 356692.8365255,
+    "preparation_deadline_epoch": 1795950395.4543614,
+    "formal_start_monotonic": 351427.453,
+    "formal_start_epoch": 1795945130.839722,
+    "formal_deadline_monotonic": 373027.453,
+    "formal_deadline_epoch": 1795966730.839722
+  },
+  "revision_files_sha256": {
+    "runs/copack_eval_r9_phase1/orchestration_revision02/run_unstarted_after_io_r9.py": "7f6f7873f6dc2b20c74d6c8a39e237f286a0e2c0ef6ec89d3bbdd204508ebf08",
+    "runs/copack_eval_r9_phase1/orchestration_revision02/r9_progress_log_read.py": "84175d25012b37e65bd036334fe3a58c95ed60de96e1382f4c6484851fda95d2",
+    "runs/copack_eval_r9_phase1/orchestration_revision02/r9_io_validation_v2.py": "9f7795f94217ccb4483a745ffb98cd25aaf9eb7eb5ba188225d63c52ef6ee395"
+  },
+  "archived_partial_delivery_sha256": "f2da6f8c95c9ff290ff83ad4bcd414dbd4a10ec016c09a356d31a9ae4ac93003",
+  "utc": "2026-11-29T10:22:33.202678+00:00",
+  "progress_reader": "Read only append-only worker stdout.log. Neither coordinator nor budget controller opens live progress.json. FILE_SHARE_DELETE alone did not permit os.replace on this machine in bounded test; failed validation preserved."
+}
