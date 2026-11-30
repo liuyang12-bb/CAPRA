@@ -417,7 +417,20 @@ def choose(witness, profile, *, costs, apps, started, method='CAPRA-CoPack', aud
             for work in active_regions.values():
                 seal(work, 'REGION_UNCERTIFIED')
     final = base if best_patch is None else {**base, **best_patch}
-    verify_plan(witness, profile, final, _clock(time.absolute, 'PUBLISH_CUTOFF'))
+    publish_clock = _clock(time.absolute, 'PUBLISH_CUTOFF')
+    publish_clock()
+    flush = getattr(audit, 'flush', None)
+    if flush is not None:
+        try:
+            flush()
+        except (OSError, SearchCutoff):
+            search.cutoffs.append('AUDIT_CUTOFF')
+            for receipt in search.quotas:
+                receipt.update(status='QUOTA_UNCERTIFIED', upper=None, gap=None, compression_interval=None)
+            for receipt in search.regions:
+                receipt.update(status='REGION_UNCERTIFIED', upper=None, gap=None)
+    verify_plan(witness, profile, final, publish_clock)
+    publish_clock()
     if state is not None:
         state.update(witness=witness, plan=final, cursor=roster.stable_cursor)
     stats.update(seeds=len(roster.seeds), fixed_proposals=budget.fixed_used,

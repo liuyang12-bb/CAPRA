@@ -252,6 +252,19 @@ class GroupMechanismTests(unittest.TestCase):
         self.assertTrue(record['used_witness'])
         self.assertTrue(all(item.get('gap') is None for item in record['groups']))
 
+        class FailingFlush:
+            def __call__(self, _):
+                return None
+
+            def flush(self):
+                raise OSError('simulated audit sink error')
+
+        plan, record = choose(witness, profile, deadline=10, audit=FailingFlush(), **kwargs)
+        verify_plan(witness, profile, plan)
+        self.assertIn('AUDIT_CUTOFF', record['cutoffs'])
+        self.assertTrue(record['improved'])
+        self.assertTrue(all(item.get('gap') is None for item in record['groups'] + record['quotas']))
+
 
 if __name__ == '__main__':
     unittest.main()
