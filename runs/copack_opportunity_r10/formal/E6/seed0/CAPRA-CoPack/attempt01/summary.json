@@ -1,0 +1,165 @@
+{
+  "version": "CAPRA_COPACK_OPPORTUNITY_R10",
+  "phase": "FORMAL",
+  "method": "CAPRA-CoPack",
+  "scenario": "E6",
+  "execution_status": "COMPLETE",
+  "audit_status": "PASS",
+  "formal_performance_experiment": "COMPLETE",
+  "termination_reason": "ALL_COMPLETE",
+  "expected_job_count": 80,
+  "jobs_loaded_count": 80,
+  "submitted_count": 80,
+  "arrived_count": 80,
+  "completed_count": 80,
+  "censored_count": 0,
+  "mean_jct": 701.8875,
+  "median_jct": 702.0,
+  "p95_jct": 982.0,
+  "p99_jct": 982.0,
+  "makespan": 46582.0,
+  "total_waiting": 0.0,
+  "total_training": 30951.0,
+  "total_recovery": 25200.0,
+  "observed_prefix_totals": {
+    "waiting": 0.0,
+    "training": 30951.0,
+    "recovery": 25200.0
+  },
+  "rounds": 777,
+  "decision_distribution": {
+    "n": 340,
+    "median": 0.10465924999971321,
+    "p95": 0.1744944049996775,
+    "p99": 0.187095428999055,
+    "max": 0.2241994000014529
+  },
+  "decision_all_rounds": {
+    "n": 777,
+    "median": 0.007184699999925215,
+    "p95": 0.1639362000012624,
+    "p99": 0.18076361199986424,
+    "max": 0.2241994000014529
+  },
+  "component_times": {
+    "G": {
+      "n": 340,
+      "median": 0.01570039999933215,
+      "p95": 0.05211656499914171,
+      "p99": 0.05871166000037193,
+      "max": 0.07503609999912442
+    },
+    "P": {
+      "n": 340,
+      "median": 0.012159799999608367,
+      "p95": 0.038300029998936225,
+      "p99": 0.045286519999299356,
+      "max": 0.05748479999965639
+    },
+    "proxy_nested": {
+      "n": 340,
+      "median": 0.0013293499996507308,
+      "p95": 0.005070380000142906,
+      "p99": 0.005740736999778166,
+      "max": 0.006427400001484784
+    },
+    "exact_nested": {
+      "n": 340,
+      "median": 0.00982920000114973,
+      "p95": 0.03146487999883903,
+      "p99": 0.038065405998841034,
+      "max": 0.04819669999960752
+    },
+    "gpu_stage_seconds": {
+      "n": 340,
+      "median": 0.03215040000031877,
+      "p95": 0.12630074500111732,
+      "p99": 0.14141316500048567,
+      "max": 0.17311230000086653
+    },
+    "commit_seconds": {
+      "n": 340,
+      "median": 9.57000002017594e-05,
+      "p95": 0.005365630000778766,
+      "p99": 0.005978258000577627,
+      "max": 0.007116099999620928
+    }
+  },
+  "selection_all_rounds": {
+    "G": 777
+  },
+  "selection_nonempty_rounds": {
+    "G": 340
+  },
+  "counts": {
+    "P_COMPLETE": 340,
+    "nonempty_rounds": 340,
+    "nonempty_P_P_COMPLETE": 340,
+    "new_transition_cost_seconds": 25200.0,
+    "configuration_or_combined_changes": 200,
+    "P_EMPTY_PLAN": 437
+  },
+  "transitions": {
+    "start": 80,
+    "migration": 131,
+    "aux_update": 31,
+    "reconfigure": 69
+  },
+  "actual_recovery_by_last_transition": {
+    "first_start": 6800.0,
+    "GPU_type_shape_or_batch_with_node_change": 18400.0
+  },
+  "node_allocated_resource_seconds": {
+    "aws:0": [
+      6420.0,
+      16020.0,
+      183732.59999999983
+    ],
+    "aws:1": [
+      3180.0,
+      12780.0,
+      116243.40000000007
+    ],
+    "dgx-ext:0": [
+      92000.0,
+      211800.0,
+      2823099.200000007
+    ],
+    "dgx-ext:1": [
+      83324.0,
+      209460.0,
+      2640878.0000000033
+    ],
+    "rtx:0": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rtx:1": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "segment_checks": 4569,
+  "training_auxiliary_metrics": {
+    "rho_seconds": 1.3620441988950291,
+    "above_proportion_seconds": 0.3512325934541695,
+    "CPU_conditional_rho_seconds": 0.3620441988950271,
+    "RAM_conditional_rho_seconds": 0.0,
+    "CPU_positive_training_seconds": 0.3512325934541695,
+    "RAM_positive_training_seconds": 0.0
+  },
+  "actual_training_seconds": 30951.0,
+  "decision_wall_charged_to_JCT": false,
+  "quantile_definition": "numpy.quantile(method=linear), q=.5/.95/.99",
+  "runner_body_wall_seconds": 202.14099999999962,
+  "audit_recompute_wall_seconds": 4.2668116000004375,
+  "result_origin": "NEW_EXECUTION_R10",
+  "algorithm_base_commit": "513f17245cb94c1a1c7cf7cdda264588606a2f51",
+  "actual_execution_head": "c45dfd491410e74027746a44f4dbad26429baaa4",
+  "workload_seed": 0,
+  "r9_baseline": "ca5436c51dd1d4386a780655b46c47ba0ed03f70",
+  "status": "COMPLETE_PASS",
+  "reason": "ALL_COMPLETE"
+}

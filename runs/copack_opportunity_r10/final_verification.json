@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "baseline": "ca5436c51dd1d4386a780655b46c47ba0ed03f70",
+  "algorithm": "513f17245cb94c1a1c7cf7cdda264588606a2f51",
+  "execution_code_commit": "c45dfd491410e74027746a44f4dbad26429baaa4",
+  "source_fingerprint": "36f54d623d4389bb04f8c23d102326a6bb721437be97144ecba1285a77a40813",
+  "source_snapshot_sha256": "1155ccaab33769729ff40029da9565678cb522fa7fb4e6e8464c3ff7aba89509",
+  "states": {
+    "COMPLETE_PASS": 37,
+    "CELL_TIMEOUT": 5
+  },
+  "valid_cells": 37,
+  "expected": 42,
+  "old_baseline_files_unchanged": 4828,
+  "old_local_ref_changes_observed_not_rolled_back": [],
+  "all_closed_owned_trees_zero": true,
+  "latest_verification": {
+    "path": "runs/copack_opportunity_r10/verification/1796015456231577200/verification.json",
+    "sha256": "5751ad1d64d137fef916bfddfa93780fc4d7ca96812eacc02e2477ed9a91260f",
+    "status": "PASS"
+  },
+  "figure_review": {
+    "status": "PASS",
+    "review": "Coordinator viewed all four actual PNGs with view_image: readable axes/units/legends; all12 planned main instances visible and incomplete methods explicitly missing; gains/losses retained; P95/P99/recovery/full-decision separate; two boundary controls not pooled; fixed-contract sumrho not called throughput/JCT. SVG/PDF come from same figure objects and all12 files are hashed.",
+    "files_sha256": {
+      "runs/copack_opportunity_r10/figures/main_JCT_improvement.png": "341e0a74dced1fed6bfe2dbececdbfb9232bbfaf7dc065de9757157cb5484ba8",
+      "runs/copack_opportunity_r10/figures/main_JCT_improvement.svg": "ebb8e8aa32d03aad94d32a78dfaa26910ad9245ed1af83a3c750e5195940fec0",
+      "runs/copack_opportunity_r10/figures/main_JCT_improvement.pdf": "63bfbc6096c5b86263dcc8de00c153ac5d7ff630c4d50663a6e3fe45bc5807ba",
+      "runs/copack_opportunity_r10/figures/tails_recovery_overhead.png": "1bc373519e19804a8bf63990660f73dbdfdb6c0f3b8b86762233d61b93b7b033",
+      "runs/copack_opportunity_r10/figures/tails_recovery_overhead.svg": "8fa80f73de9038f015fee509e2cde0d5b96fa2c2b807ac2e42c9945b04d77e3e",
+      "runs/copack_opportunity_r10/figures/tails_recovery_overhead.pdf": "5e6e83dd58d9f58a5a7dff33abc72aecfa4027e65b673055351a6493d8363bf3",
+      "runs/copack_opportunity_r10/figures/boundary_controls.png": "6b7bcace8003051035d3f4933da89d7eaa90a8bcd6bb9b54d0f7b5db6bf94ed7",
+      "runs/copack_opportunity_r10/figures/boundary_controls.svg": "1a8c7ea5fb73bd32e86a8c99543dcdbb9ee8f75489ff66ea02081f16e05a7a46",
+      "runs/copack_opportunity_r10/figures/boundary_controls.pdf": "533eec34d96bc142f1c2b2ddce0a86698be731b124bbb45b341274f6c6737434",
+      "runs/copack_opportunity_r10/figures/mechanism_M2.png": "9ef98061c44903ee54369544e716fa7d5e3131a821f16380a7c15fb232b7541f",
+      "runs/copack_opportunity_r10/figures/mechanism_M2.svg": "7e6b857c529a6694f3e20577579f0ff302299858a74eb77ac1d0fc91b53959d2",
+      "runs/copack_opportunity_r10/figures/mechanism_M2.pdf": "c955fbd71d6e8836eaa471001b5eac2b69c924bbad4b7da9ace3aaec84dc78b3"
+    },
+    "review_epoch": 1796015259.117232,
+    "qualification_note": "Visual QA is independent of performance/audit success; missing results remain missing."
+  },
+  "preparation_seconds": 2217.2047603,
+  "phase01_elapsed_seconds": 1481.6100000000001,
+  "command_seconds_by_kind": {
+    "formal_analysis": 192.1869999999999,
+    "formal_audit": 1503.7789999999932,
+    "formal_final_verify": 5.67200000000048,
+    "formal_simulation": 8481.045999999998,
+    "phase01_mechanism": 9.233999999999924,
+    "phase01_mechanism_audit": 2.25,
+    "phase01_preflight": 51.952999999999975,
+    "phase01_smoke_audit": 7.9529999999999745,
+    "phase01_smoke_simulation": 65.5619999999999,
+    "phase01_targeted_validation": 1.594000000000051,
+    "prepare_inputs": 0.625
+  },
+  "formal_elapsed_at_seal": 10653.844,
+  "task_elapsed_at_seal": 12871.0487603,
+  "delivery_commit_recorded_outside_commit": true,
+  "push_pending": true
+}

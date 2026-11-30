@@ -1,0 +1,139 @@
+{
+  "version": "CAPRA_COPACK_OPPORTUNITY_R10",
+  "phase": "FORMAL",
+  "method": "SIA-SMART-P",
+  "scenario": "E1",
+  "execution_status": "COMPLETE",
+  "audit_status": "PASS",
+  "formal_performance_experiment": "COMPLETE",
+  "termination_reason": "ALL_COMPLETE",
+  "expected_job_count": 80,
+  "jobs_loaded_count": 80,
+  "submitted_count": 80,
+  "arrived_count": 80,
+  "completed_count": 80,
+  "censored_count": 0,
+  "mean_jct": 2187.0125,
+  "median_jct": 2088.5,
+  "p95_jct": 2978.0,
+  "p99_jct": 3087.289999999999,
+  "makespan": 6386.0,
+  "total_waiting": 11760.0,
+  "total_training": 136291.0,
+  "total_recovery": 26910.0,
+  "observed_prefix_totals": {
+    "waiting": 11760.0,
+    "training": 136291.0,
+    "recovery": 26910.0
+  },
+  "rounds": 107,
+  "decision_distribution": {
+    "n": 107,
+    "median": 0.215875099999721,
+    "p95": 0.3683984299999791,
+    "p99": 0.4540111019999767,
+    "max": 0.5291662999998152
+  },
+  "decision_all_rounds": {
+    "n": 107,
+    "median": 0.215875099999721,
+    "p95": 0.3683984299999791,
+    "p99": 0.4540111019999767,
+    "max": 0.5291662999998152
+  },
+  "component_times": {
+    "gpu_stage_seconds": {
+      "n": 107,
+      "median": 0.20157900000003792,
+      "p95": 0.3472165599999243,
+      "p99": 0.43519196799996274,
+      "max": 0.5117232000002332
+    },
+    "commit_seconds": {
+      "n": 107,
+      "median": 0.00414939999973285,
+      "p95": 0.023193959999935024,
+      "p99": 0.034114854000263206,
+      "max": 0.03498920000038197
+    }
+  },
+  "selection_all_rounds": {
+    "P": 107
+  },
+  "selection_nonempty_rounds": {
+    "P": 107
+  },
+  "counts": {
+    "NOT_COPACK": 107,
+    "nonempty_rounds": 107,
+    "nonempty_P_LEGACY": 107,
+    "new_transition_cost_seconds": 26910.0,
+    "configuration_or_combined_changes": 276,
+    "pure_node_migrations": 15
+  },
+  "transitions": {
+    "start": 80,
+    "migration": 261,
+    "reconfigure": 30,
+    "suspend": 16,
+    "resume": 16
+  },
+  "actual_recovery_by_last_transition": {
+    "first_start": 6800.0,
+    "GPU_type_shape_or_batch_with_node_change": 17300.0,
+    "pure_node_migration": 1100.0,
+    "none": 0.0,
+    "resume": 1710.0
+  },
+  "node_allocated_resource_seconds": {
+    "aws:0": [
+      20520.0,
+      61560.0,
+      1282500.0
+    ],
+    "aws:1": [
+      19680.0,
+      59040.0,
+      1230000.0
+    ],
+    "dgx-ext:0": [
+      49100.0,
+      147300.0,
+      3068750.0
+    ],
+    "dgx-ext:1": [
+      47812.0,
+      143436.0,
+      2988250.0
+    ],
+    "rtx:0": [
+      45194.0,
+      135582.0,
+      2824625.0
+    ],
+    "rtx:1": [
+      44702.0,
+      134106.0,
+      2793875.0
+    ]
+  },
+  "segment_checks": 6515,
+  "training_auxiliary_metrics": {
+    "rho_seconds": 1.0,
+    "above_proportion_seconds": 0.0,
+    "CPU_conditional_rho_seconds": 0.0,
+    "RAM_conditional_rho_seconds": 0.0,
+    "CPU_positive_training_seconds": 0.0,
+    "RAM_positive_training_seconds": 0.0
+  },
+  "actual_training_seconds": 136291.0,
+  "decision_wall_charged_to_JCT": false,
+  "quantile_definition": "numpy.quantile(method=linear), q=.5/.95/.99",
+  "runner_body_wall_seconds": 132.67200000000003,
+  "audit_recompute_wall_seconds": 0.44648860000006607,
+  "result_origin": "NEW_EXECUTION_R10",
+  "algorithm_base_commit": "513f17245cb94c1a1c7cf7cdda264588606a2f51",
+  "actual_execution_head": "c45dfd491410e74027746a44f4dbad26429baaa4",
+  "workload_seed": 0,
+  "r9_baseline": "ca5436c51dd1d4386a780655b46c47ba0ed03f70"
+}

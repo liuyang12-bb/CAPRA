@@ -1,0 +1,7 @@
+"""Record visual QA only after the coordinator views all four actual PNGs."""
+from pathlib import Path
+import json,time,hashlib,shutil
+R=Path('D:/科研启航/CAPRA-copack-opportunity-r10');RUN=R/'runs/copack_opportunity_r10';b=json.loads((RUN/'budget_ledger.json').read_text('utf8'));assert not any(a['state']=='RUNNING' for a in b['attempts'])
+files={p.relative_to(R).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for name in ('main_JCT_improvement','tails_recovery_overhead','boundary_controls','mechanism_M2') for ext in ('png','svg','pdf') for p in [RUN/f'figures/{name}.{ext}']};assert len(files)==12
+record=dict(status='PASS',review='Coordinator viewed all four actual PNGs with view_image: readable axes/units/legends; all12 planned main instances visible and incomplete methods explicitly missing; gains/losses retained; P95/P99/recovery/full-decision separate; two boundary controls not pooled; fixed-contract sumrho not called throughput/JCT. SVG/PDF come from same figure objects and all12 files are hashed.',files_sha256=files,review_epoch=time.time(),qualification_note='Visual QA is independent of performance/audit success; missing results remain missing.')
+(RUN/'figure_review.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf8');own=RUN/'analysis_tools';own.mkdir(exist_ok=True);shutil.copyfile(__file__,own/Path(__file__).name);print(json.dumps(dict(status='PASS',files=12)))

@@ -1,0 +1,79 @@
+[
+  {
+    "scenario": "E5",
+    "seed": 0,
+    "qualification": "COMPLETE_PASS",
+    "round": 76,
+    "time": 4560.0,
+    "G_internal_winner": "F",
+    "G_score": {
+      "phi": 16.933333333333334,
+      "total_delay": 770.0,
+      "total_new_cost": 530.0,
+      "changes": 5
+    },
+    "P_score": {
+      "phi": 18.266666666666666,
+      "total_delay": 530.0,
+      "total_new_cost": 290.0,
+      "changes": 3
+    },
+    "differences": [
+      {
+        "job": "bert-r10-e1-s0-035",
+        "current": {
+          "node": "dgx-ext:1",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 1.0,
+          "ram": 20.83,
+          "rho": 1.0
+        },
+        "G": {
+          "node": "dgx-ext:0",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 1.0,
+          "ram": 20.83,
+          "rho": 1.0
+        },
+        "P": {
+          "node": "dgx-ext:1",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 1.0,
+          "ram": 20.83,
+          "rho": 1.0
+        }
+      },
+      {
+        "job": "bert-r10-e1-s0-032",
+        "current": {
+          "node": "dgx-ext:0",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 1.0,
+          "ram": 20.83,
+          "rho": 1.0
+        },
+        "G": {
+          "node": "dgx-ext:1",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 1.0,
+          "ram": 20.83,
+          "rho": 1.0
+        },
+        "P": {
+          "node": "dgx-ext:0",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 1.0,
+          "ram": 20.83,
+          "rho": 1.0
+        }
+      }
+    ],
+    "raw": "runs/copack_opportunity_r10/formal/E5/seed0/CAPRA-CoPack/attempt01/events.jsonl.gz"
+  }
+]

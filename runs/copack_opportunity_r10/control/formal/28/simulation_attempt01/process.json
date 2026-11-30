@@ -1,0 +1,39 @@
+{
+  "kind": "formal_simulation",
+  "cell": 28,
+  "state": "PASS",
+  "command": [
+    "D:\\科研启航\\CAPRA-copack-opportunity-r10\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "scripts/simulate_copack_opportunity_r10.py",
+    "--manifest",
+    "configs/experiment_manifest_copack_opportunity_r10.json",
+    "--cell",
+    "28",
+    "--output",
+    "D:\\科研启航\\CAPRA-copack-opportunity-r10\\runs\\copack_opportunity_r10\\formal\\E2\\seed2\\SIA-SMART-P\\attempt01",
+    "--deadline-monotonic",
+    "10622.875",
+    "--stop-file",
+    "D:\\科研启航\\CAPRA-copack-opportunity-r10\\runs\\copack_opportunity_r10\\control\\formal\\28\\simulation_attempt01\\cooperative_stop.json"
+  ],
+  "output": "runs/copack_opportunity_r10/control/formal/28/simulation_attempt01",
+  "start_monotonic": 10232.875,
+  "start_epoch": 1796011407.1183226,
+  "start_utc": "2026-11-30T04:03:27.118322+00:00",
+  "hard_seconds": 420,
+  "pid": 14544,
+  "cleanup": {
+    "active_before_cleanup": 0,
+    "active_after_cleanup": 0,
+    "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+  },
+  "exit_code": 0,
+  "external_timeout": false,
+  "charged_seconds": 111.15600000000086,
+  "end_monotonic": 10344.031,
+  "end_epoch": 1796011518.2813666,
+  "end_utc": "2026-11-30T04:05:18.281366+00:00"
+}
