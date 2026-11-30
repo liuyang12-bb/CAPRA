@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "joint_q0": {
+    "cpu": 8.0,
+    "ram": 8.0,
+    "rho": 1.0
+  },
+  "groups": {
+    "status": "P_NOT_STARTED",
+    "online_eligible": false,
+    "types": [
+      {
+        "gpu_type": "dgx-ext",
+        "nodes": [
+          "dgx-ext:0"
+        ],
+        "jobs": [
+          "u"
+        ],
+        "free_jobs": [],
+        "raw_masks_upper": 1,
+        "scanned": 1,
+        "feasible_count": 1,
+        "enumeration_complete": true,
+        "pool_limit_hit": false,
+        "pool": [
+          {
+            "mask": 0,
+            "scan_mask": 0,
+            "hash": "e3bef2e95bfa67db704a27ea1ff476f72492ada76702533e9a9f882f9b11422b",
+            "canonical": [
+              [
+                "dgx-ext:0",
+                [
+                  "u"
+                ]
+              ]
+            ]
+          }
+        ],
+        "pool_hash": "1958ced05acae32475c7c512f7c719ca0f2955904af2ef5fea9c2a4831d7b009",
+        "pool_count": 1
+      }
+    ],
+    "references": {},
+    "job_node": {
+      "u|dgx-ext:0": {
+        "job": "u",
+        "node": "dgx-ext:0",
+        "locked": true,
+        "reference": null,
+        "transition": {
+          "kind": "locked",
+          "new_cost": 0.0,
+          "existing_remaining": 200.0,
+          "delay": 200.0,
+          "gpu_change": false
+        },
+        "alpha": 0.0
+      }
+    },
+    "proxy_groups": [
+      {
+        "id": 0,
+        "node": "dgx-ext:0",
+        "jobs": [
+          "u"
+        ],
+        "complete": true,
+        "steps": [],
+        "next_checks": 0,
+        "pointers": {},
+        "used_cpu": 12.0,
+        "used_ram": 4.0,
+        "phi": 0.0,
+        "seconds": 0.0
+      }
+    ],
+    "proxy_requests": [
+      {
+        "node": "dgx-ext:0",
+        "jobs": [
+          "u"
+        ],
+        "cache_hit": false,
+        "id": 0
+      }
+    ],
+    "exact_requests": [],
+    "combinations": [],
+    "phase_times": {
+      "enumeration": 0.0,
+      "proxy": 0.0,
+      "exact": 0.0,
+      "merge": 0.0
+    },
+    "budget_checks": 5,
+    "budget_event": null,
+    "deadline": 5.0,
+    "qualified_at": null,
+    "complete_at": null,
+    "last_check": {
+      "phase": "proxy",
+      "boundary": "group_finished",
+      "time": 0.0
+    }
+  },
+  "synthetic_only": true,
+  "formal_profiles_unchanged": true
+}

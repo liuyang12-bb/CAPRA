@@ -1,0 +1,2195 @@
+{
+  "status": "PASS",
+  "new": [
+    {
+      "plan": {
+        "cifar10-0": {
+          "name": "cifar10-0",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-1": {
+          "name": "cifar10-1",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "lock_repaired_gpu_plan": {
+        "cifar10-0": {
+          "name": "cifar10-0",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-1": {
+          "name": "cifar10-1",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "raw_sia_plan": {
+        "cifar10-0": {
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0"
+        },
+        "cifar10-1": {
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0"
+        }
+      },
+      "reference": {
+        "before": {
+          "cifar10-0": {
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        "after": {
+          "cifar10-0": {
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "aws:0",
+                "aws:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 100.0,
+              "after_delay": 100.0
+            },
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 100.0,
+              "after_delay": 100.0
+            },
+            {
+              "nodes": [
+                "rtx:0",
+                "rtx:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 100.0,
+              "after_delay": 100.0
+            }
+          ],
+          "before_delay": 100.0,
+          "after_delay": 100.0
+        }
+      },
+      "gpu_stage": {
+        "placement_engine": "sia_smart_adapted_v1",
+        "smart_records": [
+          {
+            "cluster": "aws",
+            "gpu_allocations": {
+              "cifar10-0": {
+                "nodes": 1,
+                "gpus": 1
+              },
+              "cifar10-1": {
+                "nodes": 1,
+                "gpus": 1
+              }
+            },
+            "prev_placements": {
+              "cifar10-0": {
+                "cluster": null,
+                "nodes": []
+              },
+              "cifar10-1": {
+                "cluster": null,
+                "nodes": []
+              }
+            },
+            "initial_capacity": [
+              4,
+              4
+            ],
+            "remaining_capacity": [
+              2,
+              4
+            ],
+            "raw_smart_plan": {
+              "cifar10-0": [
+                0
+              ],
+              "cifar10-1": [
+                0
+              ]
+            },
+            "preservable": [],
+            "evicted": [],
+            "retained": [],
+            "replaced": [
+              "cifar10-0",
+              "cifar10-1"
+            ],
+            "raw_valid": true,
+            "sort_fix": true,
+            "signed_capacity": true,
+            "smart_seconds": 0.0002384999970672652
+          }
+        ],
+        "mip_calls": 1,
+        "raw_valid": true,
+        "smart_seconds": 0.0002384999970672652,
+        "same_mip_physical_witness": [],
+        "repairs": [],
+        "solver_status": "optimal",
+        "solver_objective": 2.0,
+        "physical_lock_constraints": false,
+        "original_sia_plan": {
+          "cifar10-0": {
+            "gpu_type": "aws",
+            "gpus": 1,
+            "node": "aws:0"
+          },
+          "cifar10-1": {
+            "gpu_type": "aws",
+            "gpus": 1,
+            "node": "aws:0"
+          }
+        }
+      },
+      "gpu_stage_calls": 1,
+      "commit_calls": 1,
+      "selection": {
+        "candidates": [
+          {
+            "label": "P",
+            "feasible": true,
+            "reason": null,
+            "allocations": {
+              "cifar10-0": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              },
+              "cifar10-1": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              }
+            },
+            "mapping_before": {
+              "cifar10-0": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              },
+              "cifar10-1": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              }
+            },
+            "mapping": {
+              "groups": [
+                {
+                  "nodes": [
+                    "aws:0",
+                    "aws:1"
+                  ],
+                  "choice": "identity",
+                  "swap_feasible": true,
+                  "before_delay": 100.0,
+                  "after_delay": 100.0
+                },
+                {
+                  "nodes": [
+                    "dgx-ext:0",
+                    "dgx-ext:1"
+                  ],
+                  "choice": "identity",
+                  "swap_feasible": true,
+                  "before_delay": 100.0,
+                  "after_delay": 100.0
+                },
+                {
+                  "nodes": [
+                    "rtx:0",
+                    "rtx:1"
+                  ],
+                  "choice": "identity",
+                  "swap_feasible": true,
+                  "before_delay": 100.0,
+                  "after_delay": 100.0
+                }
+              ],
+              "before_delay": 100.0,
+              "after_delay": 100.0
+            },
+            "score": {
+              "phi": 1.4444444444444444,
+              "total_delay": 100.0,
+              "total_new_cost": 100.0,
+              "changes": 2,
+              "jobs": {
+                "cifar10-0": {
+                  "kind": "start",
+                  "new_cost": 50.0,
+                  "existing_remaining": 0.0,
+                  "delay": 50.0,
+                  "gpu_change": true,
+                  "effective_window": 130.0,
+                  "rho": 1.0,
+                  "contribution": 0.7222222222222222
+                },
+                "cifar10-1": {
+                  "kind": "start",
+                  "new_cost": 50.0,
+                  "existing_remaining": 0.0,
+                  "delay": 50.0,
+                  "gpu_change": true,
+                  "effective_window": 130.0,
+                  "rho": 1.0,
+                  "contribution": 0.7222222222222222
+                }
+              }
+            },
+            "quota": {}
+          }
+        ],
+        "selected": "P",
+        "horizon": 180.0,
+        "phi": 1.4444444444444444,
+        "relative_to_F": null,
+        "reason": "MAX_PHI_THEN_DELAY_THEN_GPU_CHANGES_THEN_F_K_R",
+        "allocator": {
+          "node_calls": 0,
+          "node_cache_hits": 0,
+          "generated_pairs": 0,
+          "generation_seconds": 0.0,
+          "upgrades": 0,
+          "r4_allocator_seconds": 6.209999992279336e-05,
+          "r4_allocator_requests": 1
+        },
+        "gpu_dp_checks": 0,
+        "candidate_seconds": 0.0004334999975981191,
+        "mapping_scoring_seconds": 0.00023379999765893444,
+        "candidate_timings": {
+          "F": null,
+          "K": null,
+          "R": null,
+          "P": 0.0003729999953065999
+        },
+        "r_calls": 0,
+        "r_skipped": true,
+        "method_spec": {
+          "candidate_labels": [
+            "P"
+          ],
+          "quota_mode": "proportional",
+          "allocator_mode": "none",
+          "ram_repair_enabled": false
+        }
+      },
+      "transitions": [
+        {
+          "job": "cifar10-0",
+          "kind": "start",
+          "old": null,
+          "new": {
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "cost": 50.0,
+          "prediction": {
+            "kind": "start",
+            "new_cost": 50.0,
+            "existing_remaining": 0.0,
+            "delay": 50.0,
+            "gpu_change": true
+          },
+          "remaining_after": 50.0
+        },
+        {
+          "job": "cifar10-1",
+          "kind": "start",
+          "old": null,
+          "new": {
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "cost": 50.0,
+          "prediction": {
+            "kind": "start",
+            "new_cost": 50.0,
+            "existing_remaining": 0.0,
+            "delay": 50.0,
+            "gpu_change": true
+          },
+          "remaining_after": 50.0
+        }
+      ],
+      "node_usage": {
+        "aws:0": [
+          2,
+          6.0,
+          125.0
+        ],
+        "aws:1": [
+          0,
+          0.0,
+          0.0
+        ],
+        "dgx-ext:0": [
+          0,
+          0.0,
+          0.0
+        ],
+        "dgx-ext:1": [
+          0,
+          0.0,
+          0.0
+        ],
+        "rtx:0": [
+          0,
+          0.0,
+          0.0
+        ],
+        "rtx:1": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "commit_predictions": {
+        "cifar10-0": {
+          "kind": "start",
+          "new_cost": 50.0,
+          "existing_remaining": 0.0,
+          "delay": 50.0,
+          "gpu_change": true
+        },
+        "cifar10-1": {
+          "kind": "start",
+          "new_cost": 50.0,
+          "existing_remaining": 0.0,
+          "delay": 50.0,
+          "gpu_change": true
+        }
+      },
+      "post_commit_remaining": {
+        "cifar10-0": 50.0,
+        "cifar10-1": 50.0
+      },
+      "gpu_stage_seconds": 0.017677800002275035,
+      "reference_seconds": 0.0007010000044829212,
+      "commit_seconds": 0.0020600999996531755,
+      "decision_seconds": 0.021123999998962972,
+      "pre_gpu": {},
+      "batch_before": {},
+      "actual_stage_choose_calls": 1,
+      "method": "SIA-SMART-P",
+      "inherited_decision_seconds": 0.021055700002762023,
+      "adapter_seconds": 0.021065400003863033,
+      "adapter_live_before_fingerprint": "e6d106103c52f562cff070936973147c2b1a4411e47d97bdf9a99d7d5c3650e3"
+    },
+    {
+      "plan": {
+        "cifar10-0": {
+          "name": "cifar10-0",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-1": {
+          "name": "cifar10-1",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "lock_repaired_gpu_plan": {
+        "cifar10-0": {
+          "name": "cifar10-0",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-1": {
+          "name": "cifar10-1",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "raw_sia_plan": {
+        "cifar10-0": {
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0"
+        },
+        "cifar10-1": {
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0"
+        }
+      },
+      "gpu_stage": {
+        "placement_engine": "sia_smart_adapted_v1",
+        "smart_records": [
+          {
+            "cluster": "aws",
+            "gpu_allocations": {
+              "cifar10-0": {
+                "nodes": 1,
+                "gpus": 1
+              },
+              "cifar10-1": {
+                "nodes": 1,
+                "gpus": 1
+              }
+            },
+            "prev_placements": {
+              "cifar10-0": {
+                "cluster": null,
+                "nodes": []
+              },
+              "cifar10-1": {
+                "cluster": null,
+                "nodes": []
+              }
+            },
+            "initial_capacity": [
+              4,
+              4
+            ],
+            "remaining_capacity": [
+              2,
+              4
+            ],
+            "raw_smart_plan": {
+              "cifar10-0": [
+                0
+              ],
+              "cifar10-1": [
+                0
+              ]
+            },
+            "preservable": [],
+            "evicted": [],
+            "retained": [],
+            "replaced": [
+              "cifar10-0",
+              "cifar10-1"
+            ],
+            "raw_valid": true,
+            "sort_fix": true,
+            "signed_capacity": true,
+            "smart_seconds": 0.0002482999989297241
+          }
+        ],
+        "mip_calls": 1,
+        "raw_valid": true,
+        "smart_seconds": 0.0002482999989297241,
+        "same_mip_physical_witness": [],
+        "repairs": [],
+        "solver_status": "optimal",
+        "solver_objective": 2.0,
+        "physical_lock_constraints": false,
+        "original_sia_plan": {
+          "cifar10-0": {
+            "gpu_type": "aws",
+            "gpus": 1,
+            "node": "aws:0"
+          },
+          "cifar10-1": {
+            "gpu_type": "aws",
+            "gpus": 1,
+            "node": "aws:0"
+          }
+        }
+      },
+      "gpu_stage_calls": 1,
+      "commit_calls": 1,
+      "selection": {
+        "contract": {
+          "cifar10-0": {
+            "name": "cifar10-0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "nodes": 1,
+            "atomic_bsz": 128,
+            "accum_steps": 0
+          },
+          "cifar10-1": {
+            "name": "cifar10-1",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "nodes": 1,
+            "atomic_bsz": 128,
+            "accum_steps": 0
+          }
+        },
+        "contract_fingerprint": "a229019f90d6a2df385bfb74063cef629aa01e887561796ba2435d0f984947e7",
+        "contract_checks": [
+          {
+            "where": "BEFORE_F_ONLY",
+            "fingerprint": "a229019f90d6a2df385bfb74063cef629aa01e887561796ba2435d0f984947e7"
+          },
+          {
+            "where": "AFTER_F_ONLY",
+            "fingerprint": "a229019f90d6a2df385bfb74063cef629aa01e887561796ba2435d0f984947e7"
+          },
+          {
+            "where": "BEFORE_COMMIT",
+            "fingerprint": "a229019f90d6a2df385bfb74063cef629aa01e887561796ba2435d0f984947e7"
+          }
+        ],
+        "f_reference": {
+          "input_witness": {
+            "cifar10-0": {
+              "name": "cifar10-0",
+              "gpu_type": "aws",
+              "gpus": 1,
+              "node": "aws:0",
+              "atomic_bsz": 128,
+              "accum_steps": 0,
+              "nodes": 1
+            },
+            "cifar10-1": {
+              "name": "cifar10-1",
+              "gpu_type": "aws",
+              "gpus": 1,
+              "node": "aws:0",
+              "atomic_bsz": 128,
+              "accum_steps": 0,
+              "nodes": 1
+            }
+          },
+          "output_plan": {
+            "cifar10-0": {
+              "name": "cifar10-0",
+              "gpu_type": "aws",
+              "gpus": 1,
+              "node": "aws:0",
+              "atomic_bsz": 128,
+              "accum_steps": 0,
+              "nodes": 1
+            },
+            "cifar10-1": {
+              "name": "cifar10-1",
+              "gpu_type": "aws",
+              "gpus": 1,
+              "node": "aws:0",
+              "atomic_bsz": 128,
+              "accum_steps": 0,
+              "nodes": 1
+            }
+          },
+          "details": {
+            "before": {
+              "cifar10-0": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              },
+              "cifar10-1": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              }
+            },
+            "after": {
+              "cifar10-0": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              },
+              "cifar10-1": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              }
+            },
+            "mapping": {
+              "groups": [
+                {
+                  "nodes": [
+                    "aws:0",
+                    "aws:1"
+                  ],
+                  "choice": "identity",
+                  "swap_feasible": true,
+                  "before_delay": 100.0,
+                  "after_delay": 100.0
+                },
+                {
+                  "nodes": [
+                    "dgx-ext:0",
+                    "dgx-ext:1"
+                  ],
+                  "choice": "identity",
+                  "swap_feasible": true,
+                  "before_delay": 100.0,
+                  "after_delay": 100.0
+                },
+                {
+                  "nodes": [
+                    "rtx:0",
+                    "rtx:1"
+                  ],
+                  "choice": "identity",
+                  "swap_feasible": true,
+                  "before_delay": 100.0,
+                  "after_delay": 100.0
+                }
+              ],
+              "before_delay": 100.0,
+              "after_delay": 100.0
+            }
+          }
+        },
+        "allocation_traces": [
+          {
+            "id": 0,
+            "node": "aws:0",
+            "jobs": [
+              "cifar10-0",
+              "cifar10-1"
+            ],
+            "allocations": {
+              "cifar10-0": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 6.0,
+                "ram": 62.5,
+                "rho": 1.75
+              },
+              "cifar10-1": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 6.0,
+                "ram": 62.5,
+                "rho": 1.75
+              }
+            },
+            "score": {
+              "phi": 2.5277777777777777,
+              "total_delay": 100.0,
+              "total_new_cost": 100.0,
+              "changes": 2,
+              "jobs": {
+                "cifar10-0": {
+                  "kind": "start",
+                  "new_cost": 50.0,
+                  "existing_remaining": 0.0,
+                  "delay": 50.0,
+                  "gpu_change": true,
+                  "effective_window": 130.0,
+                  "rho": 1.75,
+                  "contribution": 1.2638888888888888
+                },
+                "cifar10-1": {
+                  "kind": "start",
+                  "new_cost": 50.0,
+                  "existing_remaining": 0.0,
+                  "delay": 50.0,
+                  "gpu_change": true,
+                  "effective_window": 130.0,
+                  "rho": 1.75,
+                  "contribution": 1.2638888888888888
+                }
+              }
+            },
+            "ram_trace_id": 0
+          }
+        ],
+        "solve_requests": [
+          {
+            "node": "aws:0",
+            "jobs": [
+              "cifar10-0",
+              "cifar10-1"
+            ],
+            "phase": "F",
+            "cache_hit": false,
+            "trace_id": 0
+          }
+        ],
+        "initial_check": null,
+        "ordering": [],
+        "order": null,
+        "steps": [],
+        "prefix_layout": {},
+        "prefix_trace_ids": {},
+        "D_status": "NOT_APPLICABLE_F_ONLY",
+        "timing": {
+          "f_reference": 0.00044210000487510115,
+          "f_quota": 0.003697499996633269,
+          "D": 0.0,
+          "completion_checks_nested": 0.0,
+          "allocator_nested": 0.003279399999883026,
+          "scoring_nested": 8.209999941755086e-05
+        },
+        "counts": {
+          "dp_checks": 0,
+          "preferred_queries": 0,
+          "budget_checks": 0,
+          "solve_requests": 1,
+          "cold_solves": 1,
+          "cache_hits": 0,
+          "response_hits": 83,
+          "response_misses": 59,
+          "response_queries": 142,
+          "D_after_calls": 0,
+          "D_construct_calls": 0
+        },
+        "identity_scope": "F_ONLY_REFERENCE; D_PHYSICAL_IDS_UNCHANGED",
+        "candidates": [
+          {
+            "label": "F",
+            "feasible": true,
+            "trace_ids": {
+              "aws:0": 0
+            },
+            "allocations": {
+              "cifar10-0": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 6.0,
+                "ram": 62.5,
+                "rho": 1.75
+              },
+              "cifar10-1": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 6.0,
+                "ram": 62.5,
+                "rho": 1.75
+              }
+            },
+            "score": {
+              "phi": 2.5277777777777777,
+              "total_delay": 100.0,
+              "total_new_cost": 100.0,
+              "changes": 2,
+              "jobs": {
+                "cifar10-0": {
+                  "kind": "start",
+                  "new_cost": 50.0,
+                  "existing_remaining": 0.0,
+                  "delay": 50.0,
+                  "gpu_change": true,
+                  "effective_window": 130.0,
+                  "rho": 1.75,
+                  "contribution": 1.2638888888888888
+                },
+                "cifar10-1": {
+                  "kind": "start",
+                  "new_cost": 50.0,
+                  "existing_remaining": 0.0,
+                  "delay": 50.0,
+                  "gpu_change": true,
+                  "effective_window": 130.0,
+                  "rho": 1.75,
+                  "contribution": 1.2638888888888888
+                }
+              }
+            }
+          }
+        ],
+        "candidate_labels": [
+          "F"
+        ],
+        "selected": "F",
+        "phi": 2.5277777777777777,
+        "relative_to_F": 0.0,
+        "reason": "F_ONLY_NO_D_EXECUTION",
+        "horizon": 180.0,
+        "allocator": {
+          "node_calls": 1,
+          "node_cache_hits": 0,
+          "generated_pairs": 80,
+          "generation_seconds": 0.0017923999985214323,
+          "upgrades": 6,
+          "ram_requests": 1,
+          "ram_cache_hits": 0,
+          "ram_calls": 1,
+          "ram_steps": 0,
+          "ram_step_bound": 7,
+          "ram_candidates": 4,
+          "ram_repair_seconds": 0.0003761000043596141,
+          "ram_traces": [
+            {
+              "node": "aws:0",
+              "initial": {
+                "cifar10-0": {
+                  "node": "aws:0",
+                  "gpu_type": "aws",
+                  "gpus": 1,
+                  "cpu": 6.0,
+                  "ram": 62.5,
+                  "rho": 1.75
+                },
+                "cifar10-1": {
+                  "node": "aws:0",
+                  "gpu_type": "aws",
+                  "gpus": 1,
+                  "cpu": 6.0,
+                  "ram": 62.5,
+                  "rho": 1.75
+                }
+              },
+              "final": {
+                "cifar10-0": {
+                  "node": "aws:0",
+                  "gpu_type": "aws",
+                  "gpus": 1,
+                  "cpu": 6.0,
+                  "ram": 62.5,
+                  "rho": 1.75
+                },
+                "cifar10-1": {
+                  "node": "aws:0",
+                  "gpu_type": "aws",
+                  "gpus": 1,
+                  "cpu": 6.0,
+                  "ram": 62.5,
+                  "rho": 1.75
+                }
+              },
+              "ram_steps": 0,
+              "ram_step_bound": 7,
+              "ram_candidates": 4,
+              "ram_repair_seconds": 0.0003761000043596141,
+              "updates": [],
+              "terminal_candidates": [],
+              "added_ram": 0.0,
+              "legacy_meta": {
+                "candidate_pairs": {
+                  "cifar10-0": 40,
+                  "cifar10-1": 40
+                },
+                "generation_seconds": 0.0017923999985214323,
+                "initial_vectors": 1,
+                "selected_start": "proportional",
+                "reclaims": 0,
+                "upgrades": 6,
+                "dominance_steps": 0,
+                "upgrade_bound": 78
+              },
+              "trace_id": 0,
+              "jobs": [
+                "cifar10-0",
+                "cifar10-1"
+              ]
+            }
+          ]
+        },
+        "candidate_seconds": 0.005549099994823337,
+        "budget_seconds": 5.0,
+        "budget_overrun_seconds": 0.0
+      },
+      "transitions": [
+        {
+          "job": "cifar10-0",
+          "kind": "start",
+          "old": null,
+          "new": {
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "cpu": 6.0,
+            "ram": 62.5,
+            "rho": 1.75
+          },
+          "cost": 50.0,
+          "prediction": {
+            "kind": "start",
+            "new_cost": 50.0,
+            "existing_remaining": 0.0,
+            "delay": 50.0,
+            "gpu_change": true
+          },
+          "remaining_after": 50.0
+        },
+        {
+          "job": "cifar10-1",
+          "kind": "start",
+          "old": null,
+          "new": {
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "cpu": 6.0,
+            "ram": 62.5,
+            "rho": 1.75
+          },
+          "cost": 50.0,
+          "prediction": {
+            "kind": "start",
+            "new_cost": 50.0,
+            "existing_remaining": 0.0,
+            "delay": 50.0,
+            "gpu_change": true
+          },
+          "remaining_after": 50.0
+        }
+      ],
+      "node_usage": {
+        "aws:0": [
+          2,
+          12.0,
+          125.0
+        ],
+        "aws:1": [
+          0,
+          0.0,
+          0.0
+        ],
+        "dgx-ext:0": [
+          0,
+          0.0,
+          0.0
+        ],
+        "dgx-ext:1": [
+          0,
+          0.0,
+          0.0
+        ],
+        "rtx:0": [
+          0,
+          0.0,
+          0.0
+        ],
+        "rtx:1": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "commit_predictions": {
+        "cifar10-0": {
+          "kind": "start",
+          "new_cost": 50.0,
+          "existing_remaining": 0.0,
+          "delay": 50.0,
+          "gpu_change": true
+        },
+        "cifar10-1": {
+          "kind": "start",
+          "new_cost": 50.0,
+          "existing_remaining": 0.0,
+          "delay": 50.0,
+          "gpu_change": true
+        }
+      },
+      "post_commit_remaining": {
+        "cifar10-0": 50.0,
+        "cifar10-1": 50.0
+      },
+      "gpu_stage_seconds": 0.016332500003045425,
+      "commit_seconds": 0.0042061999993165955,
+      "decision_seconds": 0.027084700006525964,
+      "pre_gpu": {},
+      "batch_before": {},
+      "actual_stage_choose_calls": 1,
+      "method": "SIA-SMART-AUX",
+      "inherited_decision_seconds": 0.02696000000287313,
+      "adapter_seconds": 0.027019600005587563,
+      "adapter_live_before_fingerprint": "e6d106103c52f562cff070936973147c2b1a4411e47d97bdf9a99d7d5c3650e3"
+    }
+  ],
+  "locked": [
+    {
+      "plan": {
+        "cifar10-0": {
+          "name": "cifar10-0",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-1": {
+          "name": "cifar10-1",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "lock_repaired_gpu_plan": {
+        "cifar10-0": {
+          "name": "cifar10-0",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-1": {
+          "name": "cifar10-1",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "raw_sia_plan": {
+        "cifar10-0": {
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0"
+        },
+        "cifar10-1": {
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0"
+        }
+      },
+      "reference": {
+        "before": {
+          "cifar10-0": {
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        "after": {
+          "cifar10-0": {
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "aws:0",
+                "aws:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": false,
+              "before_delay": 30.0,
+              "after_delay": 30.0
+            },
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 30.0,
+              "after_delay": 30.0
+            },
+            {
+              "nodes": [
+                "rtx:0",
+                "rtx:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 30.0,
+              "after_delay": 30.0
+            }
+          ],
+          "before_delay": 30.0,
+          "after_delay": 30.0
+        }
+      },
+      "gpu_stage": {
+        "placement_engine": "sia_smart_adapted_v1",
+        "smart_records": [
+          {
+            "cluster": "aws",
+            "gpu_allocations": {
+              "cifar10-0": {
+                "nodes": 1,
+                "gpus": 1
+              },
+              "cifar10-1": {
+                "nodes": 1,
+                "gpus": 1
+              }
+            },
+            "prev_placements": {
+              "cifar10-0": {
+                "cluster": "aws",
+                "nodes": [
+                  0
+                ]
+              },
+              "cifar10-1": {
+                "cluster": "aws",
+                "nodes": [
+                  0
+                ]
+              }
+            },
+            "initial_capacity": [
+              4,
+              4
+            ],
+            "remaining_capacity": [
+              2,
+              4
+            ],
+            "raw_smart_plan": {
+              "cifar10-0": [
+                0
+              ],
+              "cifar10-1": [
+                0
+              ]
+            },
+            "preservable": [
+              "cifar10-0",
+              "cifar10-1"
+            ],
+            "evicted": [],
+            "retained": [
+              "cifar10-0",
+              "cifar10-1"
+            ],
+            "replaced": [],
+            "raw_valid": true,
+            "sort_fix": true,
+            "signed_capacity": true,
+            "smart_seconds": 0.0002227000004495494
+          }
+        ],
+        "mip_calls": 1,
+        "raw_valid": true,
+        "smart_seconds": 0.0002227000004495494,
+        "same_mip_physical_witness": [
+          {
+            "job": "cifar10-0",
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "config_index": 0
+          },
+          {
+            "job": "cifar10-1",
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "config_index": 0
+          }
+        ],
+        "repairs": [],
+        "solver_status": "optimal",
+        "solver_objective": 2.0,
+        "physical_lock_constraints": true,
+        "original_sia_plan": {
+          "cifar10-0": {
+            "gpu_type": "aws",
+            "gpus": 1,
+            "node": "aws:0"
+          },
+          "cifar10-1": {
+            "gpu_type": "aws",
+            "gpus": 1,
+            "node": "aws:0"
+          }
+        }
+      },
+      "gpu_stage_calls": 1,
+      "commit_calls": 1,
+      "selection": {
+        "candidates": [
+          {
+            "label": "P",
+            "feasible": true,
+            "reason": null,
+            "allocations": {
+              "cifar10-0": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              },
+              "cifar10-1": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              }
+            },
+            "mapping_before": {
+              "cifar10-0": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              },
+              "cifar10-1": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              }
+            },
+            "mapping": {
+              "groups": [
+                {
+                  "nodes": [
+                    "aws:0",
+                    "aws:1"
+                  ],
+                  "choice": "identity",
+                  "swap_feasible": false,
+                  "before_delay": 30.0,
+                  "after_delay": 30.0
+                },
+                {
+                  "nodes": [
+                    "dgx-ext:0",
+                    "dgx-ext:1"
+                  ],
+                  "choice": "identity",
+                  "swap_feasible": true,
+                  "before_delay": 30.0,
+                  "after_delay": 30.0
+                },
+                {
+                  "nodes": [
+                    "rtx:0",
+                    "rtx:1"
+                  ],
+                  "choice": "identity",
+                  "swap_feasible": true,
+                  "before_delay": 30.0,
+                  "after_delay": 30.0
+                }
+              ],
+              "before_delay": 30.0,
+              "after_delay": 30.0
+            },
+            "score": {
+              "phi": 1.8333333333333333,
+              "total_delay": 30.0,
+              "total_new_cost": 0.0,
+              "changes": 0,
+              "jobs": {
+                "cifar10-0": {
+                  "kind": "locked",
+                  "new_cost": 0.0,
+                  "existing_remaining": 15.0,
+                  "delay": 15.0,
+                  "gpu_change": false,
+                  "effective_window": 165.0,
+                  "rho": 1.0,
+                  "contribution": 0.9166666666666666
+                },
+                "cifar10-1": {
+                  "kind": "locked",
+                  "new_cost": 0.0,
+                  "existing_remaining": 15.0,
+                  "delay": 15.0,
+                  "gpu_change": false,
+                  "effective_window": 165.0,
+                  "rho": 1.0,
+                  "contribution": 0.9166666666666666
+                }
+              }
+            },
+            "quota": {}
+          }
+        ],
+        "selected": "P",
+        "horizon": 180.0,
+        "phi": 1.8333333333333333,
+        "relative_to_F": null,
+        "reason": "MAX_PHI_THEN_DELAY_THEN_GPU_CHANGES_THEN_F_K_R",
+        "allocator": {
+          "node_calls": 0,
+          "node_cache_hits": 0,
+          "generated_pairs": 0,
+          "generation_seconds": 0.0,
+          "upgrades": 0,
+          "r4_allocator_seconds": 2.179999864893034e-05,
+          "r4_allocator_requests": 1
+        },
+        "gpu_dp_checks": 0,
+        "candidate_seconds": 0.00036019999970449135,
+        "mapping_scoring_seconds": 0.00023040000087348744,
+        "candidate_timings": {
+          "F": null,
+          "K": null,
+          "R": null,
+          "P": 0.00030979999428382143
+        },
+        "r_calls": 0,
+        "r_skipped": true,
+        "method_spec": {
+          "candidate_labels": [
+            "P"
+          ],
+          "quota_mode": "proportional",
+          "allocator_mode": "none",
+          "ram_repair_enabled": false
+        }
+      },
+      "transitions": [],
+      "node_usage": {
+        "aws:0": [
+          2,
+          6.0,
+          125.0
+        ],
+        "aws:1": [
+          0,
+          0.0,
+          0.0
+        ],
+        "dgx-ext:0": [
+          0,
+          0.0,
+          0.0
+        ],
+        "dgx-ext:1": [
+          0,
+          0.0,
+          0.0
+        ],
+        "rtx:0": [
+          0,
+          0.0,
+          0.0
+        ],
+        "rtx:1": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "commit_predictions": {
+        "cifar10-0": {
+          "kind": "locked",
+          "new_cost": 0.0,
+          "existing_remaining": 15.0,
+          "delay": 15.0,
+          "gpu_change": false
+        },
+        "cifar10-1": {
+          "kind": "locked",
+          "new_cost": 0.0,
+          "existing_remaining": 15.0,
+          "delay": 15.0,
+          "gpu_change": false
+        }
+      },
+      "post_commit_remaining": {
+        "cifar10-0": 15.0,
+        "cifar10-1": 15.0
+      },
+      "gpu_stage_seconds": 0.13926090000313707,
+      "reference_seconds": 0.0003995000006398186,
+      "commit_seconds": 4.3300002289470285e-05,
+      "decision_seconds": 0.14029479999589967,
+      "pre_gpu": {
+        "cifar10-0": {
+          "current_cluster": "aws",
+          "placement": [
+            1
+          ],
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        },
+        "cifar10-1": {
+          "current_cluster": "aws",
+          "placement": [
+            1
+          ],
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        }
+      },
+      "batch_before": {
+        "cifar10-0": {
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        },
+        "cifar10-1": {
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        }
+      },
+      "actual_stage_choose_calls": 1,
+      "method": "SIA-SMART-P",
+      "inherited_decision_seconds": 0.1402271999977529,
+      "adapter_seconds": 0.14023649999580812,
+      "adapter_live_before_fingerprint": "0ffa172345f9942ad455ba88e0849ad4c6427a4514d54b7e1a10581a1c581284"
+    },
+    {
+      "plan": {
+        "cifar10-0": {
+          "name": "cifar10-0",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-1": {
+          "name": "cifar10-1",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "lock_repaired_gpu_plan": {
+        "cifar10-0": {
+          "name": "cifar10-0",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-1": {
+          "name": "cifar10-1",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "raw_sia_plan": {
+        "cifar10-0": {
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0"
+        },
+        "cifar10-1": {
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0"
+        }
+      },
+      "gpu_stage": {
+        "placement_engine": "sia_smart_adapted_v1",
+        "smart_records": [
+          {
+            "cluster": "aws",
+            "gpu_allocations": {
+              "cifar10-0": {
+                "nodes": 1,
+                "gpus": 1
+              },
+              "cifar10-1": {
+                "nodes": 1,
+                "gpus": 1
+              }
+            },
+            "prev_placements": {
+              "cifar10-0": {
+                "cluster": "aws",
+                "nodes": [
+                  0
+                ]
+              },
+              "cifar10-1": {
+                "cluster": "aws",
+                "nodes": [
+                  0
+                ]
+              }
+            },
+            "initial_capacity": [
+              4,
+              4
+            ],
+            "remaining_capacity": [
+              2,
+              4
+            ],
+            "raw_smart_plan": {
+              "cifar10-0": [
+                0
+              ],
+              "cifar10-1": [
+                0
+              ]
+            },
+            "preservable": [
+              "cifar10-0",
+              "cifar10-1"
+            ],
+            "evicted": [],
+            "retained": [
+              "cifar10-0",
+              "cifar10-1"
+            ],
+            "replaced": [],
+            "raw_valid": true,
+            "sort_fix": true,
+            "signed_capacity": true,
+            "smart_seconds": 0.00021130000095581636
+          }
+        ],
+        "mip_calls": 1,
+        "raw_valid": true,
+        "smart_seconds": 0.00021130000095581636,
+        "same_mip_physical_witness": [
+          {
+            "job": "cifar10-0",
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "config_index": 0
+          },
+          {
+            "job": "cifar10-1",
+            "node": "aws:0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "config_index": 0
+          }
+        ],
+        "repairs": [],
+        "solver_status": "optimal",
+        "solver_objective": 2.0,
+        "physical_lock_constraints": true,
+        "original_sia_plan": {
+          "cifar10-0": {
+            "gpu_type": "aws",
+            "gpus": 1,
+            "node": "aws:0"
+          },
+          "cifar10-1": {
+            "gpu_type": "aws",
+            "gpus": 1,
+            "node": "aws:0"
+          }
+        }
+      },
+      "gpu_stage_calls": 1,
+      "commit_calls": 1,
+      "selection": {
+        "contract": {
+          "cifar10-0": {
+            "name": "cifar10-0",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "nodes": 1,
+            "atomic_bsz": 128,
+            "accum_steps": 0
+          },
+          "cifar10-1": {
+            "name": "cifar10-1",
+            "gpu_type": "aws",
+            "gpus": 1,
+            "nodes": 1,
+            "atomic_bsz": 128,
+            "accum_steps": 0
+          }
+        },
+        "contract_fingerprint": "a229019f90d6a2df385bfb74063cef629aa01e887561796ba2435d0f984947e7",
+        "contract_checks": [
+          {
+            "where": "BEFORE_F_ONLY",
+            "fingerprint": "a229019f90d6a2df385bfb74063cef629aa01e887561796ba2435d0f984947e7"
+          },
+          {
+            "where": "AFTER_F_ONLY",
+            "fingerprint": "a229019f90d6a2df385bfb74063cef629aa01e887561796ba2435d0f984947e7"
+          },
+          {
+            "where": "BEFORE_COMMIT",
+            "fingerprint": "a229019f90d6a2df385bfb74063cef629aa01e887561796ba2435d0f984947e7"
+          }
+        ],
+        "f_reference": {
+          "input_witness": {
+            "cifar10-0": {
+              "name": "cifar10-0",
+              "gpu_type": "aws",
+              "gpus": 1,
+              "node": "aws:0",
+              "atomic_bsz": 128,
+              "accum_steps": 0,
+              "nodes": 1
+            },
+            "cifar10-1": {
+              "name": "cifar10-1",
+              "gpu_type": "aws",
+              "gpus": 1,
+              "node": "aws:0",
+              "atomic_bsz": 128,
+              "accum_steps": 0,
+              "nodes": 1
+            }
+          },
+          "output_plan": {
+            "cifar10-0": {
+              "name": "cifar10-0",
+              "gpu_type": "aws",
+              "gpus": 1,
+              "node": "aws:0",
+              "atomic_bsz": 128,
+              "accum_steps": 0,
+              "nodes": 1
+            },
+            "cifar10-1": {
+              "name": "cifar10-1",
+              "gpu_type": "aws",
+              "gpus": 1,
+              "node": "aws:0",
+              "atomic_bsz": 128,
+              "accum_steps": 0,
+              "nodes": 1
+            }
+          },
+          "details": {
+            "before": {
+              "cifar10-0": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              },
+              "cifar10-1": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              }
+            },
+            "after": {
+              "cifar10-0": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              },
+              "cifar10-1": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              }
+            },
+            "mapping": {
+              "groups": [
+                {
+                  "nodes": [
+                    "aws:0",
+                    "aws:1"
+                  ],
+                  "choice": "identity",
+                  "swap_feasible": false,
+                  "before_delay": 30.0,
+                  "after_delay": 30.0
+                },
+                {
+                  "nodes": [
+                    "dgx-ext:0",
+                    "dgx-ext:1"
+                  ],
+                  "choice": "identity",
+                  "swap_feasible": true,
+                  "before_delay": 30.0,
+                  "after_delay": 30.0
+                },
+                {
+                  "nodes": [
+                    "rtx:0",
+                    "rtx:1"
+                  ],
+                  "choice": "identity",
+                  "swap_feasible": true,
+                  "before_delay": 30.0,
+                  "after_delay": 30.0
+                }
+              ],
+              "before_delay": 30.0,
+              "after_delay": 30.0
+            }
+          }
+        },
+        "allocation_traces": [
+          {
+            "id": 0,
+            "node": "aws:0",
+            "jobs": [
+              "cifar10-0",
+              "cifar10-1"
+            ],
+            "allocations": {
+              "cifar10-0": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              },
+              "cifar10-1": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              }
+            },
+            "score": {
+              "phi": 1.8333333333333333,
+              "total_delay": 30.0,
+              "total_new_cost": 0.0,
+              "changes": 0,
+              "jobs": {
+                "cifar10-0": {
+                  "kind": "locked",
+                  "new_cost": 0.0,
+                  "existing_remaining": 15.0,
+                  "delay": 15.0,
+                  "gpu_change": false,
+                  "effective_window": 165.0,
+                  "rho": 1.0,
+                  "contribution": 0.9166666666666666
+                },
+                "cifar10-1": {
+                  "kind": "locked",
+                  "new_cost": 0.0,
+                  "existing_remaining": 15.0,
+                  "delay": 15.0,
+                  "gpu_change": false,
+                  "effective_window": 165.0,
+                  "rho": 1.0,
+                  "contribution": 0.9166666666666666
+                }
+              }
+            },
+            "ram_trace_id": 0
+          }
+        ],
+        "solve_requests": [
+          {
+            "node": "aws:0",
+            "jobs": [
+              "cifar10-0",
+              "cifar10-1"
+            ],
+            "phase": "F",
+            "cache_hit": false,
+            "trace_id": 0
+          }
+        ],
+        "initial_check": null,
+        "ordering": [],
+        "order": null,
+        "steps": [],
+        "prefix_layout": {
+          "cifar10-0": "aws:0",
+          "cifar10-1": "aws:0"
+        },
+        "prefix_trace_ids": {},
+        "D_status": "NOT_APPLICABLE_F_ONLY",
+        "timing": {
+          "f_reference": 0.00037770000199088827,
+          "f_quota": 0.0005560999998124316,
+          "D": 0.0,
+          "completion_checks_nested": 0.0,
+          "allocator_nested": 0.00017010000010486692,
+          "scoring_nested": 4.370000533526763e-05
+        },
+        "counts": {
+          "dp_checks": 0,
+          "preferred_queries": 0,
+          "budget_checks": 0,
+          "solve_requests": 1,
+          "cold_solves": 1,
+          "cache_hits": 0,
+          "response_hits": 5,
+          "response_misses": 1,
+          "response_queries": 6,
+          "D_after_calls": 0,
+          "D_construct_calls": 0
+        },
+        "identity_scope": "F_ONLY_REFERENCE; D_PHYSICAL_IDS_UNCHANGED",
+        "candidates": [
+          {
+            "label": "F",
+            "feasible": true,
+            "trace_ids": {
+              "aws:0": 0
+            },
+            "allocations": {
+              "cifar10-0": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              },
+              "cifar10-1": {
+                "node": "aws:0",
+                "gpu_type": "aws",
+                "gpus": 1,
+                "cpu": 3.0,
+                "ram": 62.5,
+                "rho": 1.0
+              }
+            },
+            "score": {
+              "phi": 1.8333333333333333,
+              "total_delay": 30.0,
+              "total_new_cost": 0.0,
+              "changes": 0,
+              "jobs": {
+                "cifar10-0": {
+                  "kind": "locked",
+                  "new_cost": 0.0,
+                  "existing_remaining": 15.0,
+                  "delay": 15.0,
+                  "gpu_change": false,
+                  "effective_window": 165.0,
+                  "rho": 1.0,
+                  "contribution": 0.9166666666666666
+                },
+                "cifar10-1": {
+                  "kind": "locked",
+                  "new_cost": 0.0,
+                  "existing_remaining": 15.0,
+                  "delay": 15.0,
+                  "gpu_change": false,
+                  "effective_window": 165.0,
+                  "rho": 1.0,
+                  "contribution": 0.9166666666666666
+                }
+              }
+            }
+          }
+        ],
+        "candidate_labels": [
+          "F"
+        ],
+        "selected": "F",
+        "phi": 1.8333333333333333,
+        "relative_to_F": 0.0,
+        "reason": "F_ONLY_NO_D_EXECUTION",
+        "horizon": 180.0,
+        "allocator": {
+          "node_calls": 1,
+          "node_cache_hits": 0,
+          "generated_pairs": 0,
+          "generation_seconds": 1.7999991541728377e-06,
+          "upgrades": 0,
+          "ram_requests": 1,
+          "ram_cache_hits": 0,
+          "ram_calls": 1,
+          "ram_steps": 0,
+          "ram_step_bound": 1,
+          "ram_candidates": 0,
+          "ram_repair_seconds": 8.030000026337802e-05,
+          "ram_traces": [
+            {
+              "node": "aws:0",
+              "initial": {
+                "cifar10-0": {
+                  "node": "aws:0",
+                  "gpu_type": "aws",
+                  "gpus": 1,
+                  "cpu": 3.0,
+                  "ram": 62.5,
+                  "rho": 1.0
+                },
+                "cifar10-1": {
+                  "node": "aws:0",
+                  "gpu_type": "aws",
+                  "gpus": 1,
+                  "cpu": 3.0,
+                  "ram": 62.5,
+                  "rho": 1.0
+                }
+              },
+              "final": {
+                "cifar10-0": {
+                  "node": "aws:0",
+                  "gpu_type": "aws",
+                  "gpus": 1,
+                  "cpu": 3.0,
+                  "ram": 62.5,
+                  "rho": 1.0
+                },
+                "cifar10-1": {
+                  "node": "aws:0",
+                  "gpu_type": "aws",
+                  "gpus": 1,
+                  "cpu": 3.0,
+                  "ram": 62.5,
+                  "rho": 1.0
+                }
+              },
+              "ram_steps": 0,
+              "ram_step_bound": 1,
+              "ram_candidates": 0,
+              "ram_repair_seconds": 8.030000026337802e-05,
+              "updates": [],
+              "terminal_candidates": [],
+              "added_ram": 0.0,
+              "legacy_meta": {
+                "candidate_pairs": {},
+                "generation_seconds": 1.7999991541728377e-06,
+                "initial_vectors": 1,
+                "selected_start": "proportional",
+                "reclaims": 0,
+                "upgrades": 0,
+                "dominance_steps": 0,
+                "upgrade_bound": 0
+              },
+              "trace_id": 0,
+              "jobs": [
+                "cifar10-0",
+                "cifar10-1"
+              ]
+            }
+          ]
+        },
+        "candidate_seconds": 0.00191350000386592,
+        "budget_seconds": 5.0,
+        "budget_overrun_seconds": 0.0
+      },
+      "transitions": [],
+      "node_usage": {
+        "aws:0": [
+          2,
+          6.0,
+          125.0
+        ],
+        "aws:1": [
+          0,
+          0.0,
+          0.0
+        ],
+        "dgx-ext:0": [
+          0,
+          0.0,
+          0.0
+        ],
+        "dgx-ext:1": [
+          0,
+          0.0,
+          0.0
+        ],
+        "rtx:0": [
+          0,
+          0.0,
+          0.0
+        ],
+        "rtx:1": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "commit_predictions": {
+        "cifar10-0": {
+          "kind": "locked",
+          "new_cost": 0.0,
+          "existing_remaining": 15.0,
+          "delay": 15.0,
+          "gpu_change": false
+        },
+        "cifar10-1": {
+          "kind": "locked",
+          "new_cost": 0.0,
+          "existing_remaining": 15.0,
+          "delay": 15.0,
+          "gpu_change": false
+        }
+      },
+      "post_commit_remaining": {
+        "cifar10-0": 15.0,
+        "cifar10-1": 15.0
+      },
+      "gpu_stage_seconds": 0.11465429999952903,
+      "commit_seconds": 4.430000262800604e-05,
+      "decision_seconds": 0.11746980000316398,
+      "pre_gpu": {
+        "cifar10-0": {
+          "current_cluster": "aws",
+          "placement": [
+            1
+          ],
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        },
+        "cifar10-1": {
+          "current_cluster": "aws",
+          "placement": [
+            1
+          ],
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        }
+      },
+      "batch_before": {
+        "cifar10-0": {
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        },
+        "cifar10-1": {
+          "atomic_bsz": 128,
+          "accum_steps": 0
+        }
+      },
+      "actual_stage_choose_calls": 1,
+      "method": "SIA-SMART-AUX",
+      "inherited_decision_seconds": 0.11740560000180267,
+      "adapter_seconds": 0.11744370000087656,
+      "adapter_live_before_fingerprint": "0ffa172345f9942ad455ba88e0849ad4c6427a4514d54b7e1a10581a1c581284"
+    }
+  ]
+}

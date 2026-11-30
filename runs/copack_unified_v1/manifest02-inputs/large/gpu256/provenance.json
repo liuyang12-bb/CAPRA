@@ -1,0 +1,29 @@
+{
+  "actual_job_contracts": "selected independently each round by shared SmartGpuStage",
+  "application_cycle_before_wave_shuffle": [
+    "cifar10",
+    "bert",
+    "cifar10",
+    "bert",
+    "deepspeech2",
+    "imagenet"
+  ],
+  "cluster_sha256": "f9628f9ab713c2a8bce833ca9c8fc4f3d63fbfa9857e25416323fb5e3c65f833",
+  "jobs_per_wave": 64,
+  "kind": "DETERMINISTIC_SYNTHETIC_SIMULATOR_INPUT",
+  "nodes": 32,
+  "response_profile": "data/scenarios_r1/responses_original.json",
+  "response_profile_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+  "scale_gpus": 256,
+  "seed": 20261386,
+  "target_batches": {
+    "bert": 384,
+    "cifar10": 2048,
+    "deepspeech2": 320,
+    "imagenet": 128
+  },
+  "target_gpu_replicas": 2,
+  "wave_count": 8,
+  "wave_separation_seconds": 180,
+  "workload_sha256": "db5b98730557d25c9fd65dfbb0dd194240d26d8ba13b95d1c7b12c4c5f92cca1"
+}

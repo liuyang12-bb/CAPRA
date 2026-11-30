@@ -1,0 +1,3386 @@
+{
+  "status": "PASS",
+  "stage_fallbacks": [
+    {
+      "status": "P_ENUMERATION_BUDGET",
+      "online_eligible": false,
+      "types": [
+        {
+          "gpu_type": "dgx-ext",
+          "nodes": [
+            "dgx-ext:0",
+            "dgx-ext:1"
+          ],
+          "jobs": [
+            "j00"
+          ],
+          "free_jobs": [
+            "j00"
+          ],
+          "raw_masks_upper": 2,
+          "scanned": 0,
+          "feasible_count": 0,
+          "enumeration_complete": false,
+          "pool_limit_hit": false,
+          "pool": null,
+          "pool_hash": null
+        }
+      ],
+      "references": {},
+      "job_node": {},
+      "proxy_groups": [],
+      "proxy_requests": [],
+      "exact_requests": [],
+      "combinations": [],
+      "phase_times": {
+        "enumeration": 6.0,
+        "proxy": 0.0,
+        "exact": 0.0,
+        "merge": 0.0
+      },
+      "budget_checks": 1,
+      "budget_event": {
+        "phase": "enumeration",
+        "boundary": "type_begin",
+        "time": 6.0,
+        "overrun_seconds": 1.0
+      },
+      "deadline": 5.0,
+      "qualified_at": null,
+      "complete_at": null,
+      "last_check": {
+        "phase": "enumeration",
+        "boundary": "type_begin",
+        "time": 6.0
+      },
+      "proxy_stats": {
+        "requests": 0,
+        "cold": 0,
+        "hits": 0,
+        "upgrades": 0,
+        "next_checks": 0,
+        "joint_queries": 0
+      },
+      "allocator": null
+    },
+    {
+      "status": "P_PROXY_BUDGET",
+      "online_eligible": false,
+      "types": [
+        {
+          "gpu_type": "dgx-ext",
+          "nodes": [
+            "dgx-ext:0",
+            "dgx-ext:1"
+          ],
+          "jobs": [
+            "j00"
+          ],
+          "free_jobs": [
+            "j00"
+          ],
+          "raw_masks_upper": 2,
+          "scanned": 2,
+          "feasible_count": 2,
+          "enumeration_complete": true,
+          "pool_limit_hit": false,
+          "pool": [
+            {
+              "mask": 0,
+              "scan_mask": 0,
+              "hash": "27b4270281c8b7879cb96b908f643c89427649eca0093ac41594233cf3d272e4",
+              "canonical": [
+                [
+                  "dgx-ext:0",
+                  [
+                    "j00"
+                  ]
+                ],
+                [
+                  "dgx-ext:1",
+                  []
+                ]
+              ]
+            },
+            {
+              "mask": 1,
+              "scan_mask": 1,
+              "hash": "950fbd6079e2bd2a4998a2bc26c1b62bcf30ccd3cfd41eb4160d58cab9edabe2",
+              "canonical": [
+                [
+                  "dgx-ext:0",
+                  []
+                ],
+                [
+                  "dgx-ext:1",
+                  [
+                    "j00"
+                  ]
+                ]
+              ]
+            }
+          ],
+          "pool_hash": "38566d875c967746715e0afd506365b8261374f860854bed12b15b671e6e472c",
+          "pool_count": 2
+        }
+      ],
+      "references": {
+        "j00|dgx-ext:0": {
+          "node": "dgx-ext:0",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 3.0,
+          "ram": 62.5,
+          "rho": 1.0
+        },
+        "j00|dgx-ext:1": {
+          "node": "dgx-ext:1",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 3.0,
+          "ram": 62.5,
+          "rho": 1.0
+        }
+      },
+      "job_node": {},
+      "proxy_groups": [],
+      "proxy_requests": [],
+      "exact_requests": [],
+      "combinations": [],
+      "phase_times": {
+        "enumeration": 0.0,
+        "proxy": 6.0,
+        "exact": 0.0,
+        "merge": 0.0
+      },
+      "budget_checks": 4,
+      "budget_event": {
+        "phase": "proxy",
+        "boundary": "candidate_begin",
+        "time": 6.0,
+        "overrun_seconds": 1.0
+      },
+      "deadline": 5.0,
+      "qualified_at": null,
+      "complete_at": null,
+      "last_check": {
+        "phase": "proxy",
+        "boundary": "candidate_begin",
+        "time": 6.0
+      },
+      "proxy_stats": {
+        "requests": 0,
+        "cold": 0,
+        "hits": 0,
+        "upgrades": 0,
+        "next_checks": 0,
+        "joint_queries": 0
+      },
+      "allocator": null
+    },
+    {
+      "status": "P_EXACT_BUDGET",
+      "online_eligible": false,
+      "types": [
+        {
+          "gpu_type": "dgx-ext",
+          "nodes": [
+            "dgx-ext:0",
+            "dgx-ext:1"
+          ],
+          "jobs": [
+            "j00"
+          ],
+          "free_jobs": [
+            "j00"
+          ],
+          "raw_masks_upper": 2,
+          "scanned": 2,
+          "feasible_count": 2,
+          "enumeration_complete": true,
+          "pool_limit_hit": false,
+          "pool": [
+            {
+              "mask": 0,
+              "scan_mask": 0,
+              "hash": "27b4270281c8b7879cb96b908f643c89427649eca0093ac41594233cf3d272e4",
+              "canonical": [
+                [
+                  "dgx-ext:0",
+                  [
+                    "j00"
+                  ]
+                ],
+                [
+                  "dgx-ext:1",
+                  []
+                ]
+              ]
+            },
+            {
+              "mask": 1,
+              "scan_mask": 1,
+              "hash": "950fbd6079e2bd2a4998a2bc26c1b62bcf30ccd3cfd41eb4160d58cab9edabe2",
+              "canonical": [
+                [
+                  "dgx-ext:0",
+                  []
+                ],
+                [
+                  "dgx-ext:1",
+                  [
+                    "j00"
+                  ]
+                ]
+              ]
+            }
+          ],
+          "pool_hash": "38566d875c967746715e0afd506365b8261374f860854bed12b15b671e6e472c",
+          "pool_count": 2,
+          "ranked": [
+            {
+              "mask": 1,
+              "hash": "950fbd6079e2bd2a4998a2bc26c1b62bcf30ccd3cfd41eb4160d58cab9edabe2",
+              "canonical": [
+                [
+                  "dgx-ext:0",
+                  []
+                ],
+                [
+                  "dgx-ext:1",
+                  [
+                    "j00"
+                  ]
+                ]
+              ],
+              "proxy_phi": 1.7333333333333332,
+              "total_delay": 50.0,
+              "changes": 1,
+              "proxy_ids": {
+                "dgx-ext:0": 2,
+                "dgx-ext:1": 3
+              }
+            },
+            {
+              "mask": 0,
+              "hash": "27b4270281c8b7879cb96b908f643c89427649eca0093ac41594233cf3d272e4",
+              "canonical": [
+                [
+                  "dgx-ext:0",
+                  [
+                    "j00"
+                  ]
+                ],
+                [
+                  "dgx-ext:1",
+                  []
+                ]
+              ],
+              "proxy_phi": 1.7333333333333332,
+              "total_delay": 50.0,
+              "changes": 1,
+              "proxy_ids": {
+                "dgx-ext:0": 0,
+                "dgx-ext:1": 1
+              }
+            }
+          ],
+          "top_masks": [
+            1,
+            0
+          ],
+          "exact": [
+            {
+              "index": 0,
+              "mask": 1,
+              "canonical": [
+                [
+                  "dgx-ext:0",
+                  []
+                ],
+                [
+                  "dgx-ext:1",
+                  [
+                    "j00"
+                  ]
+                ]
+              ],
+              "requests": [],
+              "complete": false
+            }
+          ]
+        }
+      ],
+      "references": {
+        "j00|dgx-ext:0": {
+          "node": "dgx-ext:0",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 3.0,
+          "ram": 62.5,
+          "rho": 1.0
+        },
+        "j00|dgx-ext:1": {
+          "node": "dgx-ext:1",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 3.0,
+          "ram": 62.5,
+          "rho": 1.0
+        }
+      },
+      "job_node": {
+        "j00|dgx-ext:0": {
+          "job": "j00",
+          "node": "dgx-ext:0",
+          "locked": false,
+          "reference": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "transition": {
+            "kind": "start",
+            "new_cost": 50.0,
+            "existing_remaining": 0.0,
+            "delay": 50.0,
+            "gpu_change": true
+          },
+          "alpha": 0.7222222222222222,
+          "grid": [
+            {
+              "cpu": 1.0,
+              "ram": 20.83,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 62.5,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 125.0,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 187.5,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 250.0,
+              "rho": 0.37
+            },
+            {
+              "cpu": 2.0,
+              "ram": 20.83,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 62.5,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 125.0,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 187.5,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 250.0,
+              "rho": 0.72
+            },
+            {
+              "cpu": 3.0,
+              "ram": 20.83,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 62.5,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 125.0,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 187.5,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 250.0,
+              "rho": 1.0
+            },
+            {
+              "cpu": 4.0,
+              "ram": 20.83,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 62.5,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 125.0,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 187.5,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 250.0,
+              "rho": 1.3
+            },
+            {
+              "cpu": 5.0,
+              "ram": 20.83,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 62.5,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 125.0,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 187.5,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 250.0,
+              "rho": 1.53
+            },
+            {
+              "cpu": 6.0,
+              "ram": 20.83,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 62.5,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 125.0,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 187.5,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 250.0,
+              "rho": 1.75
+            },
+            {
+              "cpu": 9.0,
+              "ram": 20.83,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 62.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 125.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 187.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 250.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 20.83,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 62.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 125.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 187.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 250.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 20.83,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 62.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 125.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 187.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 250.0,
+              "rho": 2.4
+            }
+          ],
+          "retained": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "chain": [
+            10,
+            15,
+            20,
+            25,
+            30
+          ],
+          "grid_complete": true
+        },
+        "j00|dgx-ext:1": {
+          "job": "j00",
+          "node": "dgx-ext:1",
+          "locked": false,
+          "reference": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "transition": {
+            "kind": "start",
+            "new_cost": 50.0,
+            "existing_remaining": 0.0,
+            "delay": 50.0,
+            "gpu_change": true
+          },
+          "alpha": 0.7222222222222222,
+          "grid": [
+            {
+              "cpu": 1.0,
+              "ram": 20.83,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 62.5,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 125.0,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 187.5,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 250.0,
+              "rho": 0.37
+            },
+            {
+              "cpu": 2.0,
+              "ram": 20.83,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 62.5,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 125.0,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 187.5,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 250.0,
+              "rho": 0.72
+            },
+            {
+              "cpu": 3.0,
+              "ram": 20.83,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 62.5,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 125.0,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 187.5,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 250.0,
+              "rho": 1.0
+            },
+            {
+              "cpu": 4.0,
+              "ram": 20.83,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 62.5,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 125.0,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 187.5,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 250.0,
+              "rho": 1.3
+            },
+            {
+              "cpu": 5.0,
+              "ram": 20.83,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 62.5,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 125.0,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 187.5,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 250.0,
+              "rho": 1.53
+            },
+            {
+              "cpu": 6.0,
+              "ram": 20.83,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 62.5,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 125.0,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 187.5,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 250.0,
+              "rho": 1.75
+            },
+            {
+              "cpu": 9.0,
+              "ram": 20.83,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 62.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 125.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 187.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 250.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 20.83,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 62.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 125.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 187.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 250.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 20.83,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 62.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 125.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 187.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 250.0,
+              "rho": 2.4
+            }
+          ],
+          "retained": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "chain": [
+            10,
+            15,
+            20,
+            25,
+            30
+          ],
+          "grid_complete": true
+        }
+      },
+      "proxy_groups": [
+        {
+          "id": 0,
+          "node": "dgx-ext:0",
+          "jobs": [
+            "j00"
+          ],
+          "complete": true,
+          "steps": [
+            {
+              "job": "j00",
+              "index": 1
+            },
+            {
+              "job": "j00",
+              "index": 2
+            },
+            {
+              "job": "j00",
+              "index": 3
+            },
+            {
+              "job": "j00",
+              "index": 4
+            }
+          ],
+          "next_checks": 5,
+          "pointers": {
+            "j00": 4
+          },
+          "used_cpu": 9.0,
+          "used_ram": 20.83,
+          "phi": 1.7333333333333332,
+          "seconds": 0.0
+        },
+        {
+          "id": 1,
+          "node": "dgx-ext:1",
+          "jobs": [],
+          "complete": true,
+          "steps": [],
+          "next_checks": 0,
+          "pointers": {},
+          "used_cpu": 0,
+          "used_ram": 0,
+          "phi": 0,
+          "seconds": 0.0
+        },
+        {
+          "id": 2,
+          "node": "dgx-ext:0",
+          "jobs": [],
+          "complete": true,
+          "steps": [],
+          "next_checks": 0,
+          "pointers": {},
+          "used_cpu": 0,
+          "used_ram": 0,
+          "phi": 0,
+          "seconds": 0.0
+        },
+        {
+          "id": 3,
+          "node": "dgx-ext:1",
+          "jobs": [
+            "j00"
+          ],
+          "complete": true,
+          "steps": [
+            {
+              "job": "j00",
+              "index": 1
+            },
+            {
+              "job": "j00",
+              "index": 2
+            },
+            {
+              "job": "j00",
+              "index": 3
+            },
+            {
+              "job": "j00",
+              "index": 4
+            }
+          ],
+          "next_checks": 5,
+          "pointers": {
+            "j00": 4
+          },
+          "used_cpu": 9.0,
+          "used_ram": 20.83,
+          "phi": 1.7333333333333332,
+          "seconds": 0.0
+        }
+      ],
+      "proxy_requests": [
+        {
+          "node": "dgx-ext:0",
+          "jobs": [
+            "j00"
+          ],
+          "cache_hit": false,
+          "id": 0
+        },
+        {
+          "node": "dgx-ext:1",
+          "jobs": [],
+          "cache_hit": false,
+          "id": 1
+        },
+        {
+          "node": "dgx-ext:0",
+          "jobs": [],
+          "cache_hit": false,
+          "id": 2
+        },
+        {
+          "node": "dgx-ext:1",
+          "jobs": [
+            "j00"
+          ],
+          "cache_hit": false,
+          "id": 3
+        }
+      ],
+      "exact_requests": [],
+      "combinations": [],
+      "phase_times": {
+        "enumeration": 0.0,
+        "proxy": 0.0,
+        "exact": 6.0,
+        "merge": 0.0
+      },
+      "budget_checks": 36,
+      "budget_event": {
+        "phase": "exact",
+        "boundary": "request_begin",
+        "time": 6.0,
+        "overrun_seconds": 1.0
+      },
+      "deadline": 5.0,
+      "qualified_at": null,
+      "complete_at": null,
+      "last_check": {
+        "phase": "exact",
+        "boundary": "request_begin",
+        "time": 6.0
+      },
+      "proxy_stats": {
+        "requests": 4,
+        "cold": 4,
+        "hits": 0,
+        "upgrades": 8,
+        "next_checks": 10,
+        "joint_queries": 90
+      },
+      "allocator": {
+        "node_calls": 0,
+        "node_cache_hits": 0,
+        "generated_pairs": 0,
+        "generation_seconds": 0.0,
+        "upgrades": 0,
+        "ram_requests": 0,
+        "ram_cache_hits": 0,
+        "ram_calls": 0,
+        "ram_steps": 0,
+        "ram_step_bound": 0,
+        "ram_candidates": 0,
+        "ram_repair_seconds": 0,
+        "ram_traces": []
+      }
+    },
+    {
+      "status": "P_MERGE_BUDGET",
+      "online_eligible": false,
+      "types": [
+        {
+          "gpu_type": "dgx-ext",
+          "nodes": [
+            "dgx-ext:0",
+            "dgx-ext:1"
+          ],
+          "jobs": [
+            "j00"
+          ],
+          "free_jobs": [
+            "j00"
+          ],
+          "raw_masks_upper": 2,
+          "scanned": 2,
+          "feasible_count": 2,
+          "enumeration_complete": true,
+          "pool_limit_hit": false,
+          "pool": [
+            {
+              "mask": 0,
+              "scan_mask": 0,
+              "hash": "27b4270281c8b7879cb96b908f643c89427649eca0093ac41594233cf3d272e4",
+              "canonical": [
+                [
+                  "dgx-ext:0",
+                  [
+                    "j00"
+                  ]
+                ],
+                [
+                  "dgx-ext:1",
+                  []
+                ]
+              ]
+            },
+            {
+              "mask": 1,
+              "scan_mask": 1,
+              "hash": "950fbd6079e2bd2a4998a2bc26c1b62bcf30ccd3cfd41eb4160d58cab9edabe2",
+              "canonical": [
+                [
+                  "dgx-ext:0",
+                  []
+                ],
+                [
+                  "dgx-ext:1",
+                  [
+                    "j00"
+                  ]
+                ]
+              ]
+            }
+          ],
+          "pool_hash": "38566d875c967746715e0afd506365b8261374f860854bed12b15b671e6e472c",
+          "pool_count": 2,
+          "ranked": [
+            {
+              "mask": 1,
+              "hash": "950fbd6079e2bd2a4998a2bc26c1b62bcf30ccd3cfd41eb4160d58cab9edabe2",
+              "canonical": [
+                [
+                  "dgx-ext:0",
+                  []
+                ],
+                [
+                  "dgx-ext:1",
+                  [
+                    "j00"
+                  ]
+                ]
+              ],
+              "proxy_phi": 1.7333333333333332,
+              "total_delay": 50.0,
+              "changes": 1,
+              "proxy_ids": {
+                "dgx-ext:0": 2,
+                "dgx-ext:1": 3
+              }
+            },
+            {
+              "mask": 0,
+              "hash": "27b4270281c8b7879cb96b908f643c89427649eca0093ac41594233cf3d272e4",
+              "canonical": [
+                [
+                  "dgx-ext:0",
+                  [
+                    "j00"
+                  ]
+                ],
+                [
+                  "dgx-ext:1",
+                  []
+                ]
+              ],
+              "proxy_phi": 1.7333333333333332,
+              "total_delay": 50.0,
+              "changes": 1,
+              "proxy_ids": {
+                "dgx-ext:0": 0,
+                "dgx-ext:1": 1
+              }
+            }
+          ],
+          "top_masks": [
+            1,
+            0
+          ],
+          "exact": [
+            {
+              "index": 0,
+              "mask": 1,
+              "canonical": [
+                [
+                  "dgx-ext:0",
+                  []
+                ],
+                [
+                  "dgx-ext:1",
+                  [
+                    "j00"
+                  ]
+                ]
+              ],
+              "requests": [
+                0
+              ],
+              "complete": true,
+              "allocations": {
+                "j00": {
+                  "node": "dgx-ext:1",
+                  "gpu_type": "dgx-ext",
+                  "gpus": 1,
+                  "cpu": 9.0,
+                  "ram": 20.83,
+                  "rho": 2.4
+                }
+              },
+              "score": {
+                "phi": 1.7333333333333332,
+                "total_delay": 50.0,
+                "total_new_cost": 50.0,
+                "changes": 1,
+                "jobs": {
+                  "j00": {
+                    "kind": "start",
+                    "new_cost": 50.0,
+                    "existing_remaining": 0.0,
+                    "delay": 50.0,
+                    "gpu_change": true,
+                    "effective_window": 130.0,
+                    "rho": 2.4,
+                    "contribution": 1.7333333333333332
+                  }
+                }
+              }
+            },
+            {
+              "index": 1,
+              "mask": 0,
+              "canonical": [
+                [
+                  "dgx-ext:0",
+                  [
+                    "j00"
+                  ]
+                ],
+                [
+                  "dgx-ext:1",
+                  []
+                ]
+              ],
+              "requests": [
+                1
+              ],
+              "complete": true,
+              "allocations": {
+                "j00": {
+                  "node": "dgx-ext:0",
+                  "gpu_type": "dgx-ext",
+                  "gpus": 1,
+                  "cpu": 9.0,
+                  "ram": 20.83,
+                  "rho": 2.4
+                }
+              },
+              "score": {
+                "phi": 1.7333333333333332,
+                "total_delay": 50.0,
+                "total_new_cost": 50.0,
+                "changes": 1,
+                "jobs": {
+                  "j00": {
+                    "kind": "start",
+                    "new_cost": 50.0,
+                    "existing_remaining": 0.0,
+                    "delay": 50.0,
+                    "gpu_change": true,
+                    "effective_window": 130.0,
+                    "rho": 2.4,
+                    "contribution": 1.7333333333333332
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "references": {
+        "j00|dgx-ext:0": {
+          "node": "dgx-ext:0",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 3.0,
+          "ram": 62.5,
+          "rho": 1.0
+        },
+        "j00|dgx-ext:1": {
+          "node": "dgx-ext:1",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 3.0,
+          "ram": 62.5,
+          "rho": 1.0
+        }
+      },
+      "job_node": {
+        "j00|dgx-ext:0": {
+          "job": "j00",
+          "node": "dgx-ext:0",
+          "locked": false,
+          "reference": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "transition": {
+            "kind": "start",
+            "new_cost": 50.0,
+            "existing_remaining": 0.0,
+            "delay": 50.0,
+            "gpu_change": true
+          },
+          "alpha": 0.7222222222222222,
+          "grid": [
+            {
+              "cpu": 1.0,
+              "ram": 20.83,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 62.5,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 125.0,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 187.5,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 250.0,
+              "rho": 0.37
+            },
+            {
+              "cpu": 2.0,
+              "ram": 20.83,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 62.5,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 125.0,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 187.5,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 250.0,
+              "rho": 0.72
+            },
+            {
+              "cpu": 3.0,
+              "ram": 20.83,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 62.5,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 125.0,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 187.5,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 250.0,
+              "rho": 1.0
+            },
+            {
+              "cpu": 4.0,
+              "ram": 20.83,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 62.5,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 125.0,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 187.5,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 250.0,
+              "rho": 1.3
+            },
+            {
+              "cpu": 5.0,
+              "ram": 20.83,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 62.5,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 125.0,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 187.5,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 250.0,
+              "rho": 1.53
+            },
+            {
+              "cpu": 6.0,
+              "ram": 20.83,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 62.5,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 125.0,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 187.5,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 250.0,
+              "rho": 1.75
+            },
+            {
+              "cpu": 9.0,
+              "ram": 20.83,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 62.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 125.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 187.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 250.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 20.83,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 62.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 125.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 187.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 250.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 20.83,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 62.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 125.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 187.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 250.0,
+              "rho": 2.4
+            }
+          ],
+          "retained": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "chain": [
+            10,
+            15,
+            20,
+            25,
+            30
+          ],
+          "grid_complete": true
+        },
+        "j00|dgx-ext:1": {
+          "job": "j00",
+          "node": "dgx-ext:1",
+          "locked": false,
+          "reference": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 1,
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "transition": {
+            "kind": "start",
+            "new_cost": 50.0,
+            "existing_remaining": 0.0,
+            "delay": 50.0,
+            "gpu_change": true
+          },
+          "alpha": 0.7222222222222222,
+          "grid": [
+            {
+              "cpu": 1.0,
+              "ram": 20.83,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 62.5,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 125.0,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 187.5,
+              "rho": 0.37
+            },
+            {
+              "cpu": 1.0,
+              "ram": 250.0,
+              "rho": 0.37
+            },
+            {
+              "cpu": 2.0,
+              "ram": 20.83,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 62.5,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 125.0,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 187.5,
+              "rho": 0.72
+            },
+            {
+              "cpu": 2.0,
+              "ram": 250.0,
+              "rho": 0.72
+            },
+            {
+              "cpu": 3.0,
+              "ram": 20.83,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 62.5,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 125.0,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 187.5,
+              "rho": 1.0
+            },
+            {
+              "cpu": 3.0,
+              "ram": 250.0,
+              "rho": 1.0
+            },
+            {
+              "cpu": 4.0,
+              "ram": 20.83,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 62.5,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 125.0,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 187.5,
+              "rho": 1.3
+            },
+            {
+              "cpu": 4.0,
+              "ram": 250.0,
+              "rho": 1.3
+            },
+            {
+              "cpu": 5.0,
+              "ram": 20.83,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 62.5,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 125.0,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 187.5,
+              "rho": 1.53
+            },
+            {
+              "cpu": 5.0,
+              "ram": 250.0,
+              "rho": 1.53
+            },
+            {
+              "cpu": 6.0,
+              "ram": 20.83,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 62.5,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 125.0,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 187.5,
+              "rho": 1.75
+            },
+            {
+              "cpu": 6.0,
+              "ram": 250.0,
+              "rho": 1.75
+            },
+            {
+              "cpu": 9.0,
+              "ram": 20.83,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 62.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 125.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 187.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 9.0,
+              "ram": 250.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 20.83,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 62.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 125.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 187.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 12.0,
+              "ram": 250.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 20.83,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 62.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 125.0,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 187.5,
+              "rho": 2.4
+            },
+            {
+              "cpu": 24.0,
+              "ram": 250.0,
+              "rho": 2.4
+            }
+          ],
+          "retained": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          "chain": [
+            10,
+            15,
+            20,
+            25,
+            30
+          ],
+          "grid_complete": true
+        }
+      },
+      "proxy_groups": [
+        {
+          "id": 0,
+          "node": "dgx-ext:0",
+          "jobs": [
+            "j00"
+          ],
+          "complete": true,
+          "steps": [
+            {
+              "job": "j00",
+              "index": 1
+            },
+            {
+              "job": "j00",
+              "index": 2
+            },
+            {
+              "job": "j00",
+              "index": 3
+            },
+            {
+              "job": "j00",
+              "index": 4
+            }
+          ],
+          "next_checks": 5,
+          "pointers": {
+            "j00": 4
+          },
+          "used_cpu": 9.0,
+          "used_ram": 20.83,
+          "phi": 1.7333333333333332,
+          "seconds": 0.0
+        },
+        {
+          "id": 1,
+          "node": "dgx-ext:1",
+          "jobs": [],
+          "complete": true,
+          "steps": [],
+          "next_checks": 0,
+          "pointers": {},
+          "used_cpu": 0,
+          "used_ram": 0,
+          "phi": 0,
+          "seconds": 0.0
+        },
+        {
+          "id": 2,
+          "node": "dgx-ext:0",
+          "jobs": [],
+          "complete": true,
+          "steps": [],
+          "next_checks": 0,
+          "pointers": {},
+          "used_cpu": 0,
+          "used_ram": 0,
+          "phi": 0,
+          "seconds": 0.0
+        },
+        {
+          "id": 3,
+          "node": "dgx-ext:1",
+          "jobs": [
+            "j00"
+          ],
+          "complete": true,
+          "steps": [
+            {
+              "job": "j00",
+              "index": 1
+            },
+            {
+              "job": "j00",
+              "index": 2
+            },
+            {
+              "job": "j00",
+              "index": 3
+            },
+            {
+              "job": "j00",
+              "index": 4
+            }
+          ],
+          "next_checks": 5,
+          "pointers": {
+            "j00": 4
+          },
+          "used_cpu": 9.0,
+          "used_ram": 20.83,
+          "phi": 1.7333333333333332,
+          "seconds": 0.0
+        }
+      ],
+      "proxy_requests": [
+        {
+          "node": "dgx-ext:0",
+          "jobs": [
+            "j00"
+          ],
+          "cache_hit": false,
+          "id": 0
+        },
+        {
+          "node": "dgx-ext:1",
+          "jobs": [],
+          "cache_hit": false,
+          "id": 1
+        },
+        {
+          "node": "dgx-ext:0",
+          "jobs": [],
+          "cache_hit": false,
+          "id": 2
+        },
+        {
+          "node": "dgx-ext:1",
+          "jobs": [
+            "j00"
+          ],
+          "cache_hit": false,
+          "id": 3
+        }
+      ],
+      "exact_requests": [
+        {
+          "id": 0,
+          "node": "dgx-ext:1",
+          "jobs": [
+            "j00"
+          ],
+          "cache_hit": false,
+          "ram_trace_id": 0,
+          "start": 0.0,
+          "end": 0.0
+        },
+        {
+          "id": 1,
+          "node": "dgx-ext:0",
+          "jobs": [
+            "j00"
+          ],
+          "cache_hit": false,
+          "ram_trace_id": 1,
+          "start": 0.0,
+          "end": 0.0
+        }
+      ],
+      "combinations": [],
+      "phase_times": {
+        "enumeration": 0.0,
+        "proxy": 0.0,
+        "exact": 0.0,
+        "merge": 6.0
+      },
+      "budget_checks": 42,
+      "budget_event": {
+        "phase": "merge",
+        "boundary": "combination_begin",
+        "time": 6.0,
+        "overrun_seconds": 1.0
+      },
+      "deadline": 5.0,
+      "qualified_at": null,
+      "complete_at": null,
+      "last_check": {
+        "phase": "merge",
+        "boundary": "combination_begin",
+        "time": 6.0
+      },
+      "proxy_stats": {
+        "requests": 4,
+        "cold": 4,
+        "hits": 0,
+        "upgrades": 8,
+        "next_checks": 10,
+        "joint_queries": 90
+      },
+      "allocator": {
+        "node_calls": 2,
+        "node_cache_hits": 0,
+        "generated_pairs": 220,
+        "generation_seconds": 0.0019746000034501776,
+        "upgrades": 8,
+        "ram_requests": 2,
+        "ram_cache_hits": 0,
+        "ram_calls": 2,
+        "ram_steps": 0,
+        "ram_step_bound": 10,
+        "ram_candidates": 8,
+        "ram_repair_seconds": 0.0002131000001099892,
+        "ram_traces": [
+          {
+            "node": "dgx-ext:1",
+            "initial": {
+              "j00": {
+                "node": "dgx-ext:1",
+                "gpu_type": "dgx-ext",
+                "gpus": 1,
+                "cpu": 9.0,
+                "ram": 20.83,
+                "rho": 2.4
+              }
+            },
+            "final": {
+              "j00": {
+                "node": "dgx-ext:1",
+                "gpu_type": "dgx-ext",
+                "gpus": 1,
+                "cpu": 9.0,
+                "ram": 20.83,
+                "rho": 2.4
+              }
+            },
+            "ram_steps": 0,
+            "ram_step_bound": 5,
+            "ram_candidates": 4,
+            "ram_repair_seconds": 0.00013169999874662608,
+            "updates": [],
+            "terminal_candidates": [],
+            "added_ram": 0.0,
+            "legacy_meta": {
+              "candidate_pairs": {
+                "j00": 110
+              },
+              "generation_seconds": 0.0009534000055282377,
+              "initial_vectors": 1,
+              "selected_start": "proportional",
+              "reclaims": 1,
+              "upgrades": 4,
+              "dominance_steps": 0,
+              "upgrade_bound": 109
+            },
+            "trace_id": 0,
+            "jobs": [
+              "j00"
+            ]
+          },
+          {
+            "node": "dgx-ext:0",
+            "initial": {
+              "j00": {
+                "node": "dgx-ext:0",
+                "gpu_type": "dgx-ext",
+                "gpus": 1,
+                "cpu": 9.0,
+                "ram": 20.83,
+                "rho": 2.4
+              }
+            },
+            "final": {
+              "j00": {
+                "node": "dgx-ext:0",
+                "gpu_type": "dgx-ext",
+                "gpus": 1,
+                "cpu": 9.0,
+                "ram": 20.83,
+                "rho": 2.4
+              }
+            },
+            "ram_steps": 0,
+            "ram_step_bound": 5,
+            "ram_candidates": 4,
+            "ram_repair_seconds": 8.140000136336312e-05,
+            "updates": [],
+            "terminal_candidates": [],
+            "added_ram": 0.0,
+            "legacy_meta": {
+              "candidate_pairs": {
+                "j00": 110
+              },
+              "generation_seconds": 0.00102119999792194,
+              "initial_vectors": 1,
+              "selected_start": "proportional",
+              "reclaims": 1,
+              "upgrades": 4,
+              "dominance_steps": 0,
+              "upgrade_bound": 109
+            },
+            "trace_id": 1,
+            "jobs": [
+              "j00"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "late_qualification": {
+    "status": "P_MERGE_BUDGET",
+    "online_eligible": false,
+    "types": [
+      {
+        "gpu_type": "dgx-ext",
+        "nodes": [
+          "dgx-ext:0",
+          "dgx-ext:1"
+        ],
+        "jobs": [
+          "j00"
+        ],
+        "free_jobs": [
+          "j00"
+        ],
+        "raw_masks_upper": 2,
+        "scanned": 2,
+        "feasible_count": 2,
+        "enumeration_complete": true,
+        "pool_limit_hit": false,
+        "pool": [
+          {
+            "mask": 0,
+            "scan_mask": 0,
+            "hash": "27b4270281c8b7879cb96b908f643c89427649eca0093ac41594233cf3d272e4",
+            "canonical": [
+              [
+                "dgx-ext:0",
+                [
+                  "j00"
+                ]
+              ],
+              [
+                "dgx-ext:1",
+                []
+              ]
+            ]
+          },
+          {
+            "mask": 1,
+            "scan_mask": 1,
+            "hash": "950fbd6079e2bd2a4998a2bc26c1b62bcf30ccd3cfd41eb4160d58cab9edabe2",
+            "canonical": [
+              [
+                "dgx-ext:0",
+                []
+              ],
+              [
+                "dgx-ext:1",
+                [
+                  "j00"
+                ]
+              ]
+            ]
+          }
+        ],
+        "pool_hash": "38566d875c967746715e0afd506365b8261374f860854bed12b15b671e6e472c",
+        "pool_count": 2,
+        "ranked": [
+          {
+            "mask": 1,
+            "hash": "950fbd6079e2bd2a4998a2bc26c1b62bcf30ccd3cfd41eb4160d58cab9edabe2",
+            "canonical": [
+              [
+                "dgx-ext:0",
+                []
+              ],
+              [
+                "dgx-ext:1",
+                [
+                  "j00"
+                ]
+              ]
+            ],
+            "proxy_phi": 1.7333333333333332,
+            "total_delay": 50.0,
+            "changes": 1,
+            "proxy_ids": {
+              "dgx-ext:0": 2,
+              "dgx-ext:1": 3
+            }
+          },
+          {
+            "mask": 0,
+            "hash": "27b4270281c8b7879cb96b908f643c89427649eca0093ac41594233cf3d272e4",
+            "canonical": [
+              [
+                "dgx-ext:0",
+                [
+                  "j00"
+                ]
+              ],
+              [
+                "dgx-ext:1",
+                []
+              ]
+            ],
+            "proxy_phi": 1.7333333333333332,
+            "total_delay": 50.0,
+            "changes": 1,
+            "proxy_ids": {
+              "dgx-ext:0": 0,
+              "dgx-ext:1": 1
+            }
+          }
+        ],
+        "top_masks": [
+          1,
+          0
+        ],
+        "exact": [
+          {
+            "index": 0,
+            "mask": 1,
+            "canonical": [
+              [
+                "dgx-ext:0",
+                []
+              ],
+              [
+                "dgx-ext:1",
+                [
+                  "j00"
+                ]
+              ]
+            ],
+            "requests": [
+              0
+            ],
+            "complete": true,
+            "allocations": {
+              "j00": {
+                "node": "dgx-ext:1",
+                "gpu_type": "dgx-ext",
+                "gpus": 1,
+                "cpu": 9.0,
+                "ram": 20.83,
+                "rho": 2.4
+              }
+            },
+            "score": {
+              "phi": 1.7333333333333332,
+              "total_delay": 50.0,
+              "total_new_cost": 50.0,
+              "changes": 1,
+              "jobs": {
+                "j00": {
+                  "kind": "start",
+                  "new_cost": 50.0,
+                  "existing_remaining": 0.0,
+                  "delay": 50.0,
+                  "gpu_change": true,
+                  "effective_window": 130.0,
+                  "rho": 2.4,
+                  "contribution": 1.7333333333333332
+                }
+              }
+            }
+          },
+          {
+            "index": 1,
+            "mask": 0,
+            "canonical": [
+              [
+                "dgx-ext:0",
+                [
+                  "j00"
+                ]
+              ],
+              [
+                "dgx-ext:1",
+                []
+              ]
+            ],
+            "requests": [
+              1
+            ],
+            "complete": true,
+            "allocations": {
+              "j00": {
+                "node": "dgx-ext:0",
+                "gpu_type": "dgx-ext",
+                "gpus": 1,
+                "cpu": 9.0,
+                "ram": 20.83,
+                "rho": 2.4
+              }
+            },
+            "score": {
+              "phi": 1.7333333333333332,
+              "total_delay": 50.0,
+              "total_new_cost": 50.0,
+              "changes": 1,
+              "jobs": {
+                "j00": {
+                  "kind": "start",
+                  "new_cost": 50.0,
+                  "existing_remaining": 0.0,
+                  "delay": 50.0,
+                  "gpu_change": true,
+                  "effective_window": 130.0,
+                  "rho": 2.4,
+                  "contribution": 1.7333333333333332
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "references": {
+      "j00|dgx-ext:0": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "cpu": 3.0,
+        "ram": 62.5,
+        "rho": 1.0
+      },
+      "j00|dgx-ext:1": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "cpu": 3.0,
+        "ram": 62.5,
+        "rho": 1.0
+      }
+    },
+    "job_node": {
+      "j00|dgx-ext:0": {
+        "job": "j00",
+        "node": "dgx-ext:0",
+        "locked": false,
+        "reference": {
+          "node": "dgx-ext:0",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 3.0,
+          "ram": 62.5,
+          "rho": 1.0
+        },
+        "transition": {
+          "kind": "start",
+          "new_cost": 50.0,
+          "existing_remaining": 0.0,
+          "delay": 50.0,
+          "gpu_change": true
+        },
+        "alpha": 0.7222222222222222,
+        "grid": [
+          {
+            "cpu": 1.0,
+            "ram": 20.83,
+            "rho": 0.37
+          },
+          {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 0.37
+          },
+          {
+            "cpu": 1.0,
+            "ram": 125.0,
+            "rho": 0.37
+          },
+          {
+            "cpu": 1.0,
+            "ram": 187.5,
+            "rho": 0.37
+          },
+          {
+            "cpu": 1.0,
+            "ram": 250.0,
+            "rho": 0.37
+          },
+          {
+            "cpu": 2.0,
+            "ram": 20.83,
+            "rho": 0.72
+          },
+          {
+            "cpu": 2.0,
+            "ram": 62.5,
+            "rho": 0.72
+          },
+          {
+            "cpu": 2.0,
+            "ram": 125.0,
+            "rho": 0.72
+          },
+          {
+            "cpu": 2.0,
+            "ram": 187.5,
+            "rho": 0.72
+          },
+          {
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 0.72
+          },
+          {
+            "cpu": 3.0,
+            "ram": 20.83,
+            "rho": 1.0
+          },
+          {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          {
+            "cpu": 3.0,
+            "ram": 125.0,
+            "rho": 1.0
+          },
+          {
+            "cpu": 3.0,
+            "ram": 187.5,
+            "rho": 1.0
+          },
+          {
+            "cpu": 3.0,
+            "ram": 250.0,
+            "rho": 1.0
+          },
+          {
+            "cpu": 4.0,
+            "ram": 20.83,
+            "rho": 1.3
+          },
+          {
+            "cpu": 4.0,
+            "ram": 62.5,
+            "rho": 1.3
+          },
+          {
+            "cpu": 4.0,
+            "ram": 125.0,
+            "rho": 1.3
+          },
+          {
+            "cpu": 4.0,
+            "ram": 187.5,
+            "rho": 1.3
+          },
+          {
+            "cpu": 4.0,
+            "ram": 250.0,
+            "rho": 1.3
+          },
+          {
+            "cpu": 5.0,
+            "ram": 20.83,
+            "rho": 1.53
+          },
+          {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          {
+            "cpu": 5.0,
+            "ram": 125.0,
+            "rho": 1.53
+          },
+          {
+            "cpu": 5.0,
+            "ram": 187.5,
+            "rho": 1.53
+          },
+          {
+            "cpu": 5.0,
+            "ram": 250.0,
+            "rho": 1.53
+          },
+          {
+            "cpu": 6.0,
+            "ram": 20.83,
+            "rho": 1.75
+          },
+          {
+            "cpu": 6.0,
+            "ram": 62.5,
+            "rho": 1.75
+          },
+          {
+            "cpu": 6.0,
+            "ram": 125.0,
+            "rho": 1.75
+          },
+          {
+            "cpu": 6.0,
+            "ram": 187.5,
+            "rho": 1.75
+          },
+          {
+            "cpu": 6.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          {
+            "cpu": 9.0,
+            "ram": 20.83,
+            "rho": 2.4
+          },
+          {
+            "cpu": 9.0,
+            "ram": 62.5,
+            "rho": 2.4
+          },
+          {
+            "cpu": 9.0,
+            "ram": 125.0,
+            "rho": 2.4
+          },
+          {
+            "cpu": 9.0,
+            "ram": 187.5,
+            "rho": 2.4
+          },
+          {
+            "cpu": 9.0,
+            "ram": 250.0,
+            "rho": 2.4
+          },
+          {
+            "cpu": 12.0,
+            "ram": 20.83,
+            "rho": 2.4
+          },
+          {
+            "cpu": 12.0,
+            "ram": 62.5,
+            "rho": 2.4
+          },
+          {
+            "cpu": 12.0,
+            "ram": 125.0,
+            "rho": 2.4
+          },
+          {
+            "cpu": 12.0,
+            "ram": 187.5,
+            "rho": 2.4
+          },
+          {
+            "cpu": 12.0,
+            "ram": 250.0,
+            "rho": 2.4
+          },
+          {
+            "cpu": 24.0,
+            "ram": 20.83,
+            "rho": 2.4
+          },
+          {
+            "cpu": 24.0,
+            "ram": 62.5,
+            "rho": 2.4
+          },
+          {
+            "cpu": 24.0,
+            "ram": 125.0,
+            "rho": 2.4
+          },
+          {
+            "cpu": 24.0,
+            "ram": 187.5,
+            "rho": 2.4
+          },
+          {
+            "cpu": 24.0,
+            "ram": 250.0,
+            "rho": 2.4
+          }
+        ],
+        "retained": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "chain": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "grid_complete": true
+      },
+      "j00|dgx-ext:1": {
+        "job": "j00",
+        "node": "dgx-ext:1",
+        "locked": false,
+        "reference": {
+          "node": "dgx-ext:1",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "cpu": 3.0,
+          "ram": 62.5,
+          "rho": 1.0
+        },
+        "transition": {
+          "kind": "start",
+          "new_cost": 50.0,
+          "existing_remaining": 0.0,
+          "delay": 50.0,
+          "gpu_change": true
+        },
+        "alpha": 0.7222222222222222,
+        "grid": [
+          {
+            "cpu": 1.0,
+            "ram": 20.83,
+            "rho": 0.37
+          },
+          {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 0.37
+          },
+          {
+            "cpu": 1.0,
+            "ram": 125.0,
+            "rho": 0.37
+          },
+          {
+            "cpu": 1.0,
+            "ram": 187.5,
+            "rho": 0.37
+          },
+          {
+            "cpu": 1.0,
+            "ram": 250.0,
+            "rho": 0.37
+          },
+          {
+            "cpu": 2.0,
+            "ram": 20.83,
+            "rho": 0.72
+          },
+          {
+            "cpu": 2.0,
+            "ram": 62.5,
+            "rho": 0.72
+          },
+          {
+            "cpu": 2.0,
+            "ram": 125.0,
+            "rho": 0.72
+          },
+          {
+            "cpu": 2.0,
+            "ram": 187.5,
+            "rho": 0.72
+          },
+          {
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 0.72
+          },
+          {
+            "cpu": 3.0,
+            "ram": 20.83,
+            "rho": 1.0
+          },
+          {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          {
+            "cpu": 3.0,
+            "ram": 125.0,
+            "rho": 1.0
+          },
+          {
+            "cpu": 3.0,
+            "ram": 187.5,
+            "rho": 1.0
+          },
+          {
+            "cpu": 3.0,
+            "ram": 250.0,
+            "rho": 1.0
+          },
+          {
+            "cpu": 4.0,
+            "ram": 20.83,
+            "rho": 1.3
+          },
+          {
+            "cpu": 4.0,
+            "ram": 62.5,
+            "rho": 1.3
+          },
+          {
+            "cpu": 4.0,
+            "ram": 125.0,
+            "rho": 1.3
+          },
+          {
+            "cpu": 4.0,
+            "ram": 187.5,
+            "rho": 1.3
+          },
+          {
+            "cpu": 4.0,
+            "ram": 250.0,
+            "rho": 1.3
+          },
+          {
+            "cpu": 5.0,
+            "ram": 20.83,
+            "rho": 1.53
+          },
+          {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          {
+            "cpu": 5.0,
+            "ram": 125.0,
+            "rho": 1.53
+          },
+          {
+            "cpu": 5.0,
+            "ram": 187.5,
+            "rho": 1.53
+          },
+          {
+            "cpu": 5.0,
+            "ram": 250.0,
+            "rho": 1.53
+          },
+          {
+            "cpu": 6.0,
+            "ram": 20.83,
+            "rho": 1.75
+          },
+          {
+            "cpu": 6.0,
+            "ram": 62.5,
+            "rho": 1.75
+          },
+          {
+            "cpu": 6.0,
+            "ram": 125.0,
+            "rho": 1.75
+          },
+          {
+            "cpu": 6.0,
+            "ram": 187.5,
+            "rho": 1.75
+          },
+          {
+            "cpu": 6.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          {
+            "cpu": 9.0,
+            "ram": 20.83,
+            "rho": 2.4
+          },
+          {
+            "cpu": 9.0,
+            "ram": 62.5,
+            "rho": 2.4
+          },
+          {
+            "cpu": 9.0,
+            "ram": 125.0,
+            "rho": 2.4
+          },
+          {
+            "cpu": 9.0,
+            "ram": 187.5,
+            "rho": 2.4
+          },
+          {
+            "cpu": 9.0,
+            "ram": 250.0,
+            "rho": 2.4
+          },
+          {
+            "cpu": 12.0,
+            "ram": 20.83,
+            "rho": 2.4
+          },
+          {
+            "cpu": 12.0,
+            "ram": 62.5,
+            "rho": 2.4
+          },
+          {
+            "cpu": 12.0,
+            "ram": 125.0,
+            "rho": 2.4
+          },
+          {
+            "cpu": 12.0,
+            "ram": 187.5,
+            "rho": 2.4
+          },
+          {
+            "cpu": 12.0,
+            "ram": 250.0,
+            "rho": 2.4
+          },
+          {
+            "cpu": 24.0,
+            "ram": 20.83,
+            "rho": 2.4
+          },
+          {
+            "cpu": 24.0,
+            "ram": 62.5,
+            "rho": 2.4
+          },
+          {
+            "cpu": 24.0,
+            "ram": 125.0,
+            "rho": 2.4
+          },
+          {
+            "cpu": 24.0,
+            "ram": 187.5,
+            "rho": 2.4
+          },
+          {
+            "cpu": 24.0,
+            "ram": 250.0,
+            "rho": 2.4
+          }
+        ],
+        "retained": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "chain": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "grid_complete": true
+      }
+    },
+    "proxy_groups": [
+      {
+        "id": 0,
+        "node": "dgx-ext:0",
+        "jobs": [
+          "j00"
+        ],
+        "complete": true,
+        "steps": [
+          {
+            "job": "j00",
+            "index": 1
+          },
+          {
+            "job": "j00",
+            "index": 2
+          },
+          {
+            "job": "j00",
+            "index": 3
+          },
+          {
+            "job": "j00",
+            "index": 4
+          }
+        ],
+        "next_checks": 5,
+        "pointers": {
+          "j00": 4
+        },
+        "used_cpu": 9.0,
+        "used_ram": 20.83,
+        "phi": 1.7333333333333332,
+        "seconds": 0.0
+      },
+      {
+        "id": 1,
+        "node": "dgx-ext:1",
+        "jobs": [],
+        "complete": true,
+        "steps": [],
+        "next_checks": 0,
+        "pointers": {},
+        "used_cpu": 0,
+        "used_ram": 0,
+        "phi": 0,
+        "seconds": 0.0
+      },
+      {
+        "id": 2,
+        "node": "dgx-ext:0",
+        "jobs": [],
+        "complete": true,
+        "steps": [],
+        "next_checks": 0,
+        "pointers": {},
+        "used_cpu": 0,
+        "used_ram": 0,
+        "phi": 0,
+        "seconds": 0.0
+      },
+      {
+        "id": 3,
+        "node": "dgx-ext:1",
+        "jobs": [
+          "j00"
+        ],
+        "complete": true,
+        "steps": [
+          {
+            "job": "j00",
+            "index": 1
+          },
+          {
+            "job": "j00",
+            "index": 2
+          },
+          {
+            "job": "j00",
+            "index": 3
+          },
+          {
+            "job": "j00",
+            "index": 4
+          }
+        ],
+        "next_checks": 5,
+        "pointers": {
+          "j00": 4
+        },
+        "used_cpu": 9.0,
+        "used_ram": 20.83,
+        "phi": 1.7333333333333332,
+        "seconds": 0.0
+      }
+    ],
+    "proxy_requests": [
+      {
+        "node": "dgx-ext:0",
+        "jobs": [
+          "j00"
+        ],
+        "cache_hit": false,
+        "id": 0
+      },
+      {
+        "node": "dgx-ext:1",
+        "jobs": [],
+        "cache_hit": false,
+        "id": 1
+      },
+      {
+        "node": "dgx-ext:0",
+        "jobs": [],
+        "cache_hit": false,
+        "id": 2
+      },
+      {
+        "node": "dgx-ext:1",
+        "jobs": [
+          "j00"
+        ],
+        "cache_hit": false,
+        "id": 3
+      }
+    ],
+    "exact_requests": [
+      {
+        "id": 0,
+        "node": "dgx-ext:1",
+        "jobs": [
+          "j00"
+        ],
+        "cache_hit": false,
+        "ram_trace_id": 0,
+        "start": 0.0,
+        "end": 0.0
+      },
+      {
+        "id": 1,
+        "node": "dgx-ext:0",
+        "jobs": [
+          "j00"
+        ],
+        "cache_hit": false,
+        "ram_trace_id": 1,
+        "start": 0.0,
+        "end": 0.0
+      }
+    ],
+    "combinations": [
+      {
+        "indices": [
+          0
+        ],
+        "canonical": [
+          [
+            [
+              "dgx-ext:0",
+              []
+            ],
+            [
+              "dgx-ext:1",
+              [
+                "j00"
+              ]
+            ]
+          ]
+        ],
+        "score": {
+          "phi": 1.7333333333333332,
+          "total_delay": 50.0,
+          "total_new_cost": 50.0,
+          "changes": 1
+        }
+      },
+      {
+        "indices": [
+          1
+        ],
+        "canonical": [
+          [
+            [
+              "dgx-ext:0",
+              [
+                "j00"
+              ]
+            ],
+            [
+              "dgx-ext:1",
+              []
+            ]
+          ]
+        ],
+        "score": {
+          "phi": 1.7333333333333332,
+          "total_delay": 50.0,
+          "total_new_cost": 50.0,
+          "changes": 1
+        }
+      }
+    ],
+    "phase_times": {
+      "enumeration": 0.0,
+      "proxy": 0.0,
+      "exact": 0.0,
+      "merge": 0.0
+    },
+    "budget_checks": 47,
+    "budget_event": {
+      "phase": "merge",
+      "boundary": "final_qualification",
+      "time": 0.0,
+      "overrun_seconds": 0.0
+    },
+    "deadline": 5.0,
+    "qualified_at": null,
+    "complete_at": 0.0,
+    "last_check": {
+      "phase": "merge",
+      "boundary": "final_qualification",
+      "time": 0.0
+    },
+    "chosen_combination": 0,
+    "allocations": {
+      "j00": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "cpu": 9.0,
+        "ram": 20.83,
+        "rho": 2.4
+      }
+    },
+    "score": {
+      "phi": 1.7333333333333332,
+      "total_delay": 50.0,
+      "total_new_cost": 50.0,
+      "changes": 1,
+      "jobs": {
+        "j00": {
+          "kind": "start",
+          "new_cost": 50.0,
+          "existing_remaining": 0.0,
+          "delay": 50.0,
+          "gpu_change": true,
+          "effective_window": 130.0,
+          "rho": 2.4,
+          "contribution": 1.7333333333333332
+        }
+      }
+    },
+    "proxy_stats": {
+      "requests": 4,
+      "cold": 4,
+      "hits": 0,
+      "upgrades": 8,
+      "next_checks": 10,
+      "joint_queries": 90
+    },
+    "allocator": {
+      "node_calls": 2,
+      "node_cache_hits": 0,
+      "generated_pairs": 220,
+      "generation_seconds": 0.0021353999982238747,
+      "upgrades": 8,
+      "ram_requests": 2,
+      "ram_cache_hits": 0,
+      "ram_calls": 2,
+      "ram_steps": 0,
+      "ram_step_bound": 10,
+      "ram_candidates": 8,
+      "ram_repair_seconds": 0.00017630000365898013,
+      "ram_traces": [
+        {
+          "node": "dgx-ext:1",
+          "initial": {
+            "j00": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 1,
+              "cpu": 9.0,
+              "ram": 20.83,
+              "rho": 2.4
+            }
+          },
+          "final": {
+            "j00": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 1,
+              "cpu": 9.0,
+              "ram": 20.83,
+              "rho": 2.4
+            }
+          },
+          "ram_steps": 0,
+          "ram_step_bound": 5,
+          "ram_candidates": 4,
+          "ram_repair_seconds": 9.450000652577728e-05,
+          "updates": [],
+          "terminal_candidates": [],
+          "added_ram": 0.0,
+          "legacy_meta": {
+            "candidate_pairs": {
+              "j00": 110
+            },
+            "generation_seconds": 0.0011384999961592257,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 1,
+            "upgrades": 4,
+            "dominance_steps": 0,
+            "upgrade_bound": 109
+          },
+          "trace_id": 0,
+          "jobs": [
+            "j00"
+          ]
+        },
+        {
+          "node": "dgx-ext:0",
+          "initial": {
+            "j00": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 1,
+              "cpu": 9.0,
+              "ram": 20.83,
+              "rho": 2.4
+            }
+          },
+          "final": {
+            "j00": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 1,
+              "cpu": 9.0,
+              "ram": 20.83,
+              "rho": 2.4
+            }
+          },
+          "ram_steps": 0,
+          "ram_step_bound": 5,
+          "ram_candidates": 4,
+          "ram_repair_seconds": 8.179999713320285e-05,
+          "updates": [],
+          "terminal_candidates": [],
+          "added_ram": 0.0,
+          "legacy_meta": {
+            "candidate_pairs": {
+              "j00": 110
+            },
+            "generation_seconds": 0.000996900002064649,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 1,
+            "upgrades": 4,
+            "dominance_steps": 0,
+            "upgrade_bound": 109
+          },
+          "trace_id": 1,
+          "jobs": [
+            "j00"
+          ]
+        }
+      ]
+    }
+  }
+}
