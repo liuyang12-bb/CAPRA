@@ -1,0 +1,3208 @@
+{
+  "cells": [
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 2118.1,
+          "total": 40
+        },
+        "cifar10": {
+          "completed": 40,
+          "mean_jct": 2314.05,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E1.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 120.765625,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 1,
+      "instance": "E1_seed0",
+      "jct_quantiles": {
+        "max": 3152.0,
+        "n": 80,
+        "p50": 2125.0,
+        "p95": 2884.0,
+        "p99": 3152.0
+      },
+      "job_count": 80,
+      "makespan": 6354.0,
+      "mean_jct": 2216.075,
+      "method": "SIA-SMART-P",
+      "migrations": 243,
+      "peak_rss_bytes": 139264000,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E1_seed0.json",
+      "provenance_sha256": "06d25ce72d7d077ac13e90001eb12731eced936872fcf9d18f2c0a7ad0386884",
+      "recovery_seconds_observed": 28010.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 768906,
+      "rounds": 106,
+      "runtime_seed": 0,
+      "scenario": "E1",
+      "seed": 0,
+      "simulation_seconds": 6360.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.08259939999970811,
+          "n": 106,
+          "p50": 0.01716279999982362,
+          "p95": 0.033865200000036566,
+          "p99": 0.0680619999998271
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.578125,
+          "n": 106,
+          "p50": 0.234375,
+          "p95": 0.421875,
+          "p99": 0.46875
+        },
+        "decision_seconds": {
+          "max": 0.5223546000001988,
+          "n": 106,
+          "p50": 0.20186329999978625,
+          "p95": 0.39864140000008774,
+          "p99": 0.424927900000057
+        },
+        "gpu_stage_seconds": {
+          "max": 0.48898270000017874,
+          "n": 106,
+          "p50": 0.18341099999997823,
+          "p95": 0.36637679999967077,
+          "p99": 0.4004117999998016
+        }
+      },
+      "training_seconds_observed": 137396.0,
+      "utc": "2026-11-30T13:59:25.363842+00:00",
+      "waiting_seconds_observed": 11880.0,
+      "wall_seconds": 120.03200000000015,
+      "witness_return_count": 106,
+      "workload": "data/copack_opportunity_r10/E1_seed0.csv",
+      "workload_sha256": "2b15946ed3147afba704c7b8e658a233dd8ccc1fbc6e379cbd6585d81c5ce01d"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 2007.375,
+          "total": 40
+        },
+        "cifar10": {
+          "completed": 40,
+          "mean_jct": 1791.55,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E1.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 152.40625,
+      "expected_job_count": 80,
+      "improved_count": 74,
+      "index": 2,
+      "instance": "E1_seed0",
+      "jct_quantiles": {
+        "max": 2905.0,
+        "n": 80,
+        "p50": 1885.0,
+        "p95": 2725.0,
+        "p99": 2905.0
+      },
+      "job_count": 80,
+      "makespan": 6068.0,
+      "mean_jct": 1899.4625,
+      "method": "CAPRA-CoPack",
+      "migrations": 245,
+      "peak_rss_bytes": 141524992,
+      "prefix_log_compressed_bytes": 1163965,
+      "provenance": "data/copack_opportunity_r10/provenance/E1_seed0.json",
+      "provenance_sha256": "06d25ce72d7d077ac13e90001eb12731eced936872fcf9d18f2c0a7ad0386884",
+      "recovery_seconds_observed": 28240.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 845272,
+      "rounds": 102,
+      "runtime_seed": 0,
+      "scenario": "E1",
+      "seed": 0,
+      "simulation_seconds": 6120.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.711526000000049,
+          "n": 102,
+          "p50": 0.31655419999970036,
+          "p95": 0.4559759999997368,
+          "p99": 0.584951099999671
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.9375,
+          "n": 102,
+          "p50": 0.546875,
+          "p95": 0.765625,
+          "p99": 0.875
+        },
+        "decision_seconds": {
+          "max": 0.9173169000000598,
+          "n": 102,
+          "p50": 0.5305656000000454,
+          "p95": 0.7297786000003725,
+          "p99": 0.8860948999999891
+        },
+        "gpu_stage_seconds": {
+          "max": 0.42137460000003557,
+          "n": 102,
+          "p50": 0.19338969999989786,
+          "p95": 0.326592299999902,
+          "p99": 0.37276820000033695
+        }
+      },
+      "training_seconds_observed": 117657.0,
+      "utc": "2026-11-30T14:02:03.339325+00:00",
+      "waiting_seconds_observed": 6060.0,
+      "wall_seconds": 152.42200000000003,
+      "witness_return_count": 28,
+      "workload": "data/copack_opportunity_r10/E1_seed0.csv",
+      "workload_sha256": "2b15946ed3147afba704c7b8e658a233dd8ccc1fbc6e379cbd6585d81c5ce01d"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 2002.175,
+          "total": 40
+        },
+        "cifar10": {
+          "completed": 40,
+          "mean_jct": 1990.2,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E1.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 127.21875,
+      "expected_job_count": 80,
+      "improved_count": 63,
+      "index": 3,
+      "instance": "E1_seed0",
+      "jct_quantiles": {
+        "max": 2863.0,
+        "n": 80,
+        "p50": 1981.0,
+        "p95": 2605.0,
+        "p99": 2863.0
+      },
+      "job_count": 80,
+      "makespan": 6041.0,
+      "mean_jct": 1996.1875,
+      "method": "FIXED-W",
+      "migrations": 277,
+      "peak_rss_bytes": 137543680,
+      "prefix_log_compressed_bytes": 146982,
+      "provenance": "data/copack_opportunity_r10/provenance/E1_seed0.json",
+      "provenance_sha256": "06d25ce72d7d077ac13e90001eb12731eced936872fcf9d18f2c0a7ad0386884",
+      "recovery_seconds_observed": 28940.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 790530,
+      "rounds": 101,
+      "runtime_seed": 0,
+      "scenario": "E1",
+      "seed": 0,
+      "simulation_seconds": 6060.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.172948500000075,
+          "n": 101,
+          "p50": 0.09736909999992349,
+          "p95": 0.14841460000025108,
+          "p99": 0.16137469999966925
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.640625,
+          "n": 101,
+          "p50": 0.328125,
+          "p95": 0.46875,
+          "p99": 0.5
+        },
+        "decision_seconds": {
+          "max": 0.5842088999997941,
+          "n": 101,
+          "p50": 0.29393930000014734,
+          "p95": 0.44724449999966964,
+          "p99": 0.4750424999997449
+        },
+        "gpu_stage_seconds": {
+          "max": 0.43254090000027645,
+          "n": 101,
+          "p50": 0.18358029999990322,
+          "p95": 0.3229145999998764,
+          "p99": 0.35039999999980864
+        }
+      },
+      "training_seconds_observed": 123615.0,
+      "utc": "2026-11-30T14:04:15.552063+00:00",
+      "waiting_seconds_observed": 7140.0,
+      "wall_seconds": 126.5619999999999,
+      "witness_return_count": 38,
+      "workload": "data/copack_opportunity_r10/E1_seed0.csv",
+      "workload_sha256": "2b15946ed3147afba704c7b8e658a233dd8ccc1fbc6e379cbd6585d81c5ce01d"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 2695.8333333333335,
+          "total": 60
+        },
+        "cifar10": {
+          "completed": 20,
+          "mean_jct": 1964.4,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E2.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 129.40625,
+      "expected_job_count": 80,
+      "improved_count": 104,
+      "index": 4,
+      "instance": "E2_seed0",
+      "jct_quantiles": {
+        "max": 6370.0,
+        "n": 80,
+        "p50": 2305.0,
+        "p95": 4117.0,
+        "p99": 6370.0
+      },
+      "job_count": 80,
+      "makespan": 6870.0,
+      "mean_jct": 2512.975,
+      "method": "CAPRA-CoPack",
+      "migrations": 235,
+      "peak_rss_bytes": 141189120,
+      "prefix_log_compressed_bytes": 1454502,
+      "provenance": "data/copack_opportunity_r10/provenance/E2_seed0.json",
+      "provenance_sha256": "f54e5c2b1fdf299d4d61b3d67853a07e56f1c6e261eed5b47edc625d5a0be370",
+      "recovery_seconds_observed": 39000.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 955160,
+      "rounds": 115,
+      "runtime_seed": 0,
+      "scenario": "E2",
+      "seed": 0,
+      "simulation_seconds": 6900.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.5920547000000624,
+          "n": 115,
+          "p50": 0.3412432000000081,
+          "p95": 0.4859587000000829,
+          "p99": 0.574660700000095
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.984375,
+          "n": 115,
+          "p50": 0.609375,
+          "p95": 0.890625,
+          "p99": 0.953125
+        },
+        "decision_seconds": {
+          "max": 0.9789378000000397,
+          "n": 115,
+          "p50": 0.5969254999999976,
+          "p95": 0.8395998999999392,
+          "p99": 0.9111705999998776
+        },
+        "gpu_stage_seconds": {
+          "max": 0.4330466000001252,
+          "n": 115,
+          "p50": 0.26710719999982757,
+          "p95": 0.3977208999999675,
+          "p99": 0.42212400000016714
+        }
+      },
+      "training_seconds_observed": 145958.0,
+      "utc": "2026-11-30T14:06:29.080850+00:00",
+      "waiting_seconds_observed": 16080.0,
+      "wall_seconds": 127.92200000000003,
+      "witness_return_count": 11,
+      "workload": "data/copack_opportunity_r10/E2_seed0.csv",
+      "workload_sha256": "3a0e228bb4a9eee6ebdc8e7d9dc995e8956eaf5d5caab4fd89951dc6a79f9107"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 2715.7,
+          "total": 60
+        },
+        "cifar10": {
+          "completed": 20,
+          "mean_jct": 2882.65,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E2.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 91.90625,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 5,
+      "instance": "E2_seed0",
+      "jct_quantiles": {
+        "max": 6139.0,
+        "n": 80,
+        "p50": 2705.0,
+        "p95": 4582.0,
+        "p99": 6139.0
+      },
+      "job_count": 80,
+      "makespan": 7084.0,
+      "mean_jct": 2757.4375,
+      "method": "SIA-SMART-P",
+      "migrations": 239,
+      "peak_rss_bytes": 138334208,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E2_seed0.json",
+      "provenance_sha256": "f54e5c2b1fdf299d4d61b3d67853a07e56f1c6e261eed5b47edc625d5a0be370",
+      "recovery_seconds_observed": 38600.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 813923,
+      "rounds": 119,
+      "runtime_seed": 0,
+      "scenario": "E2",
+      "seed": 0,
+      "simulation_seconds": 7140.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.07116539999969973,
+          "n": 119,
+          "p50": 0.017841399999724672,
+          "p95": 0.0346070000000509,
+          "p99": 0.04630939999969996
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.640625,
+          "n": 119,
+          "p50": 0.28125,
+          "p95": 0.46875,
+          "p99": 0.578125
+        },
+        "decision_seconds": {
+          "max": 0.6075018999999884,
+          "n": 119,
+          "p50": 0.2680422000003091,
+          "p95": 0.45534390000011626,
+          "p99": 0.5696947999999793
+        },
+        "gpu_stage_seconds": {
+          "max": 0.5720196999996006,
+          "n": 119,
+          "p50": 0.24377400000003036,
+          "p95": 0.4315194999999221,
+          "p99": 0.5305177999998705
+        }
+      },
+      "training_seconds_observed": 156435.0,
+      "utc": "2026-11-30T14:08:06.270025+00:00",
+      "waiting_seconds_observed": 25560.0,
+      "wall_seconds": 90.70299999999997,
+      "witness_return_count": 119,
+      "workload": "data/copack_opportunity_r10/E2_seed0.csv",
+      "workload_sha256": "3a0e228bb4a9eee6ebdc8e7d9dc995e8956eaf5d5caab4fd89951dc6a79f9107"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 2739.266666666667,
+          "total": 60
+        },
+        "cifar10": {
+          "completed": 20,
+          "mean_jct": 2156.7,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E2.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 99.609375,
+      "expected_job_count": 80,
+      "improved_count": 98,
+      "index": 6,
+      "instance": "E2_seed0",
+      "jct_quantiles": {
+        "max": 6358.0,
+        "n": 80,
+        "p50": 2408.0,
+        "p95": 4366.0,
+        "p99": 6358.0
+      },
+      "job_count": 80,
+      "makespan": 6975.0,
+      "mean_jct": 2593.625,
+      "method": "FIXED-W",
+      "migrations": 244,
+      "peak_rss_bytes": 137474048,
+      "prefix_log_compressed_bytes": 174217,
+      "provenance": "data/copack_opportunity_r10/provenance/E2_seed0.json",
+      "provenance_sha256": "f54e5c2b1fdf299d4d61b3d67853a07e56f1c6e261eed5b47edc625d5a0be370",
+      "recovery_seconds_observed": 39240.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 888330,
+      "rounds": 117,
+      "runtime_seed": 0,
+      "scenario": "E2",
+      "seed": 0,
+      "simulation_seconds": 7020.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.20356909999964046,
+          "n": 117,
+          "p50": 0.10979239999960555,
+          "p95": 0.15722580000010566,
+          "p99": 0.18087809999997262
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.578125,
+          "n": 117,
+          "p50": 0.390625,
+          "p95": 0.53125,
+          "p99": 0.5625
+        },
+        "decision_seconds": {
+          "max": 0.5572471999998925,
+          "n": 117,
+          "p50": 0.3928510999999162,
+          "p95": 0.5090135000000373,
+          "p99": 0.5351305999997749
+        },
+        "gpu_stage_seconds": {
+          "max": 0.43684739999980593,
+          "n": 117,
+          "p50": 0.27485580000029586,
+          "p95": 0.38104629999997996,
+          "p99": 0.4103738000003432
+        }
+      },
+      "training_seconds_observed": 151450.0,
+      "utc": "2026-11-30T14:09:50.489201+00:00",
+      "waiting_seconds_observed": 16800.0,
+      "wall_seconds": 98.46900000000005,
+      "witness_return_count": 19,
+      "workload": "data/copack_opportunity_r10/E2_seed0.csv",
+      "workload_sha256": "3a0e228bb4a9eee6ebdc8e7d9dc995e8956eaf5d5caab4fd89951dc6a79f9107"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 8438.75,
+          "total": 40
+        },
+        "deepspeech2": {
+          "completed": 40,
+          "mean_jct": 15100.375,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E3.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 285.390625,
+      "expected_job_count": 80,
+      "improved_count": 208,
+      "index": 7,
+      "instance": "E3_seed0",
+      "jct_quantiles": {
+        "max": 20934.0,
+        "n": 80,
+        "p50": 13193.0,
+        "p95": 19114.0,
+        "p99": 20934.0
+      },
+      "job_count": 80,
+      "makespan": 22714.0,
+      "mean_jct": 11769.5625,
+      "method": "CAPRA-CoPack",
+      "migrations": 497,
+      "peak_rss_bytes": 142352384,
+      "prefix_log_compressed_bytes": 1778306,
+      "provenance": "data/copack_opportunity_r10/provenance/E3_seed0.json",
+      "provenance_sha256": "b94000865b1eebfa8b7693ed40a28e88aaad31547f7e531acb97f26dd11a135a",
+      "recovery_seconds_observed": 35095.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 3107017,
+      "rounds": 379,
+      "runtime_seed": 0,
+      "scenario": "E3",
+      "seed": 0,
+      "simulation_seconds": 22740.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.51113260000011,
+          "n": 379,
+          "p50": 0.25116179999986343,
+          "p95": 0.3763152999999875,
+          "p99": 0.42407490000005055
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.890625,
+          "n": 379,
+          "p50": 0.46875,
+          "p95": 0.734375,
+          "p99": 0.8125
+        },
+        "decision_seconds": {
+          "max": 0.8602602000000843,
+          "n": 379,
+          "p50": 0.45151179999993474,
+          "p95": 0.7142442999997911,
+          "p99": 0.7688912000003256
+        },
+        "gpu_stage_seconds": {
+          "max": 0.48251940000000104,
+          "n": 379,
+          "p50": 0.18766389999973399,
+          "p95": 0.3655115999999907,
+          "p99": 0.4122685000002093
+        }
+      },
+      "training_seconds_observed": 529490.0,
+      "utc": "2026-11-30T14:14:37.224049+00:00",
+      "waiting_seconds_observed": 376980.0,
+      "wall_seconds": 281.0630000000001,
+      "witness_return_count": 171,
+      "workload": "data/copack_opportunity_r10/E3_seed0.csv",
+      "workload_sha256": "e0823a20a0d0904bdba3fda27ffde6b425434c579431b92358532b4298d7b051"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 9150.925,
+          "total": 40
+        },
+        "deepspeech2": {
+          "completed": 40,
+          "mean_jct": 15565.15,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E3.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 191.703125,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 8,
+      "instance": "E3_seed0",
+      "jct_quantiles": {
+        "max": 20989.0,
+        "n": 80,
+        "p50": 13639.0,
+        "p95": 19546.0,
+        "p99": 20989.0
+      },
+      "job_count": 80,
+      "makespan": 23606.0,
+      "mean_jct": 12358.0375,
+      "method": "SIA-SMART-P",
+      "migrations": 421,
+      "peak_rss_bytes": 143273984,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E3_seed0.json",
+      "provenance_sha256": "b94000865b1eebfa8b7693ed40a28e88aaad31547f7e531acb97f26dd11a135a",
+      "recovery_seconds_observed": 34260.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 2661167,
+      "rounds": 394,
+      "runtime_seed": 0,
+      "scenario": "E3",
+      "seed": 0,
+      "simulation_seconds": 23640.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.07062489999952959,
+          "n": 394,
+          "p50": 0.014402900000277441,
+          "p95": 0.026669300000321527,
+          "p99": 0.04678590000003169
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.640625,
+          "n": 394,
+          "p50": 0.21875,
+          "p95": 0.390625,
+          "p99": 0.453125
+        },
+        "decision_seconds": {
+          "max": 0.547250399999939,
+          "n": 394,
+          "p50": 0.19531310000002122,
+          "p95": 0.3636410999997679,
+          "p99": 0.4408138999997391
+        },
+        "gpu_stage_seconds": {
+          "max": 0.526538999999957,
+          "n": 394,
+          "p50": 0.17640320000009524,
+          "p95": 0.33974269999998796,
+          "p99": 0.4153237000000445
+        }
+      },
+      "training_seconds_observed": 536243.0,
+      "utc": "2026-11-30T14:17:50.897714+00:00",
+      "waiting_seconds_observed": 418140.0,
+      "wall_seconds": 185.92200000000003,
+      "witness_return_count": 394,
+      "workload": "data/copack_opportunity_r10/E3_seed0.csv",
+      "workload_sha256": "e0823a20a0d0904bdba3fda27ffde6b425434c579431b92358532b4298d7b051"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 9541.175,
+          "total": 40
+        },
+        "deepspeech2": {
+          "completed": 40,
+          "mean_jct": 15164.7,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E3.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 205.78125,
+      "expected_job_count": 80,
+      "improved_count": 168,
+      "index": 9,
+      "instance": "E3_seed0",
+      "jct_quantiles": {
+        "max": 20029.0,
+        "n": 80,
+        "p50": 14218.0,
+        "p95": 18897.0,
+        "p99": 20029.0
+      },
+      "job_count": 80,
+      "makespan": 23037.0,
+      "mean_jct": 12352.9375,
+      "method": "FIXED-W",
+      "migrations": 453,
+      "peak_rss_bytes": 141561856,
+      "prefix_log_compressed_bytes": 251129,
+      "provenance": "data/copack_opportunity_r10/provenance/E3_seed0.json",
+      "provenance_sha256": "b94000865b1eebfa8b7693ed40a28e88aaad31547f7e531acb97f26dd11a135a",
+      "recovery_seconds_observed": 36250.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 2787634,
+      "rounds": 384,
+      "runtime_seed": 0,
+      "scenario": "E3",
+      "seed": 0,
+      "simulation_seconds": 23040.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.16635110000061104,
+          "n": 384,
+          "p50": 0.08065179999994143,
+          "p95": 0.1188454000002821,
+          "p99": 0.13694560000021738
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.546875,
+          "n": 384,
+          "p50": 0.28125,
+          "p95": 0.46875,
+          "p99": 0.53125
+        },
+        "decision_seconds": {
+          "max": 0.5077838999995947,
+          "n": 384,
+          "p50": 0.2610335999997915,
+          "p95": 0.4366319000000658,
+          "p99": 0.49134500000036496
+        },
+        "gpu_stage_seconds": {
+          "max": 0.4115781999998944,
+          "n": 384,
+          "p50": 0.17631079999955546,
+          "p95": 0.34047740000005433,
+          "p99": 0.3732617999994545
+        }
+      },
+      "training_seconds_observed": 528565.0,
+      "utc": "2026-11-30T14:21:17.286495+00:00",
+      "waiting_seconds_observed": 423420.0,
+      "wall_seconds": 200.76500000000033,
+      "witness_return_count": 216,
+      "workload": "data/copack_opportunity_r10/E3_seed0.csv",
+      "workload_sha256": "e0823a20a0d0904bdba3fda27ffde6b425434c579431b92358532b4298d7b051"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 3493.6666666666665,
+          "total": 60
+        },
+        "deepspeech2": {
+          "completed": 20,
+          "mean_jct": 11782.6,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E4.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 120.96875,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 10,
+      "instance": "E4_seed0",
+      "jct_quantiles": {
+        "max": 14563.0,
+        "n": 80,
+        "p50": 3217.0,
+        "p95": 12528.0,
+        "p99": 14563.0
+      },
+      "job_count": 80,
+      "makespan": 14751.0,
+      "mean_jct": 5565.9,
+      "method": "SIA-SMART-P",
+      "migrations": 304,
+      "peak_rss_bytes": 138153984,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E4_seed0.json",
+      "provenance_sha256": "ef83d3e2fdc35f0d3cbcc2d4f98b8aa843ec9903d05fdf49d2185d6fab427e15",
+      "recovery_seconds_observed": 39455.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 1627366,
+      "rounds": 246,
+      "runtime_seed": 0,
+      "scenario": "E4",
+      "seed": 0,
+      "simulation_seconds": 14760.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.09429280000040308,
+          "n": 246,
+          "p50": 0.01525709999987157,
+          "p95": 0.031178199999885692,
+          "p99": 0.06446280000000115
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.578125,
+          "n": 246,
+          "p50": 0.21875,
+          "p95": 0.4375,
+          "p99": 0.484375
+        },
+        "decision_seconds": {
+          "max": 0.49541210000006686,
+          "n": 246,
+          "p50": 0.2105347000006077,
+          "p95": 0.39491760000055365,
+          "p99": 0.4419311000001471
+        },
+        "gpu_stage_seconds": {
+          "max": 0.4639006999996127,
+          "n": 246,
+          "p50": 0.18801039999925706,
+          "p95": 0.3676644999995915,
+          "p99": 0.40863199999967037
+        }
+      },
+      "training_seconds_observed": 323317.0,
+      "utc": "2026-11-30T14:23:20.173177+00:00",
+      "waiting_seconds_observed": 82500.0,
+      "wall_seconds": 117.21799999999985,
+      "witness_return_count": 246,
+      "workload": "data/copack_opportunity_r10/E4_seed0.csv",
+      "workload_sha256": "4729c8a838d1cc316bdad4b587cb16e43af4bc392b86f206f52c9206f7a51766"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 3342.95,
+          "total": 60
+        },
+        "deepspeech2": {
+          "completed": 20,
+          "mean_jct": 10654.15,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E4.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 158.140625,
+      "expected_job_count": 80,
+      "improved_count": 199,
+      "index": 11,
+      "instance": "E4_seed0",
+      "jct_quantiles": {
+        "max": 13605.0,
+        "n": 80,
+        "p50": 3325.0,
+        "p95": 11577.0,
+        "p99": 13605.0
+      },
+      "job_count": 80,
+      "makespan": 13919.0,
+      "mean_jct": 5170.75,
+      "method": "CAPRA-CoPack",
+      "migrations": 369,
+      "peak_rss_bytes": 140161024,
+      "prefix_log_compressed_bytes": 1232990,
+      "provenance": "data/copack_opportunity_r10/provenance/E4_seed0.json",
+      "provenance_sha256": "ef83d3e2fdc35f0d3cbcc2d4f98b8aa843ec9903d05fdf49d2185d6fab427e15",
+      "recovery_seconds_observed": 37330.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 1842102,
+      "rounds": 232,
+      "runtime_seed": 0,
+      "scenario": "E4",
+      "seed": 0,
+      "simulation_seconds": 13920.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.46532329999990907,
+          "n": 232,
+          "p50": 0.25292569999965053,
+          "p95": 0.36395730000003823,
+          "p99": 0.3943694999998115
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.828125,
+          "n": 232,
+          "p50": 0.46875,
+          "p95": 0.71875,
+          "p99": 0.78125
+        },
+        "decision_seconds": {
+          "max": 0.7884115000006204,
+          "n": 232,
+          "p50": 0.4634697999999844,
+          "p95": 0.6711237999998048,
+          "p99": 0.7523636000005354
+        },
+        "gpu_stage_seconds": {
+          "max": 0.5199552999993102,
+          "n": 232,
+          "p50": 0.17914219999966008,
+          "p95": 0.3628994999999122,
+          "p99": 0.42778420000013284
+        }
+      },
+      "training_seconds_observed": 300370.0,
+      "utc": "2026-11-30T14:26:01.173361+00:00",
+      "waiting_seconds_observed": 75960.0,
+      "wall_seconds": 155.32800000000043,
+      "witness_return_count": 33,
+      "workload": "data/copack_opportunity_r10/E4_seed0.csv",
+      "workload_sha256": "4729c8a838d1cc316bdad4b587cb16e43af4bc392b86f206f52c9206f7a51766"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 3273.016666666667,
+          "total": 60
+        },
+        "deepspeech2": {
+          "completed": 20,
+          "mean_jct": 10725.9,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E4.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 121.84375,
+      "expected_job_count": 80,
+      "improved_count": 192,
+      "index": 12,
+      "instance": "E4_seed0",
+      "jct_quantiles": {
+        "max": 13561.0,
+        "n": 80,
+        "p50": 3025.0,
+        "p95": 11223.0,
+        "p99": 13561.0
+      },
+      "job_count": 80,
+      "makespan": 14496.0,
+      "mean_jct": 5136.2375,
+      "method": "FIXED-W",
+      "migrations": 287,
+      "peak_rss_bytes": 140242944,
+      "prefix_log_compressed_bytes": 164015,
+      "provenance": "data/copack_opportunity_r10/provenance/E4_seed0.json",
+      "provenance_sha256": "ef83d3e2fdc35f0d3cbcc2d4f98b8aa843ec9903d05fdf49d2185d6fab427e15",
+      "recovery_seconds_observed": 33460.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 1643659,
+      "rounds": 242,
+      "runtime_seed": 0,
+      "scenario": "E4",
+      "seed": 0,
+      "simulation_seconds": 14520.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.1839404000002105,
+          "n": 242,
+          "p50": 0.07678480000049603,
+          "p95": 0.11923879999994824,
+          "p99": 0.14701659999991534
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.5625,
+          "n": 242,
+          "p50": 0.28125,
+          "p95": 0.484375,
+          "p99": 0.53125
+        },
+        "decision_seconds": {
+          "max": 0.5050066000003426,
+          "n": 242,
+          "p50": 0.25552590000006603,
+          "p95": 0.4322767000003296,
+          "p99": 0.4919274999992922
+        },
+        "gpu_stage_seconds": {
+          "max": 0.4201450999998997,
+          "n": 242,
+          "p50": 0.17073640000035084,
+          "p95": 0.3508373999993637,
+          "p99": 0.3863833000004888
+        }
+      },
+      "training_seconds_observed": 300279.0,
+      "utc": "2026-11-30T14:28:05.453149+00:00",
+      "waiting_seconds_observed": 77160.0,
+      "wall_seconds": 118.6880000000001,
+      "witness_return_count": 50,
+      "workload": "data/copack_opportunity_r10/E4_seed0.csv",
+      "workload_sha256": "4729c8a838d1cc316bdad4b587cb16e43af4bc392b86f206f52c9206f7a51766"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 2022.325,
+          "total": 40
+        },
+        "cifar10": {
+          "completed": 40,
+          "mean_jct": 1853.9,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E1.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 148.28125,
+      "expected_job_count": 80,
+      "improved_count": 77,
+      "index": 13,
+      "instance": "E1_seed1",
+      "jct_quantiles": {
+        "max": 3085.0,
+        "n": 80,
+        "p50": 1894.0,
+        "p95": 2716.0,
+        "p99": 3085.0
+      },
+      "job_count": 80,
+      "makespan": 6090.0,
+      "mean_jct": 1938.1125,
+      "method": "CAPRA-CoPack",
+      "migrations": 264,
+      "peak_rss_bytes": 139812864,
+      "prefix_log_compressed_bytes": 1351230,
+      "provenance": "data/copack_opportunity_r10/provenance/E1_seed1.json",
+      "provenance_sha256": "bbcb8319a7d91e73c68e528f9a32efd65c41a4758e2748ce1eed839117e5c71f",
+      "recovery_seconds_observed": 30190.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 872419,
+      "rounds": 102,
+      "runtime_seed": 0,
+      "scenario": "E1",
+      "seed": 1,
+      "simulation_seconds": 6120.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.5453475000003891,
+          "n": 102,
+          "p50": 0.3230600000006234,
+          "p95": 0.507260899999892,
+          "p99": 0.5343566999999894
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.953125,
+          "n": 102,
+          "p50": 0.546875,
+          "p95": 0.78125,
+          "p99": 0.828125
+        },
+        "decision_seconds": {
+          "max": 0.8814433999996254,
+          "n": 102,
+          "p50": 0.5275320999999167,
+          "p95": 0.7703140000003259,
+          "p99": 0.8295194000002084
+        },
+        "gpu_stage_seconds": {
+          "max": 0.3888461999995343,
+          "n": 102,
+          "p50": 0.19206949999988865,
+          "p95": 0.3406694000004791,
+          "p99": 0.3628641000004791
+        }
+      },
+      "training_seconds_observed": 118739.0,
+      "utc": "2026-11-30T14:30:38.894542+00:00",
+      "waiting_seconds_observed": 6120.0,
+      "wall_seconds": 147.84400000000005,
+      "witness_return_count": 25,
+      "workload": "data/copack_opportunity_r10/E1_seed1.csv",
+      "workload_sha256": "06f1fb27055bad5e2d7af03f084016c3ab39c88252c4d54ca4598fbbb0113bd2"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 2147.45,
+          "total": 40
+        },
+        "cifar10": {
+          "completed": 40,
+          "mean_jct": 2245.425,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E1.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 122.609375,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 14,
+      "instance": "E1_seed1",
+      "jct_quantiles": {
+        "max": 3265.0,
+        "n": 80,
+        "p50": 2125.0,
+        "p95": 2727.0,
+        "p99": 3265.0
+      },
+      "job_count": 80,
+      "makespan": 6228.0,
+      "mean_jct": 2196.4375,
+      "method": "SIA-SMART-P",
+      "migrations": 250,
+      "peak_rss_bytes": 138199040,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E1_seed1.json",
+      "provenance_sha256": "bbcb8319a7d91e73c68e528f9a32efd65c41a4758e2748ce1eed839117e5c71f",
+      "recovery_seconds_observed": 28430.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 770360,
+      "rounds": 104,
+      "runtime_seed": 0,
+      "scenario": "E1",
+      "seed": 1,
+      "simulation_seconds": 6240.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.04538779999984399,
+          "n": 104,
+          "p50": 0.017618000000766187,
+          "p95": 0.03379109999968932,
+          "p99": 0.039245300000402494
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.546875,
+          "n": 104,
+          "p50": 0.234375,
+          "p95": 0.390625,
+          "p99": 0.515625
+        },
+        "decision_seconds": {
+          "max": 0.46381970000038564,
+          "n": 104,
+          "p50": 0.21541909999996278,
+          "p95": 0.36715950000052544,
+          "p99": 0.4546149999996487
+        },
+        "gpu_stage_seconds": {
+          "max": 0.4428747000001749,
+          "n": 104,
+          "p50": 0.1962651999992886,
+          "p95": 0.33970360000057553,
+          "p99": 0.4302514999999403
+        }
+      },
+      "training_seconds_observed": 134865.0,
+      "utc": "2026-11-30T14:32:46.442317+00:00",
+      "waiting_seconds_observed": 12420.0,
+      "wall_seconds": 121.875,
+      "witness_return_count": 104,
+      "workload": "data/copack_opportunity_r10/E1_seed1.csv",
+      "workload_sha256": "06f1fb27055bad5e2d7af03f084016c3ab39c88252c4d54ca4598fbbb0113bd2"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 2604.016666666667,
+          "total": 60
+        },
+        "cifar10": {
+          "completed": 20,
+          "mean_jct": 1948.95,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E2.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 123.453125,
+      "expected_job_count": 80,
+      "improved_count": 103,
+      "index": 15,
+      "instance": "E2_seed1",
+      "jct_quantiles": {
+        "max": 5456.0,
+        "n": 80,
+        "p50": 2185.0,
+        "p95": 3977.0,
+        "p99": 5456.0
+      },
+      "job_count": 80,
+      "makespan": 6902.0,
+      "mean_jct": 2440.25,
+      "method": "CAPRA-CoPack",
+      "migrations": 241,
+      "peak_rss_bytes": 139718656,
+      "prefix_log_compressed_bytes": 1431753,
+      "provenance": "data/copack_opportunity_r10/provenance/E2_seed1.json",
+      "provenance_sha256": "1d471466b44742d466beec81c940005717cca53852622341a3a2201837636af9",
+      "recovery_seconds_observed": 37720.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 963224,
+      "rounds": 116,
+      "runtime_seed": 0,
+      "scenario": "E2",
+      "seed": 1,
+      "simulation_seconds": 6960.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.5595055999992837,
+          "n": 116,
+          "p50": 0.34029929999996966,
+          "p95": 0.44085790000008274,
+          "p99": 0.4968712999998388
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.828125,
+          "n": 116,
+          "p50": 0.59375,
+          "p95": 0.796875,
+          "p99": 0.828125
+        },
+        "decision_seconds": {
+          "max": 0.8102489000002606,
+          "n": 116,
+          "p50": 0.5805495999993582,
+          "p95": 0.779774699999507,
+          "p99": 0.8084554999995817
+        },
+        "gpu_stage_seconds": {
+          "max": 0.42541240000082325,
+          "n": 116,
+          "p50": 0.25839910000013333,
+          "p95": 0.3659926999998788,
+          "p99": 0.42464319999999134
+        }
+      },
+      "training_seconds_observed": 145020.0,
+      "utc": "2026-11-30T14:34:54.560167+00:00",
+      "waiting_seconds_observed": 12480.0,
+      "wall_seconds": 122.54699999999957,
+      "witness_return_count": 13,
+      "workload": "data/copack_opportunity_r10/E2_seed1.csv",
+      "workload_sha256": "9f81852cf7a73312abac2472aa733cac1cee54bf1830d3c79533236e3a037dfc"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 2707.116666666667,
+          "total": 60
+        },
+        "cifar10": {
+          "completed": 20,
+          "mean_jct": 2906.4,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E2.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 95.421875,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 16,
+      "instance": "E2_seed1",
+      "jct_quantiles": {
+        "max": 6314.0,
+        "n": 80,
+        "p50": 2557.0,
+        "p95": 4472.0,
+        "p99": 6314.0
+      },
+      "job_count": 80,
+      "makespan": 7345.0,
+      "mean_jct": 2756.9375,
+      "method": "SIA-SMART-P",
+      "migrations": 249,
+      "peak_rss_bytes": 141447168,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E2_seed1.json",
+      "provenance_sha256": "1d471466b44742d466beec81c940005717cca53852622341a3a2201837636af9",
+      "recovery_seconds_observed": 38380.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 819281,
+      "rounds": 123,
+      "runtime_seed": 0,
+      "scenario": "E2",
+      "seed": 1,
+      "simulation_seconds": 7380.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.0722568000001047,
+          "n": 123,
+          "p50": 0.01655049999953917,
+          "p95": 0.03567360000033659,
+          "p99": 0.06259009999939735
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.515625,
+          "n": 123,
+          "p50": 0.296875,
+          "p95": 0.421875,
+          "p99": 0.515625
+        },
+        "decision_seconds": {
+          "max": 0.4830315999997765,
+          "n": 123,
+          "p50": 0.2716190999999526,
+          "p95": 0.3910225999998147,
+          "p99": 0.4443362000001798
+        },
+        "gpu_stage_seconds": {
+          "max": 0.45047510000040347,
+          "n": 123,
+          "p50": 0.24634030000015628,
+          "p95": 0.37047489999986283,
+          "p99": 0.4222357999997257
+        }
+      },
+      "training_seconds_observed": 157995.0,
+      "utc": "2026-11-30T14:36:33.904846+00:00",
+      "waiting_seconds_observed": 24180.0,
+      "wall_seconds": 93.75,
+      "witness_return_count": 123,
+      "workload": "data/copack_opportunity_r10/E2_seed1.csv",
+      "workload_sha256": "9f81852cf7a73312abac2472aa733cac1cee54bf1830d3c79533236e3a037dfc"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 9887.9,
+          "total": 40
+        },
+        "deepspeech2": {
+          "completed": 40,
+          "mean_jct": 15682.8,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E3.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 192.8125,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 17,
+      "instance": "E3_seed1",
+      "jct_quantiles": {
+        "max": 22647.0,
+        "n": 80,
+        "p50": 14605.0,
+        "p95": 19397.0,
+        "p99": 22647.0
+      },
+      "job_count": 80,
+      "makespan": 23847.0,
+      "mean_jct": 12785.35,
+      "method": "SIA-SMART-P",
+      "migrations": 455,
+      "peak_rss_bytes": 140988416,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E3_seed1.json",
+      "provenance_sha256": "4b28aa6306e5eedf933510457914bfd7da739cb0cb27599bf526398f7d2ab20d",
+      "recovery_seconds_observed": 35395.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 2689009,
+      "rounds": 398,
+      "runtime_seed": 0,
+      "scenario": "E3",
+      "seed": 1,
+      "simulation_seconds": 23880.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.07411549999960698,
+          "n": 398,
+          "p50": 0.014774899999792979,
+          "p95": 0.027170299999852432,
+          "p99": 0.03582229999938136
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.515625,
+          "n": 398,
+          "p50": 0.21875,
+          "p95": 0.390625,
+          "p99": 0.46875
+        },
+        "decision_seconds": {
+          "max": 0.47495660000004136,
+          "n": 398,
+          "p50": 0.20610149999993155,
+          "p95": 0.36927840000043943,
+          "p99": 0.44382060000043566
+        },
+        "gpu_stage_seconds": {
+          "max": 0.4508294000006572,
+          "n": 398,
+          "p50": 0.1860741999998936,
+          "p95": 0.344656400000531,
+          "p99": 0.4041038000004846
+        }
+      },
+      "training_seconds_observed": 553633.0,
+      "utc": "2026-11-30T14:39:47.144598+00:00",
+      "waiting_seconds_observed": 433800.0,
+      "wall_seconds": 187.39000000000033,
+      "witness_return_count": 398,
+      "workload": "data/copack_opportunity_r10/E3_seed1.csv",
+      "workload_sha256": "8ebe96daf2d2235747ba15360008adad28078ab82e87430b7ac31c2a0295f89c"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 9107.3,
+          "total": 40
+        },
+        "deepspeech2": {
+          "completed": 40,
+          "mean_jct": 15247.8,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E3.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 264.765625,
+      "expected_job_count": 80,
+      "improved_count": 203,
+      "index": 18,
+      "instance": "E3_seed1",
+      "jct_quantiles": {
+        "max": 19931.0,
+        "n": 80,
+        "p50": 14365.0,
+        "p95": 18831.0,
+        "p99": 19931.0
+      },
+      "job_count": 80,
+      "makespan": 22931.0,
+      "mean_jct": 12177.55,
+      "method": "CAPRA-CoPack",
+      "migrations": 481,
+      "peak_rss_bytes": 143339520,
+      "prefix_log_compressed_bytes": 1706751,
+      "provenance": "data/copack_opportunity_r10/provenance/E3_seed1.json",
+      "provenance_sha256": "4b28aa6306e5eedf933510457914bfd7da739cb0cb27599bf526398f7d2ab20d",
+      "recovery_seconds_observed": 38380.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 3154751,
+      "rounds": 383,
+      "runtime_seed": 0,
+      "scenario": "E3",
+      "seed": 1,
+      "simulation_seconds": 22980.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.47496619999947143,
+          "n": 383,
+          "p50": 0.2406781999998202,
+          "p95": 0.3432889999994586,
+          "p99": 0.3910940000005212
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.84375,
+          "n": 383,
+          "p50": 0.453125,
+          "p95": 0.703125,
+          "p99": 0.8125
+        },
+        "decision_seconds": {
+          "max": 0.8483113000002049,
+          "n": 383,
+          "p50": 0.4305684000000838,
+          "p95": 0.6625134999994771,
+          "p99": 0.782942799999546
+        },
+        "gpu_stage_seconds": {
+          "max": 0.5042043000003105,
+          "n": 383,
+          "p50": 0.1805910999992193,
+          "p95": 0.34777829999984533,
+          "p99": 0.4266722000002119
+        }
+      },
+      "training_seconds_observed": 537184.0,
+      "utc": "2026-11-30T14:44:12.283007+00:00",
+      "waiting_seconds_observed": 398640.0,
+      "wall_seconds": 259.5630000000001,
+      "witness_return_count": 180,
+      "workload": "data/copack_opportunity_r10/E3_seed1.csv",
+      "workload_sha256": "8ebe96daf2d2235747ba15360008adad28078ab82e87430b7ac31c2a0295f89c"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 3804.633333333333,
+          "total": 60
+        },
+        "deepspeech2": {
+          "completed": 20,
+          "mean_jct": 10641.25,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E4.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 165.21875,
+      "expected_job_count": 80,
+      "improved_count": 212,
+      "index": 19,
+      "instance": "E4_seed1",
+      "jct_quantiles": {
+        "max": 13009.0,
+        "n": 80,
+        "p50": 3265.0,
+        "p95": 11503.0,
+        "p99": 13009.0
+      },
+      "job_count": 80,
+      "makespan": 13897.0,
+      "mean_jct": 5513.7875,
+      "method": "CAPRA-CoPack",
+      "migrations": 366,
+      "peak_rss_bytes": 140906496,
+      "prefix_log_compressed_bytes": 1181572,
+      "provenance": "data/copack_opportunity_r10/provenance/E4_seed1.json",
+      "provenance_sha256": "22e08d7ddb124a8ca73460c63aa524c334951622d390366cddd855722ecc4020",
+      "recovery_seconds_observed": 42990.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 1853873,
+      "rounds": 232,
+      "runtime_seed": 0,
+      "scenario": "E4",
+      "seed": 1,
+      "simulation_seconds": 13920.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.45630590000018856,
+          "n": 232,
+          "p50": 0.24718489999941085,
+          "p95": 0.3573548000003939,
+          "p99": 0.4521308000003046
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.84375,
+          "n": 232,
+          "p50": 0.46875,
+          "p95": 0.703125,
+          "p99": 0.75
+        },
+        "decision_seconds": {
+          "max": 0.7597235999992336,
+          "n": 232,
+          "p50": 0.46042990000023565,
+          "p95": 0.681856200000766,
+          "p99": 0.73094730000048
+        },
+        "gpu_stage_seconds": {
+          "max": 0.4586209000008239,
+          "n": 232,
+          "p50": 0.20901229999981297,
+          "p95": 0.3466809000001376,
+          "p99": 0.43198190000020986
+        }
+      },
+      "training_seconds_observed": 296413.0,
+      "utc": "2026-11-30T14:47:01.155678+00:00",
+      "waiting_seconds_observed": 101700.0,
+      "wall_seconds": 163.01599999999962,
+      "witness_return_count": 20,
+      "workload": "data/copack_opportunity_r10/E4_seed1.csv",
+      "workload_sha256": "180029315b12edbc1261372390693ed7d4ebf543edb02e24f1bb55b94fba7897"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 3907.05,
+          "total": 60
+        },
+        "deepspeech2": {
+          "completed": 20,
+          "mean_jct": 11542.45,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E4.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 116.140625,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 20,
+      "instance": "E4_seed1",
+      "jct_quantiles": {
+        "max": 12977.0,
+        "n": 80,
+        "p50": 3325.0,
+        "p95": 12019.0,
+        "p99": 12977.0
+      },
+      "job_count": 80,
+      "makespan": 15092.0,
+      "mean_jct": 5815.9,
+      "method": "SIA-SMART-P",
+      "migrations": 284,
+      "peak_rss_bytes": 140447744,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E4_seed1.json",
+      "provenance_sha256": "22e08d7ddb124a8ca73460c63aa524c334951622d390366cddd855722ecc4020",
+      "recovery_seconds_observed": 41450.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 1609716,
+      "rounds": 252,
+      "runtime_seed": 0,
+      "scenario": "E4",
+      "seed": 1,
+      "simulation_seconds": 15120.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.08154910000030213,
+          "n": 252,
+          "p50": 0.014610300000640564,
+          "p95": 0.03123460000006162,
+          "p99": 0.06638980000025185
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.65625,
+          "n": 252,
+          "p50": 0.21875,
+          "p95": 0.421875,
+          "p99": 0.515625
+        },
+        "decision_seconds": {
+          "max": 0.5470752999999604,
+          "n": 252,
+          "p50": 0.20580359999985376,
+          "p95": 0.39918089999991935,
+          "p99": 0.4611151000008249
+        },
+        "gpu_stage_seconds": {
+          "max": 0.5221867000000202,
+          "n": 252,
+          "p50": 0.18387369999982184,
+          "p95": 0.3622816999995848,
+          "p99": 0.4338920000000144
+        }
+      },
+      "training_seconds_observed": 315342.0,
+      "utc": "2026-11-30T14:48:59.042524+00:00",
+      "waiting_seconds_observed": 108480.0,
+      "wall_seconds": 112.25,
+      "witness_return_count": 252,
+      "workload": "data/copack_opportunity_r10/E4_seed1.csv",
+      "workload_sha256": "180029315b12edbc1261372390693ed7d4ebf543edb02e24f1bb55b94fba7897"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 2032.375,
+          "total": 40
+        },
+        "cifar10": {
+          "completed": 40,
+          "mean_jct": 1840.4,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E1.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 152.125,
+      "expected_job_count": 80,
+      "improved_count": 73,
+      "index": 21,
+      "instance": "E1_seed2",
+      "jct_quantiles": {
+        "max": 3325.0,
+        "n": 80,
+        "p50": 1907.0,
+        "p95": 2619.0,
+        "p99": 3325.0
+      },
+      "job_count": 80,
+      "makespan": 6195.0,
+      "mean_jct": 1936.3875,
+      "method": "CAPRA-CoPack",
+      "migrations": 242,
+      "peak_rss_bytes": 142630912,
+      "prefix_log_compressed_bytes": 1397696,
+      "provenance": "data/copack_opportunity_r10/provenance/E1_seed2.json",
+      "provenance_sha256": "64f7688792698a34ca2ad72a9d832389cb6fca027da4429503cbd9f0ef3e8743",
+      "recovery_seconds_observed": 28710.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 870851,
+      "rounds": 104,
+      "runtime_seed": 0,
+      "scenario": "E1",
+      "seed": 2,
+      "simulation_seconds": 6240.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.6079842999997709,
+          "n": 104,
+          "p50": 0.3133201000000554,
+          "p95": 0.5043111000004501,
+          "p99": 0.573349700000108
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.953125,
+          "n": 104,
+          "p50": 0.53125,
+          "p95": 0.828125,
+          "p99": 0.875
+        },
+        "decision_seconds": {
+          "max": 0.9189614000006259,
+          "n": 104,
+          "p50": 0.514652599999863,
+          "p95": 0.7914625999992495,
+          "p99": 0.8384476999999606
+        },
+        "gpu_stage_seconds": {
+          "max": 0.4960368000001836,
+          "n": 104,
+          "p50": 0.18071810000037658,
+          "p95": 0.33446420000018406,
+          "p99": 0.3613639000004696
+        }
+      },
+      "training_seconds_observed": 118221.0,
+      "utc": "2026-11-30T14:51:36.228407+00:00",
+      "waiting_seconds_observed": 7980.0,
+      "wall_seconds": 151.57800000000043,
+      "witness_return_count": 31,
+      "workload": "data/copack_opportunity_r10/E1_seed2.csv",
+      "workload_sha256": "309983fceeb6f5d0ba46aac4dd13ed8e2825dd2fa136c38e47fd0a7bd52b23de"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 2062.9,
+          "total": 40
+        },
+        "cifar10": {
+          "completed": 40,
+          "mean_jct": 2308.85,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E1.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 125.546875,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 22,
+      "instance": "E1_seed2",
+      "jct_quantiles": {
+        "max": 3472.0,
+        "n": 80,
+        "p50": 2069.0,
+        "p95": 2962.0,
+        "p99": 3472.0
+      },
+      "job_count": 80,
+      "makespan": 6429.0,
+      "mean_jct": 2185.875,
+      "method": "SIA-SMART-P",
+      "migrations": 265,
+      "peak_rss_bytes": 138174464,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E1_seed2.json",
+      "provenance_sha256": "64f7688792698a34ca2ad72a9d832389cb6fca027da4429503cbd9f0ef3e8743",
+      "recovery_seconds_observed": 28410.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 757044,
+      "rounds": 108,
+      "runtime_seed": 0,
+      "scenario": "E1",
+      "seed": 2,
+      "simulation_seconds": 6480.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.08667940000032104,
+          "n": 108,
+          "p50": 0.01745370000026014,
+          "p95": 0.03695479999987583,
+          "p99": 0.07776470000044355
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.46875,
+          "n": 108,
+          "p50": 0.234375,
+          "p95": 0.40625,
+          "p99": 0.453125
+        },
+        "decision_seconds": {
+          "max": 0.4372624999996333,
+          "n": 108,
+          "p50": 0.21140310000009777,
+          "p95": 0.38519559999986086,
+          "p99": 0.4307488000004014
+        },
+        "gpu_stage_seconds": {
+          "max": 0.40927600000031816,
+          "n": 108,
+          "p50": 0.187895899999603,
+          "p95": 0.3416067000007388,
+          "p99": 0.40247660000022734
+        }
+      },
+      "training_seconds_observed": 137160.0,
+      "utc": "2026-11-30T14:53:46.355216+00:00",
+      "waiting_seconds_observed": 9300.0,
+      "wall_seconds": 124.54700000000048,
+      "witness_return_count": 108,
+      "workload": "data/copack_opportunity_r10/E1_seed2.csv",
+      "workload_sha256": "309983fceeb6f5d0ba46aac4dd13ed8e2825dd2fa136c38e47fd0a7bd52b23de"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 2686.5833333333335,
+          "total": 60
+        },
+        "cifar10": {
+          "completed": 20,
+          "mean_jct": 2959.25,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E2.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 90.640625,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 23,
+      "instance": "E2_seed2",
+      "jct_quantiles": {
+        "max": 6018.0,
+        "n": 80,
+        "p50": 2809.0,
+        "p95": 3913.0,
+        "p99": 6018.0
+      },
+      "job_count": 80,
+      "makespan": 7111.0,
+      "mean_jct": 2754.75,
+      "method": "SIA-SMART-P",
+      "migrations": 233,
+      "peak_rss_bytes": 141389824,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E2_seed2.json",
+      "provenance_sha256": "1a32a13745596d58c4b1c114b7638ea6273a5b45954093438568aeb9bc6f3760",
+      "recovery_seconds_observed": 38410.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 805532,
+      "rounds": 119,
+      "runtime_seed": 0,
+      "scenario": "E2",
+      "seed": 2,
+      "simulation_seconds": 7140.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.051945100000011735,
+          "n": 119,
+          "p50": 0.017464100000324834,
+          "p95": 0.036267100000259234,
+          "p99": 0.04430309999952442
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.578125,
+          "n": 119,
+          "p50": 0.265625,
+          "p95": 0.515625,
+          "p99": 0.546875
+        },
+        "decision_seconds": {
+          "max": 0.5310301999998046,
+          "n": 119,
+          "p50": 0.24296119999962684,
+          "p95": 0.43749250000018947,
+          "p99": 0.507624200000464
+        },
+        "gpu_stage_seconds": {
+          "max": 0.49927890000071784,
+          "n": 119,
+          "p50": 0.22027079999952548,
+          "p95": 0.41199869999945804,
+          "p99": 0.47462410000025557
+        }
+      },
+      "training_seconds_observed": 157610.0,
+      "utc": "2026-11-30T14:55:20.716157+00:00",
+      "waiting_seconds_observed": 24360.0,
+      "wall_seconds": 88.79699999999957,
+      "witness_return_count": 119,
+      "workload": "data/copack_opportunity_r10/E2_seed2.csv",
+      "workload_sha256": "d9ff5644ea2cd82cc7f0a5a60161399a11cfa0d770fed5dfc1f3df84405b9e3a"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 2690.0,
+          "total": 60
+        },
+        "cifar10": {
+          "completed": 20,
+          "mean_jct": 1930.1,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E2.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 121.609375,
+      "expected_job_count": 80,
+      "improved_count": 98,
+      "index": 24,
+      "instance": "E2_seed2",
+      "jct_quantiles": {
+        "max": 5153.0,
+        "n": 80,
+        "p50": 2311.0,
+        "p95": 4193.0,
+        "p99": 5153.0
+      },
+      "job_count": 80,
+      "makespan": 6895.0,
+      "mean_jct": 2500.025,
+      "method": "CAPRA-CoPack",
+      "migrations": 230,
+      "peak_rss_bytes": 139984896,
+      "prefix_log_compressed_bytes": 1295279,
+      "provenance": "data/copack_opportunity_r10/provenance/E2_seed2.json",
+      "provenance_sha256": "1a32a13745596d58c4b1c114b7638ea6273a5b45954093438568aeb9bc6f3760",
+      "recovery_seconds_observed": 38900.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 964900,
+      "rounds": 115,
+      "runtime_seed": 0,
+      "scenario": "E2",
+      "seed": 2,
+      "simulation_seconds": 6900.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.5484902999996848,
+          "n": 115,
+          "p50": 0.33778810000058,
+          "p95": 0.4800081000003047,
+          "p99": 0.5224708999994618
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.890625,
+          "n": 115,
+          "p50": 0.640625,
+          "p95": 0.8125,
+          "p99": 0.890625
+        },
+        "decision_seconds": {
+          "max": 0.8691958999997951,
+          "n": 115,
+          "p50": 0.6179801000007501,
+          "p95": 0.8034212000002299,
+          "p99": 0.8286825000004683
+        },
+        "gpu_stage_seconds": {
+          "max": 0.48389419999966776,
+          "n": 115,
+          "p50": 0.27652339999986,
+          "p95": 0.3911716000002343,
+          "p99": 0.4493013000001156
+        }
+      },
+      "training_seconds_observed": 141902.0,
+      "utc": "2026-11-30T14:57:26.351142+00:00",
+      "waiting_seconds_observed": 19200.0,
+      "wall_seconds": 120.0630000000001,
+      "witness_return_count": 17,
+      "workload": "data/copack_opportunity_r10/E2_seed2.csv",
+      "workload_sha256": "d9ff5644ea2cd82cc7f0a5a60161399a11cfa0d770fed5dfc1f3df84405b9e3a"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 8090.85,
+          "total": 40
+        },
+        "deepspeech2": {
+          "completed": 40,
+          "mean_jct": 15442.9,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E3.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 263.03125,
+      "expected_job_count": 80,
+      "improved_count": 220,
+      "index": 25,
+      "instance": "E3_seed2",
+      "jct_quantiles": {
+        "max": 19787.0,
+        "n": 80,
+        "p50": 13225.0,
+        "p95": 19737.0,
+        "p99": 19787.0
+      },
+      "job_count": 80,
+      "makespan": 23005.0,
+      "mean_jct": 11766.875,
+      "method": "CAPRA-CoPack",
+      "migrations": 435,
+      "peak_rss_bytes": 141774848,
+      "prefix_log_compressed_bytes": 1632828,
+      "provenance": "data/copack_opportunity_r10/provenance/E3_seed2.json",
+      "provenance_sha256": "02827ebecc23ce7e3eb83c16bf14b9f45ea5a4abda20d67eb61720089ae6effa",
+      "recovery_seconds_observed": 31990.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 3137454,
+      "rounds": 384,
+      "runtime_seed": 0,
+      "scenario": "E3",
+      "seed": 2,
+      "simulation_seconds": 23040.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.42116749999968306,
+          "n": 384,
+          "p50": 0.24552550000043993,
+          "p95": 0.3331499000005351,
+          "p99": 0.371160300000156
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.796875,
+          "n": 384,
+          "p50": 0.453125,
+          "p95": 0.640625,
+          "p99": 0.703125
+        },
+        "decision_seconds": {
+          "max": 0.7364263999998002,
+          "n": 384,
+          "p50": 0.44672820000050706,
+          "p95": 0.6248807000001761,
+          "p99": 0.6937850999993316
+        },
+        "gpu_stage_seconds": {
+          "max": 0.4613184999998339,
+          "n": 384,
+          "p50": 0.18784990000040125,
+          "p95": 0.3108079000003272,
+          "p99": 0.3776538000001892
+        }
+      },
+      "training_seconds_observed": 558600.0,
+      "utc": "2026-11-30T15:01:50.700922+00:00",
+      "waiting_seconds_observed": 350760.0,
+      "wall_seconds": 258.7350000000006,
+      "witness_return_count": 164,
+      "workload": "data/copack_opportunity_r10/E3_seed2.csv",
+      "workload_sha256": "ff4e5ec4695fdbd6c04d331275b6925d8b0ddfff25dc0ee717c12fbd149ca191"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 7371.425,
+          "total": 40
+        },
+        "deepspeech2": {
+          "completed": 40,
+          "mean_jct": 15803.525,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E3.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 185.390625,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 26,
+      "instance": "E3_seed2",
+      "jct_quantiles": {
+        "max": 21055.0,
+        "n": 80,
+        "p50": 13345.0,
+        "p95": 19920.0,
+        "p99": 21055.0
+      },
+      "job_count": 80,
+      "makespan": 23717.0,
+      "mean_jct": 11587.475,
+      "method": "SIA-SMART-P",
+      "migrations": 429,
+      "peak_rss_bytes": 141275136,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E3_seed2.json",
+      "provenance_sha256": "02827ebecc23ce7e3eb83c16bf14b9f45ea5a4abda20d67eb61720089ae6effa",
+      "recovery_seconds_observed": 33790.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 2634844,
+      "rounds": 396,
+      "runtime_seed": 0,
+      "scenario": "E3",
+      "seed": 2,
+      "simulation_seconds": 23760.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.07273650000024645,
+          "n": 396,
+          "p50": 0.014182599999912782,
+          "p95": 0.02625400000033551,
+          "p99": 0.03647460000047431
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.5,
+          "n": 396,
+          "p50": 0.203125,
+          "p95": 0.390625,
+          "p99": 0.453125
+        },
+        "decision_seconds": {
+          "max": 0.4851506999993944,
+          "n": 396,
+          "p50": 0.1883719999996174,
+          "p95": 0.3598208000003069,
+          "p99": 0.42009070000040083
+        },
+        "gpu_stage_seconds": {
+          "max": 0.46154349999960687,
+          "n": 396,
+          "p50": 0.17110539999976027,
+          "p95": 0.3314847000001464,
+          "p99": 0.39180769999984477
+        }
+      },
+      "training_seconds_observed": 547428.0,
+      "utc": "2026-11-30T15:04:55.992966+00:00",
+      "waiting_seconds_observed": 345780.0,
+      "wall_seconds": 179.65700000000015,
+      "witness_return_count": 396,
+      "workload": "data/copack_opportunity_r10/E3_seed2.csv",
+      "workload_sha256": "ff4e5ec4695fdbd6c04d331275b6925d8b0ddfff25dc0ee717c12fbd149ca191"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 3768.25,
+          "total": 60
+        },
+        "deepspeech2": {
+          "completed": 20,
+          "mean_jct": 10492.35,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E4.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 160.84375,
+      "expected_job_count": 80,
+      "improved_count": 200,
+      "index": 27,
+      "instance": "E4_seed2",
+      "jct_quantiles": {
+        "max": 13209.0,
+        "n": 80,
+        "p50": 3205.0,
+        "p95": 11339.0,
+        "p99": 13209.0
+      },
+      "job_count": 80,
+      "makespan": 13909.0,
+      "mean_jct": 5449.275,
+      "method": "CAPRA-CoPack",
+      "migrations": 360,
+      "peak_rss_bytes": 139948032,
+      "prefix_log_compressed_bytes": 1281547,
+      "provenance": "data/copack_opportunity_r10/provenance/E4_seed2.json",
+      "provenance_sha256": "6961e9d95a9f9994586e660eb2470488886173bc88b765c3a8fff058ead26384",
+      "recovery_seconds_observed": 44565.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 1869643,
+      "rounds": 232,
+      "runtime_seed": 0,
+      "scenario": "E4",
+      "seed": 2,
+      "simulation_seconds": 13920.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.5855541000000812,
+          "n": 232,
+          "p50": 0.23457259999941016,
+          "p95": 0.3688419000000067,
+          "p99": 0.41914810000071157
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.875,
+          "n": 232,
+          "p50": 0.484375,
+          "p95": 0.6875,
+          "p99": 0.765625
+        },
+        "decision_seconds": {
+          "max": 0.8388734000000113,
+          "n": 232,
+          "p50": 0.47147190000032424,
+          "p95": 0.6575471000005564,
+          "p99": 0.724258700000064
+        },
+        "gpu_stage_seconds": {
+          "max": 0.4121928000004118,
+          "n": 232,
+          "p50": 0.2054459000000861,
+          "p95": 0.3596858000000793,
+          "p99": 0.3909795999998096
+        }
+      },
+      "training_seconds_observed": 295497.0,
+      "utc": "2026-11-30T15:07:39.651119+00:00",
+      "waiting_seconds_observed": 95880.0,
+      "wall_seconds": 158.09400000000005,
+      "witness_return_count": 32,
+      "workload": "data/copack_opportunity_r10/E4_seed2.csv",
+      "workload_sha256": "4e3336e12875f941cafb519ab494d3dd8e154575000ea7ec0ccf0b2198567039"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 60,
+          "mean_jct": 3114.983333333333,
+          "total": 60
+        },
+        "deepspeech2": {
+          "completed": 20,
+          "mean_jct": 11649.1,
+          "total": 20
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E4.json",
+      "cluster_sha256": "c47b93cd488ff968566d50a923e821db1b1e8929c2b96fccaeaefc3f9ac183c1",
+      "completed": 80,
+      "cpu_core_seconds": 97.921875,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 28,
+      "instance": "E4_seed2",
+      "jct_quantiles": {
+        "max": 14306.0,
+        "n": 80,
+        "p50": 3000.0,
+        "p95": 12692.0,
+        "p99": 14306.0
+      },
+      "job_count": 80,
+      "makespan": 14717.0,
+      "mean_jct": 5248.5125,
+      "method": "SIA-SMART-P",
+      "migrations": 298,
+      "peak_rss_bytes": 138035200,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E4_seed2.json",
+      "provenance_sha256": "6961e9d95a9f9994586e660eb2470488886173bc88b765c3a8fff058ead26384",
+      "recovery_seconds_observed": 34200.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 1568143,
+      "rounds": 246,
+      "runtime_seed": 0,
+      "scenario": "E4",
+      "seed": 2,
+      "simulation_seconds": 14760.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.07389859999966575,
+          "n": 246,
+          "p50": 0.011967200000071898,
+          "p95": 0.02654530000017985,
+          "p99": 0.07027719999950932
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.46875,
+          "n": 246,
+          "p50": 0.171875,
+          "p95": 0.34375,
+          "p99": 0.40625
+        },
+        "decision_seconds": {
+          "max": 0.4226152999999613,
+          "n": 246,
+          "p50": 0.16194309999991674,
+          "p95": 0.3183008999994854,
+          "p99": 0.3668904999994993
+        },
+        "gpu_stage_seconds": {
+          "max": 0.40001850000044215,
+          "n": 246,
+          "p50": 0.14834400000017922,
+          "p95": 0.29597130000001926,
+          "p99": 0.3315952000002653
+        }
+      },
+      "training_seconds_observed": 323041.0,
+      "utc": "2026-11-30T15:09:20.174060+00:00",
+      "waiting_seconds_observed": 62640.0,
+      "wall_seconds": 94.65599999999995,
+      "witness_return_count": 246,
+      "workload": "data/copack_opportunity_r10/E4_seed2.csv",
+      "workload_sha256": "4e3336e12875f941cafb519ab494d3dd8e154575000ea7ec0ccf0b2198567039"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 1930.95,
+          "total": 40
+        },
+        "cifar10": {
+          "completed": 40,
+          "mean_jct": 804.675,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E5.json",
+      "cluster_sha256": "d2223615ac49e05e13b6dccc618412e04f45eefddc3ab8c5f56e0b594085070e",
+      "completed": 80,
+      "cpu_core_seconds": 121.65625,
+      "expected_job_count": 80,
+      "improved_count": 17,
+      "index": 29,
+      "instance": "E5_seed0",
+      "jct_quantiles": {
+        "max": 2894.0,
+        "n": 80,
+        "p50": 1086.0,
+        "p95": 2365.0,
+        "p99": 2894.0
+      },
+      "job_count": 80,
+      "makespan": 5678.0,
+      "mean_jct": 1367.8125,
+      "method": "CAPRA-CoPack",
+      "migrations": 194,
+      "peak_rss_bytes": 137109504,
+      "prefix_log_compressed_bytes": 299285,
+      "provenance": "data/copack_opportunity_r10/provenance/E5_seed0.json",
+      "provenance_sha256": "13c8f324fdfa21f59e049a03be86d0427585988a55e34483f217494b6c01ec31",
+      "recovery_seconds_observed": 28010.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 638078,
+      "rounds": 95,
+      "runtime_seed": 0,
+      "scenario": "E5",
+      "seed": 0,
+      "simulation_seconds": 5700.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.3411967000001823,
+          "n": 95,
+          "p50": 0.18378349999966304,
+          "p95": 0.3076885999998922,
+          "p99": 0.3411967000001823
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.703125,
+          "n": 95,
+          "p50": 0.375,
+          "p95": 0.53125,
+          "p99": 0.703125
+        },
+        "decision_seconds": {
+          "max": 0.6475542999996833,
+          "n": 95,
+          "p50": 0.35147369999958755,
+          "p95": 0.5069131999998717,
+          "p99": 0.6475542999996833
+        },
+        "gpu_stage_seconds": {
+          "max": 0.33860830000048736,
+          "n": 95,
+          "p50": 0.13649499999974068,
+          "p95": 0.27566619999925024,
+          "p99": 0.33860830000048736
+        }
+      },
+      "training_seconds_observed": 81415.0,
+      "utc": "2026-11-30T15:11:27.924234+00:00",
+      "waiting_seconds_observed": 0.0,
+      "wall_seconds": 122.21799999999985,
+      "witness_return_count": 78,
+      "workload": "data/copack_opportunity_r10/E1_seed0.csv",
+      "workload_sha256": "2b15946ed3147afba704c7b8e658a233dd8ccc1fbc6e379cbd6585d81c5ce01d"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 1906.125,
+          "total": 40
+        },
+        "cifar10": {
+          "completed": 40,
+          "mean_jct": 783.275,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E5.json",
+      "cluster_sha256": "d2223615ac49e05e13b6dccc618412e04f45eefddc3ab8c5f56e0b594085070e",
+      "completed": 80,
+      "cpu_core_seconds": 122.109375,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 30,
+      "instance": "E5_seed0",
+      "jct_quantiles": {
+        "max": 2721.0,
+        "n": 80,
+        "p50": 1050.0,
+        "p95": 2278.0,
+        "p99": 2721.0
+      },
+      "job_count": 80,
+      "makespan": 5745.0,
+      "mean_jct": 1344.7,
+      "method": "SIA-SMART-P",
+      "migrations": 202,
+      "peak_rss_bytes": 136097792,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E5_seed0.json",
+      "provenance_sha256": "13c8f324fdfa21f59e049a03be86d0427585988a55e34483f217494b6c01ec31",
+      "recovery_seconds_observed": 27610.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 520577,
+      "rounds": 96,
+      "runtime_seed": 0,
+      "scenario": "E5",
+      "seed": 0,
+      "simulation_seconds": 5760.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.04982029999973747,
+          "n": 96,
+          "p50": 0.012938500000018394,
+          "p95": 0.03422169999976177,
+          "p99": 0.04982029999973747
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.46875,
+          "n": 96,
+          "p50": 0.1875,
+          "p95": 0.34375,
+          "p99": 0.46875
+        },
+        "decision_seconds": {
+          "max": 0.4303780000000188,
+          "n": 96,
+          "p50": 0.16087580000021262,
+          "p95": 0.33023729999968054,
+          "p99": 0.4303780000000188
+        },
+        "gpu_stage_seconds": {
+          "max": 0.40247610000005807,
+          "n": 96,
+          "p50": 0.1415514999998777,
+          "p95": 0.3151508000000831,
+          "p99": 0.40247610000005807
+        }
+      },
+      "training_seconds_observed": 79966.0,
+      "utc": "2026-11-30T15:13:35.608497+00:00",
+      "waiting_seconds_observed": 0.0,
+      "wall_seconds": 122.09400000000005,
+      "witness_return_count": 96,
+      "workload": "data/copack_opportunity_r10/E1_seed0.csv",
+      "workload_sha256": "2b15946ed3147afba704c7b8e658a233dd8ccc1fbc6e379cbd6585d81c5ce01d"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 982.0,
+          "total": 40
+        },
+        "cifar10": {
+          "completed": 40,
+          "mean_jct": 421.5,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E6.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 178.265625,
+      "expected_job_count": 80,
+      "improved_count": 180,
+      "index": 31,
+      "instance": "E6_seed0",
+      "jct_quantiles": {
+        "max": 982.0,
+        "n": 80,
+        "p50": 422.0,
+        "p95": 982.0,
+        "p99": 982.0
+      },
+      "job_count": 80,
+      "makespan": 46582.0,
+      "mean_jct": 701.75,
+      "method": "CAPRA-CoPack",
+      "migrations": 100,
+      "peak_rss_bytes": 135426048,
+      "prefix_log_compressed_bytes": 153848,
+      "provenance": "data/copack_opportunity_r10/provenance/E6_seed0.json",
+      "provenance_sha256": "0697bc6f692f3d1ad5ffc6f6f23ac58433a4587eea2a48365d4eaae82a40c404",
+      "recovery_seconds_observed": 25200.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 1723588,
+      "rounds": 777,
+      "runtime_seed": 0,
+      "scenario": "E6",
+      "seed": 0,
+      "simulation_seconds": 46620.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.12101369999982126,
+          "n": 777,
+          "p50": 0.0013068000007478986,
+          "p95": 0.08830339999985881,
+          "p99": 0.10228289999940898
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.21875,
+          "n": 777,
+          "p50": 0.015625,
+          "p95": 0.140625,
+          "p99": 0.171875
+        },
+        "decision_seconds": {
+          "max": 0.20788720000018657,
+          "n": 777,
+          "p50": 0.0023785000003044843,
+          "p95": 0.13642970000000787,
+          "p99": 0.15914410000004864
+        },
+        "gpu_stage_seconds": {
+          "max": 0.17867439999918133,
+          "n": 777,
+          "p50": 0.0006124000001364038,
+          "p95": 0.11030209999989893,
+          "p99": 0.13587069999994128
+        }
+      },
+      "training_seconds_observed": 30940.0,
+      "utc": "2026-11-30T15:16:39.529377+00:00",
+      "waiting_seconds_observed": 0.0,
+      "wall_seconds": 178.28099999999995,
+      "witness_return_count": 597,
+      "workload": "data/copack_opportunity_r10/E6_seed0.csv",
+      "workload_sha256": "86f81154af9b09b0593b92eccd661a30dd69490b0396ccda8f94cda0dcda58e1"
+    },
+    {
+      "application": {
+        "bert": {
+          "completed": 40,
+          "mean_jct": 982.0,
+          "total": 40
+        },
+        "cifar10": {
+          "completed": 40,
+          "mean_jct": 621.0,
+          "total": 40
+        }
+      },
+      "arrived": 80,
+      "attempts": 1,
+      "censored": 0,
+      "cluster": "configs/copack_opportunity_r10/cluster_E6.json",
+      "cluster_sha256": "101cf37732cdbae8e2208980af3d2fbbdb6899d3e783bf0923338111918038ab",
+      "completed": 80,
+      "cpu_core_seconds": 166.3125,
+      "expected_job_count": 80,
+      "improved_count": 0,
+      "index": 32,
+      "instance": "E6_seed0",
+      "jct_quantiles": {
+        "max": 982.0,
+        "n": 80,
+        "p50": 621.0,
+        "p95": 982.0,
+        "p99": 982.0
+      },
+      "job_count": 80,
+      "makespan": 46582.0,
+      "mean_jct": 801.5,
+      "method": "SIA-SMART-P",
+      "migrations": 160,
+      "peak_rss_bytes": 135516160,
+      "prefix_log_compressed_bytes": 0,
+      "provenance": "data/copack_opportunity_r10/provenance/E6_seed0.json",
+      "provenance_sha256": "0697bc6f692f3d1ad5ffc6f6f23ac58433a4587eea2a48365d4eaae82a40c404",
+      "recovery_seconds_observed": 25200.0,
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "round_log_compressed_bytes": 1512781,
+      "rounds": 777,
+      "runtime_seed": 0,
+      "scenario": "E6",
+      "seed": 0,
+      "simulation_seconds": 46620.0,
+      "status": "COMPLETE",
+      "timing": {
+        "copack_seconds": {
+          "max": 0.010626199999933306,
+          "n": 777,
+          "p50": 0.0013531999993574573,
+          "p95": 0.006686400000035064,
+          "p99": 0.009342400000605267
+        },
+        "decision_cpu_core_seconds": {
+          "max": 0.21875,
+          "n": 777,
+          "p50": 0.015625,
+          "p95": 0.125,
+          "p99": 0.15625
+        },
+        "decision_seconds": {
+          "max": 0.20901450000019395,
+          "n": 777,
+          "p50": 0.0023881000006440445,
+          "p95": 0.1201389999996536,
+          "p99": 0.15363299999989977
+        },
+        "gpu_stage_seconds": {
+          "max": 0.20384369999919727,
+          "n": 777,
+          "p50": 0.0005962000004728907,
+          "p95": 0.1158794000002672,
+          "p99": 0.14870909999990545
+        }
+      },
+      "training_seconds_observed": 38920.0,
+      "utc": "2026-11-30T15:19:30.434494+00:00",
+      "waiting_seconds_observed": 0.0,
+      "wall_seconds": 165.01599999999962,
+      "witness_return_count": 777,
+      "workload": "data/copack_opportunity_r10/E6_seed0.csv",
+      "workload_sha256": "86f81154af9b09b0593b92eccd661a30dd69490b0396ccda8f94cda0dcda58e1"
+    },
+    {
+      "attempts": 0,
+      "cluster": "runs/copack_unified_v1/manifest02-inputs/large/gpu256/cluster.json",
+      "cluster_sha256": "f9628f9ab713c2a8bce833ca9c8fc4f3d63fbfa9857e25416323fb5e3c65f833",
+      "expected_job_count": 512,
+      "gpus": 256,
+      "index": 33,
+      "instance": "LG256_seed20261386",
+      "method": "SIA-SMART-P",
+      "pending_reason": "NO_PUBLISHED_SHARED_CONTROLLER_SNAPSHOT_AT_SCALE",
+      "provenance": "runs/copack_unified_v1/manifest02-inputs/large/gpu256/provenance.json",
+      "provenance_sha256": "c497bd3a3733710fd0d058fbf660e5af39b0ba9fc4d2966ed412db07ef379960",
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "runtime_seed": 0,
+      "scenario": "LG256",
+      "seed": 20261386,
+      "status": "PENDING",
+      "tier": "conditional_large",
+      "workload": "runs/copack_unified_v1/manifest02-inputs/large/gpu256/workload.csv",
+      "workload_sha256": "db5b98730557d25c9fd65dfbb0dd194240d26d8ba13b95d1c7b12c4c5f92cca1"
+    },
+    {
+      "attempts": 0,
+      "cluster": "runs/copack_unified_v1/manifest02-inputs/large/gpu256/cluster.json",
+      "cluster_sha256": "f9628f9ab713c2a8bce833ca9c8fc4f3d63fbfa9857e25416323fb5e3c65f833",
+      "expected_job_count": 512,
+      "gpus": 256,
+      "index": 34,
+      "instance": "LG256_seed20261386",
+      "method": "CAPRA-CoPack",
+      "pending_reason": "NO_PUBLISHED_SHARED_CONTROLLER_SNAPSHOT_AT_SCALE",
+      "provenance": "runs/copack_unified_v1/manifest02-inputs/large/gpu256/provenance.json",
+      "provenance_sha256": "c497bd3a3733710fd0d058fbf660e5af39b0ba9fc4d2966ed412db07ef379960",
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "runtime_seed": 0,
+      "scenario": "LG256",
+      "seed": 20261386,
+      "status": "PENDING",
+      "tier": "conditional_large",
+      "workload": "runs/copack_unified_v1/manifest02-inputs/large/gpu256/workload.csv",
+      "workload_sha256": "db5b98730557d25c9fd65dfbb0dd194240d26d8ba13b95d1c7b12c4c5f92cca1"
+    },
+    {
+      "attempts": 0,
+      "cluster": "runs/copack_unified_v1/manifest02-inputs/large/gpu1024/cluster.json",
+      "cluster_sha256": "b9928dd1a5d60fe394aeb1e35db7afd41cd8176096319ee28fcd22d189665666",
+      "expected_job_count": 2048,
+      "gpus": 1024,
+      "index": 35,
+      "instance": "LG1024_seed20262154",
+      "method": "SIA-SMART-P",
+      "pending_reason": "NO_PUBLISHED_SHARED_CONTROLLER_SNAPSHOT_AT_SCALE",
+      "provenance": "runs/copack_unified_v1/manifest02-inputs/large/gpu1024/provenance.json",
+      "provenance_sha256": "b87dfea4d5e88becf4e7f6a65c18249dc40688791c3dca80e2ef55341c89fcb4",
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "runtime_seed": 0,
+      "scenario": "LG1024",
+      "seed": 20262154,
+      "status": "PENDING",
+      "tier": "conditional_large",
+      "workload": "runs/copack_unified_v1/manifest02-inputs/large/gpu1024/workload.csv",
+      "workload_sha256": "3551af1eb8fdaa8bddefc54fb408ffe6e6fe8daf1063b7bc898f0c749b382130"
+    },
+    {
+      "attempts": 0,
+      "cluster": "runs/copack_unified_v1/manifest02-inputs/large/gpu1024/cluster.json",
+      "cluster_sha256": "b9928dd1a5d60fe394aeb1e35db7afd41cd8176096319ee28fcd22d189665666",
+      "expected_job_count": 2048,
+      "gpus": 1024,
+      "index": 36,
+      "instance": "LG1024_seed20262154",
+      "method": "CAPRA-CoPack",
+      "pending_reason": "NO_PUBLISHED_SHARED_CONTROLLER_SNAPSHOT_AT_SCALE",
+      "provenance": "runs/copack_unified_v1/manifest02-inputs/large/gpu1024/provenance.json",
+      "provenance_sha256": "b87dfea4d5e88becf4e7f6a65c18249dc40688791c3dca80e2ef55341c89fcb4",
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "runtime_seed": 0,
+      "scenario": "LG1024",
+      "seed": 20262154,
+      "status": "PENDING",
+      "tier": "conditional_large",
+      "workload": "runs/copack_unified_v1/manifest02-inputs/large/gpu1024/workload.csv",
+      "workload_sha256": "3551af1eb8fdaa8bddefc54fb408ffe6e6fe8daf1063b7bc898f0c749b382130"
+    },
+    {
+      "attempts": 0,
+      "cluster": "runs/copack_unified_v1/manifest02-inputs/large/gpu2048/cluster.json",
+      "cluster_sha256": "7f496e901a9c01575e46e207ed08b5f69f0afaee88e3ca024cd60b0244d5e929",
+      "expected_job_count": 4096,
+      "gpus": 2048,
+      "index": 37,
+      "instance": "LG2048_seed20263178",
+      "method": "SIA-SMART-P",
+      "pending_reason": "NO_PUBLISHED_SHARED_CONTROLLER_SNAPSHOT_AT_SCALE",
+      "provenance": "runs/copack_unified_v1/manifest02-inputs/large/gpu2048/provenance.json",
+      "provenance_sha256": "9d2db227b85c77f5d7e4f42f5a6b64efd6020e40c05b9ff99fbc925eb69370b2",
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "runtime_seed": 0,
+      "scenario": "LG2048",
+      "seed": 20263178,
+      "status": "PENDING",
+      "tier": "conditional_large",
+      "workload": "runs/copack_unified_v1/manifest02-inputs/large/gpu2048/workload.csv",
+      "workload_sha256": "a2a43f2f368dabcc9af28f914947f7bea3f986eaafe99e49e8bca368c8d6f68a"
+    },
+    {
+      "attempts": 0,
+      "cluster": "runs/copack_unified_v1/manifest02-inputs/large/gpu2048/cluster.json",
+      "cluster_sha256": "7f496e901a9c01575e46e207ed08b5f69f0afaee88e3ca024cd60b0244d5e929",
+      "expected_job_count": 4096,
+      "gpus": 2048,
+      "index": 38,
+      "instance": "LG2048_seed20263178",
+      "method": "CAPRA-CoPack",
+      "pending_reason": "NO_PUBLISHED_SHARED_CONTROLLER_SNAPSHOT_AT_SCALE",
+      "provenance": "runs/copack_unified_v1/manifest02-inputs/large/gpu2048/provenance.json",
+      "provenance_sha256": "9d2db227b85c77f5d7e4f42f5a6b64efd6020e40c05b9ff99fbc925eb69370b2",
+      "responses": "data/scenarios_r1/responses_original.json",
+      "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+      "runtime_seed": 0,
+      "scenario": "LG2048",
+      "seed": 20263178,
+      "status": "PENDING",
+      "tier": "conditional_large",
+      "workload": "runs/copack_unified_v1/manifest02-inputs/large/gpu2048/workload.csv",
+      "workload_sha256": "a2a43f2f368dabcc9af28f914947f7bea3f986eaafe99e49e8bca368c8d6f68a"
+    }
+  ],
+  "manifest_sha256": "6be17d43d4fbb0b8150e071eb571f49a2f2ac201f5dd83b0e922c238ad74ea1c",
+  "pairs": [
+    {
+      "baseline_mean_jct": 2216.075,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -14.287084146520302,
+      "instance": "E1_seed0",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 1899.4625,
+      "method_status": "COMPLETE",
+      "scenario": "E1",
+      "seed": 0,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 2216.075,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -9.922385298331504,
+      "instance": "E1_seed0",
+      "method": "FIXED-W",
+      "method_mean_jct": 1996.1875,
+      "method_status": "COMPLETE",
+      "scenario": "E1",
+      "seed": 0,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 2757.4375,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -8.865568122577583,
+      "instance": "E2_seed0",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 2512.975,
+      "method_status": "COMPLETE",
+      "scenario": "E2",
+      "seed": 0,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 2757.4375,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -5.9407511502980626,
+      "instance": "E2_seed0",
+      "method": "FIXED-W",
+      "method_mean_jct": 2593.625,
+      "method_status": "COMPLETE",
+      "scenario": "E2",
+      "seed": 0,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 12358.0375,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -4.7618806788699235,
+      "instance": "E3_seed0",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 11769.5625,
+      "method_status": "COMPLETE",
+      "scenario": "E3",
+      "seed": 0,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 12358.0375,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -0.04126868849524401,
+      "instance": "E3_seed0",
+      "method": "FIXED-W",
+      "method_mean_jct": 12352.9375,
+      "method_status": "COMPLETE",
+      "scenario": "E3",
+      "seed": 0,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 5565.9,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -7.099480766812194,
+      "instance": "E4_seed0",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 5170.75,
+      "method_status": "COMPLETE",
+      "scenario": "E4",
+      "seed": 0,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 5565.9,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -7.719551195673646,
+      "instance": "E4_seed0",
+      "method": "FIXED-W",
+      "method_mean_jct": 5136.2375,
+      "method_status": "COMPLETE",
+      "scenario": "E4",
+      "seed": 0,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 2196.4375,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -11.761090402071538,
+      "instance": "E1_seed1",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 1938.1125,
+      "method_status": "COMPLETE",
+      "scenario": "E1",
+      "seed": 1,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 2756.9375,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -11.486930697558428,
+      "instance": "E2_seed1",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 2440.25,
+      "method_status": "COMPLETE",
+      "scenario": "E2",
+      "seed": 1,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 12785.35,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -4.753878462458994,
+      "instance": "E3_seed1",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 12177.55,
+      "method_status": "COMPLETE",
+      "scenario": "E3",
+      "seed": 1,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 5815.9,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -5.194595849309636,
+      "instance": "E4_seed1",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 5513.7875,
+      "method_status": "COMPLETE",
+      "scenario": "E4",
+      "seed": 1,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 2185.875,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -11.413621547435238,
+      "instance": "E1_seed2",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 1936.3875,
+      "method_status": "COMPLETE",
+      "scenario": "E1",
+      "seed": 2,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 2754.75,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -9.246755603956803,
+      "instance": "E2_seed2",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 2500.025,
+      "method_status": "COMPLETE",
+      "scenario": "E2",
+      "seed": 2,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 11587.475,
+      "baseline_status": "COMPLETE",
+      "delta_pct": 1.5482234050127275,
+      "instance": "E3_seed2",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 11766.875,
+      "method_status": "COMPLETE",
+      "scenario": "E3",
+      "seed": 2,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 5248.5125,
+      "baseline_status": "COMPLETE",
+      "delta_pct": 3.825131406279403,
+      "instance": "E4_seed2",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 5449.275,
+      "method_status": "COMPLETE",
+      "scenario": "E4",
+      "seed": 2,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 1344.7,
+      "baseline_status": "COMPLETE",
+      "delta_pct": 1.7187848590763721,
+      "instance": "E5_seed0",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 1367.8125,
+      "method_status": "COMPLETE",
+      "scenario": "E5",
+      "seed": 0,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": 801.5,
+      "baseline_status": "COMPLETE",
+      "delta_pct": -12.445414847161572,
+      "instance": "E6_seed0",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": 701.75,
+      "method_status": "COMPLETE",
+      "scenario": "E6",
+      "seed": 0,
+      "shared_stage_and_first_contracts_verified": true
+    },
+    {
+      "baseline_mean_jct": null,
+      "baseline_status": "PENDING",
+      "delta_pct": null,
+      "instance": "LG256_seed20261386",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": null,
+      "method_status": "PENDING",
+      "scenario": "LG256",
+      "seed": 20261386,
+      "shared_stage_and_first_contracts_verified": false
+    },
+    {
+      "baseline_mean_jct": null,
+      "baseline_status": "PENDING",
+      "delta_pct": null,
+      "instance": "LG1024_seed20262154",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": null,
+      "method_status": "PENDING",
+      "scenario": "LG1024",
+      "seed": 20262154,
+      "shared_stage_and_first_contracts_verified": false
+    },
+    {
+      "baseline_mean_jct": null,
+      "baseline_status": "PENDING",
+      "delta_pct": null,
+      "instance": "LG2048_seed20263178",
+      "method": "CAPRA-CoPack",
+      "method_mean_jct": null,
+      "method_status": "PENDING",
+      "scenario": "LG2048",
+      "seed": 20263178,
+      "shared_stage_and_first_contracts_verified": false
+    }
+  ],
+  "utc": "2026-11-30T15:19:31.531220+00:00"
+}

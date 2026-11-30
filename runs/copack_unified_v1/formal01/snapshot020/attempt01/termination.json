@@ -1,0 +1,75 @@
+{
+  "case": 20,
+  "fixture_samples": 30,
+  "gpu_count": 256,
+  "peak_rss_bytes": 141148160,
+  "status": "COMPLETE",
+  "statuses": {
+    "fixture:SNAPSHOT_VERIFIED": 30,
+    "upstream:PUBLISH_CUTOFF": 30
+  },
+  "timing": {
+    "fixture": {
+      "controller_seconds": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "copack_seconds": {
+        "max": 1.2303994000030798,
+        "n": 30,
+        "p50": 1.217871799999557,
+        "p95": 1.2275475999995251,
+        "p99": 1.2303994000030798
+      },
+      "cpu_core_seconds": {
+        "max": 1.21875,
+        "n": 30,
+        "p50": 1.203125,
+        "p95": 1.21875,
+        "p99": 1.21875
+      },
+      "gpu_stage_seconds": {
+        "max": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    "upstream": {
+      "controller_seconds": {
+        "max": 2.0735532000035164,
+        "n": 30,
+        "p50": 2.0152161000005435,
+        "p95": 2.0684585999988485,
+        "p99": 2.0735532000035164
+      },
+      "copack_seconds": {
+        "max": 1.5819387000010465,
+        "n": 30,
+        "p50": 1.5279848999998649,
+        "p95": 1.5735532999970019,
+        "p99": 1.5819387000010465
+      },
+      "cpu_core_seconds": {
+        "max": 2.09375,
+        "n": 30,
+        "p50": 2.03125,
+        "p95": 2.09375,
+        "p99": 2.09375
+      },
+      "gpu_stage_seconds": {
+        "max": 0.5230594999957248,
+        "n": 30,
+        "p50": 0.4633992000017315,
+        "p95": 0.5192827999999281,
+        "p99": 0.5230594999957248
+      }
+    }
+  },
+  "unsupported_upstream": null,
+  "upstream_samples": 30
+}
