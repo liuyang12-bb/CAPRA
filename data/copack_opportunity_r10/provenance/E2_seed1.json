@@ -1,0 +1,1688 @@
+{
+  "scenario": "E2",
+  "seed": 1,
+  "semantics": "Controlled synthetic resource complementarity; no production-trace or hardware claim",
+  "jobs": [
+    {
+      "name": "bert-r10-e2-s1-000",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-001",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-002",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-003",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-004",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-005",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-000",
+      "time": 0,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-006",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-007",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-008",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-001",
+      "time": 0,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-009",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-002",
+      "time": 0,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-010",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-011",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-012",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-013",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-014",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-015",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-003",
+      "time": 0,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-016",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-004",
+      "time": 0,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-017",
+      "time": 0,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-005",
+      "time": 0,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 0,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-018",
+      "time": 600,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 1,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-019",
+      "time": 600,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 1,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-006",
+      "time": 600,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 1,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-020",
+      "time": 600,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 1,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-021",
+      "time": 600,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 1,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-022",
+      "time": 600,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 1,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-007",
+      "time": 600,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 1,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-023",
+      "time": 600,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 1,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-024",
+      "time": 1200,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 2,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-025",
+      "time": 1200,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 2,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-026",
+      "time": 1200,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 2,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-008",
+      "time": 1200,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 2,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-027",
+      "time": 1200,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 2,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-009",
+      "time": 1200,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 2,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-028",
+      "time": 1200,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 2,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-029",
+      "time": 1200,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 2,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-030",
+      "time": 1800,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 3,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-010",
+      "time": 1800,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 3,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-031",
+      "time": 1800,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 3,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-032",
+      "time": 1800,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 3,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-033",
+      "time": 1800,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 3,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-011",
+      "time": 1800,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 3,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-034",
+      "time": 1800,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 3,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-035",
+      "time": 1800,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 3,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-036",
+      "time": 2400,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 4,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-037",
+      "time": 2400,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 4,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-038",
+      "time": 2400,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 4,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-012",
+      "time": 2400,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 4,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-013",
+      "time": 2400,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 4,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-039",
+      "time": 2400,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 4,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-040",
+      "time": 2400,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 4,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-041",
+      "time": 2400,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 4,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-042",
+      "time": 3000,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 5,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-014",
+      "time": 3000,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 5,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-043",
+      "time": 3000,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 5,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-044",
+      "time": 3000,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 5,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-045",
+      "time": 3000,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 5,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-046",
+      "time": 3000,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 5,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-047",
+      "time": 3000,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 5,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-015",
+      "time": 3000,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 5,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-016",
+      "time": 3600,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 6,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-017",
+      "time": 3600,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 6,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-048",
+      "time": 3600,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 6,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-049",
+      "time": 3600,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 6,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-050",
+      "time": 3600,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 6,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-051",
+      "time": 3600,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 6,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-052",
+      "time": 3600,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 6,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-053",
+      "time": 3600,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 6,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-054",
+      "time": 4200,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 7,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-018",
+      "time": 4200,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 7,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-055",
+      "time": 4200,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 7,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-056",
+      "time": 4200,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 7,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-057",
+      "time": 4200,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 7,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-058",
+      "time": 4200,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 7,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "cifar10-r10-e2-s1-019",
+      "time": 4200,
+      "application": "cifar10",
+      "num_replicas": 2,
+      "batch_size": 2048,
+      "batch_index": 7,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    },
+    {
+      "name": "bert-r10-e2-s1-059",
+      "time": 4200,
+      "application": "bert",
+      "num_replicas": 2,
+      "batch_size": 384,
+      "batch_index": 7,
+      "workload_seed": 1,
+      "source_template": {
+        "application_definition": "third_party/sia/sia-simulator/applications.py",
+        "application_definition_sha256": "b64091d9a5d76f606b08949aab1cac27ecef683e32112a7089c831d0e423ef0c",
+        "job_definition_sha256": "7f6412a14d2e17e4643cbfb5d3844ee850cdf2a1b83c5cd8a26ff8f1ce5fa7f7",
+        "batch": {
+          "cifar10": 2048,
+          "bert": 384,
+          "deepspeech2": 320
+        },
+        "requested_num_replicas": 2,
+        "no_epoch_or_training_target_change": true
+      }
+    }
+  ],
+  "sha256": "9f81852cf7a73312abac2472aa733cac1cee54bf1830d3c79533236e3a037dfc"
+}

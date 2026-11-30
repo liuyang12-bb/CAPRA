@@ -1,0 +1,227 @@
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: bert-r10-e3-s0-000 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-000 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-001 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-001 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-002 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-003 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-002 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-003 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-004 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-005 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-006 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-004 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-007 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-005 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-008 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-006 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-009 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-007 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-008 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-009 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-010 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-011 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-010 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-011 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 44.71ms = 0.00ms (setup) + 44.71ms (solve)
+Optimization metrics: optimal objective value = 24.0000, effective ngpus = 24.0
+{"event": "R10_PROGRESS", "scenario": "E3", "seed": 0, "method": "SIA-SMART-AUX", "round": 0, "completed": 0, "total": 80, "arrived": 24, "simulated_seconds": 60.0, "wall_seconds": 2.469000000000051, "last_decision_seconds": 0.1586913999999524, "P_status": "NOT_COPACK", "training_started": true}
+D:\科研启航\CAPRA-copack-opportunity-r10\.venv\lib\site-packages\cvxpy\reductions\solvers\solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+D:\科研启航\CAPRA-copack-opportunity-r10\.venv\lib\site-packages\cvxpy\reductions\solvers\solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+Realloc factor: bert-r10-e3-s0-000 --> 0.3333333333333333, age: 60.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-000 --> 0.7058823529411765, age: 60.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-001 --> 0.3333333333333333, age: 60.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-001 --> 0.7058823529411765, age: 60.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-002 --> 0.7058823529411765, age: 60.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-003 --> 0.7058823529411765, age: 60.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-002 --> 0.3333333333333333, age: 60.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-003 --> 0.3333333333333333, age: 60.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-004 --> 0.7058823529411765, age: 60.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-005 --> 0.7058823529411765, age: 60.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-006 --> 0.7058823529411765, age: 60.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-004 --> 0.3333333333333333, age: 60.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-007 --> 0.7058823529411765, age: 60.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-005 --> 0.3333333333333333, age: 60.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-008 --> 0.7058823529411765, age: 60.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-006 --> 0.3333333333333333, age: 60.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-009 --> 0.7058823529411765, age: 60.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-007 --> 0.3333333333333333, age: 60.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-008 --> 0.3333333333333333, age: 60.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-009 --> 0.3333333333333333, age: 60.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-010 --> 0.7058823529411765, age: 60.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-011 --> 0.7058823529411765, age: 60.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-010 --> 0.3333333333333333, age: 60.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-011 --> 0.3333333333333333, age: 60.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['bert-r10-e3-s0-000', 'bert-r10-e3-s0-001', 'bert-r10-e3-s0-002', 'bert-r10-e3-s0-003', 'bert-r10-e3-s0-004', 'bert-r10-e3-s0-005', 'bert-r10-e3-s0-006', 'bert-r10-e3-s0-007', 'bert-r10-e3-s0-008', 'bert-r10-e3-s0-009', 'bert-r10-e3-s0-010', 'bert-r10-e3-s0-011']}
+Solver took: 240.56ms = 16.24ms (setup) + 224.32ms (solve)
+Optimization metrics: optimal objective value = 20.1200, effective ngpus = 42.412925004959106
+Realloc factor: bert-r10-e3-s0-000 --> 0.5, age: 120.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-000 --> 0.8275862068965517, age: 120.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-001 --> 0.5, age: 120.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-001 --> 0.6551724137931034, age: 120.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-002 --> 0.8275862068965517, age: 120.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-003 --> 0.8275862068965517, age: 120.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-002 --> 0.5, age: 120.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-003 --> 0.5, age: 120.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-004 --> 0.8275862068965517, age: 120.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-005 --> 0.6551724137931034, age: 120.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-006 --> 0.8275862068965517, age: 120.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-004 --> 0.5, age: 120.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-007 --> 0.8275862068965517, age: 120.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-005 --> 0.5, age: 120.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-008 --> 0.8275862068965517, age: 120.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-006 --> 0.5, age: 120.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-009 --> 0.8275862068965517, age: 120.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-007 --> 0.5, age: 120.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-008 --> 0.5, age: 120.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-009 --> 0.5, age: 120.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-010 --> 0.6551724137931034, age: 120.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-011 --> 0.6551724137931034, age: 120.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-010 --> 0.5, age: 120.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-011 --> 0.5, age: 120.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 77.41ms = 3.01ms (setup) + 74.40ms (solve)
+Optimization metrics: optimal objective value = 19.8800, effective ngpus = 48.094714641571045
+Realloc factor: bert-r10-e3-s0-000 --> 0.6, age: 180.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-000 --> 0.7560975609756098, age: 180.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-001 --> 0.6, age: 180.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-001 --> 0.6341463414634146, age: 180.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-002 --> 0.7560975609756098, age: 180.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-003 --> 0.7560975609756098, age: 180.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-002 --> 0.6, age: 180.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-003 --> 0.6, age: 180.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-004 --> 0.7560975609756098, age: 180.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-005 --> 0.6341463414634146, age: 180.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-006 --> 0.7560975609756098, age: 180.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-004 --> 0.6, age: 180.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-007 --> 0.8780487804878049, age: 180.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-005 --> 0.6, age: 180.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-008 --> 0.7560975609756098, age: 180.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-006 --> 0.6, age: 180.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-009 --> 0.8780487804878049, age: 180.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-007 --> 0.6, age: 180.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-008 --> 0.6, age: 180.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-009 --> 0.6, age: 180.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-010 --> 0.6341463414634146, age: 180.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-011 --> 0.6341463414634146, age: 180.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-010 --> 0.6, age: 180.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-011 --> 0.6, age: 180.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 19.49ms = 3.11ms (setup) + 16.38ms (solve)
+Optimization metrics: optimal objective value = 12.5500, effective ngpus = 164.2756986618042
+Realloc factor: bert-r10-e3-s0-000 --> 0.3333333333333333, age: 240.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-000 --> 0.7169811320754716, age: 240.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-001 --> 0.3333333333333333, age: 240.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-001 --> 0.7169811320754716, age: 240.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-002 --> 0.7169811320754716, age: 240.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-003 --> 0.7169811320754716, age: 240.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-002 --> 0.3333333333333333, age: 240.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-003 --> 0.3333333333333333, age: 240.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-004 --> 0.8113207547169812, age: 240.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-005 --> 0.7169811320754716, age: 240.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-006 --> 0.7169811320754716, age: 240.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-004 --> 0.3333333333333333, age: 240.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-007 --> 0.9056603773584906, age: 240.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-005 --> 0.3333333333333333, age: 240.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-008 --> 0.7169811320754716, age: 240.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-006 --> 0.3333333333333333, age: 240.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-009 --> 0.8113207547169812, age: 240.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-007 --> 0.3333333333333333, age: 240.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-008 --> 0.6666666666666666, age: 240.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-009 --> 0.6666666666666666, age: 240.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-010 --> 0.7169811320754716, age: 240.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-011 --> 0.7169811320754716, age: 240.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-010 --> 0.3333333333333333, age: 240.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-011 --> 0.6666666666666666, age: 240.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['bert-r10-e3-s0-000', 'bert-r10-e3-s0-001', 'bert-r10-e3-s0-002', 'bert-r10-e3-s0-003', 'bert-r10-e3-s0-004', 'bert-r10-e3-s0-005', 'bert-r10-e3-s0-006', 'bert-r10-e3-s0-007', 'bert-r10-e3-s0-010']}
+Solver took: 188.04ms = 13.98ms (setup) + 174.06ms (solve)
+Optimization metrics: optimal objective value = 11.2000, effective ngpus = 163.16280615329742
+Realloc factor: bert-r10-e3-s0-000 --> 0.42857142857142855, age: 300.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-000 --> 0.7692307692307693, age: 300.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-001 --> 0.42857142857142855, age: 300.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-001 --> 0.7692307692307693, age: 300.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-002 --> 0.7692307692307693, age: 300.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-003 --> 0.7692307692307693, age: 300.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-002 --> 0.42857142857142855, age: 300.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-003 --> 0.42857142857142855, age: 300.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-004 --> 0.8461538461538461, age: 300.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-005 --> 0.7692307692307693, age: 300.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-006 --> 0.7692307692307693, age: 300.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-004 --> 0.42857142857142855, age: 300.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-007 --> 0.9230769230769231, age: 300.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-005 --> 0.42857142857142855, age: 300.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-008 --> 0.7692307692307693, age: 300.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-006 --> 0.42857142857142855, age: 300.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-009 --> 0.8461538461538461, age: 300.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-007 --> 0.42857142857142855, age: 300.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-008 --> 0.7142857142857143, age: 300.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-009 --> 0.7142857142857143, age: 300.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-010 --> 0.7692307692307693, age: 300.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-011 --> 0.7692307692307693, age: 300.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-010 --> 0.42857142857142855, age: 300.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-011 --> 0.7142857142857143, age: 300.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 23.23ms = 4.44ms (setup) + 18.78ms (solve)
+Optimization metrics: optimal objective value = 11.2300, effective ngpus = 162.97447550296783
+Realloc factor: bert-r10-e3-s0-000 --> 0.5, age: 360.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-000 --> 0.8051948051948052, age: 360.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-001 --> 0.5, age: 360.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-001 --> 0.8051948051948052, age: 360.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-002 --> 0.8051948051948052, age: 360.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-003 --> 0.8051948051948052, age: 360.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-002 --> 0.5, age: 360.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-003 --> 0.5, age: 360.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-004 --> 0.8701298701298701, age: 360.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-005 --> 0.8051948051948052, age: 360.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-006 --> 0.8051948051948052, age: 360.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-004 --> 0.5, age: 360.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-007 --> 0.935064935064935, age: 360.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-005 --> 0.5, age: 360.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-008 --> 0.8051948051948052, age: 360.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-006 --> 0.5, age: 360.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-009 --> 0.8701298701298701, age: 360.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-007 --> 0.5, age: 360.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-008 --> 0.75, age: 360.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-009 --> 0.75, age: 360.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-010 --> 0.8051948051948052, age: 360.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-011 --> 0.8051948051948052, age: 360.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-010 --> 0.5, age: 360.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-011 --> 0.75, age: 360.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 22.74ms = 5.01ms (setup) + 17.73ms (solve)
+Optimization metrics: optimal objective value = 11.3200, effective ngpus = 158.733992934227
+Realloc factor: bert-r10-e3-s0-000 --> 0.5555555555555556, age: 420.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-000 --> 0.8314606741573034, age: 420.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-001 --> 0.5555555555555556, age: 420.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-001 --> 0.8314606741573034, age: 420.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-002 --> 0.8314606741573034, age: 420.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-003 --> 0.8314606741573034, age: 420.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-002 --> 0.5555555555555556, age: 420.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-003 --> 0.5555555555555556, age: 420.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-004 --> 0.8876404494382022, age: 420.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-005 --> 0.8314606741573034, age: 420.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-006 --> 0.8314606741573034, age: 420.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-004 --> 0.5555555555555556, age: 420.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-007 --> 0.9438202247191011, age: 420.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-005 --> 0.5555555555555556, age: 420.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-008 --> 0.8314606741573034, age: 420.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-006 --> 0.5555555555555556, age: 420.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: deepspeech2-r10-e3-s0-009 --> 0.8876404494382022, age: 420.0, restart penalty: 25.0, lost seconds: 25.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-007 --> 0.5555555555555556, age: 420.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-008 --> 0.7777777777777778, age: 420.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-009 --> 0.7777777777777778, age: 420.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-010 --> 0.8314606741573034, age: 420.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: deepspeech2-r10-e3-s0-011 --> 0.8314606741573034, age: 420.0, restart penalty: 25.0, lost seconds: 50.0, num restarts: 2
+Realloc factor: bert-r10-e3-s0-010 --> 0.5555555555555556, age: 420.0, restart penalty: 120.0, lost seconds: 120.0, num restarts: 1
+Realloc factor: bert-r10-e3-s0-011 --> 0.7777777777777778, age: 420.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 23.64ms = 0.00ms (setup) + 23.64ms (solve)
+Optimization metrics: optimal objective value = 11.2500, effective ngpus = 173.0653077363968
+{"event": "R10_SIMULATION_END", "status": "MAX_ROUNDS", "rounds": 8, "completed": 0}

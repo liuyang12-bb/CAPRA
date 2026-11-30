@@ -1,0 +1,787 @@
+{
+  "status": "MEASURED_PENDING_INDEPENDENT_AUDIT",
+  "M1": {
+    "legal_labeled_layouts": 70,
+    "exhaustive_best_phi": 5.466666666666667,
+    "exhaustive_best_sumrho": 10.8,
+    "exhaustive_best_layout": {
+      "bert-r10-m1-000": "dgx-ext:0",
+      "bert-r10-m1-001": "dgx-ext:0",
+      "bert-r10-m1-002": "dgx-ext:0",
+      "bert-r10-m1-003": "dgx-ext:1",
+      "bert-r10-m1-004": "dgx-ext:1",
+      "bert-r10-m1-005": "dgx-ext:1",
+      "cifar10-r10-m1-000": "dgx-ext:0",
+      "cifar10-r10-m1-001": "dgx-ext:1"
+    },
+    "optimal_phi_layout_count": 40,
+    "pool_feasible_count": 70,
+    "pool_count": 70,
+    "pool_limit_hit": false,
+    "pool_covers_optimal": 40,
+    "top4_complete_count": 4,
+    "top4_covers_optimal": 4,
+    "P_status": "P_COMPLETE",
+    "selected": "G",
+    "selected_phi": 5.466666666666667,
+    "selected_sumrho": 10.8,
+    "gap_phi": 0.0,
+    "manual_mixed_witness": {
+      "cifar10-r10-m1-000": {
+        "node": "dgx-ext:0",
+        "gpus": 2,
+        "cpu": 18,
+        "ram": 125,
+        "rho": 2.4
+      },
+      "cifar10-r10-m1-001": {
+        "node": "dgx-ext:1",
+        "gpus": 2,
+        "cpu": 18,
+        "ram": 125,
+        "rho": 2.4
+      },
+      "bert-r10-m1-000": {
+        "node": "dgx-ext:0",
+        "gpus": 2,
+        "cpu": 2,
+        "ram": 125,
+        "rho": 1.0
+      },
+      "bert-r10-m1-001": {
+        "node": "dgx-ext:0",
+        "gpus": 2,
+        "cpu": 2,
+        "ram": 125,
+        "rho": 1.0
+      },
+      "bert-r10-m1-002": {
+        "node": "dgx-ext:0",
+        "gpus": 2,
+        "cpu": 2,
+        "ram": 125,
+        "rho": 1.0
+      },
+      "bert-r10-m1-003": {
+        "node": "dgx-ext:1",
+        "gpus": 2,
+        "cpu": 2,
+        "ram": 125,
+        "rho": 1.0
+      },
+      "bert-r10-m1-004": {
+        "node": "dgx-ext:1",
+        "gpus": 2,
+        "cpu": 2,
+        "ram": 125,
+        "rho": 1.0
+      },
+      "bert-r10-m1-005": {
+        "node": "dgx-ext:1",
+        "gpus": 2,
+        "cpu": 2,
+        "ram": 125,
+        "rho": 1.0
+      }
+    },
+    "manual_mixed_sumrho": 10.8,
+    "proportional_sumrho": 8.0,
+    "contexts": "Fresh jobs, true startup costs, H180; no Job.step/commit/GPU stage choose",
+    "costs": {
+      "cifar10": {
+        "aws": 50.0,
+        "dgx-ext": 50.0,
+        "rtx": 50.0
+      },
+      "bert": {
+        "aws": 120.0,
+        "dgx-ext": 120.0,
+        "rtx": 120.0
+      }
+    },
+    "source_response_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3"
+  },
+  "M2": [
+    {
+      "condition": "M2-A",
+      "node_cpu": 24,
+      "node_ram": 500,
+      "layout_count": 6,
+      "actual_allocator": {
+        "separated": {
+          "sumrho": 4.0,
+          "Phi": 2.111111111111111,
+          "allocations": {
+            "cifar10-r10-m2-a-000": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 12.0,
+              "ram": 250.0,
+              "rho": 1.0
+            },
+            "cifar10-r10-m2-a-001": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 12.0,
+              "ram": 250.0,
+              "rho": 1.0
+            },
+            "bert-r10-m2-a-000": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            },
+            "bert-r10-m2-a-001": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            }
+          }
+        },
+        "mixed": {
+          "sumrho": 5.0600000000000005,
+          "Phi": 2.876666666666667,
+          "allocations": {
+            "bert-r10-m2-a-000": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            },
+            "cifar10-r10-m2-a-000": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 20.0,
+              "ram": 250.0,
+              "rho": 1.53
+            },
+            "bert-r10-m2-a-001": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            },
+            "cifar10-r10-m2-a-001": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 20.0,
+              "ram": 250.0,
+              "rho": 1.53
+            }
+          }
+        }
+      },
+      "exhaustive_best_phi": 2.876666666666667,
+      "exhaustive_best_sumrho": 5.0600000000000005
+    },
+    {
+      "condition": "M2-B",
+      "node_cpu": 24,
+      "node_ram": 375,
+      "layout_count": 6,
+      "actual_allocator": {
+        "separated": {
+          "sumrho": 3.3250539956803458,
+          "Phi": 1.6236501079913608,
+          "allocations": {
+            "cifar10-r10-m2-b-000": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 12.0,
+              "ram": 187.5,
+              "rho": 0.6625269978401728
+            },
+            "cifar10-r10-m2-b-001": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 12.0,
+              "ram": 187.5,
+              "rho": 0.6625269978401728
+            },
+            "bert-r10-m2-b-000": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            },
+            "bert-r10-m2-b-001": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            }
+          }
+        },
+        "mixed": {
+          "sumrho": 5.0600000000000005,
+          "Phi": 2.876666666666667,
+          "allocations": {
+            "bert-r10-m2-b-000": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            },
+            "cifar10-r10-m2-b-000": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 20.0,
+              "ram": 250.0,
+              "rho": 1.53
+            },
+            "bert-r10-m2-b-001": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            },
+            "cifar10-r10-m2-b-001": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 20.0,
+              "ram": 250.0,
+              "rho": 1.53
+            }
+          }
+        }
+      },
+      "exhaustive_best_phi": 2.876666666666667,
+      "exhaustive_best_sumrho": 5.0600000000000005
+    },
+    {
+      "condition": "M2-C",
+      "node_cpu": 72,
+      "node_ram": 375,
+      "layout_count": 6,
+      "actual_allocator": {
+        "separated": {
+          "sumrho": 5.075137988960883,
+          "Phi": 2.887599658693971,
+          "allocations": {
+            "cifar10-r10-m2-c-000": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 36.0,
+              "ram": 187.5,
+              "rho": 1.5375689944804414
+            },
+            "cifar10-r10-m2-c-001": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 36.0,
+              "ram": 187.5,
+              "rho": 1.5375689944804414
+            },
+            "bert-r10-m2-c-000": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            },
+            "bert-r10-m2-c-001": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            }
+          }
+        },
+        "mixed": {
+          "sumrho": 6.8,
+          "Phi": 4.133333333333333,
+          "allocations": {
+            "bert-r10-m2-c-000": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            },
+            "cifar10-r10-m2-c-000": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 36.0,
+              "ram": 250.0,
+              "rho": 2.4
+            },
+            "bert-r10-m2-c-001": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            },
+            "cifar10-r10-m2-c-001": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 36.0,
+              "ram": 250.0,
+              "rho": 2.4
+            }
+          }
+        }
+      },
+      "exhaustive_best_phi": 4.133333333333333,
+      "exhaustive_best_sumrho": 6.8
+    },
+    {
+      "condition": "M2-D",
+      "node_cpu": 72,
+      "node_ram": 500,
+      "layout_count": 6,
+      "actual_allocator": {
+        "separated": {
+          "sumrho": 6.8,
+          "Phi": 4.133333333333333,
+          "allocations": {
+            "cifar10-r10-m2-d-000": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 36.0,
+              "ram": 250.0,
+              "rho": 2.4
+            },
+            "cifar10-r10-m2-d-001": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 36.0,
+              "ram": 250.0,
+              "rho": 2.4
+            },
+            "bert-r10-m2-d-000": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            },
+            "bert-r10-m2-d-001": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            }
+          }
+        },
+        "mixed": {
+          "sumrho": 6.8,
+          "Phi": 4.133333333333333,
+          "allocations": {
+            "bert-r10-m2-d-000": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            },
+            "cifar10-r10-m2-d-000": {
+              "node": "dgx-ext:0",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 36.0,
+              "ram": 250.0,
+              "rho": 2.4
+            },
+            "bert-r10-m2-d-001": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 4.0,
+              "ram": 83.32,
+              "rho": 1.0
+            },
+            "cifar10-r10-m2-d-001": {
+              "node": "dgx-ext:1",
+              "gpu_type": "dgx-ext",
+              "gpus": 4,
+              "cpu": 36.0,
+              "ram": 250.0,
+              "rho": 2.4
+            }
+          }
+        }
+      },
+      "exhaustive_best_phi": 4.133333333333333,
+      "exhaustive_best_sumrho": 6.8
+    }
+  ],
+  "M3_candidate_count": 24,
+  "M3_per_job_rows": 96,
+  "Job_step_calls": 0,
+  "commit_calls": 0,
+  "GPU_stage_calls": 0,
+  "all_methods_original": true,
+  "manual_witnesses": [
+    {
+      "condition": "M2-A",
+      "node_cpu": 24,
+      "node_ram": 500,
+      "layout": "separated",
+      "actual_response_sumrho": 4.0,
+      "prompt_three_decimal_check": 4.0,
+      "difference_from_rounded_prompt": 0.0,
+      "note": "Original lower RAM axis is20.83, not exact20.833333; compare prompt witness at its stated three-decimal precision, retain full interpolation value.",
+      "allocations": [
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 12.0,
+          "ram": 250.0,
+          "rho": 1.0
+        },
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 12.0,
+          "ram": 250.0,
+          "rho": 1.0
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        }
+      ],
+      "meaning": "Feasible manual witness; not RepairAllocator result or JCT"
+    },
+    {
+      "condition": "M2-A",
+      "node_cpu": 24,
+      "node_ram": 500,
+      "layout": "mixed",
+      "actual_response_sumrho": 5.0600000000000005,
+      "prompt_three_decimal_check": 5.06,
+      "difference_from_rounded_prompt": 8.881784197001252e-16,
+      "note": "Original lower RAM axis is20.83, not exact20.833333; compare prompt witness at its stated three-decimal precision, retain full interpolation value.",
+      "allocations": [
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 20.0,
+          "ram": 250.0,
+          "rho": 1.53
+        },
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 20.0,
+          "ram": 250.0,
+          "rho": 1.53
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        }
+      ],
+      "meaning": "Feasible manual witness; not RepairAllocator result or JCT"
+    },
+    {
+      "condition": "M2-B",
+      "node_cpu": 24,
+      "node_ram": 375,
+      "layout": "separated",
+      "actual_response_sumrho": 3.3250539956803458,
+      "prompt_three_decimal_check": 3.325,
+      "difference_from_rounded_prompt": 5.399568034558655e-05,
+      "note": "Original lower RAM axis is20.83, not exact20.833333; compare prompt witness at its stated three-decimal precision, retain full interpolation value.",
+      "allocations": [
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 12.0,
+          "ram": 187.5,
+          "rho": 0.6625269978401728
+        },
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 12.0,
+          "ram": 187.5,
+          "rho": 0.6625269978401728
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        }
+      ],
+      "meaning": "Feasible manual witness; not RepairAllocator result or JCT"
+    },
+    {
+      "condition": "M2-B",
+      "node_cpu": 24,
+      "node_ram": 375,
+      "layout": "mixed",
+      "actual_response_sumrho": 5.0600000000000005,
+      "prompt_three_decimal_check": 5.06,
+      "difference_from_rounded_prompt": 8.881784197001252e-16,
+      "note": "Original lower RAM axis is20.83, not exact20.833333; compare prompt witness at its stated three-decimal precision, retain full interpolation value.",
+      "allocations": [
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 20.0,
+          "ram": 250.0,
+          "rho": 1.53
+        },
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 20.0,
+          "ram": 250.0,
+          "rho": 1.53
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        }
+      ],
+      "meaning": "Feasible manual witness; not RepairAllocator result or JCT"
+    },
+    {
+      "condition": "M2-C",
+      "node_cpu": 72,
+      "node_ram": 375,
+      "layout": "separated",
+      "actual_response_sumrho": 5.075137988960883,
+      "prompt_three_decimal_check": 5.075,
+      "difference_from_rounded_prompt": 0.0001379889608825735,
+      "note": "Original lower RAM axis is20.83, not exact20.833333; compare prompt witness at its stated three-decimal precision, retain full interpolation value.",
+      "allocations": [
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 36.0,
+          "ram": 187.5,
+          "rho": 1.5375689944804414
+        },
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 36.0,
+          "ram": 187.5,
+          "rho": 1.5375689944804414
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        }
+      ],
+      "meaning": "Feasible manual witness; not RepairAllocator result or JCT"
+    },
+    {
+      "condition": "M2-C",
+      "node_cpu": 72,
+      "node_ram": 375,
+      "layout": "mixed",
+      "actual_response_sumrho": 6.8,
+      "prompt_three_decimal_check": 6.8,
+      "difference_from_rounded_prompt": 0.0,
+      "note": "Original lower RAM axis is20.83, not exact20.833333; compare prompt witness at its stated three-decimal precision, retain full interpolation value.",
+      "allocations": [
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 36.0,
+          "ram": 250.0,
+          "rho": 2.4
+        },
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 36.0,
+          "ram": 250.0,
+          "rho": 2.4
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        }
+      ],
+      "meaning": "Feasible manual witness; not RepairAllocator result or JCT"
+    },
+    {
+      "condition": "M2-D",
+      "node_cpu": 72,
+      "node_ram": 500,
+      "layout": "separated",
+      "actual_response_sumrho": 6.8,
+      "prompt_three_decimal_check": 6.8,
+      "difference_from_rounded_prompt": 0.0,
+      "note": "Original lower RAM axis is20.83, not exact20.833333; compare prompt witness at its stated three-decimal precision, retain full interpolation value.",
+      "allocations": [
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 36.0,
+          "ram": 250.0,
+          "rho": 2.4
+        },
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 36.0,
+          "ram": 250.0,
+          "rho": 2.4
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        }
+      ],
+      "meaning": "Feasible manual witness; not RepairAllocator result or JCT"
+    },
+    {
+      "condition": "M2-D",
+      "node_cpu": 72,
+      "node_ram": 500,
+      "layout": "mixed",
+      "actual_response_sumrho": 6.8,
+      "prompt_three_decimal_check": 6.8,
+      "difference_from_rounded_prompt": 0.0,
+      "note": "Original lower RAM axis is20.83, not exact20.833333; compare prompt witness at its stated three-decimal precision, retain full interpolation value.",
+      "allocations": [
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 36.0,
+          "ram": 250.0,
+          "rho": 2.4
+        },
+        {
+          "application": "cifar10",
+          "gpus": 4,
+          "cpu": 36.0,
+          "ram": 250.0,
+          "rho": 2.4
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        },
+        {
+          "application": "bert",
+          "gpus": 4,
+          "cpu": 4.0,
+          "ram": 83.32,
+          "rho": 1.0
+        }
+      ],
+      "meaning": "Feasible manual witness; not RepairAllocator result or JCT"
+    }
+  ],
+  "wall_seconds": 1.9529999999999745
+}

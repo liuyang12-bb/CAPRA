@@ -1,0 +1,265 @@
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: bert-r10-e1-s0-000 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-000 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-001 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-001 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-002 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-003 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-002 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-003 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-004 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-005 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-006 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-004 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-007 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-005 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-008 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-006 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-009 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-007 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-008 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-009 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-010 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-011 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-010 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-011 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 85.43ms = 4.46ms (setup) + 80.98ms (solve)
+Optimization metrics: optimal objective value = 24.0000, effective ngpus = 24.0
+{"event": "R10_DRYRUN", "scenario": "E1", "engine": "smart", "selected": 24, "selected_apps": {"aws": {"bert": 1, "cifar10": 3}, "dgx-ext": {"bert": 3, "cifar10": 6}, "rtx": {"bert": 8, "cifar10": 3}}, "complementary_pair_count": 45, "complete_group_opportunity_count": 2434}
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: bert-r10-e1-s0-000 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-000 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-001 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-001 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-002 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-003 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-002 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-003 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-004 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-005 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-006 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-004 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-007 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-005 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-008 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-006 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-009 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-007 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-008 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-009 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-010 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e1-s0-011 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-010 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e1-s0-011 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 18.31ms = 0.00ms (setup) + 18.31ms (solve)
+Optimization metrics: optimal objective value = 24.0000, effective ngpus = 24.0
+{"event": "R10_DRYRUN", "scenario": "E1", "engine": "copack_fast", "selected": 24, "selected_apps": {"aws": {"bert": 1, "cifar10": 3}, "dgx-ext": {"bert": 3, "cifar10": 6}, "rtx": {"bert": 8, "cifar10": 3}}, "complementary_pair_count": 45, "complete_group_opportunity_count": 2434}
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: bert-r10-e2-s0-000 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e2-s0-000 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-001 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-002 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-003 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-004 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-005 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-006 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-007 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e2-s0-001 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e2-s0-002 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-008 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e2-s0-003 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-009 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e2-s0-004 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-010 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-011 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-012 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-013 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-014 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-015 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e2-s0-005 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-016 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-017 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 16.67ms = 0.00ms (setup) + 16.67ms (solve)
+Optimization metrics: optimal objective value = 24.0000, effective ngpus = 24.0
+{"event": "R10_DRYRUN", "scenario": "E2", "engine": "smart", "selected": 24, "selected_apps": {"aws": {"bert": 2, "cifar10": 2}, "dgx-ext": {"bert": 7, "cifar10": 2}, "rtx": {"bert": 9, "cifar10": 2}}, "complementary_pair_count": 36, "complete_group_opportunity_count": 2436}
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: bert-r10-e2-s0-000 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e2-s0-000 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-001 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-002 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-003 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-004 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-005 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-006 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-007 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e2-s0-001 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e2-s0-002 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-008 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e2-s0-003 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-009 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e2-s0-004 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-010 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-011 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-012 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-013 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-014 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-015 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-r10-e2-s0-005 --> 0.0, age: 0.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-016 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e2-s0-017 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 21.83ms = 6.05ms (setup) + 15.78ms (solve)
+Optimization metrics: optimal objective value = 24.0000, effective ngpus = 24.0
+{"event": "R10_DRYRUN", "scenario": "E2", "engine": "copack_fast", "selected": 24, "selected_apps": {"aws": {"bert": 2, "cifar10": 2}, "dgx-ext": {"bert": 7, "cifar10": 2}, "rtx": {"bert": 9, "cifar10": 2}}, "complementary_pair_count": 36, "complete_group_opportunity_count": 2436}
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: bert-r10-e3-s0-000 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-000 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-001 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-001 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-002 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-003 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-002 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-003 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-004 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-005 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-006 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-004 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-007 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-005 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-008 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-006 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-009 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-007 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-008 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-009 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-010 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-011 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-010 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-011 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 18.22ms = 0.00ms (setup) + 18.22ms (solve)
+Optimization metrics: optimal objective value = 24.0000, effective ngpus = 24.0
+{"event": "R10_DRYRUN", "scenario": "E3", "engine": "smart", "selected": 24, "selected_apps": {"aws": {"bert": 1, "deepspeech2": 3}, "dgx-ext": {"bert": 3, "deepspeech2": 6}, "rtx": {"bert": 8, "deepspeech2": 3}}, "complementary_pair_count": 45, "complete_group_opportunity_count": 2434}
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: bert-r10-e3-s0-000 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-000 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-001 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-001 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-002 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-003 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-002 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-003 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-004 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-005 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-006 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-004 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-007 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-005 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-008 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-006 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-009 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-007 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-008 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-009 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-010 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e3-s0-011 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-010 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e3-s0-011 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 20.27ms = 0.00ms (setup) + 20.27ms (solve)
+Optimization metrics: optimal objective value = 24.0000, effective ngpus = 24.0
+{"event": "R10_DRYRUN", "scenario": "E3", "engine": "copack_fast", "selected": 24, "selected_apps": {"aws": {"bert": 1, "deepspeech2": 3}, "dgx-ext": {"bert": 3, "deepspeech2": 6}, "rtx": {"bert": 8, "deepspeech2": 3}}, "complementary_pair_count": 45, "complete_group_opportunity_count": 2434}
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: bert-r10-e4-s0-000 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e4-s0-000 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-001 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-002 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-003 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-004 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-005 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-006 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-007 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e4-s0-001 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e4-s0-002 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-008 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e4-s0-003 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-009 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e4-s0-004 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-010 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-011 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-012 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-013 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-014 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-015 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e4-s0-005 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-016 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-017 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 32.62ms = 9.68ms (setup) + 22.93ms (solve)
+Optimization metrics: optimal objective value = 24.0000, effective ngpus = 24.0
+{"event": "R10_DRYRUN", "scenario": "E4", "engine": "smart", "selected": 24, "selected_apps": {"aws": {"bert": 2, "deepspeech2": 2}, "dgx-ext": {"bert": 7, "deepspeech2": 2}, "rtx": {"bert": 9, "deepspeech2": 2}}, "complementary_pair_count": 36, "complete_group_opportunity_count": 2436}
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+Realloc factor: bert-r10-e4-s0-000 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e4-s0-000 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-001 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-002 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-003 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-004 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-005 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-006 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-007 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e4-s0-001 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e4-s0-002 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-008 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e4-s0-003 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-009 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e4-s0-004 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-010 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-011 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-012 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-013 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-014 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-015 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: deepspeech2-r10-e4-s0-005 --> 0.0, age: 0.0, restart penalty: 25.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-016 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: bert-r10-e4-s0-017 --> 0.0, age: 0.0, restart penalty: 120.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 24.31ms = 0.00ms (setup) + 24.31ms (solve)
+Optimization metrics: optimal objective value = 24.0000, effective ngpus = 24.0
+{"event": "R10_DRYRUN", "scenario": "E4", "engine": "copack_fast", "selected": 24, "selected_apps": {"aws": {"bert": 2, "deepspeech2": 2}, "dgx-ext": {"bert": 7, "deepspeech2": 2}, "rtx": {"bert": 9, "deepspeech2": 2}}, "complementary_pair_count": 36, "complete_group_opportunity_count": 2436}
+{"event": "R10_PREFLIGHT_END", "status": "PASS", "contracts": 18, "contract_errors": 0, "opportunity_gate": {"E1": true, "E2": true, "E3": true, "E4": true}, "formal_gate": true, "seconds": 5.2029999999999745}

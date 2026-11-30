@@ -1,0 +1,101 @@
+{
+  "legal_labeled_layouts": 70,
+  "exhaustive_best_phi": 5.466666666666667,
+  "exhaustive_best_sumrho": 10.8,
+  "exhaustive_best_layout": {
+    "bert-r10-m1-000": "dgx-ext:0",
+    "bert-r10-m1-001": "dgx-ext:0",
+    "bert-r10-m1-002": "dgx-ext:0",
+    "bert-r10-m1-003": "dgx-ext:1",
+    "bert-r10-m1-004": "dgx-ext:1",
+    "bert-r10-m1-005": "dgx-ext:1",
+    "cifar10-r10-m1-000": "dgx-ext:0",
+    "cifar10-r10-m1-001": "dgx-ext:1"
+  },
+  "optimal_phi_layout_count": 40,
+  "pool_feasible_count": 70,
+  "pool_count": 70,
+  "pool_limit_hit": false,
+  "pool_covers_optimal": 40,
+  "top4_complete_count": 4,
+  "top4_covers_optimal": 4,
+  "P_status": "P_COMPLETE",
+  "selected": "G",
+  "selected_phi": 5.466666666666667,
+  "selected_sumrho": 10.8,
+  "gap_phi": 0.0,
+  "manual_mixed_witness": {
+    "cifar10-r10-m1-000": {
+      "node": "dgx-ext:0",
+      "gpus": 2,
+      "cpu": 18,
+      "ram": 125,
+      "rho": 2.4
+    },
+    "cifar10-r10-m1-001": {
+      "node": "dgx-ext:1",
+      "gpus": 2,
+      "cpu": 18,
+      "ram": 125,
+      "rho": 2.4
+    },
+    "bert-r10-m1-000": {
+      "node": "dgx-ext:0",
+      "gpus": 2,
+      "cpu": 2,
+      "ram": 125,
+      "rho": 1.0
+    },
+    "bert-r10-m1-001": {
+      "node": "dgx-ext:0",
+      "gpus": 2,
+      "cpu": 2,
+      "ram": 125,
+      "rho": 1.0
+    },
+    "bert-r10-m1-002": {
+      "node": "dgx-ext:0",
+      "gpus": 2,
+      "cpu": 2,
+      "ram": 125,
+      "rho": 1.0
+    },
+    "bert-r10-m1-003": {
+      "node": "dgx-ext:1",
+      "gpus": 2,
+      "cpu": 2,
+      "ram": 125,
+      "rho": 1.0
+    },
+    "bert-r10-m1-004": {
+      "node": "dgx-ext:1",
+      "gpus": 2,
+      "cpu": 2,
+      "ram": 125,
+      "rho": 1.0
+    },
+    "bert-r10-m1-005": {
+      "node": "dgx-ext:1",
+      "gpus": 2,
+      "cpu": 2,
+      "ram": 125,
+      "rho": 1.0
+    }
+  },
+  "manual_mixed_sumrho": 10.8,
+  "proportional_sumrho": 8.0,
+  "contexts": "Fresh jobs, true startup costs, H180; no Job.step/commit/GPU stage choose",
+  "costs": {
+    "cifar10": {
+      "aws": 50.0,
+      "dgx-ext": 50.0,
+      "rtx": 50.0
+    },
+    "bert": {
+      "aws": 120.0,
+      "dgx-ext": 120.0,
+      "rtx": 120.0
+    }
+  },
+  "source_response_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3"
+}

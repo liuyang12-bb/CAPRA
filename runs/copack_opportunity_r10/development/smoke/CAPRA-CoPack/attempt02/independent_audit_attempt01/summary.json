@@ -1,0 +1,166 @@
+{
+  "version": "CAPRA_COPACK_OPPORTUNITY_R10",
+  "phase": "SMOKE",
+  "method": "CAPRA-CoPack",
+  "scenario": "E3",
+  "execution_status": "PARTIAL",
+  "audit_status": "PASS",
+  "formal_performance_experiment": "PARTIAL",
+  "termination_reason": "MAX_ROUNDS",
+  "expected_job_count": 80,
+  "jobs_loaded_count": 80,
+  "submitted_count": 24,
+  "arrived_count": 24,
+  "completed_count": 0,
+  "censored_count": 80,
+  "mean_jct": null,
+  "median_jct": null,
+  "p95_jct": null,
+  "p99_jct": null,
+  "makespan": null,
+  "total_waiting": null,
+  "total_training": null,
+  "total_recovery": null,
+  "observed_prefix_totals": {
+    "waiting": 0.0,
+    "training": 8005.0,
+    "recovery": 3515.0
+  },
+  "rounds": 8,
+  "decision_distribution": {
+    "n": 8,
+    "median": 1.2689554500000213,
+    "p95": 1.7529078650002474,
+    "p99": 1.8599283730003253,
+    "max": 1.8866835000003448
+  },
+  "decision_all_rounds": {
+    "n": 8,
+    "median": 1.2689554500000213,
+    "p95": 1.7529078650002474,
+    "p99": 1.8599283730003253,
+    "max": 1.8866835000003448
+  },
+  "component_times": {
+    "G": {
+      "n": 8,
+      "median": 0.4961417499998788,
+      "p95": 0.6695425649999833,
+      "p99": 0.7073997129999862,
+      "max": 0.7168639999999868
+    },
+    "P": {
+      "n": 8,
+      "median": 0.4487243500000204,
+      "p95": 0.8928186350000031,
+      "p99": 0.971472846999968,
+      "max": 0.9911363999999594
+    },
+    "proxy_nested": {
+      "n": 8,
+      "median": 0.06165759999976217,
+      "p95": 0.10060722000011992,
+      "p99": 0.106947764000206,
+      "max": 0.10853290000022753
+    },
+    "exact_nested": {
+      "n": 8,
+      "median": 0.1760810499999934,
+      "p95": 0.21711106999989624,
+      "p99": 0.2243142939998097,
+      "max": 0.22611509999978807
+    },
+    "gpu_stage_seconds": {
+      "n": 8,
+      "median": 0.19866680000018277,
+      "p95": 0.3938976049998473,
+      "p99": 0.41357704099981674,
+      "max": 0.4184968999998091
+    },
+    "commit_seconds": {
+      "n": 8,
+      "median": 0.007643550000011601,
+      "p95": 0.02525981500007219,
+      "p99": 0.02834852300003149,
+      "max": 0.029120700000021316
+    }
+  },
+  "selection_all_rounds": {
+    "G": 7,
+    "P": 1
+  },
+  "selection_nonempty_rounds": {
+    "G": 7,
+    "P": 1
+  },
+  "counts": {
+    "P_COMPLETE": 8,
+    "nonempty_rounds": 8,
+    "nonempty_P_P_COMPLETE": 8,
+    "new_transition_cost_seconds": 3515.0,
+    "configuration_or_combined_changes": 32,
+    "pure_node_migrations": 1
+  },
+  "transitions": {
+    "start": 24,
+    "migration": 27,
+    "aux_update": 8,
+    "reconfigure": 6
+  },
+  "actual_recovery_by_last_transition": {
+    "first_start": 1740.0,
+    "GPU_type_shape_or_batch_with_node_change": 1655.0,
+    "pure_node_migration": 120.0
+  },
+  "node_allocated_resource_seconds": {
+    "aws:0": [
+      960.0,
+      2520.0,
+      41249.4
+    ],
+    "aws:1": [
+      360.0,
+      1080.0,
+      18750.0
+    ],
+    "dgx-ext:0": [
+      3660.0,
+      5940.0,
+      118742.40000000011
+    ],
+    "dgx-ext:1": [
+      3600.0,
+      7440.0,
+      144994.8
+    ],
+    "rtx:0": [
+      3600.0,
+      9120.0,
+      152497.19999999998
+    ],
+    "rtx:1": [
+      3300.0,
+      8460.0,
+      151248.0
+    ]
+  },
+  "segment_checks": 160,
+  "training_auxiliary_metrics": {
+    "rho_seconds": 0.9014933970803891,
+    "above_proportion_seconds": 0.3360399750156152,
+    "CPU_conditional_rho_seconds": -8.182780568755057e-18,
+    "RAM_conditional_rho_seconds": 0.10743413606236914,
+    "CPU_positive_training_seconds": 0.0,
+    "RAM_positive_training_seconds": 0.3360399750156152
+  },
+  "actual_training_seconds": 8005.0,
+  "decision_wall_charged_to_JCT": false,
+  "quantile_definition": "numpy.quantile(method=linear), q=.5/.95/.99",
+  "runner_body_wall_seconds": 18.313000000000102,
+  "audit_recompute_wall_seconds": 3.752920500000073,
+  "result_origin": "NEW_EXECUTION_R10",
+  "algorithm_base_commit": "513f17245cb94c1a1c7cf7cdda264588606a2f51",
+  "actual_execution_head": "ca5436c51dd1d4386a780655b46c47ba0ed03f70",
+  "workload_seed": 0,
+  "r9_baseline": "ca5436c51dd1d4386a780655b46c47ba0ed03f70"
+}

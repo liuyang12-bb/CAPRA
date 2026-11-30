@@ -1,0 +1,552 @@
+# Codex 执行任务：CAPRA-CoPack R10 资源互补机会导向实验
+
+## 0. 任务目标与执行要求
+
+请直接在 GitHub 仓库 `liuyang12-bb/CAPRA` 中完成本任务。不要只返回计划。
+
+本轮不是重新设计 CoPack，也不是继续追求在所有内部版本上获胜。目标是构造并验证**确实存在 CPU/RAM 资源互补机会**的实验条件，回答：
+
+1. 当同一种 GPU 类型的节点上同时存在资源需求不同的作业时，CoPack 能否找到更好的完整节点分组？
+2. 1:1 与 1:3 的敏感/中性任务组成，哪种更容易释放并利用辅助资源？
+3. CPU 互补和 RAM 互补分别在什么容量条件下出现？
+4. 资源互补带来的画像收益，是否能覆盖真实恢复成本，并转化为端到端 JCT 改善？
+5. 没有资源互补机会时，CoPack 是否能避免无意义重排？
+
+**本轮只评估当前 R8 CoPack，不实现或运行 GL。** 不修改 CoPack 的候选生成、代理、精评、G/P 选择、节点内分配、费用、训练推进或 Sia GPU 求解算法。只新增实验场景生成、固定 GPU 合约机制实验适配器、manifest/runner、审计和报告。若发现算法缺陷必须修改算法才能继续，先停止正式实验，提交证据和建议，不得在本实验分支悄悄修算法。
+
+本任务分为：
+- Phase 0：基线核验、画像/资源可行性预检、冻结输入设计。
+- Phase 1：固定 GPU 合约的机制实验与完整布局枚举。
+- Phase 2：4 个主场景 × 3 seeds × 3 方法，共 36 个完整闭环运行。
+- Phase 3：2 个边界场景 × 1 seed × 3 方法，共 6 个完整闭环运行。
+- 合计 **42 个完整闭环正式运行**，另有不调用 `Job.step` 的固定合约机制实验。
+
+先运行 Phase 0/1，再运行 Phase 2 的 seed 0 共 12 格。只检查输入、正确性、审计和实际机会覆盖，不按“CoPack 是否获胜”决定是否继续。通过后自动完成 Phase 2 的 seeds 1、2 和 Phase 3。若机会预检发现主场景根本无法形成同 GPU 类型的互补组合，或实现不支持所需 GPU 合约，则在正式运行前停止并报告，不得擅自改数据使 CoPack 获胜。
+
+---
+
+## 1. 固定代码基线、分支和保护规则
+
+### 1.1 基线
+
+- R9 最终交付基线：`ca5436c51dd1d4386a780655b46c47ba0ed03f70`
+- R8 CoPack 算法起点：`513f17245cb94c1a1c7cf7cdda264588606a2f51`
+- R9 冻结执行源码提交：`f283858fb775bf836b3383870c4f6d712f537451`
+- R9 I/O 编排修订：`06e9a174249d57f93fbf61891a14dbf1e14ba963`
+- 新分支：`capra/copack-opportunity-r10`
+- 新结果目录：`runs/copack_opportunity_r10/`
+
+先 fetch 并核对上述 commit。以 R9 最终交付提交创建新分支，不要从工作区不明状态创建。
+
+### 1.2 必须保留的旧版本
+
+- 不修改、覆盖、删除 R4/R5/R6/R7/R8/R9 的算法文件、输入、原始日志、manifest、预算账本和结果。
+- 不修改 R8 的 `src/capra/placement_copack_r8.py`、`pool_copack_r8.py`、`proxy_copack_r8.py`、`node_allocator.py`、`ram_slack.py`、`costs.py`、`runtime_copack_r8.py` 及相关训练执行代码。
+- 不修改 `data/scenarios_r1/responses_original.json`，不修改响应锚点，不引入 CM 画像，不生成有利于算法的人工性能曲线。
+- 不修改 Sia 的 MIP、GPU 配置空间、batch/epoch 计算和 `Job.step`。
+- 新增文件全部放在 R10 独立路径；如需复用旧模块，只通过新 adapter/import 调用，不复制后另行改写算法语义。
+- 不合并 main，不强推，不回写旧分支。完成后提交并推送新分支；推送前后核对 SHA。
+
+### 1.3 本轮方法
+
+正式闭环只比较以下三个方法：
+
+1. `SIA-SMART-P`：沿用 R9 的 Sia Smart Placement 适配 + 比例式 CPU/RAM 分配。
+2. `SIA-SMART-AUX`：沿用 R9 的 SmartGpuStage 稳定参考节点 + 现有 `RepairAllocator`/`ram_slack_v1` 节点内资源优化；节点成员固定。
+3. `CAPRA-CoPack`：原样调用 R8 CoPack（G/P、原 pool/proxy/exact、原预算与最终选择）。
+
+不运行 GL，不新增 Direct、FK/FKR 或其他内部版本作为正式方法。R9 的 Smart-P/AUX/CoPack adapter 可以复用，但需确认其语义与 R9 报告一致。
+
+注意：R9 的 Smart-P/AUX 使用 `SmartGpuStage`，CoPack 使用现有 `GpuStage`。这是三个完整系统的端到端比较，不得将全部差异因果归因于 CoPack 分组 P。固定 GPU 合约机制实验负责隔离节点分组和节点内资源分配的机制贡献。
+
+---
+
+## 2. Phase 0：源代码、画像、节点规格与 GPU 合约预检
+
+正式实验前，先核验并生成 `docs/CAPRA_COPACK_R10_PREFLIGHT.md` 和机器可读 JSON。
+
+### 2.1 资源与响应画像
+
+从基线提交读取实际文件，不依赖本提示词中的数值替代源码：
+
+- `configs/cluster.json`
+- `data/scenarios_r1/responses_original.json`
+- `src/capra/response_v2.py`
+- `src/capra/node_allocator.py`
+- `src/capra/ram_slack.py`
+- `src/capra/costs.py`
+- `src/capra/pool_copack_r8.py`
+- `src/capra/proxy_copack_r8.py`
+- `src/capra/placement_copack_r8.py`
+- `src/capra/runtime_copack_r8.py`
+- R9 manifest、runner、审计和结果报告。
+
+当前基础集群预期为 6 节点、40 GPU：
+
+| GPU 类型 | 节点数 | 每节点 GPU | 基础 CPU | 基础主机 RAM |
+|---|---:|---:|---:|---:|
+| aws | 2 | 4 | 12 | 250 GB |
+| dgx-ext | 2 | 8 | 24 | 500 GB |
+| rtx | 2 | 8 | 24 | 500 GB |
+
+基础比例锚点为 3 CPU/GPU、62.5 GB 主机 RAM/GPU。RAM 是主机内存，不是 GPU 显存。
+
+当前 Original 响应表的轴预期为：
+- CPU/GPU：`[1,2,3,4,5,6,9,12,24]`
+- RAM/GPU：`[20.83,62.5,125,187.5,250]`
+
+必须使用 `response_v2.py` 的真实插值、边界和合法性逻辑计算，不得手工改响应表。至少确认：
+- CIFAR10 在 3 CPU/GPU、62.5 GB/GPU 的锚点响应为 1；CPU 增加后可提升，在 9 CPU/GPU 达到平台。
+- BERT 当前 Original 画像在 CPU/RAM 轴上为中性（响应为 1）。
+- DeepSpeech2 在 CPU=3/GPU 时，RAM 从 20.83 增至 62.5 GB/GPU 会提高响应；高于该区间进入平台。CPU 额外增加没有对应收益。
+- 上述均为仓库冻结的模型画像/映射假设，不是本轮新硬件实测。
+
+**特别要求：** 对后文 M2 的理论手算值，必须用实际 `response.rho` 和实际插值重新计算并写入报告。预期核对值如下，容差由实现数值精度决定；若不一致，先检查插值/轴/单位，不要硬编码这些值：
+
+| 每节点 CPU/RAM | 分离布局 C+C / B+B 的手算 `sumrho` | 混合布局 C+B / C+B 的手算 `sumrho` |
+|---|---:|---:|
+| 24 CPU / 500 GB | 4.000 | 5.060 |
+| 24 CPU / 375 GB | 3.325 | 5.060 |
+| 72 CPU / 375 GB | 5.075 | 6.800 |
+| 72 CPU / 500 GB | 6.800 | 6.800 |
+
+这些数值是按当前响应表构造的**可行手算见证**，不是已经运行的结果，也不是 JCT 百分比。实际 `RepairAllocator` 输出可能不同，必须同时报告手算见证和真实分配器输出。
+
+### 2.2 GPU 放置范围
+
+R8 CoPack 当前范围：
+- 每种 GPU 类型最多两个物理节点；
+- 单节点作业；
+- 每节点最多 8 GPU；
+- 每种 GPU 类型本轮选中作业数受现有上限约束（当前 scope 为最多 16）；
+- 不扩展到多节点作业，不增加节点数。
+
+本轮所有容量变化只改变节点 CPU/RAM，不改变 GPU 数、GPU 类型、节点数或每节点 GPU 数。
+
+### 2.3 2-GPU / 4-GPU 合约检查
+
+机制实验需要固定 2-GPU 与 4-GPU 单节点合约。正式合成 workload 使用 `num_replicas=2` 作为请求字段，让 Sia 自己决定最终 GPU 类型/数量，不把 2 GPU 当作硬性执行结果。
+
+在正式运行前，必须检查：
+- CIFAR10、BERT、DeepSpeech2 的 2-GPU 单节点配置在当前 Sia workload/application/configuration 路径中是否合法；
+- 4-GPU 合约在机制实验中是否合法；
+- `batch_size` 取值在现有应用配置中是否合法。
+
+拟用 batch：CIFAR10=2048，BERT=384，DeepSpeech2=320。必须按现有应用定义核验。若 2-GPU 请求或任一 batch 不合法，不得静默替换；停止正式实验，报告具体限制和最小必要替代方案，等待用户确认。
+
+### 2.4 画像和实验边界
+
+- 全部 R10 实验使用 `responses_original.json`，不使用 CM。
+- 不修改归一化参考点：始终为 3 CPU/GPU、62.5 GB/GPU。
+- 低 RAM 场景的 46.875 GB/GPU 是实际节点容量，不得把它重新归一化成 rho=1。
+- 不加入 ImageNet、YOLO 或响应表外应用。
+- 报告必须称为“受控合成资源互补场景/算法冻结后的机制评估”，不得称为真实生产 trace、真实硬件性能测量或严格 holdout。
+
+---
+
+## 3. Phase 1：固定 GPU 合约的机制实验（不计入 42 个闭环格）
+
+这一阶段不运行 `Job.step`，不推进训练，不做真实 commit。只构造固定 GPU 合约、完整布局、真实节点内配额、真实 transition/evaluate 评分，验证“资源互补机会是否存在、分组算法是否找到”。所有结果单独标注为机制实验，不与端到端 JCT 混合。
+
+### 3.1 M1：1 个 CPU 敏感作业 + 3 个中性作业的完整节点分组
+
+构造一个同类型 GPU 池，两个相同节点：
+- 每节点 8 GPU、24 CPU、500 GB RAM。
+- 8 个作业，每个固定 2 GPU，单节点。
+- 2 个 CIFAR10（C），6 个 BERT（N）。
+- 每个作业使用合法 batch；固定 GPU 合约不经过 Sia MIP。
+
+需要完成：
+1. 枚举所有有标签的完整两节点分组。每节点必须恰好容纳 4 个 2-GPU 作业，所有 8 个作业恰好出现一次。节点 0 选 4 个、节点 1 放其余 4 个，共 `C(8,4)=70` 个有标签布局；不得把互换物理节点后的映射误去重。
+2. 对每个布局调用真实 `RepairAllocator`（含现有 RAM slack），计算所有作业的 CPU/RAM/rho、节点容量、原始 `sumrho` 和真实恢复加权 `Phi`。
+3. 另外计算比例配额方案，作为资源分配参照。
+4. 构造明确的分离见证：一个节点为 C+C+N+N，另一个节点为 N+N+N+N。
+5. 构造明确的互补见证：每个节点为 1C+3N。手算期望为每个 C 使用 18 CPU、125 GB RAM；每个 N 使用 2 CPU、125 GB RAM。若真实 allocator 未得到该配额，报告它实际得到的值，不得改写结果。
+6. 使用 R8 原始 pool/proxy/exact 组件对同一固定 GPU contract 运行一次 CoPack 候选搜索（通过新增薄 adapter 注入 frozen plan；不得改 R8 算法文件）。报告 70 个合法布局的 exhaustive best、CoPack pool 覆盖、top4 精评覆盖、最终 P/G 选择及与 exhaustive best 的差距。
+
+按当前画像手算：比例方案的 `sumrho` 为 8；1C+3N/节点的可行见证为 `sumrho=10.8`。这只是响应模型见证，不是性能实验结果。
+
+### 3.2 M2：CPU/RAM 四种容量条件下的完整分组枚举
+
+构造一个同类型 GPU 池，两个节点，每节点 8 GPU。共 4 个作业，每个固定 4 GPU：2 个 CIFAR10（C）、2 个 BERT（N）。
+
+四种节点容量：
+
+| 条件 | 每节点 CPU | 每节点主机 RAM |
+|---|---:|---:|
+| M2-A | 24 | 500 GB |
+| M2-B | 24 | 375 GB |
+| M2-C | 72 | 375 GB |
+| M2-D | 72 | 500 GB |
+
+每种条件枚举全部 6 个有标签完整分组（从 4 个作业中选择 2 个给节点 0，剩余给节点 1）。对每个布局调用同一个真实 `RepairAllocator`，报告每个作业 CPU/RAM/rho、`sumrho`、Phi、资源可行性。
+
+必须特别比较：
+- 分离布局：节点 0 为 C+C，节点 1 为 N+N；
+- 混合布局：两个节点各为 C+N。
+
+按当前响应表的可行手算见证应与 Phase 0 表格核对。不要把手算值当作 allocator 输出。如果手算 witness 可行但 allocator 找不到，单独归因到节点内分配器/候选点，不要错误地归因到 CoPack 分组。
+
+### 3.3 M3：恢复成本是否抵消互补收益
+
+基于 M2 的四种容量条件，使用实际 `costs.transition`、`costs.evaluate`、真实应用恢复成本和 `H=180`，比较以下状态：
+
+A. 首次入场：`current={}`，所有作业为新任务；对分离和混合布局分别计算实际启动费用及 Phi。相同作业集合的启动费用应按真实成本计算，不得假定为零。
+
+B. 稳定分离状态：先把 C+C / N+N 作为当前真实布局，建立合法 current allocations；比较保持分离与迁移为 C+N / C+N 的实际 Phi、逐作业 delay、迁移数和资源配额。
+
+C. 稳定混合状态：以 C+N / C+N 为 current，比较保持混合与变成分离的实际 Phi。
+
+要求：
+- 所有恢复时间必须调用 `costs.transition`，禁止硬编码 CIFAR=50 秒、BERT=120 秒；只有当前实际成本函数返回这些值时才能在报告中展示。
+- 分别报告原始 `sumrho`、恢复加权损失和 Phi。
+- 不能把候选预测 delay 累加成实际恢复时间。
+- 不调用 `commit_v2`，不执行迁移。
+- 说明“首次放置时建立互补布局”和“稳定运行后迁移到互补布局”是两个不同问题。
+
+### 3.4 固定合约机制实验的交付
+
+至少生成：
+- `mechanism/M1_all_70_layouts.csv`
+- `mechanism/M1_copack_coverage.json`
+- `mechanism/M2_all_24_layouts.csv`（4 个容量 × 6 个布局）
+- `mechanism/M3_transition_costs.csv`
+- `mechanism/summary.json`
+- 一份中文解释报告。
+
+如果现有 CoPack 组件无法通过薄 adapter 接收固定 GPU plan，禁止修改算法核心来“适配测试”；保留 exhaustive 机制结果，报告 adapter 阻塞点，并在正式闭环前说明。
+
+---
+
+## 4. Phase 2：四个主场景的完整异构弹性闭环实验
+
+### 4.1 统一集群和方法
+
+使用当前 40 GPU、6 节点异构集群。默认 CPU/RAM 配置从基础 `configs/cluster.json` 复制到 R10 独立配置，不修改旧文件。
+
+所有正式格使用同一个 Original response profile、同一 Sia 配置空间、同一恢复成本、同一 batch/epoch/训练规则、同一 60 秒调度周期、同一 180 秒评分窗口。
+
+每个 workload instance 的 CSV 必须对三种方法完全相同。每个方法使用独立进程、独立 Sia/GPU stage/cache/allocator/response/job 状态；禁止共享可变运行状态。
+
+### 4.2 四个主场景：2×2 资源类型与供需比例设计
+
+使用两类明确的画像组合：
+- CPU 互补组：CIFAR10（CPU 响应随 CPU/GPU 增加）+ BERT（CPU/RAM 中性）。
+- RAM 互补组：DeepSpeech2（在低 RAM 区间有 RAM 响应）+ BERT（CPU/RAM 中性）。
+
+| 场景 | 应用组合 | 敏感/中性作业数比例 | 每 GPU CPU | 每 GPU RAM | 主要检验 |
+|---|---|---:|---:|---:|---|
+| E1 | CIFAR10 + BERT | 1:1（40+40） | 3 | 62.5 GB | CPU 互补、均衡组成 |
+| E2 | CIFAR10 + BERT | 1:3（20+60） | 3 | 62.5 GB | CPU 互补、较多中性供给者 |
+| E3 | DeepSpeech2 + BERT | 1:1（40+40） | 3 | 46.875 GB | RAM 互补、均衡组成 |
+| E4 | DeepSpeech2 + BERT | 1:3（20+60） | 3 | 46.875 GB | RAM 互补、较多中性供给者 |
+
+说明：
+- E1/E2 中 CIFAR10 是 CPU 敏感任务，BERT 是中性供给者。
+- E3/E4 中 DeepSpeech2 是低 RAM 区间的 RAM 敏感任务，BERT 是中性供给者。
+- 不得把 BERT 描述为 CPU/RAM 敏感任务；不得把 DeepSpeech2 的 RAM 响应描述成已实测硬件事实。
+- E1 与 E2 只改变作业组成；E3 与 E4 只改变作业组成。E1/E2 与 E3/E4 同时改变应用对和 RAM 容量，报告中应把它们作为不同资源类型的受控场景，不声称是单因素对比。
+
+### 4.3 合成 workload 生成规则
+
+每个主场景 80 个作业。使用仓库中已支持应用的真实合法应用参数/模板，不使用未支持应用，不从已有结果中挑选“CoPack 有利”的作业。
+
+GPU 请求字段：预检确认后，所有新合成任务使用 `num_replicas=2` 作为初始请求字段；这**不是**固定执行 GPU 合约，正式闭环中最终 GPU 类型和数量仍由 Sia 决定。若 2-GPU 请求不合法，按 Phase 0 规则停止，不得静默替换。
+
+Batch：
+- CIFAR10：2048
+- BERT：384
+- DeepSpeech2：320
+
+必须先通过当前 Sia 应用配置和 batch 合法性检查。若这些值在实际代码中不合法，停止并报告，不自行改成有利值。
+
+到达分批规则：
+- 第一批 24 个作业在 `time=0` 同时到达。
+- 后续 7 批，每批 8 个，分别在 600、1200、1800、2400、3000、3600、4200 秒到达。
+- E1：第一批 12 CIFAR10 + 12 BERT；后续每批 4 CIFAR10 + 4 BERT。
+- E2：第一批 6 CIFAR10 + 18 BERT；后续每批 2 CIFAR10 + 6 BERT。
+- E3：第一批 12 DeepSpeech2 + 12 BERT；后续每批 4 DeepSpeech2 + 4 BERT。
+- E4：第一批 6 DeepSpeech2 + 18 BERT；后续每批 2 DeepSpeech2 + 6 BERT。
+
+Seeds：`0,1,2`。seed 只用于每个到达批次内部的确定性顺序打乱/命名；每个 seed 的作业集合、应用比例、批次组成和时间点固定。三个方法必须使用同一份生成后的 CSV。E1/E2/E3/E4 的 seed 0/1/2 文件全部先生成、保存、哈希并冻结，再启动正式运行。
+
+每个 job name 必须唯一且确定性，例如 `cifar10-r10-e1-s0-000`。保存每个作业的应用、批次、到达时间、请求 GPU、batch、seed、源模板/参数来源。不得使用旧 R9 的 job names 伪装成新实例。
+
+### 4.4 资源配置
+
+E1/E2 使用基础容量：3 CPU/GPU、62.5 GB RAM/GPU。
+
+E3/E4 使用低 RAM 容量：3 CPU/GPU、46.875 GB RAM/GPU。按节点 GPU 数缩放：
+- 4-GPU AWS 节点：12 CPU、187.5 GB RAM。
+- 8-GPU DGX/RTX 节点：24 CPU、375 GB RAM。
+
+响应 profile 的 reference anchor 仍保持 3 CPU/GPU、62.5 GB RAM/GPU；不得把 46.875 GB/GPU 重新归一化。
+
+### 4.5 正式方法
+
+每个 E1-E4、每个 seed 都运行：
+- `SIA-SMART-P`
+- `SIA-SMART-AUX`
+- `CAPRA-CoPack`
+
+数量：4 场景 × 3 seeds × 3 方法 = **36 格**。
+
+运行规则：
+- 以 R9 的实际 adapter 语义为准，保留 Smart-P、Smart-AUX、CoPack 的原定义。
+- AUX 必须保持本轮 Smart stable reference 的节点成员不变，只优化节点内 CPU/RAM。
+- CoPack 必须调用冻结 R8 的 G/P，不得更改 pool limit、top4、exact request、combination limit、chain upgrades、pool salt、5 秒协作预算或 G/P 选择逻辑。
+- 不得把 P 采用率作为优化目标；低采用率或负收益都如实报告。
+- 每轮真实执行仍然只允许一次 GPU stage choose 和一次 commit。
+
+### 4.6 主场景机会覆盖预检
+
+在 seed 0 正式运行前，对 E1-E4 的第一批 24 个作业做一次只读/克隆状态的 GPU-plan dry-run（不 commit、不推进训练），记录：
+- 每种 GPU 类型的 CIFAR/DeepSpeech2 与 BERT 被选中数量；
+- 实际 GPU 类型/数量/单节点形状；
+- 同 GPU 类型内是否同时存在两类应用；
+- 是否存在 GPU 数量之和不超过节点容量的异类组合；
+- 按当前 Original profile 是否存在真实资源互补（至少一方能在不低于比例性能下限的情况下释放某资源，另一方在该资源增加时有正响应增益）；
+- 受恢复锁限制不能移动的作业数。
+
+若某个主场景在第一批没有任何同 GPU 类型、容量可行的异类组合，停止该场景的正式运行并报告原因。不得为了让 CoPack 获胜而改写 GPU MIP、强制 GPU 类型、修改请求数或更换画像。若有机会但比例较低，继续运行并如实统计。
+
+---
+
+## 5. Phase 3：两个边界控制场景
+
+### E5：辅助资源充分的负对照
+
+- 使用 E1 的 seed 0 完全相同 80 个作业和到达时间。
+- CPU 提高到 9 CPU/GPU；RAM 保持 62.5 GB/GPU。
+- AWS 每节点 36 CPU，DGX/RTX 每节点 72 CPU；RAM 保持基础值。
+- 运行三种方法：SIA-SMART-P、SIA-SMART-AUX、CAPRA-CoPack。
+- 共 3 格。
+
+目的：按当前 Original profile，CIFAR10 在 CPU=9/GPU、RAM=62.5 GB/GPU 附近已接近 CPU 平台，BERT 中性。直接 CPU/RAM 响应收益应显著减小。若仍出现 JCT 差异，应检查恢复、GPU 配置轨迹和节点身份，不得自动解释成 CPU/RAM 互补收益。
+
+### E6：稀疏到达负对照
+
+- 使用 E1 的 seed 0 作业集合、应用比例、batch 和资源配置。
+- 将 80 个作业分成 20 批，每批 4 个（2 CIFAR10 + 2 BERT），批次到达时间为 `0,2400,4800,...,45600` 秒。
+- 三种方法使用同一文件，运行 SIA-SMART-P、SIA-SMART-AUX、CAPRA-CoPack。
+- 共 3 格。
+
+目的：降低同时活跃的同 GPU 类型互补作业数量，检验当共置机会较少时，CoPack 是否自然减少被采用的重分组、避免无意义迁移。不要把 E6 与 E1 的原始 JCT 直接作为算法优劣比较，因为到达时间不同；只在同一个 E6 输入内部比较三种方法。
+
+Phase 3 共 6 格。Phase 2+3 共 **42 个完整闭环正式运行**。
+
+---
+
+## 6. 执行顺序、时间预算和失败处理
+
+### 6.1 执行顺序
+
+1. Phase 0：源代码/画像/合约预检，冻结全部 workload 和 manifest。
+2. Phase 1：M1/M2/M3 固定 GPU 合约机制实验及审计。
+3. Phase 2 seed 0：E1-E4 × 3 方法，共 12 格。
+4. 完成 seed 0 的数据质量和审计检查。只根据正确性、机会覆盖和运行健康决定是否继续；不得因为 CoPack 没有获胜而停止或修改场景。
+5. Phase 2 seeds 1、2：再运行 24 格。
+6. Phase 3 E5/E6：运行 6 格。
+7. 统一分析、独立审计、生成报告、提交并推送。
+
+### 6.2 预算
+
+- 代码准备、数据生成和源文件核验：最多 90 分钟。
+- Phase 0/1 必要验证与机制实验：最多 45 分钟。
+- 完整闭环正式运行窗口：最多 8 小时。
+- 每个正式逻辑格（仿真+审计+清理）最多 600 秒；全局预算优先级高于单格预算。
+- 全局任务墙钟上限：10 小时，包含准备、验证、正式运行、分析、清理。
+- 正式窗口最后至少预留 20 分钟用于停止新格、清理进程、核验和封账。
+
+如果首批实测显示预计无法在全局预算内完成 42 格，按预定顺序执行，时间到即停止新格启动，保留已有证据，报告剩余格和续批命令；不得重置预算或后台继续运行。
+
+### 6.3 运行保护
+
+- 正式格串行运行，避免并行争抢影响 wall time 和决策耗时。
+- 每 60 秒输出一次进度：已完成/总格数、当前场景/seed/method、当前 round、模拟时间、墙钟时间、剩余预算、到达/完成数、CoPack P 状态。
+- 沿用 R9 的最大轮数、30 轮无实际训练进度停止、连续 3 次完整决策超过 30 秒停止等保护；先核对 R9 runner 的实际实现，不得只照抄配置字段。
+- Windows 使用本次任务拥有的 Job Object/进程树进行清理；不得仅依 PID 推断是否仍有进程。
+- 每格使用独立 attempt、独立目录和独立日志；每个方法新建完整状态。
+- 对负收益、低 P 胜率、尾部退化、候选池小、正常超时，不自动重试。
+- 仅明确的启动前环境/打包故障可按一次受控重试规则处理；保留第一次 attempt。
+- 中断格不得从某个仿真 round 猜测性恢复。只有 runner 明确支持并通过审计的完整格复用；否则标记部分/删失，不用部分作业计算总体 JCT。
+- 任何资源、锁、GPU 合约、训练或审计错误必须保留原始失败证据，不得通过放宽断言使格变为 PASS。
+
+---
+
+## 7. 结果统计与机制指标
+
+### 7.1 完整闭环性能
+
+对每个完整格报告：
+- expected/loaded/arrived/completed/censored；
+- mean、median、P95、P99 JCT；
+- makespan；
+- 等待、有效训练、实际恢复时间；
+- 按应用的 JCT；
+- 每作业配对 JCT；最佳/最差作业及真实 GPU/batch/CPU/RAM/恢复轨迹；
+- 实际纯节点迁移次数、GPU 重配置次数；
+- 完整决策耗时 P50/P95/P99/max、各阶段耗时、60 秒周期占比、预算回退。
+
+定义沿用 R9：
+- `JCT = completion_time - original_submission_time`
+- `makespan = max(completion_time) - min(original_submission_time)`
+- quantile 使用 `numpy.quantile(method='linear')`
+- 改善百分比 `100*(baseline - method)/baseline`，正数表示更低
+- 调度器 wall-clock 决策时间不加到模拟 JCT；另行报告。
+
+未完成或审计未通过的格：总体 JCT、分位数和 makespan 留空，不得用已完成子集代替。
+
+### 7.2 资源互补机会指标（必须新增）
+
+每个非空 round、每个 GPU 类型记录：
+- 实际被 Sia 选中的作业数和应用组成；
+- 实际 GPU 类型、GPU 数量、单节点形状；
+- 同类型内是否同时有敏感与中性应用；
+- GPU 容量可行的异类作业对/完整分组数量；
+- 是否存在画像意义上的真实互补：供给任务能在不低于比例性能下限时释放 CPU/RAM，需求任务在相应资源增加时有正响应增益；
+- 锁定作业数量与不能移动的资源占用；
+- 当前布局中是否已经实现混合；
+- CoPack pool 候选数、pool 是否截断、exact 候选数、P 是否完整、P 是否胜过 G、最终是否选择 P；
+- P 与 G 的组员集合、物理节点映射、最终 CPU/RAM 配额和 rho 差异。
+
+严格区分：
+- `candidate/compatible jobs` 与真实 `selected/active jobs`；
+- GPU 配额占用与真实硬件 GPU 利用率；
+- CPU/RAM 模拟配额与硬件利用率；
+- 主机 RAM 与 GPU 显存；
+- `sumrho` 与真实 samples/s/throughput。
+
+### 7.3 配额和收益归因
+
+对每个完整方法/格报告：
+- 相对比例分配的 CPU/RAM 配额变化；
+- 各应用获得的 CPU/RAM 及 rho 变化；
+- CPU 条件响应正收益、RAM 条件响应正收益分别统计；
+- 实际恢复时间与纯节点迁移次数；
+- 原始 `sumrho`、恢复加权损失、完整 Phi 分开报告。
+
+不得把 RAM 配额变化直接称为 RAM 加速；只有画像响应和执行账本确实支持时才能报告 RAM 正收益。Original 画像不是新硬件测量。
+
+### 7.4 统计单位
+
+- 主实验有 4 个主场景 × 3 seeds = 12 个配对实例。
+- 每个 seed/场景是配对统计单位；同一 CSV 内的 80 个作业和数百个调度轮不是独立重复。
+- 报告每个实例、每个场景、CPU 资源族（E1/E2）、RAM 资源族（E3/E4）以及 12 个实例的描述性汇总。
+- 可对 12 个完整配对实例做配对 bootstrap（按场景分层，实例为抽样单位，固定并记录 bootstrap seed）；同时报告原始 12 个差值。不要按 job 或 round bootstrap，不得无依据声称统计显著。
+- E5/E6 各只有一个 seed，只作边界诊断，不混入主场景统计。
+
+### 7.5 必须回答的分析问题
+
+1. E1/E2 中 CIFAR10 与 BERT 是否在同 GPU 类型内共同被选中？实际是否形成可行共置？
+2. E3/E4 中 DeepSpeech2 与 BERT 是否在同 GPU 类型内共同被选中？是否有 RAM 供需互补？
+3. 1:1 与 1:3 哪个产生更多有效资源互补机会？差异来自作业数、GPU 合约、同类型分流还是资源配额？
+4. E3/E4 的低 RAM 是否真的产生 RAM 正响应收益？若没有，说明原因。
+5. CoPack 的收益来自节点内 AUX、分组 P、恢复成本、GPU 类型/数量/batch 后续轨迹，分别有哪些证据？
+6. E5 资源充分时是否减少直接辅助资源收益和 P 采用？
+7. E6 稀疏到达时是否减少兼容共置机会和 P 采用？是否避免无收益迁移？
+8. 画像机制实验的 exhaustive best 与 CoPack P 的差距有多大？如果 exhaustive 有更好布局而 CoPack 未找到，是候选生成/预筛问题；若 exhaustive 本身没有明显空间，则不能归因算法漏搜。
+9. 局部 Phi 提升是否转化为完整 JCT 改善？若没有，检查后续 Sia GPU 轨迹、训练时间和恢复时间，不把局部评分当成 JCT 保证。
+
+---
+
+## 8. 审计、输入冻结和可复现性
+
+必须新增：
+- workload generator（确定性）；
+- R10 manifest 与 protocol；
+- 固定 GPU 合约机制实验脚本；
+- 运行入口与进度控制；
+- 独立审计脚本；
+- 只读结果分析脚本；
+- 中文设计/结果报告。
+
+输入冻结：
+- 每个 workload CSV、生成参数、seed、源模板、应用组成、批次组成、时间戳、SHA256 全部保存。
+- 三种方法使用完全相同的 CSV 和 cluster/response manifest。
+- E1 与 E5 必须引用同一 E1 seed0 CSV；E6 必须保存明确的 arrival transformation，不覆盖 E1 文件。
+- E1/E2 与 E3/E4 的应用模板参数分别保存；不得根据已运行结果重新挑选 job。
+- cluster 资源变化写入 R10 独立配置，不改 `configs/cluster.json`。
+- response 文件按 R9 原字节引用并记录 SHA256。
+
+独立审计至少检查：
+- 输入哈希与三方法一致；
+- 全部 Sia 选中作业都被安排，GPU 类型/数量/batch 合约正确；
+- 每节点 GPU/CPU/RAM 容量、单节点合同、锁定任务配额；
+- 每轮一次 GPU stage choose、一次 commit；
+- CPU/RAM/rho 与冻结响应查询一致；
+- 恢复 transition 与实际 commit 预测一致；
+- JCT、makespan、等待/训练/实际恢复账本可从原始日志复算；
+- CoPack pool/proxy/exact 的候选覆盖和预算统计一致；
+- mechanism exhaustive layout 数量和每个布局成员唯一性正确。
+
+审计必须独立读取原始日志，不得调用被审计的 production selector/allocator 来“证明它自己正确”。节点配额数值可以用独立 response 查询复算。
+
+---
+
+## 9. 交付文件、报告与 Git 操作
+
+建议输出结构：
+
+```text
+configs/experiment_manifest_copack_opportunity_r10.json
+configs/protocol_copack_opportunity_r10.json
+data/copack_opportunity_r10/
+  E1_seed0.csv ... E6_seed0.csv
+  provenance/*.json
+runs/copack_opportunity_r10/
+  mechanism/
+  formal/E1/.../attempt01/
+  formal/E2/.../attempt01/
+  ...
+  analysis/
+  budget_ledger.json
+  final_verification.json
+docs/CAPRA_COPACK_R10_OPPORTUNITY_DESIGN.md
+docs/CAPRA_COPACK_R10_OPPORTUNITY_RESULTS.md
+scripts/prepare_copack_opportunity_r10.py
+scripts/run_copack_opportunity_r10.py
+scripts/audit_copack_opportunity_r10.py
+scripts/analyze_copack_opportunity_r10.py
+```
+
+实际文件名可按仓库规范调整，但必须有同等信息。
+
+最终报告必须分开：
+1. 固定 GPU 合约机制实验结果；
+2. 42 格完整闭环的状态表；
+3. 主场景性能比较；
+4. 资源互补机会覆盖和 P 选择机制；
+5. CPU 与 RAM 独立收益；
+6. 迁移/恢复成本与长尾退化；
+7. 决策开销；
+8. 适用范围和限制；
+9. 未完成格、失败原因和后续建议。
+
+只在所有计划主格完成且审计通过时，才给 12 个配对实例的完整汇总。若部分格未完成，只报告完整配对的条件性结果，并明确 planned total 未完成，不用子集冒充全体。
+
+Git：
+- 所有修改只在 `capra/copack-opportunity-r10`。
+- 不修改 R8/R9 旧文件，不删除任何历史证据。
+- 本地提交前运行完整只读核验。
+- 推送新分支，不 force push、不合并 main。
+- 报告算法起点、R9 基线、执行源码 SHA、最终交付 SHA、远端分支 HEAD、输入哈希、运行环境、命令、预算账本。
+- 若 GitHub 推送失败，保留本地完整提交与错误信息，不得声称已推送。
+
+---
+
+## 10. 最终验收标准
+
+本任务完成不以 CoPack 是否获胜作为验收条件。验收看：
+
+- 机制实验的固定合约、完整布局枚举、实际配额和费用计算正确；
+- E1-E6 输入可复现，场景资源和到达条件与 manifest 一致；
+- 42 格每格状态清楚，完整格审计通过；
+- opportunity metrics 能证明每个场景实际产生了多少可用的同 GPU 类型互补机会；
+- Sia-P、AUX、CoPack 三种方法严格按 R9 定义执行；
+- 不修改 R8 算法与响应画像；
+- 所有负收益、尾部退化、P 不采用、资源互补机会不足和 I/O 故障如实保留；
+- 旧分支/旧文件未被修改；
+- 新分支提交并推送，最终 SHA 可复核。
+
+请现在开始：先检查基线和代码，生成 preflight；通过后完成 M1/M2/M3；冻结所有输入和 manifest；先跑 E1-E4 seed0 的 12 格，再按预算继续其余 30 格。每一步直接执行并交付证据，不要只写计划。

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "D:\科研启航\CAPRA-copack-opportunity-r10\scripts\preflight_copack_opportunity_r10.py", line 2, in <module>
+    if __name__=='__main__':main()
+  File "D:\科研启航\CAPRA-copack-opportunity-r10\src\capra\r10\preflight.py", line 47, in main
+    value=sum(q['rho'] for q in alloc);assert abs(value-expected)<1e-6,(name,label,value,expected);manual.append(dict(condition=name,node_cpu=cpu,node_ram=ram,layout=label,actual_response_sumrho=value,prompt_check=expected,allocations=alloc,meaning='Feasible manual witness; not RepairAllocator result or JCT'))
+AssertionError: ('M2-B', 'separated', 3.3250539956803458, 3.325)

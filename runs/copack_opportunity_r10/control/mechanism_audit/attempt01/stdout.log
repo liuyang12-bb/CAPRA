@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\科研启航\CAPRA-copack-opportunity-r10\scripts\audit_copack_opportunity_r10.py", line 2, in <module>
+    if __name__=='__main__':main()
+  File "D:\科研启航\CAPRA-copack-opportunity-r10\src\capra\r10\audit.py", line 73, in main
+    if a.mechanism:mechanism()
+  File "D:\科研启航\CAPRA-copack-opportunity-r10\src\capra\r10\audit.py", line 49, in mechanism
+    view=dict(r,method='CAPRA-Direct-G',selection=s['g_trace'],allocations=s['G_allocations'],live_before_fingerprint=checks[0]['state'],live_after_candidate_fingerprint=checks[-1]['state'],pre_snapshot_seconds=0.);ga=audit_guard(view,nodes,r['apps'],response,r['costs']);same_score(score(ga,{}, {}, {},r['apps'],costs,set()),s['G_score']);p=s['P'];outer=dict(r,method='CAPRA-CoPack')
+  File "D:\科研启航\CAPRA-copack-opportunity-r10\src\capra\audit_guard_selection_r7.py", line 51, in audit_guard
+    s=r['selection'];p=r['plan'];cur=r['current'];locks=r['locks'];rem=r['lock_remaining'];seen=set(r['started']);flat={k:next(iter(v.values())) if isinstance(v,dict) else v for k,v in costs.items()}
+KeyError: 'lock_remaining'

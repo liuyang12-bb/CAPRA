@@ -1,0 +1,2175 @@
+{
+  "scenario": "E2",
+  "engine": "smart",
+  "choose_calls": 1,
+  "commit_calls": 0,
+  "Job_step_calls": 0,
+  "selected_count": 24,
+  "plan": {
+    "bert-r10-e2-s0-000": {
+      "name": "bert-r10-e2-s0-000",
+      "gpu_type": "rtx",
+      "gpus": 1,
+      "node": "rtx:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "cifar10-r10-e2-s0-000": {
+      "name": "cifar10-r10-e2-s0-000",
+      "gpu_type": "rtx",
+      "gpus": 1,
+      "node": "rtx:0",
+      "atomic_bsz": 128,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-001": {
+      "name": "bert-r10-e2-s0-001",
+      "gpu_type": "rtx",
+      "gpus": 1,
+      "node": "rtx:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-002": {
+      "name": "bert-r10-e2-s0-002",
+      "gpu_type": "aws",
+      "gpus": 1,
+      "node": "aws:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-003": {
+      "name": "bert-r10-e2-s0-003",
+      "gpu_type": "dgx-ext",
+      "gpus": 1,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-004": {
+      "name": "bert-r10-e2-s0-004",
+      "gpu_type": "dgx-ext",
+      "gpus": 1,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-005": {
+      "name": "bert-r10-e2-s0-005",
+      "gpu_type": "aws",
+      "gpus": 1,
+      "node": "aws:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-006": {
+      "name": "bert-r10-e2-s0-006",
+      "gpu_type": "rtx",
+      "gpus": 1,
+      "node": "rtx:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-007": {
+      "name": "bert-r10-e2-s0-007",
+      "gpu_type": "dgx-ext",
+      "gpus": 1,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "cifar10-r10-e2-s0-001": {
+      "name": "cifar10-r10-e2-s0-001",
+      "gpu_type": "aws",
+      "gpus": 1,
+      "node": "aws:0",
+      "atomic_bsz": 128,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "cifar10-r10-e2-s0-002": {
+      "name": "cifar10-r10-e2-s0-002",
+      "gpu_type": "dgx-ext",
+      "gpus": 1,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 128,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-008": {
+      "name": "bert-r10-e2-s0-008",
+      "gpu_type": "rtx",
+      "gpus": 1,
+      "node": "rtx:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "cifar10-r10-e2-s0-003": {
+      "name": "cifar10-r10-e2-s0-003",
+      "gpu_type": "dgx-ext",
+      "gpus": 1,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 128,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-009": {
+      "name": "bert-r10-e2-s0-009",
+      "gpu_type": "rtx",
+      "gpus": 1,
+      "node": "rtx:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "cifar10-r10-e2-s0-004": {
+      "name": "cifar10-r10-e2-s0-004",
+      "gpu_type": "rtx",
+      "gpus": 1,
+      "node": "rtx:0",
+      "atomic_bsz": 128,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-010": {
+      "name": "bert-r10-e2-s0-010",
+      "gpu_type": "rtx",
+      "gpus": 1,
+      "node": "rtx:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-011": {
+      "name": "bert-r10-e2-s0-011",
+      "gpu_type": "dgx-ext",
+      "gpus": 1,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-012": {
+      "name": "bert-r10-e2-s0-012",
+      "gpu_type": "rtx",
+      "gpus": 1,
+      "node": "rtx:1",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-013": {
+      "name": "bert-r10-e2-s0-013",
+      "gpu_type": "dgx-ext",
+      "gpus": 1,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-014": {
+      "name": "bert-r10-e2-s0-014",
+      "gpu_type": "dgx-ext",
+      "gpus": 1,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-015": {
+      "name": "bert-r10-e2-s0-015",
+      "gpu_type": "rtx",
+      "gpus": 1,
+      "node": "rtx:1",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "cifar10-r10-e2-s0-005": {
+      "name": "cifar10-r10-e2-s0-005",
+      "gpu_type": "aws",
+      "gpus": 1,
+      "node": "aws:0",
+      "atomic_bsz": 128,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-016": {
+      "name": "bert-r10-e2-s0-016",
+      "gpu_type": "rtx",
+      "gpus": 1,
+      "node": "rtx:1",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-r10-e2-s0-017": {
+      "name": "bert-r10-e2-s0-017",
+      "gpu_type": "dgx-ext",
+      "gpus": 1,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 12,
+      "accum_steps": 0,
+      "nodes": 1
+    }
+  },
+  "gpu_stage": {
+    "placement_engine": "sia_smart_adapted_v1",
+    "smart_records": [
+      {
+        "cluster": "aws",
+        "gpu_allocations": {
+          "bert-r10-e2-s0-002": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-005": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "cifar10-r10-e2-s0-001": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "cifar10-r10-e2-s0-005": {
+            "nodes": 1,
+            "gpus": 1
+          }
+        },
+        "prev_placements": {
+          "bert-r10-e2-s0-002": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-005": {
+            "cluster": null,
+            "nodes": []
+          },
+          "cifar10-r10-e2-s0-001": {
+            "cluster": null,
+            "nodes": []
+          },
+          "cifar10-r10-e2-s0-005": {
+            "cluster": null,
+            "nodes": []
+          }
+        },
+        "initial_capacity": [
+          4,
+          4
+        ],
+        "remaining_capacity": [
+          0,
+          4
+        ],
+        "raw_smart_plan": {
+          "bert-r10-e2-s0-002": [
+            0
+          ],
+          "bert-r10-e2-s0-005": [
+            0
+          ],
+          "cifar10-r10-e2-s0-001": [
+            0
+          ],
+          "cifar10-r10-e2-s0-005": [
+            0
+          ]
+        },
+        "preservable": [],
+        "evicted": [],
+        "retained": [],
+        "replaced": [
+          "bert-r10-e2-s0-002",
+          "bert-r10-e2-s0-005",
+          "cifar10-r10-e2-s0-001",
+          "cifar10-r10-e2-s0-005"
+        ],
+        "raw_valid": true,
+        "sort_fix": true,
+        "signed_capacity": true,
+        "smart_seconds": 0.00029469999981301953
+      },
+      {
+        "cluster": "dgx-ext",
+        "gpu_allocations": {
+          "bert-r10-e2-s0-003": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-004": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-007": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "cifar10-r10-e2-s0-002": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "cifar10-r10-e2-s0-003": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-011": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-013": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-014": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-017": {
+            "nodes": 1,
+            "gpus": 1
+          }
+        },
+        "prev_placements": {
+          "bert-r10-e2-s0-003": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-004": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-007": {
+            "cluster": null,
+            "nodes": []
+          },
+          "cifar10-r10-e2-s0-002": {
+            "cluster": null,
+            "nodes": []
+          },
+          "cifar10-r10-e2-s0-003": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-011": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-013": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-014": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-017": {
+            "cluster": null,
+            "nodes": []
+          }
+        },
+        "initial_capacity": [
+          8,
+          8
+        ],
+        "remaining_capacity": [
+          0,
+          7
+        ],
+        "raw_smart_plan": {
+          "bert-r10-e2-s0-003": [
+            0
+          ],
+          "bert-r10-e2-s0-004": [
+            0
+          ],
+          "bert-r10-e2-s0-007": [
+            0
+          ],
+          "cifar10-r10-e2-s0-002": [
+            0
+          ],
+          "cifar10-r10-e2-s0-003": [
+            0
+          ],
+          "bert-r10-e2-s0-011": [
+            0
+          ],
+          "bert-r10-e2-s0-013": [
+            0
+          ],
+          "bert-r10-e2-s0-014": [
+            0
+          ],
+          "bert-r10-e2-s0-017": [
+            1
+          ]
+        },
+        "preservable": [],
+        "evicted": [],
+        "retained": [],
+        "replaced": [
+          "bert-r10-e2-s0-003",
+          "bert-r10-e2-s0-004",
+          "bert-r10-e2-s0-007",
+          "cifar10-r10-e2-s0-002",
+          "cifar10-r10-e2-s0-003",
+          "bert-r10-e2-s0-011",
+          "bert-r10-e2-s0-013",
+          "bert-r10-e2-s0-014",
+          "bert-r10-e2-s0-017"
+        ],
+        "raw_valid": true,
+        "sort_fix": true,
+        "signed_capacity": true,
+        "smart_seconds": 0.0003815000000031432
+      },
+      {
+        "cluster": "rtx",
+        "gpu_allocations": {
+          "bert-r10-e2-s0-000": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "cifar10-r10-e2-s0-000": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-001": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-006": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-008": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-009": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "cifar10-r10-e2-s0-004": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-010": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-012": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-015": {
+            "nodes": 1,
+            "gpus": 1
+          },
+          "bert-r10-e2-s0-016": {
+            "nodes": 1,
+            "gpus": 1
+          }
+        },
+        "prev_placements": {
+          "bert-r10-e2-s0-000": {
+            "cluster": null,
+            "nodes": []
+          },
+          "cifar10-r10-e2-s0-000": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-001": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-006": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-008": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-009": {
+            "cluster": null,
+            "nodes": []
+          },
+          "cifar10-r10-e2-s0-004": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-010": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-012": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-015": {
+            "cluster": null,
+            "nodes": []
+          },
+          "bert-r10-e2-s0-016": {
+            "cluster": null,
+            "nodes": []
+          }
+        },
+        "initial_capacity": [
+          8,
+          8
+        ],
+        "remaining_capacity": [
+          0,
+          5
+        ],
+        "raw_smart_plan": {
+          "bert-r10-e2-s0-000": [
+            0
+          ],
+          "cifar10-r10-e2-s0-000": [
+            0
+          ],
+          "bert-r10-e2-s0-001": [
+            0
+          ],
+          "bert-r10-e2-s0-006": [
+            0
+          ],
+          "bert-r10-e2-s0-008": [
+            0
+          ],
+          "bert-r10-e2-s0-009": [
+            0
+          ],
+          "cifar10-r10-e2-s0-004": [
+            0
+          ],
+          "bert-r10-e2-s0-010": [
+            0
+          ],
+          "bert-r10-e2-s0-012": [
+            1
+          ],
+          "bert-r10-e2-s0-015": [
+            1
+          ],
+          "bert-r10-e2-s0-016": [
+            1
+          ]
+        },
+        "preservable": [],
+        "evicted": [],
+        "retained": [],
+        "replaced": [
+          "bert-r10-e2-s0-000",
+          "cifar10-r10-e2-s0-000",
+          "bert-r10-e2-s0-001",
+          "bert-r10-e2-s0-006",
+          "bert-r10-e2-s0-008",
+          "bert-r10-e2-s0-009",
+          "cifar10-r10-e2-s0-004",
+          "bert-r10-e2-s0-010",
+          "bert-r10-e2-s0-012",
+          "bert-r10-e2-s0-015",
+          "bert-r10-e2-s0-016"
+        ],
+        "raw_valid": true,
+        "sort_fix": true,
+        "signed_capacity": true,
+        "smart_seconds": 0.00042529999973339727
+      }
+    ],
+    "mip_calls": 1,
+    "raw_valid": true,
+    "smart_seconds": 0.00110149999954956,
+    "same_mip_physical_witness": [],
+    "repairs": [],
+    "solver_status": "optimal",
+    "solver_objective": 24.0,
+    "physical_lock_constraints": false,
+    "original_sia_plan": {
+      "bert-r10-e2-s0-000": {
+        "gpu_type": "rtx",
+        "gpus": 1,
+        "node": "rtx:0"
+      },
+      "cifar10-r10-e2-s0-000": {
+        "gpu_type": "rtx",
+        "gpus": 1,
+        "node": "rtx:0"
+      },
+      "bert-r10-e2-s0-001": {
+        "gpu_type": "rtx",
+        "gpus": 1,
+        "node": "rtx:0"
+      },
+      "bert-r10-e2-s0-002": {
+        "gpu_type": "aws",
+        "gpus": 1,
+        "node": "aws:0"
+      },
+      "bert-r10-e2-s0-003": {
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "node": "dgx-ext:0"
+      },
+      "bert-r10-e2-s0-004": {
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "node": "dgx-ext:0"
+      },
+      "bert-r10-e2-s0-005": {
+        "gpu_type": "aws",
+        "gpus": 1,
+        "node": "aws:0"
+      },
+      "bert-r10-e2-s0-006": {
+        "gpu_type": "rtx",
+        "gpus": 1,
+        "node": "rtx:0"
+      },
+      "bert-r10-e2-s0-007": {
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "node": "dgx-ext:0"
+      },
+      "cifar10-r10-e2-s0-001": {
+        "gpu_type": "aws",
+        "gpus": 1,
+        "node": "aws:0"
+      },
+      "cifar10-r10-e2-s0-002": {
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "node": "dgx-ext:0"
+      },
+      "bert-r10-e2-s0-008": {
+        "gpu_type": "rtx",
+        "gpus": 1,
+        "node": "rtx:0"
+      },
+      "cifar10-r10-e2-s0-003": {
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "node": "dgx-ext:0"
+      },
+      "bert-r10-e2-s0-009": {
+        "gpu_type": "rtx",
+        "gpus": 1,
+        "node": "rtx:0"
+      },
+      "cifar10-r10-e2-s0-004": {
+        "gpu_type": "rtx",
+        "gpus": 1,
+        "node": "rtx:0"
+      },
+      "bert-r10-e2-s0-010": {
+        "gpu_type": "rtx",
+        "gpus": 1,
+        "node": "rtx:0"
+      },
+      "bert-r10-e2-s0-011": {
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "node": "dgx-ext:0"
+      },
+      "bert-r10-e2-s0-012": {
+        "gpu_type": "rtx",
+        "gpus": 1,
+        "node": "rtx:1"
+      },
+      "bert-r10-e2-s0-013": {
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "node": "dgx-ext:0"
+      },
+      "bert-r10-e2-s0-014": {
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "node": "dgx-ext:0"
+      },
+      "bert-r10-e2-s0-015": {
+        "gpu_type": "rtx",
+        "gpus": 1,
+        "node": "rtx:1"
+      },
+      "cifar10-r10-e2-s0-005": {
+        "gpu_type": "aws",
+        "gpus": 1,
+        "node": "aws:0"
+      },
+      "bert-r10-e2-s0-016": {
+        "gpu_type": "rtx",
+        "gpus": 1,
+        "node": "rtx:1"
+      },
+      "bert-r10-e2-s0-017": {
+        "gpu_type": "dgx-ext",
+        "gpus": 1,
+        "node": "dgx-ext:1"
+      }
+    }
+  },
+  "opportunity": [
+    {
+      "gpu_type": "aws",
+      "selected_jobs": [
+        "bert-r10-e2-s0-002",
+        "bert-r10-e2-s0-005",
+        "cifar10-r10-e2-s0-001",
+        "cifar10-r10-e2-s0-005"
+      ],
+      "selected_count": 4,
+      "applications": {
+        "bert": 2,
+        "cifar10": 2
+      },
+      "contracts": {
+        "bert-r10-e2-s0-002": {
+          "name": "bert-r10-e2-s0-002",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-005": {
+          "name": "bert-r10-e2-s0-005",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-r10-e2-s0-001": {
+          "name": "cifar10-r10-e2-s0-001",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-r10-e2-s0-005": {
+          "name": "cifar10-r10-e2-s0-005",
+          "gpu_type": "aws",
+          "gpus": 1,
+          "node": "aws:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "locked_count": 0,
+      "locked_jobs": [],
+      "locked_resource_usage": {
+        "aws:0": [
+          0,
+          0,
+          0
+        ],
+        "aws:1": [
+          0,
+          0,
+          0
+        ]
+      },
+      "capacity_feasible_free_heterogeneous_pairs": [
+        [
+          "cifar10-r10-e2-s0-001",
+          "bert-r10-e2-s0-002"
+        ],
+        [
+          "cifar10-r10-e2-s0-001",
+          "bert-r10-e2-s0-005"
+        ],
+        [
+          "cifar10-r10-e2-s0-005",
+          "bert-r10-e2-s0-002"
+        ],
+        [
+          "cifar10-r10-e2-s0-005",
+          "bert-r10-e2-s0-005"
+        ]
+      ],
+      "profile_complementary_free_pairs": [
+        {
+          "receiver": "cifar10-r10-e2-s0-001",
+          "donor": "bert-r10-e2-s0-002",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-001",
+          "donor": "bert-r10-e2-s0-005",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-005",
+          "donor": "bert-r10-e2-s0-002",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-005",
+          "donor": "bert-r10-e2-s0-005",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        }
+      ],
+      "complete_proportional_floor_group_count": 16,
+      "complete_groups_with_free_mixed_applications": 14,
+      "complete_groups_with_resource_complementarity": 14,
+      "current_groups": {
+        "aws:0": [],
+        "aws:1": []
+      },
+      "current_already_mixed": false,
+      "selected_reference_groups": {
+        "aws:0": [
+          "bert-r10-e2-s0-002",
+          "bert-r10-e2-s0-005",
+          "cifar10-r10-e2-s0-001",
+          "cifar10-r10-e2-s0-005"
+        ],
+        "aws:1": []
+      },
+      "selected_reference_already_mixed": true,
+      "count_note": "Physical nodes labeled; all selected jobs assigned once; locks fixed at exact quotas; free jobs at proportional floors. Candidate compatible queue is not counted."
+    },
+    {
+      "gpu_type": "dgx-ext",
+      "selected_jobs": [
+        "bert-r10-e2-s0-003",
+        "bert-r10-e2-s0-004",
+        "bert-r10-e2-s0-007",
+        "bert-r10-e2-s0-011",
+        "bert-r10-e2-s0-013",
+        "bert-r10-e2-s0-014",
+        "bert-r10-e2-s0-017",
+        "cifar10-r10-e2-s0-002",
+        "cifar10-r10-e2-s0-003"
+      ],
+      "selected_count": 9,
+      "applications": {
+        "bert": 7,
+        "cifar10": 2
+      },
+      "contracts": {
+        "bert-r10-e2-s0-003": {
+          "name": "bert-r10-e2-s0-003",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-004": {
+          "name": "bert-r10-e2-s0-004",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-007": {
+          "name": "bert-r10-e2-s0-007",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-011": {
+          "name": "bert-r10-e2-s0-011",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-013": {
+          "name": "bert-r10-e2-s0-013",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-014": {
+          "name": "bert-r10-e2-s0-014",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-017": {
+          "name": "bert-r10-e2-s0-017",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "node": "dgx-ext:1",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-r10-e2-s0-002": {
+          "name": "cifar10-r10-e2-s0-002",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-r10-e2-s0-003": {
+          "name": "cifar10-r10-e2-s0-003",
+          "gpu_type": "dgx-ext",
+          "gpus": 1,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "locked_count": 0,
+      "locked_jobs": [],
+      "locked_resource_usage": {
+        "dgx-ext:0": [
+          0,
+          0,
+          0
+        ],
+        "dgx-ext:1": [
+          0,
+          0,
+          0
+        ]
+      },
+      "capacity_feasible_free_heterogeneous_pairs": [
+        [
+          "cifar10-r10-e2-s0-002",
+          "bert-r10-e2-s0-003"
+        ],
+        [
+          "cifar10-r10-e2-s0-002",
+          "bert-r10-e2-s0-004"
+        ],
+        [
+          "cifar10-r10-e2-s0-002",
+          "bert-r10-e2-s0-007"
+        ],
+        [
+          "cifar10-r10-e2-s0-002",
+          "bert-r10-e2-s0-011"
+        ],
+        [
+          "cifar10-r10-e2-s0-002",
+          "bert-r10-e2-s0-013"
+        ],
+        [
+          "cifar10-r10-e2-s0-002",
+          "bert-r10-e2-s0-014"
+        ],
+        [
+          "cifar10-r10-e2-s0-002",
+          "bert-r10-e2-s0-017"
+        ],
+        [
+          "cifar10-r10-e2-s0-003",
+          "bert-r10-e2-s0-003"
+        ],
+        [
+          "cifar10-r10-e2-s0-003",
+          "bert-r10-e2-s0-004"
+        ],
+        [
+          "cifar10-r10-e2-s0-003",
+          "bert-r10-e2-s0-007"
+        ],
+        [
+          "cifar10-r10-e2-s0-003",
+          "bert-r10-e2-s0-011"
+        ],
+        [
+          "cifar10-r10-e2-s0-003",
+          "bert-r10-e2-s0-013"
+        ],
+        [
+          "cifar10-r10-e2-s0-003",
+          "bert-r10-e2-s0-014"
+        ],
+        [
+          "cifar10-r10-e2-s0-003",
+          "bert-r10-e2-s0-017"
+        ]
+      ],
+      "profile_complementary_free_pairs": [
+        {
+          "receiver": "cifar10-r10-e2-s0-002",
+          "donor": "bert-r10-e2-s0-003",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-002",
+          "donor": "bert-r10-e2-s0-004",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-002",
+          "donor": "bert-r10-e2-s0-007",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-002",
+          "donor": "bert-r10-e2-s0-011",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-002",
+          "donor": "bert-r10-e2-s0-013",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-002",
+          "donor": "bert-r10-e2-s0-014",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-002",
+          "donor": "bert-r10-e2-s0-017",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-003",
+          "donor": "bert-r10-e2-s0-003",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-003",
+          "donor": "bert-r10-e2-s0-004",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-003",
+          "donor": "bert-r10-e2-s0-007",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-003",
+          "donor": "bert-r10-e2-s0-011",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-003",
+          "donor": "bert-r10-e2-s0-013",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-003",
+          "donor": "bert-r10-e2-s0-014",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-003",
+          "donor": "bert-r10-e2-s0-017",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        }
+      ],
+      "complete_proportional_floor_group_count": 510,
+      "complete_groups_with_free_mixed_applications": 508,
+      "complete_groups_with_resource_complementarity": 508,
+      "current_groups": {
+        "dgx-ext:0": [],
+        "dgx-ext:1": []
+      },
+      "current_already_mixed": false,
+      "selected_reference_groups": {
+        "dgx-ext:0": [
+          "bert-r10-e2-s0-003",
+          "bert-r10-e2-s0-004",
+          "bert-r10-e2-s0-007",
+          "bert-r10-e2-s0-011",
+          "bert-r10-e2-s0-013",
+          "bert-r10-e2-s0-014",
+          "cifar10-r10-e2-s0-002",
+          "cifar10-r10-e2-s0-003"
+        ],
+        "dgx-ext:1": [
+          "bert-r10-e2-s0-017"
+        ]
+      },
+      "selected_reference_already_mixed": true,
+      "count_note": "Physical nodes labeled; all selected jobs assigned once; locks fixed at exact quotas; free jobs at proportional floors. Candidate compatible queue is not counted."
+    },
+    {
+      "gpu_type": "rtx",
+      "selected_jobs": [
+        "bert-r10-e2-s0-000",
+        "bert-r10-e2-s0-001",
+        "bert-r10-e2-s0-006",
+        "bert-r10-e2-s0-008",
+        "bert-r10-e2-s0-009",
+        "bert-r10-e2-s0-010",
+        "bert-r10-e2-s0-012",
+        "bert-r10-e2-s0-015",
+        "bert-r10-e2-s0-016",
+        "cifar10-r10-e2-s0-000",
+        "cifar10-r10-e2-s0-004"
+      ],
+      "selected_count": 11,
+      "applications": {
+        "bert": 9,
+        "cifar10": 2
+      },
+      "contracts": {
+        "bert-r10-e2-s0-000": {
+          "name": "bert-r10-e2-s0-000",
+          "gpu_type": "rtx",
+          "gpus": 1,
+          "node": "rtx:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-001": {
+          "name": "bert-r10-e2-s0-001",
+          "gpu_type": "rtx",
+          "gpus": 1,
+          "node": "rtx:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-006": {
+          "name": "bert-r10-e2-s0-006",
+          "gpu_type": "rtx",
+          "gpus": 1,
+          "node": "rtx:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-008": {
+          "name": "bert-r10-e2-s0-008",
+          "gpu_type": "rtx",
+          "gpus": 1,
+          "node": "rtx:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-009": {
+          "name": "bert-r10-e2-s0-009",
+          "gpu_type": "rtx",
+          "gpus": 1,
+          "node": "rtx:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-010": {
+          "name": "bert-r10-e2-s0-010",
+          "gpu_type": "rtx",
+          "gpus": 1,
+          "node": "rtx:0",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-012": {
+          "name": "bert-r10-e2-s0-012",
+          "gpu_type": "rtx",
+          "gpus": 1,
+          "node": "rtx:1",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-015": {
+          "name": "bert-r10-e2-s0-015",
+          "gpu_type": "rtx",
+          "gpus": 1,
+          "node": "rtx:1",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "bert-r10-e2-s0-016": {
+          "name": "bert-r10-e2-s0-016",
+          "gpu_type": "rtx",
+          "gpus": 1,
+          "node": "rtx:1",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-r10-e2-s0-000": {
+          "name": "cifar10-r10-e2-s0-000",
+          "gpu_type": "rtx",
+          "gpus": 1,
+          "node": "rtx:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        },
+        "cifar10-r10-e2-s0-004": {
+          "name": "cifar10-r10-e2-s0-004",
+          "gpu_type": "rtx",
+          "gpus": 1,
+          "node": "rtx:0",
+          "atomic_bsz": 128,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "locked_count": 0,
+      "locked_jobs": [],
+      "locked_resource_usage": {
+        "rtx:0": [
+          0,
+          0,
+          0
+        ],
+        "rtx:1": [
+          0,
+          0,
+          0
+        ]
+      },
+      "capacity_feasible_free_heterogeneous_pairs": [
+        [
+          "cifar10-r10-e2-s0-000",
+          "bert-r10-e2-s0-000"
+        ],
+        [
+          "cifar10-r10-e2-s0-000",
+          "bert-r10-e2-s0-001"
+        ],
+        [
+          "cifar10-r10-e2-s0-000",
+          "bert-r10-e2-s0-006"
+        ],
+        [
+          "cifar10-r10-e2-s0-000",
+          "bert-r10-e2-s0-008"
+        ],
+        [
+          "cifar10-r10-e2-s0-000",
+          "bert-r10-e2-s0-009"
+        ],
+        [
+          "cifar10-r10-e2-s0-000",
+          "bert-r10-e2-s0-010"
+        ],
+        [
+          "cifar10-r10-e2-s0-000",
+          "bert-r10-e2-s0-012"
+        ],
+        [
+          "cifar10-r10-e2-s0-000",
+          "bert-r10-e2-s0-015"
+        ],
+        [
+          "cifar10-r10-e2-s0-000",
+          "bert-r10-e2-s0-016"
+        ],
+        [
+          "cifar10-r10-e2-s0-004",
+          "bert-r10-e2-s0-000"
+        ],
+        [
+          "cifar10-r10-e2-s0-004",
+          "bert-r10-e2-s0-001"
+        ],
+        [
+          "cifar10-r10-e2-s0-004",
+          "bert-r10-e2-s0-006"
+        ],
+        [
+          "cifar10-r10-e2-s0-004",
+          "bert-r10-e2-s0-008"
+        ],
+        [
+          "cifar10-r10-e2-s0-004",
+          "bert-r10-e2-s0-009"
+        ],
+        [
+          "cifar10-r10-e2-s0-004",
+          "bert-r10-e2-s0-010"
+        ],
+        [
+          "cifar10-r10-e2-s0-004",
+          "bert-r10-e2-s0-012"
+        ],
+        [
+          "cifar10-r10-e2-s0-004",
+          "bert-r10-e2-s0-015"
+        ],
+        [
+          "cifar10-r10-e2-s0-004",
+          "bert-r10-e2-s0-016"
+        ]
+      ],
+      "profile_complementary_free_pairs": [
+        {
+          "receiver": "cifar10-r10-e2-s0-000",
+          "donor": "bert-r10-e2-s0-000",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-000",
+          "donor": "bert-r10-e2-s0-001",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-000",
+          "donor": "bert-r10-e2-s0-006",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-000",
+          "donor": "bert-r10-e2-s0-008",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-000",
+          "donor": "bert-r10-e2-s0-009",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-000",
+          "donor": "bert-r10-e2-s0-010",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-000",
+          "donor": "bert-r10-e2-s0-012",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-000",
+          "donor": "bert-r10-e2-s0-015",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-000",
+          "donor": "bert-r10-e2-s0-016",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-004",
+          "donor": "bert-r10-e2-s0-000",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-004",
+          "donor": "bert-r10-e2-s0-001",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-004",
+          "donor": "bert-r10-e2-s0-006",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-004",
+          "donor": "bert-r10-e2-s0-008",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-004",
+          "donor": "bert-r10-e2-s0-009",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-004",
+          "donor": "bert-r10-e2-s0-010",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-004",
+          "donor": "bert-r10-e2-s0-012",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-004",
+          "donor": "bert-r10-e2-s0-015",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        },
+        {
+          "receiver": "cifar10-r10-e2-s0-004",
+          "donor": "bert-r10-e2-s0-016",
+          "resource": "CPU",
+          "receiver_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "receiver_after": {
+            "cpu": 5.0,
+            "ram": 62.5,
+            "rho": 1.53
+          },
+          "donor_before": {
+            "cpu": 3.0,
+            "ram": 62.5,
+            "rho": 1.0
+          },
+          "donor_after": {
+            "cpu": 1.0,
+            "ram": 62.5,
+            "rho": 1.0
+          }
+        }
+      ],
+      "complete_proportional_floor_group_count": 1914,
+      "complete_groups_with_free_mixed_applications": 1914,
+      "complete_groups_with_resource_complementarity": 1914,
+      "current_groups": {
+        "rtx:0": [],
+        "rtx:1": []
+      },
+      "current_already_mixed": false,
+      "selected_reference_groups": {
+        "rtx:0": [
+          "bert-r10-e2-s0-000",
+          "bert-r10-e2-s0-001",
+          "bert-r10-e2-s0-006",
+          "bert-r10-e2-s0-008",
+          "bert-r10-e2-s0-009",
+          "bert-r10-e2-s0-010",
+          "cifar10-r10-e2-s0-000",
+          "cifar10-r10-e2-s0-004"
+        ],
+        "rtx:1": [
+          "bert-r10-e2-s0-012",
+          "bert-r10-e2-s0-015",
+          "bert-r10-e2-s0-016"
+        ]
+      },
+      "selected_reference_already_mixed": true,
+      "count_note": "Physical nodes labeled; all selected jobs assigned once; locks fixed at exact quotas; free jobs at proportional floors. Candidate compatible queue is not counted."
+    }
+  ],
+  "wall_seconds": 0.047000000000025466
+}

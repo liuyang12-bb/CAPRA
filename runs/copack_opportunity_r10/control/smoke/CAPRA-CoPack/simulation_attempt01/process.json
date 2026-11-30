@@ -1,0 +1,42 @@
+{
+  "kind": "phase01_smoke_simulation",
+  "cell": 7,
+  "state": "FAILED",
+  "command": [
+    "D:\\科研启航\\CAPRA-copack-opportunity-r10\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "scripts/simulate_copack_opportunity_r10.py",
+    "--manifest",
+    "configs/copack_opportunity_r10/development_manifest.json",
+    "--cell",
+    "7",
+    "--output",
+    "D:\\科研启航\\CAPRA-copack-opportunity-r10\\runs\\copack_opportunity_r10\\development\\smoke\\CAPRA-CoPack\\attempt01",
+    "--deadline-monotonic",
+    "3202.062",
+    "--stop-file",
+    "D:\\科研启航\\CAPRA-copack-opportunity-r10\\runs\\copack_opportunity_r10\\control\\smoke\\CAPRA-CoPack\\simulation_attempt01\\cooperative_stop.json",
+    "--smoke",
+    "--max-rounds",
+    "8"
+  ],
+  "output": "runs/copack_opportunity_r10/control/smoke/CAPRA-CoPack/simulation_attempt01",
+  "start_monotonic": 2932.078,
+  "start_epoch": 1796004106.3196006,
+  "start_utc": "2026-11-30T02:01:46.319600+00:00",
+  "hard_seconds": 300,
+  "pid": 2468,
+  "cleanup": {
+    "active_before_cleanup": 0,
+    "active_after_cleanup": 0,
+    "mechanism": "Windows Job Object; assigned suspended before resume; KILL_ON_JOB_CLOSE"
+  },
+  "exit_code": 1,
+  "external_timeout": false,
+  "charged_seconds": 8.905999999999949,
+  "end_monotonic": 2940.984,
+  "end_epoch": 1796004115.2394295,
+  "end_utc": "2026-11-30T02:01:55.239429+00:00"
+}
