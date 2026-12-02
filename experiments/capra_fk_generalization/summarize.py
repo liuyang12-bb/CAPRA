@@ -163,8 +163,9 @@ def migration():
         render("E2_"+sweep,r,lambda row:row[axis],groups)
 
 
-def pressure():
-    r=read(HERE/"verified_runs/E3/summary.json")
+def pressure(source=HERE/"verified_runs/E3/summary.json"):
+    r=read(source)
+    run_link=source.parent.relative_to(HERE).as_posix()
     by={(x["workload"],x["pressure"],x["method"]):x for x in r}
     keys=list(dict.fromkeys((x["workload"],x["pressure"]) for x in r))
     table=[("负载","压力","P","F","FK","FKR","FK 对 P 改善","FK 对 F 改善","FK 迁移","FK 调额"),("---",)*10]
@@ -195,7 +196,7 @@ CPU/RAM 的 100% 参考取 GPU 权重下达到最大 rho 的最省配额，各�
 
 """+lines(table)+"""
 
-[完整容量与分类](e3_e4_manifest.json) · [原输入与作业来源](inputs/) · [逐格资源账本](verified_runs/E3/) · [压力性能图](E3_pressure.png)
+[完整容量与分类](e3_e4_manifest.json) · [原输入与作业来源](inputs/) · [逐格资源账本]("""+run_link+"""/) · [压力性能图](E3_pressure.png)
 """)
     groups=[]
     for w in dict.fromkeys(a for a,b in keys):
@@ -203,8 +204,9 @@ CPU/RAM 的 100% 参考取 GPU 权重下达到最大 rho 的最省配额，各�
     render("E3_pressure",r,lambda row:row["pressure"],groups)
 
 
-def generalization():
-    r=read(HERE/"verified_runs/E4/summary.json")
+def generalization(source=HERE/"verified_runs/E4/summary.json"):
+    r=read(source)
+    run_link=source.parent.relative_to(HERE).as_posix()
     cohorts=[]
     all_metrics={}
     for seed in sorted({x["trace_seed"] for x in r}):
@@ -233,7 +235,7 @@ def generalization():
 
 结果衡量相同训练请求分布在不同到达方式下的稳定性，公开映射与合成敏感性的结论见相应阶段。
 
-[逐轨迹差分](E4_pairs.csv) · [区间](E4_intervals.json) · [全部原始结果](verified_runs/E4/) · [配对改善图](E4_pairing.png)
+[逐轨迹差分](E4_pairs.csv) · [区间](E4_intervals.json) · [全部原始结果]("""+run_link+"""/) · [配对改善图](E4_pairing.png)
 """)
     import matplotlib
     matplotlib.use("Agg")

@@ -8,11 +8,11 @@ from harness import BASE, HERE, PRIOR, digest, output, read
 EXPECTED={"E1":36,"E2":72,"E3":112,"E4":40}
 
 
-def motions(root):
+def motions(root,resumed):
     checked=set()
     stages={}
     for stage,count in EXPECTED.items():
-        folder=root/stage
+        folder=(resumed if resumed and stage in ("E3","E4") else root)/stage
         phase=read(folder/"audit.json")
         records=read(folder/"summary.json")
         assert phase["complete"]==phase["expected"]==len(records)==count and not phase["failed"]
@@ -47,6 +47,7 @@ def motions(root):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--root",type=Path,default=HERE/"verified_runs")
+    p.add_argument("--resumed",type=Path)
     p.add_argument("--out",type=Path,default=HERE/"verification.json")
     a=p.parse_args()
-    output(a.out,motions(a.root))
+    output(a.out,motions(a.root,a.resumed))
