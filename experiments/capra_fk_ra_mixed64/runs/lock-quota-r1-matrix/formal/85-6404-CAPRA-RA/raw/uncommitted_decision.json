@@ -1,0 +1,268 @@
+{
+  "round": 1064,
+  "time": 63840.0,
+  "plan": {
+    "imagenet-6404-0007": {
+      "name": "imagenet-6404-0007",
+      "gpu_type": "dgx-ext",
+      "gpus": 8,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 746,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "imagenet-6404-0008": {
+      "name": "imagenet-6404-0008",
+      "gpu_type": "dgx-ext",
+      "gpus": 8,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 746,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "imagenet-6404-0009": {
+      "name": "imagenet-6404-0009",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:2",
+      "atomic_bsz": 418,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "imagenet-6404-0010": {
+      "name": "imagenet-6404-0010",
+      "gpu_type": "rtx",
+      "gpus": 8,
+      "node": "rtx:0",
+      "atomic_bsz": 25,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "deepspeech2-6404-0011": {
+      "name": "deepspeech2-6404-0011",
+      "gpu_type": "aws",
+      "gpus": 4,
+      "node": "aws:0",
+      "atomic_bsz": 23,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "imagenet-6404-0012": {
+      "name": "imagenet-6404-0012",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "node": "dgx-ext:2",
+      "atomic_bsz": 198,
+      "accum_steps": 0,
+      "nodes": 1
+    }
+  },
+  "current": {
+    "deepspeech2-6404-0011": {
+      "node": "aws:1",
+      "gpu_type": "aws",
+      "gpus": 4,
+      "cpu": 7.65,
+      "ram": 250.0,
+      "rho": 0.6285000000000001
+    },
+    "imagenet-6404-0010": {
+      "node": "dgx-ext:0",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "cpu": 16.0,
+      "ram": 193.75,
+      "rho": 0.7956533477321813
+    },
+    "imagenet-6404-0012": {
+      "node": "dgx-ext:0",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "cpu": 8.0,
+      "ram": 125.0,
+      "rho": 1.15
+    },
+    "imagenet-6404-0008": {
+      "node": "dgx-ext:1",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "cpu": 7.65,
+      "ram": 250.0,
+      "rho": 0.7102499999999999
+    },
+    "imagenet-6404-0009": {
+      "node": "dgx-ext:1",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "cpu": 7.65,
+      "ram": 250.0,
+      "rho": 0.7102499999999999
+    },
+    "imagenet-6404-0007": {
+      "node": "dgx-ext:2",
+      "gpu_type": "dgx-ext",
+      "gpus": 8,
+      "cpu": 20.4,
+      "ram": 425.0,
+      "rho": 0.7068390928725701
+    }
+  },
+  "locks": {},
+  "lock_remaining": {},
+  "gpu_stage": {
+    "repairs": [],
+    "solver_status": "optimal",
+    "solver_objective": 2.1099999845027924,
+    "physical_lock_constraints": false,
+    "original_sia_plan": {
+      "imagenet-6404-0007": {
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "node": "dgx-ext:0"
+      },
+      "imagenet-6404-0008": {
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "node": "dgx-ext:1"
+      },
+      "imagenet-6404-0009": {
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:2"
+      },
+      "imagenet-6404-0010": {
+        "gpu_type": "rtx",
+        "gpus": 8,
+        "node": "rtx:0"
+      },
+      "deepspeech2-6404-0011": {
+        "gpu_type": "aws",
+        "gpus": 4,
+        "node": "aws:0"
+      },
+      "imagenet-6404-0012": {
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:2"
+      }
+    }
+  },
+  "reference": {
+    "before": {
+      "imagenet-6404-0007": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 25.5,
+        "ram": 318.75,
+        "rho": 0.5234974014578834
+      },
+      "imagenet-6404-0008": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 15.3,
+        "ram": 531.25,
+        "rho": 0.7102500000000002
+      },
+      "imagenet-6404-0009": {
+        "node": "dgx-ext:2",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 10.2,
+        "ram": 212.5,
+        "rho": 0.7068390928725701
+      },
+      "imagenet-6404-0010": {
+        "node": "rtx:0",
+        "gpu_type": "rtx",
+        "gpus": 8,
+        "cpu": 25.5,
+        "ram": 318.75,
+        "rho": 0.5234974014578834
+      },
+      "deepspeech2-6404-0011": {
+        "node": "aws:0",
+        "gpu_type": "aws",
+        "gpus": 4,
+        "cpu": 12.75,
+        "ram": 159.375,
+        "rho": 0.5106641468682506
+      },
+      "imagenet-6404-0012": {
+        "node": "dgx-ext:2",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 5.1,
+        "ram": 106.25,
+        "rho": 0.7068390928725701
+      }
+    },
+    "after": {
+      "imagenet-6404-0007": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 25.5,
+        "ram": 318.75,
+        "rho": 0.5234974014578834
+      },
+      "imagenet-6404-0008": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 15.3,
+        "ram": 531.25,
+        "rho": 0.7102500000000002
+      },
+      "imagenet-6404-0009": {
+        "node": "dgx-ext:2",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 10.2,
+        "ram": 212.5,
+        "rho": 0.7068390928725701
+      },
+      "imagenet-6404-0010": {
+        "node": "rtx:0",
+        "gpu_type": "rtx",
+        "gpus": 8,
+        "cpu": 25.5,
+        "ram": 318.75,
+        "rho": 0.5234974014578834
+      },
+      "deepspeech2-6404-0011": {
+        "node": "aws:0",
+        "gpu_type": "aws",
+        "gpus": 4,
+        "cpu": 12.75,
+        "ram": 159.375,
+        "rho": 0.5106641468682506
+      },
+      "imagenet-6404-0012": {
+        "node": "dgx-ext:2",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 5.1,
+        "ram": 106.25,
+        "rho": 0.7068390928725701
+      }
+    },
+    "mapping": {
+      "groups": [
+        {
+          "nodes": [
+            "aws:2",
+            "aws:3"
+          ],
+          "choice": "identity",
+          "swap_feasible": true,
+          "before_delay": 1275.0,
+          "after_delay": 1275.0
+        }
+      ],
+      "before_delay": 1275.0,
+      "after_delay": 1275.0
+    }
+  }
+}
