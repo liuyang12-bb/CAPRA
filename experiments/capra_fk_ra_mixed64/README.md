@@ -18,7 +18,10 @@ $out = '.cache/mixed64_reproduction'
 & $py -X utf8 -B "$study/verify_regression.py"
 & $py -X utf8 -B "$study/run_matrix.py" pilot --output $out --workers 5
 & $py -X utf8 -B "$study/run_matrix.py" formal --output $out --workers 8
+& $py -X utf8 -B "$study/analysis/replay_failed_round.py" --root $out
 & $py -X utf8 -B "$study/analysis/report_results.py" --root $out --output '.cache/mixed64_report'
 ```
 
 单个 64 GPU 仿真可通过 `python -m capra.runner_fk_ra --help` 查看入口。原始账本为 `events.jsonl.gz`，另有逐作业 CSV、压力 CSV、节点资源 CSV 和校验文件。
+
+归档的 85% 正式首批因为 6401 RA-only 的锁定比例配额冲突停止。研究结果报告列出完整冲突算式、首次尝试和同状态重放。新的重跑使用独立输出位置保存诊断。

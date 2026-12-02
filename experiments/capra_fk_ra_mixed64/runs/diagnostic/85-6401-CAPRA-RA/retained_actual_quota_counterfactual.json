@@ -1,0 +1,68 @@
+{
+  "role": "same_state_counterfactual_not_formal",
+  "job": "bert-6401-0012",
+  "node": "dgx-ext:2",
+  "proportional_quota": [
+    5.1,
+    106.25
+  ],
+  "proportional_rho": 1.0,
+  "actual_quota": [
+    2.0,
+    41.66
+  ],
+  "actual_rho": 1.0,
+  "all_candidate_nodes_usage": {
+    "aws:0": [
+      0,
+      0.0,
+      0.0
+    ],
+    "aws:1": [
+      0,
+      0.0,
+      0.0
+    ],
+    "aws:2": [
+      0,
+      0.0,
+      0.0
+    ],
+    "aws:3": [
+      0,
+      0.0,
+      0.0
+    ],
+    "dgx-ext:0": [
+      8,
+      25.5,
+      318.75
+    ],
+    "dgx-ext:1": [
+      4,
+      13.0,
+      250.0
+    ],
+    "dgx-ext:2": [
+      6,
+      18.0,
+      291.65999999999997
+    ],
+    "rtx:0": [
+      8,
+      25.5,
+      318.75
+    ],
+    "rtx:1": [
+      8,
+      15.3,
+      500.0
+    ],
+    "rtx:2": [
+      8,
+      20.4,
+      425.0
+    ]
+  },
+  "proof": "The shared GPU contract and precise recovery lock validate after replacing the F witness BERT with its old allocation."
+}
