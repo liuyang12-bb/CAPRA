@@ -1,6 +1,5 @@
-"""Extend an audited WALL_LIMIT trajectory after validating physical state round by round."""
+"""Extend an audited censored trajectory after validating physical state round by round."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import gzip
 import json
 from pathlib import Path
@@ -8,13 +7,13 @@ import shutil
 import subprocess
 import sys
 
-from harness import HERE, METHOD, csv_file, digest, environment, events, measure, output, read
+from harness import HERE, METHOD, digest, environment, events, measure, output, read
 from metrics import first_change
 
 
 def execute(runtime, prior, destination):
     initial=read(prior/"result.json")
-    assert initial["status"]=="WALL_LIMIT" and initial["completed"]<80
+    assert initial["status"] in ("WALL_LIMIT","ROUND_LIMIT") and initial["completed"]<80
     spec=read(prior/"spec.json")
     assert all(initial[k]==v for k,v in spec.items())
     source=prior/"raw"
@@ -26,6 +25,11 @@ def execute(runtime, prior, destination):
              CAPRA_STUDY_CLUSTER=str(runtime/spec["cluster"]))
     destination.mkdir(parents=True,exist_ok=False)
     worker=HERE/"warm_worker.py"
+    prefix_file=worker
+    extra=[]
+    if initial["status"]=="ROUND_LIMIT":
+        worker=HERE/"warm_worker_round_limit.py"
+        extra=[str(prefix_file)]
     scratch=runtime.parent/"capra_fk_extensions"/spec["id"]/(str(destination.stat().st_ctime_ns))
     scratch.parent.mkdir(parents=True,exist_ok=True)
     # Load the diagnostic into __main__ so the stock import audit sees only frozen modules.
@@ -33,7 +37,7 @@ def execute(runtime, prior, destination):
     args=[str(source/"events.jsonl.gz"),str(scratch),str(source/"start.json"),
           str(runtime/spec["trace"]),METHOD[spec["method"]],str(runtime/"data"/(spec["profile"]+".json")),"7200"]
     with (destination/"resume.log").open("xb") as log:
-        subprocess.run([sys.executable,"-B","-X","utf8","-c",entry,str(worker),*args],
+        subprocess.run([sys.executable,"-B","-X","utf8","-c",entry,str(worker),*extra,*args],
                        cwd=runtime,env=env,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=7260)
     prefix=list(events(source))
     continued=list(events(scratch))
@@ -54,10 +58,11 @@ def execute(runtime, prior, destination):
     with (destination/"audit.log").open("xb") as log:
         subprocess.run([sys.executable,"-B","-X","utf8","-c",audit,str(raw)],
                        cwd=runtime,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
-    result=dict(spec,**measure(raw,spec),source="verified_wall_extension")
+    result=dict(spec,**measure(raw,spec),source="verified_wall_extension" if not extra else "verified_round_extension")
     output(destination/"continuation.json",dict(censored_source=prior.relative_to(HERE).as_posix(),
            original_events_sha256=initial["events_sha256"],identical_prefix_rounds=len(prefix),
-           new_runner_wall_limit=7200,new_rounds=len(continued)-len(prefix),worker_sha256=digest(worker)))
+           new_runner_wall_limit=7200,new_rounds=len(continued)-len(prefix),worker_sha256=digest(worker),
+           prefix_file_sha256=digest(prefix_file),new_max_rounds=18000 if extra else 6000))
     output(destination/"spec.json",spec)
     output(destination/"result.json",result)
     print(spec["id"],result["status"],len(prefix),len(continued),flush=True)

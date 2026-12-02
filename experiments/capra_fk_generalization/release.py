@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from time import sleep
+from time import sleep, time
 
 from extend import execute
 from harness import HERE, output, read, run_phase
@@ -12,13 +12,21 @@ from resume import combine
 from summarize import generalization, pressure
 
 
-def pressure_then_holdout(runtime,workers):
+def pressure_then_holdout(runtime,workers,recover_session=False):
     manifest=HERE/"formal_manifest_v3.json"
     frozen=read(manifest)
     first=HERE/"verified_runs"
     resume=HERE/"resumed_runs"
     additions=HERE/"extended_pressure"
     additions.mkdir(exist_ok=True)
+    if recover_session:
+        for path in additions.iterdir():
+            if path.name.startswith(("W3.","W4.")) and path.is_dir() and not (path/"result.json").is_file():
+                archive=additions/"interrupted"/(path.name+"-"+str(time()).replace(".","-"))
+                archive.parent.mkdir(exist_ok=True)
+                assert path.resolve().is_relative_to(additions.resolve())
+                assert archive.resolve().is_relative_to(additions.resolve())
+                path.rename(archive)
     stage=resume/"E3"
     original_release=stage/"audit.json"
     verify(runtime,frozen)
@@ -32,13 +40,13 @@ def pressure_then_holdout(runtime,workers):
                 record=read(entry)
                 name=record["id"]
                 dest=additions/name
-                if record["status"]=="WALL_LIMIT" and name not in pending and not dest.exists():
+                if record["status"] in ("WALL_LIMIT","ROUND_LIMIT") and name not in pending and not dest.exists():
                     pending[name]=pool.submit(execute,runtime,entry.parent,dest)
             for name,task in pending.items():
                 if task.done():
                     assert task.result()["status"]=="ALL_COMPLETE",name
             sleep(8)
-        remaining=[r for r in read(stage/"summary.json") if r["status"]=="WALL_LIMIT"]
+        remaining=[r for r in read(stage/"summary.json") if r["status"] in ("WALL_LIMIT","ROUND_LIMIT")]
         for row in remaining:
             leaf=additions/row["id"]
             if not (leaf/"result.json").is_file() and not leaf.exists():
@@ -68,5 +76,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("runtime",type=Path)
     p.add_argument("--workers",type=int,default=8)
+    p.add_argument("--recover-session",action="store_true")
     a=p.parse_args()
-    pressure_then_holdout(a.runtime.resolve(),a.workers)
+    pressure_then_holdout(a.runtime.resolve(),a.workers,a.recover_session)

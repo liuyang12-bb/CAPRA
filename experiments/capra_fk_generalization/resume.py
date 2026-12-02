@@ -11,15 +11,16 @@ from harness import HERE, csv_file, digest, environment, launch, measure, output
 from pipeline import verify
 
 
-def completed(source,spec):
+def completed(source,spec,allow_censored=False):
     result=source/spec["id"]/"result.json"
     if not result.is_file():
         return None
     record=read(result)
     assert all(record[k]==v for k,v in spec.items()),spec["id"]
-    if record["status"]!="ALL_COMPLETE":
+    complete=record["status"]=="ALL_COMPLETE"
+    if not complete and not (allow_censored and record["status"] in ("WALL_LIMIT","ROUND_LIMIT")):
         return None
-    assert record["completed"]==80,record
+    assert (record["completed"]==80) if complete else (record["completed"]<80)
     raw=result.parent/"raw"
     repeat=measure(raw,spec)
     assert all(repeat[k]==record[k] for k in repeat),(spec["id"],"measurement order")
@@ -77,6 +78,12 @@ def run(runtime, manifest, first, later, workers):
     later.mkdir(parents=True,exist_ok=True)
     for stage in ("E3","E4"):
         verify(runtime,frozen)
+        if stage=="E3":
+            released=HERE/"extended_pressure/release/audit.json"
+            if released.is_file():
+                release=read(released)
+                assert release["expected"]==release["complete"]==112 and not release["failed"]
+                continue
         target=later/stage
         target.mkdir(exist_ok=True)
         cases=[s for s in frozen["cells"] if s["stage"]==stage]
@@ -84,7 +91,7 @@ def run(runtime, manifest, first, later, workers):
         resumed=[]
         def one(s):
             name=s["id"]
-            record=completed(target,s)
+            record=completed(target,s,allow_censored=stage=="E3")
             if record is not None:
                 return record
             abandoned=None
@@ -120,6 +127,9 @@ def run(runtime, manifest, first, later, workers):
             generalization(target/"summary.json")
     verify(runtime,frozen)
     report={s:read((first if s in ("E1","E2") else later)/s/"audit.json") for s in ("E1","E2","E3","E4")}
+    release=HERE/"extended_pressure/release/audit.json"
+    if release.is_file():
+        report["E3"]=read(release)
     output(later/"completed.json",report)
 
 

@@ -22,6 +22,8 @@
 
 E3 第一轮运行在执行环境重连时中断。原始运行保存在 `verified_runs/E3`，其中 37 格通过审计。续跑入口从原始事件重新核验已通过的单元，统一写入 `resumed_runs/E3`，E4 写入 `resumed_runs/E4`。两份已完成但卡在画像精度断言的结果用修正后的审计复查。其余未完单元按冻结清单从头运行，原始未完记录保存在第一次运行目录或同阶段的 `interrupted` 子目录。[审计诊断](CAPRA_E3_AUDIT_NOTES.md)
 
+触及运行器墙钟或观察轮数护栏时，原始截尾事件继续保存。`extend.py` 在副本中重建并复验已观测前缀，再交由原调度器产生余下轮次。`release.py` 以各格原始结果和审计续跑构造发布路由。E4 以 E1 至 E3 的完整审计结果为启动条件。已归档数据可直接运行 `verify_study.py` 核对结果、输入和逐轮账本。
+
 在本分支的仓库根执行。为新产物指定新目录。输入生成目标为同目录的 `inputs`，归档中的同名输入可直接复制到隔离运行区。
 
 ```powershell
@@ -36,4 +38,5 @@ Copy-Item -LiteralPath "$study/inputs" -Destination "$runtime/data/study" -Recur
 & $py -X utf8 -B "$study/pipeline.py" run $runtime "$study/formal_manifest_v3.json" --results $results
 & $py -X utf8 -B "$study/oracle.py" $runtime '.cache/capra_fk_oracle_repro.json'
 & $py -X utf8 -B "$study/oracle.py" $runtime '.cache/capra_fk_oracle_public_repro.json' --family public
+& $py -X utf8 -B "$study/verify_study.py" --resumed "$study/resumed_runs" --pressure-release "$study/extended_pressure/release" --out '.cache/capra_fk_verification_repro.json'
 ```

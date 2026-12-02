@@ -1,11 +1,53 @@
 """Verify the release records and every archived raw trajectory referenced by this study."""
 import argparse
 from collections import Counter
+import gzip
+import json
+from math import isclose
 from pathlib import Path
 
-from harness import BASE, HERE, PRIOR, digest, output, read
+from harness import BASE, HERE, PANELS, PRIOR, digest, events, output, read
 
 EXPECTED={"E1":36,"E2":72,"E3":112,"E4":40}
+
+
+def fixed_evidence():
+    replay = HERE / "E1_replay"
+    cohorts = read(replay / "summary.json")
+    assert len(cohorts) == 6
+    replay_rounds = 0
+    for group in cohorts:
+        profile, trace = group["profile"], group["trace"]
+        source = PRIOR / "formal" / PANELS[profile] / trace / "SIA-P"
+        assert group["source"] == digest(source / "events.jsonl.gz")
+        stock = [r for r in events(source) if r["plan"]]
+        with gzip.open(replay / f"{profile}.{trace}.jsonl.gz", "rt", encoding="utf8") as stream:
+            rows = list(map(json.loads, stream))
+        assert len(rows) == group["rounds"] == len(stock)
+        replay_rounds += len(rows)
+        for row, original in zip(rows, stock):
+            assert all(row[a] == original[b] for a, b in (("round", "round"), ("time", "time"),
+                       ("contract", "lock_repaired_gpu_plan"), ("locks", "locks"), ("old", "current"),
+                       ("remaining", "lock_remaining")))
+            assert set(row["candidates"]) == {"P.m1", "F.m1", "K.m1", "FK.m1", "K.m0", "FK.m0"}
+            assert row["candidates"]["P.m1"]["allocations"] == original["allocations"]
+            for outcome in row["candidates"].values():
+                assert all(outcome["allocations"][j] == lock for j, lock in row["locks"].items())
+                assert all(outcome["allocations"][j][k] == p[k] for j, p in row["contract"].items()
+                           for k in ("gpus", "gpu_type"))
+    assert replay_rounds == 2052
+    oracle = {}
+    for name in ("E5_oracle.json", "E5_oracle_public.json"):
+        rows = read(HERE / name)
+        assert len(rows) == 12 and {r["jobs"] for r in rows} == set(range(4, 9))
+        assert sum(r["quota_feasible"] for r in rows) == 342
+        for row in rows:
+            assert row["quota_feasible"] + row["quota_infeasible"] == row["gpu_legal"]
+            assert row["oracle_phi"] + 1e-7 >= row["phi_fkr"] >= row["phi_fk"] - 1e-7
+            for strategy in ("fk", "fkr"):
+                assert isclose(row["gap_" + strategy], max(0, 1 - row["phi_" + strategy] / row["oracle_phi"]))
+        oracle[name] = {"records": len(rows), "sha256": digest(HERE / name)}
+    return dict(fixed_replay_rounds=replay_rounds, oracle=oracle)
 
 
 def motions(root,resumed,pressure_release):
@@ -55,4 +97,4 @@ if __name__=="__main__":
     p.add_argument("--pressure-release",type=Path)
     p.add_argument("--out",type=Path,default=HERE/"verification.json")
     a=p.parse_args()
-    output(a.out,motions(a.root,a.resumed,a.pressure_release))
+    output(a.out,dict(**motions(a.root,a.resumed,a.pressure_release),**fixed_evidence()))
