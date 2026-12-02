@@ -2,14 +2,27 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from json import JSONDecodeError
 from pathlib import Path
 from time import sleep, time
 
 from extend import execute
-from harness import HERE, output, read, run_phase
+from harness import HERE, output, read
 from pipeline import verify
-from resume import combine
-from summarize import generalization, pressure
+from resume import combine, run as resume_study
+from summarize import pressure
+
+
+CENSORED=("WALL_LIMIT","ROUND_LIMIT")
+
+
+def available(path):
+    if path.is_file():
+        try:
+            return read(path)
+        except JSONDecodeError:
+            return None
+    return None
 
 
 def pressure_then_holdout(runtime,workers,recover_session=False):
@@ -19,6 +32,18 @@ def pressure_then_holdout(runtime,workers,recover_session=False):
     resume=HERE/"resumed_runs"
     additions=HERE/"extended_pressure"
     additions.mkdir(exist_ok=True)
+    release=additions/"release"
+    if (release/"audit.json").is_file():
+        audit=read(release/"audit.json")
+        if audit["expected"]==audit["complete"]==112 and not audit["failed"]:
+            if not (HERE/"CAPRA_RESOURCE_PRESSURE_REPORT.md").is_file():
+                pressure(release/"summary.json")
+            return resume_study(runtime,manifest,first,resume,workers)
+        if not recover_session:
+            raise RuntimeError("Existing unsuccessful E3 release; inspect it before recovering")
+        archive=additions/"interrupted"/("release-"+str(time()).replace(".","-"))
+        archive.parent.mkdir(exist_ok=True)
+        release.rename(archive)
     if recover_session:
         for path in additions.iterdir():
             if path.name.startswith(("W3.","W4.")) and path.is_dir() and not (path/"result.json").is_file():
@@ -34,25 +59,43 @@ def pressure_then_holdout(runtime,workers,recover_session=False):
         a=read(first/key/"audit.json")
         assert a["complete"]==n and not a["failed"],key
     pending={}
-    with ThreadPoolExecutor(max_workers=1) as pool:
-        while not original_release.is_file() or any(not f.done() for f in pending.values()):
+    with ThreadPoolExecutor(max_workers=min(workers,3)) as pool:
+        while True:
+            for name,task in list(pending.items()):
+                if task.done():
+                    result=task.result()
+                    assert result["status"] in ("ALL_COMPLETE",*CENSORED),(name,result)
+                    pending.pop(name)
+            waiting=set()
             for entry in sorted(stage.glob("*/result.json")):
-                record=read(entry)
+                record=available(entry)
+                if not record or record["status"] not in CENSORED:
+                    continue
                 name=record["id"]
                 dest=additions/name
-                if record["status"] in ("WALL_LIMIT","ROUND_LIMIT") and name not in pending and not dest.exists():
-                    pending[name]=pool.submit(execute,runtime,entry.parent,dest)
-            for name,task in pending.items():
-                if task.done():
-                    assert task.result()["status"]=="ALL_COMPLETE",name
+                result=available(dest/"result.json")
+                if result and result["status"] not in CENSORED:
+                    continue
+                waiting.add(name)
+                if name in pending:
+                    continue
+                archive=additions/"censored"
+                if result:
+                    rounds=read(dest/"raw/termination.json")["rounds"]
+                    saved=archive/f"{name}-{rounds:08d}"
+                    archive.mkdir(exist_ok=True)
+                    dest.rename(saved)
+                if not dest.exists():
+                    previous=sorted(archive.glob(f"{name}-*"))
+                    pending[name]=pool.submit(execute,runtime,previous[-1] if previous else entry.parent,dest)
+            if available(original_release):
+                initial=read(stage/"summary.json")
+                missing=[r["id"] for r in initial if r["status"] in CENSORED and
+                         not (additions/r["id"]/"result.json").is_file()]
+                if not waiting and not missing:
+                    break
             sleep(8)
-        remaining=[r for r in read(stage/"summary.json") if r["status"] in ("WALL_LIMIT","ROUND_LIMIT")]
-        for row in remaining:
-            leaf=additions/row["id"]
-            if not (leaf/"result.json").is_file() and not leaf.exists():
-                execute(runtime,stage/row["id"],leaf)
     rows=read(stage/"summary.json")
-    release=additions/"release"
     release.mkdir(exist_ok=True)
     paths,records={},[]
     for r in rows:
@@ -66,10 +109,7 @@ def pressure_then_holdout(runtime,workers,recover_session=False):
     combine(release,records)
     assert len(records)==112
     pressure(release/"summary.json")
-    verify(runtime,frozen)
-    if not (resume/"E4").exists():
-        assert not run_phase(runtime,resume,manifest,"E4",workers)
-        generalization(resume/"E4/summary.json")
+    resume_study(runtime,manifest,first,resume,workers)
 
 
 if __name__=="__main__":

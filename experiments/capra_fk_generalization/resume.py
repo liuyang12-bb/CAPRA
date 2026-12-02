@@ -130,7 +130,11 @@ def run(runtime, manifest, first, later, workers):
     release=HERE/"extended_pressure/release/audit.json"
     if release.is_file():
         report["E3"]=read(release)
-    output(later/"completed.json",report)
+    completion=later/"completed.json"
+    if completion.is_file():
+        assert read(completion)==report
+    else:
+        output(completion,report)
 
 
 if __name__=="__main__":

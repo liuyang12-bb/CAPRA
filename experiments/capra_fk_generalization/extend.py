@@ -27,9 +27,12 @@ def execute(runtime, prior, destination):
     worker=HERE/"warm_worker.py"
     prefix_file=worker
     extra=[]
-    if initial["status"]=="ROUND_LIMIT":
+    prefix_rounds=read(source/"termination.json")["rounds"]
+    max_rounds=6000
+    if initial["status"]=="ROUND_LIMIT" or prefix_rounds>=6000:
+        max_rounds=max(18000,prefix_rounds+12000)
         worker=HERE/"warm_worker_round_limit.py"
-        extra=[str(prefix_file)]
+        extra=[str(prefix_file),str(max_rounds)]
     scratch=runtime.parent/"capra_fk_extensions"/spec["id"]/(str(destination.stat().st_ctime_ns))
     scratch.parent.mkdir(parents=True,exist_ok=True)
     # Load the diagnostic into __main__ so the stock import audit sees only frozen modules.
@@ -41,6 +44,7 @@ def execute(runtime, prior, destination):
                        cwd=runtime,env=env,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=7260)
     prefix=list(events(source))
     continued=list(events(scratch))
+    assert len(prefix)==prefix_rounds
     assert len(continued)>len(prefix),(spec["id"],len(prefix),len(continued))
     for i,(left,right) in enumerate(zip(prefix,continued)):
         keys=lambda row:{k:v for k,v in row.items() if k!="response_cache"}
@@ -62,7 +66,7 @@ def execute(runtime, prior, destination):
     output(destination/"continuation.json",dict(censored_source=prior.relative_to(HERE).as_posix(),
            original_events_sha256=initial["events_sha256"],identical_prefix_rounds=len(prefix),
            new_runner_wall_limit=7200,new_rounds=len(continued)-len(prefix),worker_sha256=digest(worker),
-           prefix_file_sha256=digest(prefix_file),new_max_rounds=18000 if extra else 6000))
+           prefix_file_sha256=digest(prefix_file),new_max_rounds=max_rounds))
     output(destination/"spec.json",spec)
     output(destination/"result.json",result)
     print(spec["id"],result["status"],len(prefix),len(continued),flush=True)

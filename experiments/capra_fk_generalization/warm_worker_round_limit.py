@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 
 original=Path(sys.argv.pop(1))
+max_rounds=int(sys.argv.pop(1))
 namespace={"__name__":"archived_prefix_worker"}
 exec(compile(original.read_bytes(),str(original),"exec"),namespace)
 runner=namespace["runner_v2"]
@@ -10,7 +11,7 @@ stock_run=runner.run
 
 
 def run_with_full_observation(*args,**kwargs):
-    return stock_run(*args,max_rounds=18000,**kwargs)
+    return stock_run(*args,max_rounds=max_rounds,**kwargs)
 
 
 runner.run=run_with_full_observation
