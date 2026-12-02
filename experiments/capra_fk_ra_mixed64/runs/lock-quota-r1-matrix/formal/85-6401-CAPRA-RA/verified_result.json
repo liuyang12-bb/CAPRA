@@ -1,0 +1,141 @@
+{
+  "level": 85,
+  "seed": 6401,
+  "method": "CAPRA-RA",
+  "audit": "PASS",
+  "status": "RA_INFEASIBLE_FIXED_GPU",
+  "total": 1000,
+  "completed": 6,
+  "completion_rate": 0.006,
+  "rounds": 1110,
+  "jct": null,
+  "makespan": null,
+  "aggregate_goodput": 22.76543004154987,
+  "accounting": {
+    "gpu_training": 834489.0,
+    "gpu_recovery": 47155.0,
+    "gpu_allocated": 883020.0,
+    "progress": 1516177.6407672213
+  },
+  "gpu_utilization": {
+    "gpu_training": 0.1957791385135135,
+    "gpu_recovery": 0.01106301614114114,
+    "gpu_allocated": 0.20716497747747747
+  },
+  "pressure": {
+    "cpu": 691.3750000000003,
+    "ram": -22309.952499999992,
+    "rho": 1468.3999260259295
+  },
+  "placement_counts": {
+    "fixed": 2014,
+    "new": 13,
+    "first_start": 13,
+    "reconfigured_in_place": 23,
+    "required_replacements": 34,
+    "successful": 47,
+    "fallback": 2,
+    "unnecessary_migrations": 0,
+    "destination_RAM-rich": 26,
+    "destination_Balanced": 17,
+    "destination_CPU-rich": 27
+  },
+  "candidate_selected": {
+    "RA": 1109
+  },
+  "candidate_failures": {},
+  "timings": {
+    "RA_seconds": {
+      "mean": 0.0021849348962994447,
+      "p50": 0.0015055000039865263,
+      "p95": 0.005768260003242175,
+      "p99": 0.009085400005278651,
+      "max": 0.016254699999990407
+    },
+    "RA_allocator_seconds": {
+      "mean": 0.0015401436431053985,
+      "p50": 0.0008894000056898221,
+      "p95": 0.004683600003772877,
+      "p99": 0.006398459995107281,
+      "max": 0.009682399999292102
+    },
+    "RA_phi_seconds": {
+      "mean": 1.805211917233315e-05,
+      "p50": 1.6200006939470768e-05,
+      "p95": 3.786000015679746e-05,
+      "p99": 4.679199977545069e-05,
+      "max": 6.230000144569203e-05
+    },
+    "decision_seconds": {
+      "mean": 0.042987464833087435,
+      "p50": 0.02510420000180602,
+      "p95": 0.1734767599977202,
+      "p99": 0.2168781559998753,
+      "max": 0.300898599998618
+    },
+    "gpu_stage_seconds": {
+      "mean": 0.04005275662751631,
+      "p50": 0.023146200001065154,
+      "p95": 0.16867751999961905,
+      "p99": 0.21489293200487766,
+      "max": 0.2934651000032318
+    },
+    "reference_seconds": {
+      "mean": 0.0003689455365654727,
+      "p50": 0.0003358999965712428,
+      "p95": 0.0007155600018450058,
+      "p99": 0.0008977880008751531,
+      "max": 0.0014373999947565608
+    },
+    "commit_seconds": {
+      "mean": 0.0001895182145470997,
+      "p50": 6.230000144569203e-05,
+      "p95": 0.00014984000008553194,
+      "p99": 0.0029670360000454837,
+      "max": 0.009139599998889025
+    }
+  },
+  "counters": {
+    "rounds": 1110,
+    "transition_start": 13,
+    "transition_migration": 34,
+    "transition_reconfigure": 23,
+    "transition_aux_update": 5,
+    "retained_quota_fallback_rounds": 2,
+    "retained_quota_fallback_jobs": 2
+  },
+  "wall_seconds": 85.98091219999333,
+  "peak_rss_bytes": null,
+  "certificate": {
+    "verified_fixed_gpu_infeasible": true,
+    "round": 1110,
+    "protected": {
+      "imagenet-6401-0009": "dgx-ext:0",
+      "imagenet-6401-0005": "dgx-ext:1",
+      "bert-6401-0012": "dgx-ext:2",
+      "imagenet-6401-0008": "rtx:0",
+      "imagenet-6401-0010": "rtx:1",
+      "deepspeech2-6401-0011": "rtx:2"
+    },
+    "infeasible_gpu_types": {
+      "dgx-ext": {
+        "free_gpu_by_node": {
+          "dgx-ext:0": 4,
+          "dgx-ext:1": 4,
+          "dgx-ext:2": 4
+        },
+        "pending_job_gpu": {
+          "imagenet-6401-0006": 8
+        }
+      }
+    },
+    "source": "runs/lock-quota-r1/formal/85-6401-CAPRA-RA",
+    "sealed": {
+      "start.json": "179a0b06da64738adbf19c491e3f1d03b50a527c221956ce726e0f602d57bfbe",
+      "failure.json": "c7e79b7cc16e5e0f1c14b06d5e094fd8de884ebe0d1cc63318d65436947f723d",
+      "uncommitted_decision.json": "382f8879a498ced43a668475101974b922c00d119fc94ce2de7dc11b06856916",
+      "events.jsonl.gz": "9768290b63f48c98bc8ff5ab0eb005b2914ebf666a0ce7d0d0f5fb332af17478"
+    }
+  },
+  "execution": "original_failed_R1_attempt"
+}

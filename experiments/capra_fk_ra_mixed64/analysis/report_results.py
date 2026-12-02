@@ -22,7 +22,13 @@ def table(path, rows):
 
 
 def records(path):
-    return [json.loads(p.read_bytes()) for p in sorted(path.glob("*/result.json"))]
+    result = []
+    for cell in sorted(p for p in path.glob("*") if p.is_dir()):
+        verified = cell/"verified_result.json"
+        saved = verified if verified.exists() else cell/"result.json"
+        if saved.is_file():
+            result.append(json.loads(saved.read_bytes()))
+    return result
 
 
 def get_jct(row, field):
@@ -107,15 +113,16 @@ def plot(pilot, complete, output):
         plt.close(fig)
 
 
-def report(root, output):
+def report(root, output, pilot_root=None):
     output.mkdir(parents=True,exist_ok=True)
     method_order = {m:i for i,m in enumerate(METHODS)}
     order = lambda r:(r["level"],r["seed"],method_order[r["method"]])
-    pilot = _format_rows(sorted(records(root/"pilot"),key=order),"pilot")
+    pilot_root = pilot_root or root/"pilot"
+    pilot = _format_rows(sorted(records(pilot_root),key=order),"pilot")
     formal = _format_rows(sorted(records(root/"formal"),key=order),"formal")
     complete = [r for r in formal if r["status"]=="ALL_COMPLETE" and r["audit"]=="PASS" and r["completed"]==1000]
     table(output/"conditions.csv",pilot+formal)
-    table(output/"pilot_same_state.csv",same_state(root/"pilot"))
+    table(output/"pilot_same_state.csv",same_state(pilot_root))
     pairs, summary = pair(complete)
     table(output/"formal_pairs.csv",pairs)
     (output/"formal_pair_intervals.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf8")
@@ -141,6 +148,8 @@ def _format_rows(rows,label):
             migrations=counts.get("transition_migration",0) if counts else None,
             decision_p50=timing.get("p50"),decision_p95=timing.get("p95"),decision_p99=timing.get("p99"),
             unnecessary_ra_migrations=r.get("placement_counts",{}).get("unnecessary_migrations"),
+            retained_quota_rounds=counts.get("retained_quota_fallback_rounds",0) if counts else None,
+            retained_quota_jobs=counts.get("retained_quota_fallback_jobs",0) if counts else None,
             failure=failure.get("error")))
     return result
 
@@ -149,8 +158,9 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--root",type=Path,default=HERE/"runs")
     parser.add_argument("--output",type=Path,default=HERE/"results")
+    parser.add_argument("--pilot-root",type=Path)
     a=parser.parse_args()
-    result=report(a.root,a.output)
+    result=report(a.root,a.output,a.pilot_root)
     (a.output/"status.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf8")
     print("pilot",len(result["pilot"]),"formal attempted",result["attempted"],
           "formal complete",result["formal_completed"])

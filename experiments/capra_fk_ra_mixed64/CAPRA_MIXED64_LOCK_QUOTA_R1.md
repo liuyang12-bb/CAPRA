@@ -14,4 +14,12 @@ R1 只在独立运行的 CAPRA-RA 中启用。原比例放置和原回退均不�
 
 [6401 修复边界审计](checks/lock-quota-r1-replay/regression_receipt.json) · [五方法预检回归](runs/lock-quota-r1/pilot_regression.json)
 
+## 6401 后续的固定 GPU 碎片
+
+R1 原生正式首批在 6401 RA-only 的零基轮 1,110 遇到另一个约束。三个 dgx-ext 节点在从 Sia 合约保留当前作业后，各剩 4 GPU。ImageNet `imagenet-6401-0006` 需要在一个节点使用 8 GPU。忽略所有 CPU/RAM 限制时依然无法放置。R1 配额例外在这个状态无法创造 GPU 槽。这轮提交以前终止，R1 首次尝试与其他七个随原驱动器联动停止的前缀均保留。
+
+后续驱动器先校对 R1 的同一份冻结令牌。它将这种可以由独立 GPU 装箱证书证明的 RA-only 终止记为 `RA_INFEASIBLE_FIXED_GPU`，在仍要求同一冻结代码的情况下启动其余格。证书检查原始状态连续性、未提交的 Sia GPU 合约、原恢复锁、严格固定节点 GPU 槽、Sia 参考可行见证和已提交前缀。失败轨迹保持原样。普通不完整结果仅作删失记录。任何无法独立认证的新失败会停止后续分派。容量阶段仍按 85%、70%、100% 的顺序。
+
+[R1 原始停止记录](runs/lock-quota-r1/formal-85.json) · [6401 GPU 不可行证书](runs/lock-quota-r1-matrix/formal/85-6401-CAPRA-RA/audited_prefix/certificate.json) · [续跑矩阵](runs/lock-quota-r1-matrix/)
+
 [首次失败证据和前缀](runs/diagnostic/85-6401-CAPRA-RA/) · [首次正式矩阵状态](runs/formal-85.json) · [R1 冻结和运行状态](runs/lock-quota-r1/)

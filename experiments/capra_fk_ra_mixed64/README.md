@@ -24,3 +24,5 @@ $out = '.cache/mixed64_reproduction'
 单个 64 GPU 仿真可通过 `python -m capra.runner_fk_ra --help` 查看入口。原始账本为 `events.jsonl.gz`，另有逐作业 CSV、压力 CSV、节点资源 CSV 和校验文件。
 
 归档的首次 85% 矩阵因为 6401 RA-only 的锁定比例配额冲突停止。复现首版失败时使用提交 `231811f68308254b2a5982a055f8ecb5ca794d6f` 及其文档。R1 运行命令见上方，原失败现场的 R1 边界验证由 `analysis/verify_lock_quota_replay.py` 执行，验证运行须保存在独立实验工作树。
+
+R1 初次正式尝试跨过原配额冲突，随后遇到固定节点的纯 GPU 碎片。使用相同冻结版继续原矩阵的入口为 `analysis/continue_lock_quota_matrix.py`。该驱动器复用 `runs/lock-quota-r1/` 中保存的原始异常和预检，产生独立的 `runs/lock-quota-r1-matrix/`。评估脚本可通过 `--pilot-root runs/lock-quota-r1/pilot` 注入同一预检记录，命令中的路径以实验目录为基准。
