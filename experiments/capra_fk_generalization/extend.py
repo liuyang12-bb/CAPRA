@@ -1,0 +1,73 @@
+"""Extend an audited WALL_LIMIT trajectory after validating physical state round by round."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import gzip
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+from harness import HERE, METHOD, csv_file, digest, environment, events, measure, output, read
+from metrics import first_change
+
+
+def execute(runtime, prior, destination):
+    initial=read(prior/"result.json")
+    assert initial["status"]=="WALL_LIMIT" and initial["completed"]<80
+    spec=read(prior/"spec.json")
+    assert all(initial[k]==v for k,v in spec.items())
+    source=prior/"raw"
+    assert read(source/"v2_audit.json")["status"]=="PASS"
+    raw_hash=read(source/"output_hashes.json")
+    assert digest(source/"events.jsonl.gz")==initial["events_sha256"]
+    assert all(digest(source/name)==h for name,h in raw_hash.items())
+    env=dict(environment(runtime),CAPRA_COST_FACTOR=str(spec["factor"]),CAPRA_EVAL_WINDOW=str(spec["horizon"]),
+             CAPRA_STUDY_CLUSTER=str(runtime/spec["cluster"]))
+    destination.mkdir(parents=True,exist_ok=False)
+    worker=HERE/"warm_worker.py"
+    scratch=runtime.parent/"capra_fk_extensions"/spec["id"]/(str(destination.stat().st_ctime_ns))
+    scratch.parent.mkdir(parents=True,exist_ok=True)
+    # Load the diagnostic into __main__ so the stock import audit sees only frozen modules.
+    entry="import sys;from pathlib import Path;p=Path(sys.argv.pop(1));exec(compile(p.read_bytes(),str(p),'exec'))"
+    args=[str(source/"events.jsonl.gz"),str(scratch),str(source/"start.json"),
+          str(runtime/spec["trace"]),METHOD[spec["method"]],str(runtime/"data"/(spec["profile"]+".json")),"7200"]
+    with (destination/"resume.log").open("xb") as log:
+        subprocess.run([sys.executable,"-B","-X","utf8","-c",entry,str(worker),*args],
+                       cwd=runtime,env=env,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=7260)
+    prefix=list(events(source))
+    continued=list(events(scratch))
+    assert len(continued)>len(prefix),(spec["id"],len(prefix),len(continued))
+    for i,(left,right) in enumerate(zip(prefix,continued)):
+        keys=lambda row:{k:v for k,v in row.items() if k!="response_cache"}
+        difference=first_change(keys(left),keys(right),strict=False)
+        assert difference is None,(spec["id"],i,difference)
+    raw=destination/"raw"
+    raw.mkdir()
+    shutil.copyfile(scratch/"start.json",raw/"start.json")
+    shutil.copyfile(scratch/"termination.json",raw/"termination.json")
+    with gzip.open(raw/"events.jsonl.gz","wt",encoding="utf8") as stream:
+        for row in (*prefix,*continued[len(prefix):]):
+            stream.write(json.dumps(row,allow_nan=False)+"\n")
+    output(raw/"output_hashes.json",{nm:digest(raw/nm) for nm in ("start.json","termination.json","events.jsonl.gz")})
+    audit="import sys;from capra.audit_v2 import audit;audit(sys.argv[1])"
+    with (destination/"audit.log").open("xb") as log:
+        subprocess.run([sys.executable,"-B","-X","utf8","-c",audit,str(raw)],
+                       cwd=runtime,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
+    result=dict(spec,**measure(raw,spec),source="verified_wall_extension")
+    output(destination/"continuation.json",dict(censored_source=prior.relative_to(HERE).as_posix(),
+           original_events_sha256=initial["events_sha256"],identical_prefix_rounds=len(prefix),
+           new_runner_wall_limit=7200,new_rounds=len(continued)-len(prefix),worker_sha256=digest(worker)))
+    output(destination/"spec.json",spec)
+    output(destination/"result.json",result)
+    print(spec["id"],result["status"],len(prefix),len(continued),flush=True)
+    return result
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("runtime",type=Path)
+    p.add_argument("id",nargs="+")
+    args=p.parse_args()
+    for name in args.id:
+        execute(args.runtime.resolve(),HERE/"resumed_runs/E3"/name,HERE/"extended_pressure"/name)
