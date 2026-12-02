@@ -1,6 +1,7 @@
 """Independent checks and metrics from the sealed FK-RA event ledger."""
 from collections import Counter, defaultdict
 import csv
+from functools import lru_cache
 import gzip
 from itertools import permutations
 import json
@@ -60,6 +61,35 @@ def _stable(before, groups, fixed, current, locks, remaining, apps, costs, seen)
         assert winner is not None
         result.update(winner[2])
     return result
+
+
+def _strict_extension_fits(plan, protected, locks, nodes, quota):
+    """Independently try all placements with proportional non-locked quotas."""
+    free = {nid: [n[f] for f in ("gpus", "cpu", "ram")] for nid, n in nodes.items()}
+    for job, nid in protected.items():
+        g = plan[job]["gpus"]
+        c, m = (locks[job]["cpu"], locks[job]["ram"]) if job in locks else quota(nid, g)
+        free[nid] = [v - u for v, u in zip(free[nid], (g, c, m))]
+        if min(free[nid]) < -1e-7:
+            return False
+    lanes, requested = defaultdict(list), defaultdict(list)
+    for nid, (g, c, m) in free.items():
+        cpu, ram = quota(nid, 1)
+        slots = max(s for s in range(g + 1) if s * cpu <= c + 1e-7 and s * ram <= m + 1e-7)
+        lanes[nodes[nid]["gpu_type"]].append(slots)
+    for job in plan.keys() - protected.keys():
+        requested[plan[job]["gpu_type"]].append(plan[job]["gpus"])
+
+    @lru_cache(maxsize=None)
+    def fit(lane, sizes):
+        if not sizes:
+            return True
+        for i, size in enumerate(lane):
+            if size >= sizes[0] and fit(lane[:i] + (size - sizes[0],) + lane[i + 1:], sizes[1:]):
+                return True
+        return False
+
+    return all(fit(tuple(lanes[t]), tuple(sorted(req, reverse=True))) for t, req in requested.items())
 
 
 def audit(directory):
@@ -175,6 +205,38 @@ def audit(directory):
                     assert all(a[k]["node"] == nid for k,nid in preserved.items())
                     assert meta["allocator_calls_during_placement"] == 0
                     assert meta["allocator_calls"] == len({a["node"] for a in a.values()})
+                    exception = meta.get("retained_quota_fallback")
+                    if exception:
+                        assert start["method"] == "CAPRA-RA" and meta["counts"]["fallback"] == 1
+                        assert exception["reason"] == "EXACT_RECOVERY_LOCK_CONFLICT"
+                        assert exception["proportional_failure"]["reason"]
+
+                        def proportional_quota(nid, g):
+                            n = nodes[nid]
+                            return n["cpu"]*g/n["gpus"], n["ram"]*g/n["gpus"]
+
+                        normalized = {}
+                        for job, hold in locks.items():
+                            c, m = proportional_quota(hold["node"], hold["gpus"])
+                            normalized[job] = dict(hold, cpu=c, ram=m)
+                        protected = {**fixed, **protected}
+                        assert not _strict_extension_fits(plan, protected, locks, nodes, proportional_quota)
+                        assert _strict_extension_fits(plan, protected, normalized, nodes, proportional_quota)
+                        pins = exception["allocations"]
+                        assert pins and pins.keys() <= protected.keys() - locks.keys()
+                        for job, old in pins.items():
+                            assert old == current[job] == a[job] and protected[job] == old["node"]
+                            nid, g = old["node"], old["gpus"]
+                            c, m = proportional_quota(nid, g)
+                            assert old["rho"] + 1e-9 >= rho(job, g, c, m)
+                            assert old["cpu"] <= response.data["cpu_axis"][-1]*g + 1e-7
+                            assert old["ram"] <= response.data["ram_axis"][-1]*g + 1e-7
+                            excess = {f: sum(hold[f] - normalized[k][f] for k, hold in locks.items()
+                                             if hold["node"] == nid) for f in ("cpu", "ram")}
+                            assert (excess["cpu"] > 1e-7 and old["cpu"] + 1e-7 < c
+                                    or excess["ram"] > 1e-7 and old["ram"] + 1e-7 < m)
+                        counters["retained_quota_fallback_rounds"] += 1
+                        counters["retained_quota_fallback_jobs"] += len(pins)
                     initial = meta["initial_after_fixed"]
                     projected = {nid: (v["projected_cpu_pressure"], v["projected_ram_pressure"], v["free_gpu"])
                                  for nid,v in initial.items()}

@@ -1,0 +1,88 @@
+{
+  "audit": "PASS",
+  "identical_prefix_rounds": 1105,
+  "first_previously_failing_round": 1105,
+  "original": {
+    "identical_rounds": 1105,
+    "rerun_role": "diagnostic",
+    "original_trace_sha256": "5ee71592c34c3ba67aa90dcd1760b54a36f3f6787d0a70de29f3388ac89d914c",
+    "original_failure_sha256": "d260e0dfb7c2a289caed8b781c9539b685e242907cec9002db061c2811288d7d",
+    "replay_failure": "RAInfeasible('PROTECTED_CURRENT_PROPORTIONAL_RESERVATION')",
+    "prefix_audit": "PASS"
+  },
+  "retained": {
+    "bert-6401-0012": {
+      "node": "dgx-ext:2",
+      "gpu_type": "dgx-ext",
+      "gpus": 2,
+      "cpu": 2.0,
+      "ram": 41.66,
+      "rho": 1.0
+    }
+  },
+  "recovery_locks": {
+    "imagenet-6401-0006": {
+      "node": "dgx-ext:2",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "cpu": 16.0,
+      "ram": 250.0,
+      "rho": 1.15
+    }
+  },
+  "recovery_remaining": {
+    "imagenet-6401-0006": 130.0
+  },
+  "host_usage": {
+    "aws:0": [
+      0,
+      0.0,
+      0.0
+    ],
+    "aws:1": [
+      0,
+      0.0,
+      0.0
+    ],
+    "aws:2": [
+      0,
+      0.0,
+      0.0
+    ],
+    "aws:3": [
+      0,
+      0.0,
+      0.0
+    ],
+    "dgx-ext:0": [
+      8,
+      25.5,
+      318.75
+    ],
+    "dgx-ext:1": [
+      4,
+      15.3,
+      250.0
+    ],
+    "dgx-ext:2": [
+      6,
+      18.0,
+      291.65999999999997
+    ],
+    "rtx:0": [
+      8,
+      25.5,
+      318.75
+    ],
+    "rtx:1": [
+      8,
+      15.3,
+      500.0
+    ],
+    "rtx:2": [
+      8,
+      20.4,
+      425.0
+    ]
+  }
+}

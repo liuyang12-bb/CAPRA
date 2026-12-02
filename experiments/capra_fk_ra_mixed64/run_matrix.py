@@ -15,6 +15,7 @@ from validate_inputs import validate
 ROOT = HERE.parents[1]
 METHODS = ("SIA-P", "CAPRA-F", "CAPRA-FK", "CAPRA-RA", "CAPRA-FK-RA")
 BASE = "9ea38ce89afd36a5f2fd22110b1c522de0abcafc"
+REVISION = "CAPRA_V2_2_FK_RA_LOCK_QUOTA_R1"
 PILOT_ROUNDS = 2000
 SIMULATION_WALL_LIMIT = 86400
 PILOT_WALL_LIMIT = 3600
@@ -50,7 +51,7 @@ def freeze():
     immutable = [ROOT/f for f in ("data/responses.json", "third_party/sia/sia-simulator/job.py",
                                  "third_party/sia/sia-simulator/sia.py",
                                  "third_party/sia/sia-simulator/applications.py")]
-    return dict(base=BASE, methods=METHODS, formal=specs(), pilot_seed=PILOT,
+    return dict(base=BASE, revision=REVISION, methods=METHODS, formal=specs(), pilot_seed=PILOT,
                 pilot_rounds=PILOT_ROUNDS, max_rounds=FINAL_ROUNDS, wall_seconds=SIMULATION_WALL_LIMIT,
                 interval=60, horizon=180, data_and_code={p.relative_to(ROOT).as_posix():digest(p)
                                   for p in (*inputs,*code,*immutable)})
@@ -143,6 +144,16 @@ def formal(output, workers):
     assert read(output/"pilot.json")["passed"], "PILOT_NOT_RELEASED"
     manifest = read(output/"study_freeze.json")
     assert manifest == json.loads(json.dumps(freeze())), "FROZEN_STUDY_CHANGED"
+    earlier = read(HERE/"runs/study_freeze.json")
+    assert all(manifest[k] == earlier[k] for k in ("formal","pilot_seed","max_rounds","wall_seconds",
+           "interval","horizon")), "ORIGINAL_EXPERIMENT_CHANGED"
+    prefix = INPUTS.relative_to(ROOT).as_posix() + "/"
+    unchanged = [p for p in earlier["data_and_code"] if p.startswith(prefix)
+                 or p.startswith(("data/","third_party/"))]
+    unchanged.extend("src/capra/" + p for p in ("gpu_stage.py","node_allocator.py","placement.py",
+                                                "execution.py","costs.py"))
+    assert unchanged and all(manifest["data_and_code"][p] == earlier["data_and_code"][p]
+                             for p in unchanged), "ORIGINAL_INPUTS_CHANGED"
     for level in LEVELS:
         name = output/f"formal-{level}.json"
         if name.is_file():
@@ -161,7 +172,7 @@ def formal(output, workers):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("stage",choices=("pilot","formal"))
-    parser.add_argument("--output",type=Path,default=HERE/"runs")
+    parser.add_argument("--output",type=Path,default=HERE/"runs/lock-quota-r1")
     parser.add_argument("--workers",type=int,default=5)
     args = parser.parse_args()
     assert args.workers > 0

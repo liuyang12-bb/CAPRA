@@ -23,7 +23,7 @@ from .resource_reference import ReferenceResponses, ResourceReferences
 from .runner_v2 import convert, dump, sha
 from .upstream import APPLICATIONS, Job, ROOT
 
-VERSION = "CAPRA_V2_2_FK_RA"
+VERSION = "CAPRA_V2_2_FK_RA_LOCK_QUOTA_R1"
 INTERVAL = 60
 
 
@@ -158,7 +158,14 @@ def simulate(input_path, cluster_path, method, destination, *, max_rounds, wall_
                 t2 = perf_counter()
                 placer = PlacementFKRA(plan, nodes, apps, response, current, locks, remaining, costs, seen,
                                        references, reservations)
-                allocation, choice = placer.select(method)
+                try:
+                    allocation, choice = placer.select(method)
+                except Exception:
+                    dump(output / "uncommitted_decision.json", dict(
+                        round=round_id, time=now, plan=serialized(plan), current=serialized(current),
+                        locks=serialized(locks), lock_remaining=remaining, gpu_stage=gpu_log,
+                        reference=mapping))
+                    raise
                 t3 = perf_counter()
                 transitions, usage, predictions = commit_v2(
                     [jobs[k] for k in sorted(relevant)], plan, allocation, nodes,

@@ -14,6 +14,7 @@ from capra.identity import reference
 from capra.identity_multi import stabilize_multi
 from capra.placement import Placement
 from capra.placement_fk_ra import PlacementFKRA
+from capra.quota_lock_fallback import retained_lock_conflict_quotas
 from capra.resource_aware_placement import RAInfeasible, ResourceAwarePlacement
 from capra.resource_pressure import ResourcePressureState
 from capra.resource_reference import ReferenceResponses, ResourceReferences
@@ -191,6 +192,97 @@ class ResourceTests(TestCase):
             n = next(n for n in self.nodes if n.id == v.node)
             self.assertTrue(self.response.legal(v.gpus, v.cpu, v.ram, n))
             self.assertGreaterEqual(v.rho + 1e-9, self.response.rho(apps[k], 2, n.cpu / 2, n.ram / 2))
+
+
+    def test_lock_conflict_does_not_accept_rho_below_proportional(self):
+        node = self.nodes[0]
+        held = Allocation(node.id, "aws", 2, 10, 200, 1.)
+        below_floor = Allocation(node.id, "aws", 2, 2, 200, 1.)
+        plans = {k: plan(k, 2, node.id) for k in ("hold", "old")}
+        apps = {"hold": "N", "old": "C"}
+        current = {"hold": held, "old": below_floor}
+        chooser = PlacementFKRA(plans, [node], apps, self.response, current,
+                                {"hold": held}, {"hold": 30.}, self.costs, set(current))
+        with self.assertRaisesRegex(RAInfeasible, "PROTECTED_CURRENT_PROPORTIONAL_RESERVATION"):
+            chooser.select("CAPRA-RA")
+
+    def test_gpu_fragmentation_alone_does_not_enable_quota_exception(self):
+        locks = {"hold": Allocation("aws:0", "aws", 1, 6, 100, 1.)}
+        current = {**locks, "old": Allocation("aws:1", "aws", 1, 1, 20, 1.)}
+        plans = {"hold": plan("hold", node="aws:0"), "old": plan("old"), "waiting": plan("waiting", 4)}
+        fixed = {k: a.node for k, a in current.items()}
+        self.assertEqual(retained_lock_conflict_quotas(plans, self.nodes, dict.fromkeys(plans, "N"),
+                                                     self.response, current, locks, fixed), {})
+
+    def test_ram_lock_can_retain_an_eligible_current_quota(self):
+        node = self.nodes[0]
+        held = Allocation(node.id, "aws", 2, 6, 300, 1.)
+        old = Allocation(node.id, "aws", 2, 6, 80, 1.)
+        plans = {k: plan(k, 2, node.id) for k in ("hold", "old")}
+        current = {"hold": held, "old": old}
+        chooser = PlacementFKRA(plans, [node], dict.fromkeys(plans, "N"), self.response, current,
+                                {"hold": held}, {"hold": 25.}, self.costs, set(current))
+        allocation, choice = chooser.select("CAPRA-RA")
+        self.assertEqual(allocation, current)
+        pins = choice["candidates"][0]["ra"]["retained_quota_fallback"]["allocations"]
+        self.assertEqual(set(pins), {"old"})
+
+    def test_a_second_old_quota_is_pinned_only_if_needed(self):
+        node = self.nodes[0]
+        held = Allocation(node.id, "aws", 2, 8, 200, 1.)
+        a = Allocation(node.id, "aws", 1, 1, 100, 1.)
+        plans = {"hold": plan("hold", 2, node.id), "a": plan("a", node=node.id),
+                 "b": plan("b", node=node.id)}
+        roles = dict.fromkeys(plans, "N")
+        fixed = dict.fromkeys(plans, node.id)
+        current = {"hold": held, "a": a, "b": a}
+        pins = retained_lock_conflict_quotas(plans, [node], roles, self.response,
+                                             current, {"hold": held}, fixed)
+        self.assertEqual(pins, {"a": a})
+        more_cpu = replace(held, cpu=10.)
+        pins = retained_lock_conflict_quotas(plans, [node], roles, self.response,
+                                             current, {"hold": more_cpu}, fixed)
+        self.assertEqual(pins, {"a": a, "b": a})
+
+
+class LockQuotaIncident(TestCase):
+    def setUp(self):
+        study = ROOT / "experiments/capra_fk_ra_mixed64"
+        proof = json.loads((study / "runs/diagnostic/85-6401-CAPRA-RA/uncommitted_contract.json").read_bytes())
+        cluster = json.loads((study / "inputs/cluster-85.json").read_bytes())
+        self.nodes = [Node(**node) for node in cluster["nodes"]]
+        self.plan = {k: JobGpuPlan(**v) for k, v in proof["plan"].items()}
+        self.apps = {k: k.split("-", 1)[0] for k in self.plan}
+        self.current = {k: Allocation(**v) for k, v in proof["current"].items()}
+        self.locks = {k: Allocation(**v) for k, v in proof["locks"].items()}
+        self.remaining = proof["lock_remaining"]
+        self.response = ReferenceResponses(ROOT / "data/responses.json")
+        self.costs = {app: dict.fromkeys({n.gpu_type for n in self.nodes}, c)
+                      for app, c in (("bert", 120.), ("deepspeech2", 25.), ("imagenet", 250.))}
+        self.job = "bert-6401-0012"
+
+    def chooser(self, locks=None):
+        locks = self.locks if locks is None else locks
+        remaining = {k: self.remaining[k] for k in locks}
+        return PlacementFKRA(self.plan, self.nodes, self.apps, self.response, self.current,
+                            locks, remaining, self.costs, set(self.current))
+
+    def test_retains_exact_bert_and_the_real_recovery_lock(self):
+        allocation, decision = self.chooser().select("CAPRA-RA")
+        self.assertEqual(allocation[self.job], self.current[self.job])
+        self.assertEqual({k: allocation[k] for k in self.locks}, self.locks)
+        self.assertEqual(decision["candidates"][0]["score"]["jobs"][self.job]["kind"], "unchanged")
+        exception = decision["candidates"][0]["ra"]["retained_quota_fallback"]
+        self.assertEqual(set(exception["allocations"]), {self.job})
+        self.assertEqual(exception["reason"], "EXACT_RECOVERY_LOCK_CONFLICT")
+        validate(self.plan, allocation, self.nodes, self.locks)
+
+    def test_other_modes_remain_on_the_original_path(self):
+        _, decision = self.chooser().select("CAPRA-FK-RA")
+        self.assertFalse(decision["candidates"][-1]["feasible"])
+        self.assertNotIn("retained_quota_fallback", decision["candidates"][-1]["ra"])
+        _, decision = self.chooser(locks={}).select("CAPRA-RA")
+        self.assertNotIn("retained_quota_fallback", decision["candidates"][0]["ra"])
 
 
 class PublicProfilesAndRegressions(TestCase):

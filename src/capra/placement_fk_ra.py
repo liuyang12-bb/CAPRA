@@ -8,6 +8,7 @@ from .gpu_packing import GpuPacking
 from .identity_multi import stabilize_multi
 from .node_allocator import NodeAllocator
 from .placement import CandidateInfeasible, HORIZON, Placement
+from .quota_lock_fallback import retained_lock_conflict_quotas
 from .resource_aware_placement import RAInfeasible, ResourceAwarePlacement
 from .resource_reference import ResourceReferences
 
@@ -85,6 +86,8 @@ class PlacementFKRA(Placement):
                                         self.current, self.locks, self.remaining, self.costs,
                                         self.started, self.reservations)
         prior = None
+        retained_quotas = {}
+        proportional_failure = None
         started = perf_counter()
         calls = self.allocator.calls
         try:
@@ -93,9 +96,23 @@ class PlacementFKRA(Placement):
             if not allow_fallback:
                 raise
             prior = dict(reason=str(failure), diagnostics=failure.diagnostics)
-            result = choice.build(fallback=True)
+            try:
+                result = choice.build(fallback=True)
+            except RAInfeasible as blocked:
+                proportional_failure = dict(reason=str(blocked), diagnostics=blocked.diagnostics)
+                retained_quotas = retained_lock_conflict_quotas(
+                    self.plan, self.nodes, self.apps, self.response, self.current, self.locks,
+                    choice.protected_unchanged())
+                if not retained_quotas:
+                    raise
+                result = choice.build(fallback=True, retained_quotas=retained_quotas)
         seconds = perf_counter() - started
         assert calls == self.allocator.calls
+        if retained_quotas:
+            # Only this candidate's resource allocator sees the quota pins.
+            # Scoring, node identity and commit keep the original recovery locks.
+            self.allocator = MeasuredAllocator(self.plan, self.nodes, self.apps, self.response,
+                                               self.current, {**self.locks, **retained_quotas})
         a, quota = self.allocator.layout(result.layout)
         scored = self.finish("RA", a, quota, result.protected)
         for job in result.diagnostics["jobs"]:
@@ -103,6 +120,10 @@ class PlacementFKRA(Placement):
         scored["ra"] = dict(**result.diagnostics, fallback_failure=prior,
                             construction_seconds=seconds, allocator_calls=self.allocator.calls - calls,
                             allocator_calls_during_placement=0)
+        if retained_quotas:
+            scored["ra"]["retained_quota_fallback"] = dict(
+                reason="EXACT_RECOVERY_LOCK_CONFLICT", allocations=serialized(retained_quotas),
+                proportional_failure=proportional_failure)
         # The identity step may permute only equivalent bins and must hold fixed jobs.
         assert all(scored["allocations"][k].node == nid for k, nid in result.protected.items())
         return scored

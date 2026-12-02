@@ -38,8 +38,8 @@ class ResourcePressureState:
         self.projected_cpu_demand += allocation.cpu
         self.projected_ram_demand += allocation.ram
 
-    def add(self, gpus, reference):
-        cpu, ram = self.fallback(gpus)
+    def add(self, gpus, reference, quota=None):
+        cpu, ram = self.fallback(gpus) if quota is None else (quota.cpu, quota.ram)
         assert self.fits(gpus, cpu, ram)
         self.used_gpu += gpus
         self.proportional_cpu += cpu

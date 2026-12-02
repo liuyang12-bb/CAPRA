@@ -4,7 +4,7 @@
 
 - [基线源码审计](CAPRA_FK_RA_BASELINE_AUDIT.md) · [算法设计](CAPRA_FK_RA_DESIGN.md) · [实现与回归](CAPRA_FK_RA_IMPLEMENTATION.md) · [联合画像引用](CAPRA_RESOURCE_REFERENCE.md)
 - [负载与集群](CAPRA_MIXED64_WORKLOAD_DESIGN.md) · [正式矩阵](CAPRA_MIXED64_EXPERIMENT_PLAN.md) · [结果和证据范围](CAPRA_MIXED64_RESULTS.md)
-- [冻结输入与来源](inputs/) · [历史回归证据](checks/) · [预检与正式账本](runs/) · [CSV 和图表](results/)
+- [冻结输入与来源](inputs/) · [历史回归证据](checks/) · [首次矩阵与失败诊断](runs/) · [R1 回退规则与结果](CAPRA_MIXED64_LOCK_QUOTA_R1.md)
 
 在本分支工作树根运行，使用 Python 3.10 和 `requirements_v2.lock.txt` 的依赖。把虚拟环境路径改为实际使用的 Python 路径。下列命令写入独立的复现实验目录。
 
@@ -18,10 +18,9 @@ $out = '.cache/mixed64_reproduction'
 & $py -X utf8 -B "$study/verify_regression.py"
 & $py -X utf8 -B "$study/run_matrix.py" pilot --output $out --workers 5
 & $py -X utf8 -B "$study/run_matrix.py" formal --output $out --workers 8
-& $py -X utf8 -B "$study/analysis/replay_failed_round.py" --root $out
 & $py -X utf8 -B "$study/analysis/report_results.py" --root $out --output '.cache/mixed64_report'
 ```
 
 单个 64 GPU 仿真可通过 `python -m capra.runner_fk_ra --help` 查看入口。原始账本为 `events.jsonl.gz`，另有逐作业 CSV、压力 CSV、节点资源 CSV 和校验文件。
 
-归档的 85% 正式首批因为 6401 RA-only 的锁定比例配额冲突停止。研究结果报告列出完整冲突算式、首次尝试和同状态重放。新的重跑使用独立输出位置保存诊断。
+归档的首次 85% 矩阵因为 6401 RA-only 的锁定比例配额冲突停止。复现首版失败时使用提交 `231811f68308254b2a5982a055f8ecb5ca794d6f` 及其文档。R1 运行命令见上方，原失败现场的 R1 边界验证由 `analysis/verify_lock_quota_replay.py` 执行，验证运行须保存在独立实验工作树。

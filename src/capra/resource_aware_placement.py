@@ -62,11 +62,17 @@ class ResourceAwarePlacement:
             return "LOCK_OR_PROPORTIONAL_CAPACITY"
         return None
 
-    def build(self, *, fallback=False):
+    def build(self, *, fallback=False, retained_quotas=None):
         states = {nid: ResourcePressureState(node, *self.reservations.get(nid, (0., 0.)))
                   for nid, node in self.nodes.items()}
         layout = self.protected_unchanged()
         protected = dict(layout)
+        retained_quotas = retained_quotas or {}
+        packing = self.packing
+        if retained_quotas:
+            assert fallback and retained_quotas.keys() <= protected.keys() - self.locks.keys()
+            packing = GpuPacking(self.plan, list(self.nodes.values()), {**self.locks, **retained_quotas},
+                                self.response)
         records = []
         pending = set(self.plan) - set(layout)
         counts = dict(fixed=len(layout), new=sum(k not in self.current for k in pending),
@@ -88,10 +94,13 @@ class ResourceAwarePlacement:
             states[lock.node].add_lock(lock)
         for job, nid in sorted(layout.items()):
             if job not in self.locks:
-                if self.minimum(job, states[nid]):
+                old = retained_quotas.get(job)
+                if old is not None:
+                    assert old == self.current[job] and old.node == nid
+                elif self.minimum(job, states[nid]):
                     fail("PROTECTED_CURRENT_PROPORTIONAL_RESERVATION", job)
-                states[nid].add(self.plan[job].gpus, self.demand[job])
-        if not self.packing.feasible(layout, pending):
+                states[nid].add(self.plan[job].gpus, self.demand[job], quota=old)
+        if not packing.feasible(layout, pending):
             fail("PROTECTED_CURRENT_GPU_FRAGMENTATION")
 
         def record(job, event, choices, chosen, reason):
@@ -109,7 +118,7 @@ class ResourceAwarePlacement:
             nid = self.current[job].node
             state = states[nid]
             rejection = self.minimum(job, state)
-            if not rejection and not self.packing.feasible(dict(layout, **{job: nid}), pending - {job}):
+            if not rejection and not packing.feasible(dict(layout, **{job: nid}), pending - {job}):
                 rejection = "NO_COMPLETE_EXTENSION_AT_ORIGINAL_NODE"
             if rejection:
                 rejected_original[job] = rejection
@@ -138,7 +147,7 @@ class ResourceAwarePlacement:
             choices, legal = [], []
             for nid, state in sorted(states.items()):
                 reason = self.minimum(job, state)
-                if reason is None and not self.packing.feasible(dict(layout, **{job: nid}), pending - {job}):
+                if reason is None and not packing.feasible(dict(layout, **{job: nid}), pending - {job}):
                     reason = "NO_COMPLETE_EXTENSION"
                 previous = self.current.get(job)
                 if previous is not None and nid == previous.node:
