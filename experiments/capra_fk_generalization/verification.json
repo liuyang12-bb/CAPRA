@@ -1,0 +1,52 @@
+{
+  "base": "18dc1173d88fe74e43125e67a3cccb7b0d7afbf7",
+  "verified": {
+    "E1": {
+      "conditions": 36,
+      "sources": {
+        "archived": 18,
+        "fresh": 6,
+        "audit_only": 12
+      }
+    },
+    "E2": {
+      "conditions": 72,
+      "sources": {
+        "fresh": 44,
+        "E1": 6,
+        "archived": 6,
+        "archived_exact_rescore": 8,
+        "E1_exact_rescore": 8
+      }
+    },
+    "E3": {
+      "conditions": 112,
+      "sources": {
+        "fresh": 98,
+        "rho_audit_only": 2,
+        "verified_wall_extension": 10,
+        "verified_round_extension": 2
+      }
+    },
+    "E4": {
+      "conditions": 40,
+      "sources": {
+        "fresh": 40
+      }
+    }
+  },
+  "unique_event_paths": 234,
+  "verified_continuation_segments": 12,
+  "fixed_replay_rounds": 2052,
+  "oracle": {
+    "E5_oracle.json": {
+      "records": 12,
+      "sha256": "933d9d5ddae380a8d0f5f0d4d0cfa2e57b5e73264b0ed2f6daf3df6eef7762e1"
+    },
+    "E5_oracle_public.json": {
+      "records": 12,
+      "sha256": "574e5a2ea9b65f9ac30df557cbf980b8318c7cfff5aa8b87f22d1289b848bc95"
+    }
+  },
+  "input_files": 45
+}

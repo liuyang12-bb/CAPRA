@@ -2,6 +2,12 @@
 
 独立分支为 `capra/fk-attribution-generalization-v1`，基线为 `codex/capra-v2-fkr-opportunity` 的 `18dc1173d88fe74e43125e67a3cccb7b0d7afbf7`。基线工作树干净。复用已封存的 32 格归档时校验事件与输入，S2 与 S3 只保留一份独立证据。
 
+## 结果与审计入口
+
+- [总报告和算法建议](CAPRA_STUDY_SUMMARY.md)
+- [E1 收益归因](CAPRA_F_ATTRIBUTION_REPORT.md) · [E2 迁移成本](CAPRA_MIGRATION_COST_REPORT.md) · [E3 资源压力](CAPRA_RESOURCE_PRESSURE_REPORT.md) · [E4 轨迹泛化](CAPRA_TRACE_GENERALIZATION_REPORT.md) · [E5 Oracle Gap](CAPRA_ORACLE_GAP_REPORT.md)
+- [E1/E2 原始账本](verified_runs/) · [E3 首次结果](resumed_runs/E3/) · [E3 续跑与发布路由](extended_pressure/) · [E4 原始账本](resumed_runs/E4/) · [完整校验](verification.json)
+
 | 阶段 | 注册设计 | 证据范围 |
 |---|---|---|
 | E1 | 两条原轨迹、公开模板与历史 CN/CM、6 个策略条件。36 格闭环配对，18 条既有对照及 18 条新轨迹。固定合约另行对照。 | 表内分别标明公开模板和合成敏感性 |
@@ -16,7 +22,7 @@
 
 ## E1 零成本审计修正
 
-旧通用审计在成功运行后断言迁移成本严格为正。系数 0 的物理换机仍有迁移事件，因此该断言拒绝了已完成的反事实轨迹。首次尝试保存在 `runs/E1`。修订把通用审计的费用定义域改为非负，精确费用仍由独立 v2 审计按应用、GPU 类型和实验系数复算。前后运行器只有隔离目录中的审计文件存在此差异。重新审计读取原始结果的副本，逐字节保留起始状态、事件和终止记录，补充审计存档写到 `verified_runs/E1`。E2–E4 使用 `formal_manifest_v2.json` 的运行与输入指纹。第二版也记录各阶段墙钟防护上限。独立预检已覆盖默认 FKR 的 40 轮严格相等、W4 双压力以及 H=60/成本=1.5 的原始日志审计。
+旧通用审计在成功运行后断言迁移成本严格为正。系数 0 的物理换机仍有迁移事件，因此该断言拒绝了已完成的反事实轨迹。首次尝试保存在 `runs/E1`。修订把通用审计的费用定义域改为非负，精确费用仍由独立 v2 审计按应用、GPU 类型和实验系数复算。前后运行器只有隔离目录中的审计文件存在此差异。重新审计读取原始结果的副本，逐字节保留起始状态、事件和终止记录，补充审计存档写到 `verified_runs/E1`。E2 使用 `formal_manifest_v2.json` 的指纹，E3 续跑与 E4 使用 `formal_manifest_v3.json`，两个版本的调度输入、策略和默认参数相同。独立预检已覆盖默认 FKR 的 40 轮严格相等、W4 双压力以及 H=60/成本=1.5 的原始日志审计。
 
 ## 复现
 
