@@ -1,0 +1,33 @@
+# CAPRA-FK 收益归因与泛化
+
+独立分支为 `capra/fk-attribution-generalization-v1`，基线为 `codex/capra-v2-fkr-opportunity` 的 `18dc1173d88fe74e43125e67a3cccb7b0d7afbf7`。基线工作树干净。复用已封存的 32 格归档时校验事件与输入，S2 与 S3 只保留一份独立证据。
+
+| 阶段 | 注册设计 | 证据范围 |
+|---|---|---|
+| E1 | 两条原轨迹、公开模板与历史 CN/CM、6 个策略条件。36 格闭环配对，18 条既有对照及 18 条新轨迹。固定合约另行对照。 | 表内分别标明公开模板和合成敏感性 |
+| E2 | 公开模板的两条原轨迹、4 种候选策略、5 个成本系数与 5 个 H。两组单因素扫参共享 M2/H180。 | 系数及评分窗口敏感性。以 M2/H180 为主 |
+| E3 | 保留 40 GPU 和 6 台节点，4 种工作负载、7 个不同压力配置、4 种策略，共 112 格。 | 公开模板下的受控资源与应用组成变化 |
+| E4 | 10 条分别抽样的原请求到达轨迹、4 种策略，共 40 格。 | 同分布请求的到达方式泛化 |
+| E5 | 4–8 作业、2 台同卡型节点的精确离散放置，各含一组恢复锁与无锁情形。 | 公开表与历史合成响应中的局部 Φ 缺口 |
+
+实验加载历史运行器的隔离副本。K-only 先运行原 K，构造失败时用原 F 执行这一轮，并记录失败。零成本会消除物理启动、恢复和重配的新增延时。Sia Allocation 始终使用原重启先验，零成本实验的训练历史仍可改变后续 GPU 选择。计量沿用修正后的训练、恢复和整轮预留 GPU·秒。所有新轨迹先通过独立 v2 审计，再核对三类 GPU·秒与逐段记录的恒等式。
+
+公开模板中的 CPU 与 RAM 响应来自同一矩阵。E3 以每个应用对增加 CPU、减少 RAM 的实测映射差值分类。CPU 主导也可能在 RAM 极低时受到影响。E4 的原请求没有 GPU 类型字段，应用的各类型性能模型随原请求保留，实际部署类型和数量由 Sia 决定。轨迹抽样种子写入配置，运行器随机种子保持 0。
+
+## 复现
+
+在本分支的仓库根执行。为新产物指定新目录。输入生成目标为同目录的 `inputs`，归档中的同名输入可直接复制到隔离运行区。
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+$study = 'experiments/capra_fk_generalization'
+$runtime = '.cache/capra_fk_runtime_repro'
+$results = '.cache/capra_fk_result_repro'
+& $py -X utf8 -B "$study/harness.py" prepare $runtime
+Copy-Item -LiteralPath "$study/inputs" -Destination "$runtime/data/study" -Recurse
+& $py -X utf8 -B "$study/replay.py" $runtime '.cache/capra_fk_replay_repro'
+& $py -X utf8 -B "$study/harness.py" run $runtime --results $results --manifest "$study/e1_e2_manifest.json" --stage E1
+& $py -X utf8 -B "$study/pipeline.py" run $runtime "$study/formal_manifest.json" --results $results
+& $py -X utf8 -B "$study/oracle.py" $runtime '.cache/capra_fk_oracle_repro.json'
+& $py -X utf8 -B "$study/oracle.py" $runtime '.cache/capra_fk_oracle_public_repro.json' --family public
+```
