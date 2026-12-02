@@ -432,8 +432,6 @@ class Job(object):
 
         # simulate training for any remaining seconds
         seconds -= delay
-        if seconds > 0:
-            self.used_gpu_seconds += (seconds * sum(self.placement))
         while seconds > 0 and self.completion_time is None:
             assert self.current_cluster is not None, "stepping on job without current_cluster set"
             application = self.applications[self.current_cluster]
@@ -499,6 +497,7 @@ class Job(object):
                 self.current_time += seconds
                 self.attained_service += seconds * sum(self.placement)
                 self.execution_time += seconds
+                self.used_gpu_seconds += seconds * num_gpus
                 seconds = 0
             else:
                 # Crossed an epoch boundary before finishing the time interval.
@@ -524,6 +523,7 @@ class Job(object):
                 self.current_time += delta
                 self.attained_service += delta * sum(self.placement)
                 self.execution_time += delta
+                self.used_gpu_seconds += delta * num_gpus
                 seconds -= delta
                 # Re-scale batch size between epochs.
             self.update_local_bsz(self.placement)

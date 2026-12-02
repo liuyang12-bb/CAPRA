@@ -1,0 +1,57 @@
+{
+  "scenario": "S1",
+  "profile": "cn",
+  "provenance": {
+    "source": "data/scenarios_r1/responses_cn.json",
+    "revision": "81b1109ab1124feeac4e846003f4383b39143fc4",
+    "sha256": "bb5eebb3a2e66c6b22f0300d52f2502216fca6b4b32e99eb56a6a2e7d4e09c87",
+    "kind": "synthetic_sensitivity"
+  },
+  "workloads": [
+    "data/saturn-2-supported80.csv",
+    "data/saturn-6-supported80.csv"
+  ],
+  "cluster": "configs/cluster.json",
+  "methods": [
+    "SIA-P",
+    "F",
+    "FK",
+    "FKR"
+  ],
+  "round_seconds": 60,
+  "horizon_seconds": 180,
+  "seed": 0,
+  "static": [
+    "cn",
+    [
+      [
+        "cifar10",
+        2
+      ],
+      [
+        "cifar10",
+        2
+      ],
+      [
+        "bert",
+        4
+      ],
+      [
+        "deepspeech2",
+        4
+      ]
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ]
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "Archived original FKR only; offline realized remaining life",
+  "job_round_counts": {
+    "long/other": 1928,
+    "middle/other": 306,
+    "near/other": 160,
+    "long/locked": 25,
+    "middle/locked": 6,
+    "middle/additional_move": 8,
+    "long/additional_move": 59
+  },
+  "examples": {
+    "R_net_nonpositive": {
+      "trace": "saturn-2-supported80",
+      "round": 289,
+      "job": "cifar10-125",
+      "state": "long",
+      "realized_seconds_to_finish": 411.0,
+      "progress": 455.6994022377827,
+      "realized_remaining_work": 38607.20876435754,
+      "role": "additional_move",
+      "round_lock_count": 0,
+      "F_delay": 0.0,
+      "R_delay": 50.0,
+      "F_node": "dgx-ext:0",
+      "R_node": "dgx-ext:1",
+      "F_rho": 1.75,
+      "R_rho": 1.75,
+      "R_minus_F_sum_rho": 0.09999999999999964,
+      "R_minus_F_phi": -0.5944444444444441,
+      "winner": "F"
+    },
+    "R_net_positive": {
+      "trace": "saturn-6-supported80",
+      "round": 24,
+      "job": "cifar10-7",
+      "state": "long",
+      "realized_seconds_to_finish": 404.0,
+      "progress": 5591.517921286876,
+      "realized_remaining_work": 33471.39024530845,
+      "role": "additional_move",
+      "round_lock_count": 0,
+      "F_delay": 0.0,
+      "R_delay": 50.0,
+      "F_node": "dgx-ext:0",
+      "R_node": "dgx-ext:1",
+      "F_rho": 1.75,
+      "R_rho": 2.075,
+      "R_minus_F_sum_rho": 0.7399999999999993,
+      "R_minus_F_phi": 0.18722222222222307,
+      "winner": "R"
+    }
+  }
+}

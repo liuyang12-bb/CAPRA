@@ -1,0 +1,25 @@
+{
+  "scenario": "S4",
+  "profile": "public",
+  "provenance": {
+    "source": "data/responses.json",
+    "revision": "0b87934ae558960921889b01d14502155fb0c41c",
+    "sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+    "kind": "public_mapped_template"
+  },
+  "workloads": [
+    "data/saturn-2-supported80.csv",
+    "data/saturn-6-supported80.csv"
+  ],
+  "cluster": "configs/cluster.json",
+  "methods": [
+    "SIA-P",
+    "F",
+    "FK",
+    "FKR"
+  ],
+  "round_seconds": 60,
+  "horizon_seconds": 180,
+  "seed": 0,
+  "static": null
+}

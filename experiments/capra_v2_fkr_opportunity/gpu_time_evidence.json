@@ -1,0 +1,105 @@
+{
+  "base": "0b87934ae558960921889b01d14502155fb0c41c",
+  "direct": {
+    "job": "cifar10-1",
+    "gpu_count": 2,
+    "round_start": 1860,
+    "completion": 1887,
+    "training_seconds": 27,
+    "counted_gpu_seconds": 120,
+    "training_gpu_seconds": 54,
+    "excess_gpu_seconds": 66
+  },
+  "archived": [
+    {
+      "trace": "saturn-2-supported80",
+      "method": "CAPRA",
+      "completed": 80,
+      "affected": 78,
+      "inferred_excess_gpu_seconds": 13158.0,
+      "observed_training_gpu_seconds": 247407.0,
+      "first": {
+        "job": "cifar10-1",
+        "time": 540.0,
+        "gpu_count": 4,
+        "completion": 541.0,
+        "excess_gpu_seconds": 236.0
+      }
+    },
+    {
+      "trace": "saturn-2-supported80",
+      "method": "CAPRA-Fixed",
+      "completed": 80,
+      "affected": 79,
+      "inferred_excess_gpu_seconds": 12182.0,
+      "observed_training_gpu_seconds": 250243.0,
+      "first": {
+        "job": "cifar10-1",
+        "time": 540.0,
+        "gpu_count": 4,
+        "completion": 541.0,
+        "excess_gpu_seconds": 236.0
+      }
+    },
+    {
+      "trace": "saturn-2-supported80",
+      "method": "SIA-P",
+      "completed": 80,
+      "affected": 77,
+      "inferred_excess_gpu_seconds": 14434.0,
+      "observed_training_gpu_seconds": 272846.0,
+      "first": {
+        "job": "cifar10-1",
+        "time": 720.0,
+        "gpu_count": 8,
+        "completion": 727.0,
+        "excess_gpu_seconds": 424.0
+      }
+    },
+    {
+      "trace": "saturn-6-supported80",
+      "method": "CAPRA",
+      "completed": 80,
+      "affected": 78,
+      "inferred_excess_gpu_seconds": 11976.0,
+      "observed_training_gpu_seconds": 232824.0,
+      "first": {
+        "job": "cifar10-0",
+        "time": 480.0,
+        "gpu_count": 4,
+        "completion": 481.0,
+        "excess_gpu_seconds": 236.0
+      }
+    },
+    {
+      "trace": "saturn-6-supported80",
+      "method": "CAPRA-Fixed",
+      "completed": 80,
+      "affected": 77,
+      "inferred_excess_gpu_seconds": 10358.0,
+      "observed_training_gpu_seconds": 235482.0,
+      "first": {
+        "job": "cifar10-0",
+        "time": 480.0,
+        "gpu_count": 4,
+        "completion": 481.0,
+        "excess_gpu_seconds": 236.0
+      }
+    },
+    {
+      "trace": "saturn-6-supported80",
+      "method": "SIA-P",
+      "completed": 80,
+      "affected": 79,
+      "inferred_excess_gpu_seconds": 15124.0,
+      "observed_training_gpu_seconds": 266146.0,
+      "first": {
+        "job": "cifar10-0",
+        "time": 660.0,
+        "gpu_count": 8,
+        "completion": 667.0,
+        "excess_gpu_seconds": 424.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,5529 @@
+[
+  {
+    "scenario": "S1",
+    "state": "cold",
+    "selected": "R",
+    "contract": {
+      "cifar10-0": {
+        "name": "cifar10-0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 64,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "cifar10-1": {
+        "name": "cifar10-1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 64,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "bert-123": {
+        "name": "bert-123",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 48,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "deepspeech2-114": {
+        "name": "deepspeech2-114",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 12,
+        "accum_steps": 0,
+        "nodes": 1
+      }
+    },
+    "previous": {},
+    "proportional": {
+      "cifar10-0": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "cifar10-1": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "bert-123": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "deepspeech2-114": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      }
+    },
+    "workload_witness": {
+      "cifar10-0": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 2,
+        "contract": {
+          "name": "cifar10-0",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 64,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "cifar10-1": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-2-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 3,
+        "contract": {
+          "name": "cifar10-1",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 64,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "bert-123": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 298,
+        "contract": {
+          "name": "bert-123",
+          "gpu_type": "dgx-ext",
+          "gpus": 4,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 48,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "deepspeech2-114": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 274,
+        "contract": {
+          "name": "deepspeech2-114",
+          "gpu_type": "dgx-ext",
+          "gpus": 4,
+          "node": "dgx-ext:1",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      }
+    },
+    "capacity": [
+      {
+        "id": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 24,
+        "ram": 500
+      },
+      {
+        "id": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 24,
+        "ram": 500
+      }
+    ],
+    "candidates": [
+      {
+        "label": "F",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 245.0,
+              "after_delay": 245.0
+            }
+          ],
+          "before_delay": 245.0,
+          "after_delay": 245.0
+        },
+        "score": {
+          "phi": 3.7222222222222223,
+          "total_delay": 245.0,
+          "total_new_cost": 245.0,
+          "changes": 4,
+          "jobs": {
+            "bert-123": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "cifar10-0": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.75,
+              "contribution": 1.2638888888888888
+            },
+            "cifar10-1": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.75,
+              "contribution": 1.2638888888888888
+            },
+            "deepspeech2-114": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.0,
+              "contribution": 0.8611111111111112
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "deepspeech2-114": 63
+            },
+            "generation_seconds": 0.002421700000013516,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 0,
+            "dominance_steps": 0,
+            "upgrade_bound": 124
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "cifar10-0": 95,
+              "cifar10-1": 95
+            },
+            "generation_seconds": 0.003152399999635236,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 6,
+            "dominance_steps": 0,
+            "upgrade_bound": 188
+          }
+        }
+      },
+      {
+        "label": "K",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 245.0,
+              "after_delay": 245.0
+            }
+          ],
+          "before_delay": 245.0,
+          "after_delay": 245.0
+        },
+        "score": {
+          "phi": 3.7222222222222223,
+          "total_delay": 245.0,
+          "total_new_cost": 245.0,
+          "changes": 4,
+          "jobs": {
+            "bert-123": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "cifar10-0": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.75,
+              "contribution": 1.2638888888888888
+            },
+            "cifar10-1": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.75,
+              "contribution": 1.2638888888888888
+            },
+            "deepspeech2-114": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.0,
+              "contribution": 0.8611111111111112
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "deepspeech2-114": 63
+            },
+            "generation_seconds": 0.002421700000013516,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 0,
+            "dominance_steps": 0,
+            "upgrade_bound": 124
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "cifar10-0": 95,
+              "cifar10-1": 95
+            },
+            "generation_seconds": 0.003152399999635236,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 6,
+            "dominance_steps": 0,
+            "upgrade_bound": 188
+          }
+        }
+      },
+      {
+        "label": "R",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 245.0,
+              "after_delay": 245.0
+            }
+          ],
+          "before_delay": 245.0,
+          "after_delay": 245.0
+        },
+        "score": {
+          "phi": 4.661111111111111,
+          "total_delay": 245.0,
+          "total_new_cost": 245.0,
+          "changes": 4,
+          "jobs": {
+            "bert-123": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "cifar10-0": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 2.4,
+              "contribution": 1.7333333333333332
+            },
+            "cifar10-1": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 2.4,
+              "contribution": 1.7333333333333332
+            },
+            "deepspeech2-114": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.0,
+              "contribution": 0.8611111111111112
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 84,
+              "cifar10-0": 95
+            },
+            "generation_seconds": 0.00185879999980898,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 4,
+            "dominance_steps": 0,
+            "upgrade_bound": 177
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "cifar10-1": 95,
+              "deepspeech2-114": 84
+            },
+            "generation_seconds": 0.003128899999865098,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 4,
+            "dominance_steps": 0,
+            "upgrade_bound": 177
+          }
+        }
+      },
+      {
+        "label": "specified_layout",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 245.0,
+              "after_delay": 245.0
+            }
+          ],
+          "before_delay": 245.0,
+          "after_delay": 245.0
+        },
+        "score": {
+          "phi": 4.661111111111111,
+          "total_delay": 245.0,
+          "total_new_cost": 245.0,
+          "changes": 4,
+          "jobs": {
+            "bert-123": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "cifar10-0": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 2.4,
+              "contribution": 1.7333333333333332
+            },
+            "cifar10-1": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 2.4,
+              "contribution": 1.7333333333333332
+            },
+            "deepspeech2-114": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.0,
+              "contribution": 0.8611111111111112
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 84,
+              "cifar10-0": 95
+            },
+            "generation_seconds": 0.00185879999980898,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 4,
+            "dominance_steps": 0,
+            "upgrade_bound": 177
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "cifar10-1": 95,
+              "deepspeech2-114": 84
+            },
+            "generation_seconds": 0.003128899999865098,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 4,
+            "dominance_steps": 0,
+            "upgrade_bound": 177
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scenario": "S1",
+    "state": "running_on_F",
+    "selected": "R",
+    "contract": {
+      "cifar10-0": {
+        "name": "cifar10-0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 64,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "cifar10-1": {
+        "name": "cifar10-1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 64,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "bert-123": {
+        "name": "bert-123",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 48,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "deepspeech2-114": {
+        "name": "deepspeech2-114",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 12,
+        "accum_steps": 0,
+        "nodes": 1
+      }
+    },
+    "previous": {
+      "cifar10-0": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "cifar10-1": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "bert-123": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "deepspeech2-114": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      }
+    },
+    "proportional": {
+      "cifar10-0": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "cifar10-1": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "bert-123": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "deepspeech2-114": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      }
+    },
+    "workload_witness": {
+      "cifar10-0": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 2,
+        "contract": {
+          "name": "cifar10-0",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 64,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "cifar10-1": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-2-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 3,
+        "contract": {
+          "name": "cifar10-1",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 64,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "bert-123": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 298,
+        "contract": {
+          "name": "bert-123",
+          "gpu_type": "dgx-ext",
+          "gpus": 4,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 48,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "deepspeech2-114": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 274,
+        "contract": {
+          "name": "deepspeech2-114",
+          "gpu_type": "dgx-ext",
+          "gpus": 4,
+          "node": "dgx-ext:1",
+          "atomic_bsz": 12,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      }
+    },
+    "capacity": [
+      {
+        "id": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 24,
+        "ram": 500
+      },
+      {
+        "id": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 24,
+        "ram": 500
+      }
+    ],
+    "candidates": [
+      {
+        "label": "F",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          }
+        },
+        "mapping_before": {
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 0.0,
+              "after_delay": 0.0
+            }
+          ],
+          "before_delay": 0.0,
+          "after_delay": 0.0
+        },
+        "score": {
+          "phi": 5.5,
+          "total_delay": 0.0,
+          "total_new_cost": 0.0,
+          "changes": 0,
+          "jobs": {
+            "bert-123": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "cifar10-0": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.75,
+              "contribution": 1.75
+            },
+            "cifar10-1": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.75,
+              "contribution": 1.75
+            },
+            "deepspeech2-114": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "cifar10-0": 95,
+              "cifar10-1": 95
+            },
+            "generation_seconds": 0.003377499999714928,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 6,
+            "dominance_steps": 0,
+            "upgrade_bound": 188
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "deepspeech2-114": 63
+            },
+            "generation_seconds": 0.002540099999805534,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 0,
+            "dominance_steps": 0,
+            "upgrade_bound": 124
+          }
+        }
+      },
+      {
+        "label": "K",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          }
+        },
+        "mapping_before": {
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 12.0,
+            "ram": 41.66,
+            "rho": 1.75
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 0.0,
+              "after_delay": 0.0
+            }
+          ],
+          "before_delay": 0.0,
+          "after_delay": 0.0
+        },
+        "score": {
+          "phi": 5.5,
+          "total_delay": 0.0,
+          "total_new_cost": 0.0,
+          "changes": 0,
+          "jobs": {
+            "bert-123": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "cifar10-0": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.75,
+              "contribution": 1.75
+            },
+            "cifar10-1": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.75,
+              "contribution": 1.75
+            },
+            "deepspeech2-114": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "cifar10-0": 95,
+              "cifar10-1": 95
+            },
+            "generation_seconds": 0.003377499999714928,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 6,
+            "dominance_steps": 0,
+            "upgrade_bound": 188
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "deepspeech2-114": 63
+            },
+            "generation_seconds": 0.002540099999805534,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 0,
+            "dominance_steps": 0,
+            "upgrade_bound": 124
+          }
+        }
+      },
+      {
+        "label": "R",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          }
+        },
+        "mapping_before": {
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 75.0,
+              "after_delay": 75.0
+            }
+          ],
+          "before_delay": 75.0,
+          "after_delay": 75.0
+        },
+        "score": {
+          "phi": 5.994444444444444,
+          "total_delay": 75.0,
+          "total_new_cost": 75.0,
+          "changes": 2,
+          "jobs": {
+            "bert-123": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "cifar10-0": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 2.4,
+              "contribution": 2.4
+            },
+            "cifar10-1": {
+              "kind": "migration",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 2.4,
+              "contribution": 1.7333333333333332
+            },
+            "deepspeech2-114": {
+              "kind": "migration",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.0,
+              "contribution": 0.8611111111111112
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "cifar10-0": 95,
+              "deepspeech2-114": 84
+            },
+            "generation_seconds": 0.003054199999951379,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 4,
+            "dominance_steps": 0,
+            "upgrade_bound": 177
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-123": 84,
+              "cifar10-1": 95
+            },
+            "generation_seconds": 0.0031369999996968545,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 4,
+            "dominance_steps": 0,
+            "upgrade_bound": 177
+          }
+        }
+      },
+      {
+        "label": "specified_layout",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "swap",
+              "swap_feasible": true,
+              "before_delay": 170.0,
+              "after_delay": 75.0
+            }
+          ],
+          "before_delay": 170.0,
+          "after_delay": 75.0
+        },
+        "score": {
+          "phi": 5.994444444444444,
+          "total_delay": 75.0,
+          "total_new_cost": 75.0,
+          "changes": 2,
+          "jobs": {
+            "bert-123": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "cifar10-0": {
+              "kind": "migration",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 2.4,
+              "contribution": 1.7333333333333332
+            },
+            "cifar10-1": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 2.4,
+              "contribution": 2.4
+            },
+            "deepspeech2-114": {
+              "kind": "migration",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.0,
+              "contribution": 0.8611111111111112
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 84,
+              "cifar10-0": 95
+            },
+            "generation_seconds": 0.0027256000003035297,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 4,
+            "dominance_steps": 0,
+            "upgrade_bound": 177
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "cifar10-1": 95,
+              "deepspeech2-114": 84
+            },
+            "generation_seconds": 0.003235900000163383,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 4,
+            "dominance_steps": 0,
+            "upgrade_bound": 177
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scenario": "S2",
+    "state": "cold",
+    "selected": "R",
+    "contract": {
+      "deepspeech2-109": {
+        "name": "deepspeech2-109",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 10,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "deepspeech2-114": {
+        "name": "deepspeech2-114",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 10,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "cifar10-0": {
+        "name": "cifar10-0",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 719,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "bert-123": {
+        "name": "bert-123",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 48,
+        "accum_steps": 0,
+        "nodes": 1
+      }
+    },
+    "previous": {},
+    "proportional": {
+      "deepspeech2-109": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "deepspeech2-114": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "cifar10-0": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "bert-123": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      }
+    },
+    "workload_witness": {
+      "deepspeech2-109": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 252,
+        "contract": {
+          "name": "deepspeech2-109",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:1",
+          "atomic_bsz": 10,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "deepspeech2-114": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 269,
+        "contract": {
+          "name": "deepspeech2-114",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:1",
+          "atomic_bsz": 10,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "cifar10-0": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 5,
+        "contract": {
+          "name": "cifar10-0",
+          "gpu_type": "dgx-ext",
+          "gpus": 4,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 719,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "bert-123": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 298,
+        "contract": {
+          "name": "bert-123",
+          "gpu_type": "dgx-ext",
+          "gpus": 4,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 48,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      }
+    },
+    "capacity": [
+      {
+        "id": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 24,
+        "ram": 500
+      },
+      {
+        "id": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 24,
+        "ram": 500
+      }
+    ],
+    "candidates": [
+      {
+        "label": "F",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 20.0,
+            "ram": 83.32,
+            "rho": 1.53
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 20.0,
+            "ram": 83.32,
+            "rho": 1.53
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 220.0,
+              "after_delay": 220.0
+            }
+          ],
+          "before_delay": 220.0,
+          "after_delay": 220.0
+        },
+        "score": {
+          "phi": 4.452222222222223,
+          "total_delay": 220.0,
+          "total_new_cost": 220.0,
+          "changes": 4,
+          "jobs": {
+            "bert-123": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "cifar10-0": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.53,
+              "contribution": 1.105
+            },
+            "deepspeech2-109": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.75,
+              "contribution": 1.5069444444444446
+            },
+            "deepspeech2-114": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.75,
+              "contribution": 1.5069444444444446
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "cifar10-0": 39
+            },
+            "generation_seconds": 0.0017904999999700522,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 2,
+            "dominance_steps": 0,
+            "upgrade_bound": 100
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "deepspeech2-109": 92,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.0019922999999835156,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 2,
+            "dominance_steps": 0,
+            "upgrade_bound": 182
+          }
+        }
+      },
+      {
+        "label": "K",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 20.0,
+            "ram": 83.32,
+            "rho": 1.53
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 20.0,
+            "ram": 83.32,
+            "rho": 1.53
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 220.0,
+              "after_delay": 220.0
+            }
+          ],
+          "before_delay": 220.0,
+          "after_delay": 220.0
+        },
+        "score": {
+          "phi": 4.452222222222223,
+          "total_delay": 220.0,
+          "total_new_cost": 220.0,
+          "changes": 4,
+          "jobs": {
+            "bert-123": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "cifar10-0": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.53,
+              "contribution": 1.105
+            },
+            "deepspeech2-109": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.75,
+              "contribution": 1.5069444444444446
+            },
+            "deepspeech2-114": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.75,
+              "contribution": 1.5069444444444446
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "cifar10-0": 39
+            },
+            "generation_seconds": 0.0017904999999700522,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 2,
+            "dominance_steps": 0,
+            "upgrade_bound": 100
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "deepspeech2-109": 92,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.0019922999999835156,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 2,
+            "dominance_steps": 0,
+            "upgrade_bound": 182
+          }
+        }
+      },
+      {
+        "label": "R",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "cifar10-0": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 22.0,
+            "ram": 83.32,
+            "rho": 1.6400000000000001
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping_before": {
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 22.0,
+            "ram": 83.32,
+            "rho": 1.6400000000000001
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "swap",
+              "swap_feasible": true,
+              "before_delay": 220.0,
+              "after_delay": 220.0
+            }
+          ],
+          "before_delay": 220.0,
+          "after_delay": 220.0
+        },
+        "score": {
+          "phi": 5.651111111111112,
+          "total_delay": 220.0,
+          "total_new_cost": 220.0,
+          "changes": 4,
+          "jobs": {
+            "bert-123": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "cifar10-0": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.6400000000000001,
+              "contribution": 1.1844444444444444
+            },
+            "deepspeech2-109": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 2.4,
+              "contribution": 2.066666666666667
+            },
+            "deepspeech2-114": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 2.4,
+              "contribution": 2.066666666666667
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "cifar10-0": 52,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.001567900000281952,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 5,
+            "dominance_steps": 0,
+            "upgrade_bound": 142
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-123": 84,
+              "deepspeech2-109": 92
+            },
+            "generation_seconds": 0.003239399999984016,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 2,
+            "dominance_steps": 0,
+            "upgrade_bound": 174
+          }
+        }
+      },
+      {
+        "label": "specified_layout",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 22.0,
+            "ram": 83.32,
+            "rho": 1.6400000000000001
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping_before": {
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 22.0,
+            "ram": 83.32,
+            "rho": 1.6400000000000001
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "swap",
+              "swap_feasible": true,
+              "before_delay": 220.0,
+              "after_delay": 220.0
+            }
+          ],
+          "before_delay": 220.0,
+          "after_delay": 220.0
+        },
+        "score": {
+          "phi": 5.651111111111112,
+          "total_delay": 220.0,
+          "total_new_cost": 220.0,
+          "changes": 4,
+          "jobs": {
+            "bert-123": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "cifar10-0": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.6400000000000001,
+              "contribution": 1.1844444444444444
+            },
+            "deepspeech2-109": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 2.4,
+              "contribution": 2.066666666666667
+            },
+            "deepspeech2-114": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 2.4,
+              "contribution": 2.066666666666667
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "cifar10-0": 52,
+              "deepspeech2-109": 92
+            },
+            "generation_seconds": 0.0018290999996679602,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 5,
+            "dominance_steps": 0,
+            "upgrade_bound": 142
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-123": 84,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.0023632000002180575,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 2,
+            "dominance_steps": 0,
+            "upgrade_bound": 174
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scenario": "S2",
+    "state": "running_on_F",
+    "selected": "R",
+    "contract": {
+      "deepspeech2-109": {
+        "name": "deepspeech2-109",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 10,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "deepspeech2-114": {
+        "name": "deepspeech2-114",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 10,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "cifar10-0": {
+        "name": "cifar10-0",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 719,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "bert-123": {
+        "name": "bert-123",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 48,
+        "accum_steps": 0,
+        "nodes": 1
+      }
+    },
+    "previous": {
+      "deepspeech2-109": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "deepspeech2-114": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "cifar10-0": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "bert-123": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      }
+    },
+    "proportional": {
+      "deepspeech2-109": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "deepspeech2-114": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "cifar10-0": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "bert-123": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      }
+    },
+    "workload_witness": {
+      "deepspeech2-109": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 252,
+        "contract": {
+          "name": "deepspeech2-109",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:1",
+          "atomic_bsz": 10,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "deepspeech2-114": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 269,
+        "contract": {
+          "name": "deepspeech2-114",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:1",
+          "atomic_bsz": 10,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "cifar10-0": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 5,
+        "contract": {
+          "name": "cifar10-0",
+          "gpu_type": "dgx-ext",
+          "gpus": 4,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 719,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "bert-123": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 298,
+        "contract": {
+          "name": "bert-123",
+          "gpu_type": "dgx-ext",
+          "gpus": 4,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 48,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      }
+    },
+    "capacity": [
+      {
+        "id": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 24,
+        "ram": 500
+      },
+      {
+        "id": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 24,
+        "ram": 500
+      }
+    ],
+    "candidates": [
+      {
+        "label": "F",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 20.0,
+            "ram": 83.32,
+            "rho": 1.53
+          }
+        },
+        "mapping_before": {
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 20.0,
+            "ram": 83.32,
+            "rho": 1.53
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 0.0,
+              "after_delay": 0.0
+            }
+          ],
+          "before_delay": 0.0,
+          "after_delay": 0.0
+        },
+        "score": {
+          "phi": 6.03,
+          "total_delay": 0.0,
+          "total_new_cost": 0.0,
+          "changes": 0,
+          "jobs": {
+            "bert-123": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "cifar10-0": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.53,
+              "contribution": 1.53
+            },
+            "deepspeech2-109": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.75,
+              "contribution": 1.75
+            },
+            "deepspeech2-114": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.75,
+              "contribution": 1.75
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "deepspeech2-109": 92,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.0025071999998544925,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 2,
+            "dominance_steps": 0,
+            "upgrade_bound": 182
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "cifar10-0": 39
+            },
+            "generation_seconds": 0.0022171000000525964,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 2,
+            "dominance_steps": 0,
+            "upgrade_bound": 100
+          }
+        }
+      },
+      {
+        "label": "K",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 20.0,
+            "ram": 83.32,
+            "rho": 1.53
+          }
+        },
+        "mapping_before": {
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 20.0,
+            "ram": 83.32,
+            "rho": 1.53
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 0.0,
+              "after_delay": 0.0
+            }
+          ],
+          "before_delay": 0.0,
+          "after_delay": 0.0
+        },
+        "score": {
+          "phi": 6.03,
+          "total_delay": 0.0,
+          "total_new_cost": 0.0,
+          "changes": 0,
+          "jobs": {
+            "bert-123": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "cifar10-0": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.53,
+              "contribution": 1.53
+            },
+            "deepspeech2-109": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.75,
+              "contribution": 1.75
+            },
+            "deepspeech2-114": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.75,
+              "contribution": 1.75
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "deepspeech2-109": 92,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.0025071999998544925,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 2,
+            "dominance_steps": 0,
+            "upgrade_bound": 182
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "cifar10-0": 39
+            },
+            "generation_seconds": 0.0022171000000525964,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 2,
+            "dominance_steps": 0,
+            "upgrade_bound": 100
+          }
+        }
+      },
+      {
+        "label": "R",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 22.0,
+            "ram": 83.32,
+            "rho": 1.6400000000000001
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 22.0,
+            "ram": 83.32,
+            "rho": 1.6400000000000001
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "swap",
+              "swap_feasible": true,
+              "before_delay": 145.0,
+              "after_delay": 75.0
+            }
+          ],
+          "before_delay": 145.0,
+          "after_delay": 75.0
+        },
+        "score": {
+          "phi": 6.651111111111112,
+          "total_delay": 75.0,
+          "total_new_cost": 75.0,
+          "changes": 2,
+          "jobs": {
+            "bert-123": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "cifar10-0": {
+              "kind": "migration",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.6400000000000001,
+              "contribution": 1.1844444444444444
+            },
+            "deepspeech2-109": {
+              "kind": "migration",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 2.4,
+              "contribution": 2.066666666666667
+            },
+            "deepspeech2-114": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 2.4,
+              "contribution": 2.4
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 84,
+              "deepspeech2-109": 92
+            },
+            "generation_seconds": 0.002966000000014901,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 2,
+            "dominance_steps": 0,
+            "upgrade_bound": 174
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "cifar10-0": 52,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.00281989999984944,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 5,
+            "dominance_steps": 0,
+            "upgrade_bound": 142
+          }
+        }
+      },
+      {
+        "label": "specified_layout",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 22.0,
+            "ram": 83.32,
+            "rho": 1.6400000000000001
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping_before": {
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 22.0,
+            "ram": 83.32,
+            "rho": 1.6400000000000001
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-123": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 75.0,
+              "after_delay": 75.0
+            }
+          ],
+          "before_delay": 75.0,
+          "after_delay": 75.0
+        },
+        "score": {
+          "phi": 6.651111111111112,
+          "total_delay": 75.0,
+          "total_new_cost": 75.0,
+          "changes": 2,
+          "jobs": {
+            "bert-123": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "cifar10-0": {
+              "kind": "migration",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.6400000000000001,
+              "contribution": 1.1844444444444444
+            },
+            "deepspeech2-109": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 2.4,
+              "contribution": 2.4
+            },
+            "deepspeech2-114": {
+              "kind": "migration",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 2.4,
+              "contribution": 2.066666666666667
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "cifar10-0": 52,
+              "deepspeech2-109": 92
+            },
+            "generation_seconds": 0.0015633000002708286,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 5,
+            "dominance_steps": 0,
+            "upgrade_bound": 142
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-123": 84,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.002889800000048126,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 2,
+            "dominance_steps": 0,
+            "upgrade_bound": 174
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scenario": "S3",
+    "state": "cold",
+    "selected": "R",
+    "contract": {
+      "cifar10-0": {
+        "name": "cifar10-0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 64,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "cifar10-1": {
+        "name": "cifar10-1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 64,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "deepspeech2-109": {
+        "name": "deepspeech2-109",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 10,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "deepspeech2-114": {
+        "name": "deepspeech2-114",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 10,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "bert-123": {
+        "name": "bert-123",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 48,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "bert-135": {
+        "name": "bert-135",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 48,
+        "accum_steps": 0,
+        "nodes": 1
+      }
+    },
+    "previous": {},
+    "proportional": {
+      "cifar10-0": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "cifar10-1": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "deepspeech2-109": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "deepspeech2-114": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "bert-123": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "bert-135": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      }
+    },
+    "workload_witness": {
+      "cifar10-0": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 2,
+        "contract": {
+          "name": "cifar10-0",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 64,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "cifar10-1": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-2-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 3,
+        "contract": {
+          "name": "cifar10-1",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 64,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "deepspeech2-109": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 252,
+        "contract": {
+          "name": "deepspeech2-109",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:1",
+          "atomic_bsz": 10,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "deepspeech2-114": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 269,
+        "contract": {
+          "name": "deepspeech2-114",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:1",
+          "atomic_bsz": 10,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "bert-123": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 298,
+        "contract": {
+          "name": "bert-123",
+          "gpu_type": "dgx-ext",
+          "gpus": 4,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 48,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "bert-135": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-2-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 324,
+        "contract": {
+          "name": "bert-135",
+          "gpu_type": "dgx-ext",
+          "gpus": 4,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 48,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      }
+    },
+    "capacity": [
+      {
+        "id": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 24,
+        "ram": 500
+      },
+      {
+        "id": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 24,
+        "ram": 500
+      }
+    ],
+    "candidates": [
+      {
+        "label": "F",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 125.0,
+            "rho": 1.0
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 125.0,
+            "rho": 1.0
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 390.0,
+              "after_delay": 390.0
+            }
+          ],
+          "before_delay": 390.0,
+          "after_delay": 390.0
+        },
+        "score": {
+          "phi": 5.244722222222222,
+          "total_delay": 390.0,
+          "total_new_cost": 390.0,
+          "changes": 6,
+          "jobs": {
+            "bert-123": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "bert-135": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "cifar10-0": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.53,
+              "contribution": 1.105
+            },
+            "cifar10-1": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.53,
+              "contribution": 1.105
+            },
+            "deepspeech2-109": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.75,
+              "contribution": 1.5069444444444446
+            },
+            "deepspeech2-114": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.0,
+              "contribution": 0.8611111111111112
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "cifar10-0": 95,
+              "cifar10-1": 95
+            },
+            "generation_seconds": 0.004987499999970169,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 4,
+            "dominance_steps": 0,
+            "upgrade_bound": 250
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-135": 63,
+              "deepspeech2-109": 92,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.0037293999998837535,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 1,
+            "dominance_steps": 0,
+            "upgrade_bound": 244
+          }
+        }
+      },
+      {
+        "label": "K",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "bert-135": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 125.0,
+            "rho": 1.0
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "bert-135": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 125.0,
+            "rho": 1.0
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 390.0,
+              "after_delay": 390.0
+            }
+          ],
+          "before_delay": 390.0,
+          "after_delay": 390.0
+        },
+        "score": {
+          "phi": 5.244722222222222,
+          "total_delay": 390.0,
+          "total_new_cost": 390.0,
+          "changes": 6,
+          "jobs": {
+            "bert-123": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "bert-135": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "cifar10-0": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.53,
+              "contribution": 1.105
+            },
+            "cifar10-1": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 1.53,
+              "contribution": 1.105
+            },
+            "deepspeech2-109": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.75,
+              "contribution": 1.5069444444444446
+            },
+            "deepspeech2-114": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 1.0,
+              "contribution": 0.8611111111111112
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "bert-135": 63
+            },
+            "generation_seconds": 0.0012342999998509185,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 2,
+            "upgrades": 0,
+            "dominance_steps": 0,
+            "upgrade_bound": 124
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "cifar10-0": 95,
+              "cifar10-1": 95,
+              "deepspeech2-109": 92,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.005550900000343972,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 4,
+            "upgrades": 5,
+            "dominance_steps": 0,
+            "upgrade_bound": 370
+          }
+        }
+      },
+      {
+        "label": "R",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 390.0,
+              "after_delay": 390.0
+            }
+          ],
+          "before_delay": 390.0,
+          "after_delay": 390.0
+        },
+        "score": {
+          "phi": 8.266666666666666,
+          "total_delay": 390.0,
+          "total_new_cost": 390.0,
+          "changes": 6,
+          "jobs": {
+            "bert-123": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "bert-135": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "cifar10-0": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 2.4,
+              "contribution": 1.7333333333333332
+            },
+            "cifar10-1": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 2.4,
+              "contribution": 1.7333333333333332
+            },
+            "deepspeech2-109": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 2.4,
+              "contribution": 2.066666666666667
+            },
+            "deepspeech2-114": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 2.4,
+              "contribution": 2.066666666666667
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "cifar10-0": 95,
+              "deepspeech2-109": 92
+            },
+            "generation_seconds": 0.0032811999999466934,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 6,
+            "dominance_steps": 0,
+            "upgrade_bound": 247
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-135": 63,
+              "cifar10-1": 95,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.002360099999805243,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 6,
+            "dominance_steps": 0,
+            "upgrade_bound": 247
+          }
+        }
+      },
+      {
+        "label": "specified_layout",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 390.0,
+              "after_delay": 390.0
+            }
+          ],
+          "before_delay": 390.0,
+          "after_delay": 390.0
+        },
+        "score": {
+          "phi": 8.266666666666666,
+          "total_delay": 390.0,
+          "total_new_cost": 390.0,
+          "changes": 6,
+          "jobs": {
+            "bert-123": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "bert-135": {
+              "kind": "start",
+              "new_cost": 120.0,
+              "existing_remaining": 0.0,
+              "delay": 120.0,
+              "gpu_change": true,
+              "effective_window": 60.0,
+              "rho": 1.0,
+              "contribution": 0.33333333333333337
+            },
+            "cifar10-0": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 2.4,
+              "contribution": 1.7333333333333332
+            },
+            "cifar10-1": {
+              "kind": "start",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 2.4,
+              "contribution": 1.7333333333333332
+            },
+            "deepspeech2-109": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 2.4,
+              "contribution": 2.066666666666667
+            },
+            "deepspeech2-114": {
+              "kind": "start",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 2.4,
+              "contribution": 2.066666666666667
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "cifar10-0": 95,
+              "deepspeech2-109": 92
+            },
+            "generation_seconds": 0.0032811999999466934,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 6,
+            "dominance_steps": 0,
+            "upgrade_bound": 247
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-135": 63,
+              "cifar10-1": 95,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.002360099999805243,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 6,
+            "dominance_steps": 0,
+            "upgrade_bound": 247
+          }
+        }
+      }
+    ]
+  },
+  {
+    "scenario": "S3",
+    "state": "running_on_F",
+    "selected": "R",
+    "contract": {
+      "cifar10-0": {
+        "name": "cifar10-0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 64,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "cifar10-1": {
+        "name": "cifar10-1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 64,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "deepspeech2-109": {
+        "name": "deepspeech2-109",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 10,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "deepspeech2-114": {
+        "name": "deepspeech2-114",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 10,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "bert-123": {
+        "name": "bert-123",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:0",
+        "atomic_bsz": 48,
+        "accum_steps": 0,
+        "nodes": 1
+      },
+      "bert-135": {
+        "name": "bert-135",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:1",
+        "atomic_bsz": 48,
+        "accum_steps": 0,
+        "nodes": 1
+      }
+    },
+    "previous": {
+      "cifar10-0": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "cifar10-1": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "deepspeech2-109": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "deepspeech2-114": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "bert-123": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "bert-135": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      }
+    },
+    "proportional": {
+      "cifar10-0": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "cifar10-1": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "deepspeech2-109": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "deepspeech2-114": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 2,
+        "cpu": 6.0,
+        "ram": 125.0,
+        "rho": 1.0
+      },
+      "bert-123": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      },
+      "bert-135": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 12.0,
+        "ram": 250.0,
+        "rho": 1.0
+      }
+    },
+    "workload_witness": {
+      "cifar10-0": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 2,
+        "contract": {
+          "name": "cifar10-0",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 64,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "cifar10-1": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-2-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 3,
+        "contract": {
+          "name": "cifar10-1",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 64,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "deepspeech2-109": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 252,
+        "contract": {
+          "name": "deepspeech2-109",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:1",
+          "atomic_bsz": 10,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "deepspeech2-114": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 269,
+        "contract": {
+          "name": "deepspeech2-114",
+          "gpu_type": "dgx-ext",
+          "gpus": 2,
+          "node": "dgx-ext:1",
+          "atomic_bsz": 10,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "bert-123": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-6-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 298,
+        "contract": {
+          "name": "bert-123",
+          "gpu_type": "dgx-ext",
+          "gpus": 4,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 48,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      },
+      "bert-135": {
+        "archive": "runs\\capra_v2\\CAPRA_V2_R1\\saturn-2-supported80\\CAPRA\\events.jsonl.gz",
+        "round": 324,
+        "contract": {
+          "name": "bert-135",
+          "gpu_type": "dgx-ext",
+          "gpus": 4,
+          "node": "dgx-ext:0",
+          "atomic_bsz": 48,
+          "accum_steps": 0,
+          "nodes": 1
+        }
+      }
+    },
+    "capacity": [
+      {
+        "id": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 24,
+        "ram": 500
+      },
+      {
+        "id": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 24,
+        "ram": 500
+      }
+    ],
+    "candidates": [
+      {
+        "label": "F",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 125.0,
+            "rho": 1.0
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 125.0,
+            "rho": 1.0
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 0.0,
+              "after_delay": 0.0
+            }
+          ],
+          "before_delay": 0.0,
+          "after_delay": 0.0
+        },
+        "score": {
+          "phi": 7.8100000000000005,
+          "total_delay": 0.0,
+          "total_new_cost": 0.0,
+          "changes": 0,
+          "jobs": {
+            "bert-123": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "bert-135": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "cifar10-0": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.53,
+              "contribution": 1.53
+            },
+            "cifar10-1": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.53,
+              "contribution": 1.53
+            },
+            "deepspeech2-109": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.75,
+              "contribution": 1.75
+            },
+            "deepspeech2-114": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "cifar10-0": 95,
+              "cifar10-1": 95
+            },
+            "generation_seconds": 0.0031234999996740953,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 4,
+            "dominance_steps": 0,
+            "upgrade_bound": 250
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-135": 63,
+              "deepspeech2-109": 92,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.002398799999809853,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 1,
+            "dominance_steps": 0,
+            "upgrade_bound": 244
+          }
+        }
+      },
+      {
+        "label": "K",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 125.0,
+            "rho": 1.0
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 10.0,
+            "ram": 41.66,
+            "rho": 1.53
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 250.0,
+            "rho": 1.75
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 125.0,
+            "rho": 1.0
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 0.0,
+              "after_delay": 0.0
+            }
+          ],
+          "before_delay": 0.0,
+          "after_delay": 0.0
+        },
+        "score": {
+          "phi": 7.8100000000000005,
+          "total_delay": 0.0,
+          "total_new_cost": 0.0,
+          "changes": 0,
+          "jobs": {
+            "bert-123": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "bert-135": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "cifar10-0": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.53,
+              "contribution": 1.53
+            },
+            "cifar10-1": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.53,
+              "contribution": 1.53
+            },
+            "deepspeech2-109": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.75,
+              "contribution": 1.75
+            },
+            "deepspeech2-114": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "cifar10-0": 95,
+              "cifar10-1": 95
+            },
+            "generation_seconds": 0.0031234999996740953,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 4,
+            "dominance_steps": 0,
+            "upgrade_bound": 250
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-135": 63,
+              "deepspeech2-109": 92,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.002398799999809853,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 1,
+            "dominance_steps": 0,
+            "upgrade_bound": 244
+          }
+        }
+      },
+      {
+        "label": "R",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 75.0,
+              "after_delay": 75.0
+            }
+          ],
+          "before_delay": 75.0,
+          "after_delay": 75.0
+        },
+        "score": {
+          "phi": 10.6,
+          "total_delay": 75.0,
+          "total_new_cost": 75.0,
+          "changes": 2,
+          "jobs": {
+            "bert-123": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "bert-135": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "cifar10-0": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 2.4,
+              "contribution": 2.4
+            },
+            "cifar10-1": {
+              "kind": "migration",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 2.4,
+              "contribution": 1.7333333333333332
+            },
+            "deepspeech2-109": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 2.4,
+              "contribution": 2.4
+            },
+            "deepspeech2-114": {
+              "kind": "migration",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 2.4,
+              "contribution": 2.066666666666667
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "cifar10-0": 95,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.00953350000008868,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 6,
+            "dominance_steps": 0,
+            "upgrade_bound": 247
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-135": 63,
+              "cifar10-1": 95,
+              "deepspeech2-109": 92
+            },
+            "generation_seconds": 0.05180800000016461,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 6,
+            "dominance_steps": 0,
+            "upgrade_bound": 247
+          }
+        }
+      },
+      {
+        "label": "specified_layout",
+        "feasible": true,
+        "reason": null,
+        "allocations": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping_before": {
+          "bert-123": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-0": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-109": {
+            "node": "dgx-ext:0",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          },
+          "bert-135": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 4,
+            "cpu": 4.0,
+            "ram": 83.32,
+            "rho": 1.0
+          },
+          "cifar10-1": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 18.0,
+            "ram": 41.66,
+            "rho": 2.4
+          },
+          "deepspeech2-114": {
+            "node": "dgx-ext:1",
+            "gpu_type": "dgx-ext",
+            "gpus": 2,
+            "cpu": 2.0,
+            "ram": 375.0,
+            "rho": 2.4
+          }
+        },
+        "mapping": {
+          "groups": [
+            {
+              "nodes": [
+                "dgx-ext:0",
+                "dgx-ext:1"
+              ],
+              "choice": "identity",
+              "swap_feasible": true,
+              "before_delay": 75.0,
+              "after_delay": 75.0
+            }
+          ],
+          "before_delay": 75.0,
+          "after_delay": 75.0
+        },
+        "score": {
+          "phi": 10.600000000000001,
+          "total_delay": 75.0,
+          "total_new_cost": 75.0,
+          "changes": 2,
+          "jobs": {
+            "bert-123": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "bert-135": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 1.0,
+              "contribution": 1.0
+            },
+            "cifar10-0": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 2.4,
+              "contribution": 2.4
+            },
+            "cifar10-1": {
+              "kind": "migration",
+              "new_cost": 50.0,
+              "existing_remaining": 0.0,
+              "delay": 50.0,
+              "gpu_change": true,
+              "effective_window": 130.0,
+              "rho": 2.4,
+              "contribution": 1.7333333333333332
+            },
+            "deepspeech2-109": {
+              "kind": "migration",
+              "new_cost": 25.0,
+              "existing_remaining": 0.0,
+              "delay": 25.0,
+              "gpu_change": true,
+              "effective_window": 155.0,
+              "rho": 2.4,
+              "contribution": 2.066666666666667
+            },
+            "deepspeech2-114": {
+              "kind": "aux_update",
+              "new_cost": 0.0,
+              "existing_remaining": 0.0,
+              "delay": 0.0,
+              "gpu_change": false,
+              "effective_window": 180.0,
+              "rho": 2.4,
+              "contribution": 2.4
+            }
+          }
+        },
+        "quota": {
+          "dgx-ext:0": {
+            "candidate_pairs": {
+              "bert-123": 63,
+              "cifar10-0": 95,
+              "deepspeech2-109": 92
+            },
+            "generation_seconds": 0.005572399999891786,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 6,
+            "dominance_steps": 0,
+            "upgrade_bound": 247
+          },
+          "dgx-ext:1": {
+            "candidate_pairs": {
+              "bert-135": 63,
+              "cifar10-1": 95,
+              "deepspeech2-114": 92
+            },
+            "generation_seconds": 0.007614399999965826,
+            "initial_vectors": 1,
+            "selected_start": "proportional",
+            "reclaims": 3,
+            "upgrades": 6,
+            "dominance_steps": 0,
+            "upgrade_bound": 247
+          }
+        }
+      }
+    ]
+  }
+]
