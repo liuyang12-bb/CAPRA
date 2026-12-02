@@ -20,7 +20,7 @@
 
 ## 复现
 
-E3 第一轮运行在执行环境重连时中断。44 格已完成并逐格验证，原始运行目录及两份未完的输出保存在 `verified_runs/E3`。续跑入口从其原始事件重新核验已完成单元，并在 `resumed_runs/E3` 中复用这些记录。其余单元按冻结清单从头运行，E4 写入 `resumed_runs/E4`。任何再次中止的未完单元归档到同阶段的 `interrupted` 子目录。全套指纹校验可指定两处档案位置。
+E3 第一轮运行在执行环境重连时中断。原始运行保存在 `verified_runs/E3`，其中 37 格通过审计。续跑入口从原始事件重新核验已通过的单元，统一写入 `resumed_runs/E3`，E4 写入 `resumed_runs/E4`。两份已完成但卡在画像精度断言的结果用修正后的审计复查。其余未完单元按冻结清单从头运行，原始未完记录保存在第一次运行目录或同阶段的 `interrupted` 子目录。[审计诊断](CAPRA_E3_AUDIT_NOTES.md)
 
 在本分支的仓库根执行。为新产物指定新目录。输入生成目标为同目录的 `inputs`，归档中的同名输入可直接复制到隔离运行区。
 
@@ -33,7 +33,7 @@ $results = '.cache/capra_fk_result_repro'
 Copy-Item -LiteralPath "$study/inputs" -Destination "$runtime/data/study" -Recurse
 & $py -X utf8 -B "$study/replay.py" $runtime '.cache/capra_fk_replay_repro'
 & $py -X utf8 -B "$study/harness.py" run $runtime --results $results --manifest "$study/e1_e2_manifest.json" --stage E1
-& $py -X utf8 -B "$study/pipeline.py" run $runtime "$study/formal_manifest_v2.json" --results $results
+& $py -X utf8 -B "$study/pipeline.py" run $runtime "$study/formal_manifest_v3.json" --results $results
 & $py -X utf8 -B "$study/oracle.py" $runtime '.cache/capra_fk_oracle_repro.json'
 & $py -X utf8 -B "$study/oracle.py" $runtime '.cache/capra_fk_oracle_public_repro.json' --family public
 ```

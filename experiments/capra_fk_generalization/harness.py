@@ -54,6 +54,8 @@ def prepare(root):
         ("json.loads((ROOT/'configs/cluster.json').read_text())","json.loads(cluster.read_text())"),
         ("e['old']['node']!=e['new']['node'] and e['cost']>0",
          "e['old']['node']!=e['new']['node'] and e['cost']>=0"),
+        ("expected_rho=response.rho(s['application'],a['gpus'],a['cpu'],a['ram'])",
+         "expected_rho=response.rho(s['application'],a['gpus'],round(a['cpu'],8),round(a['ram'],8))"),
     ])
     edit(capra/"audit_v2.py", [
         ("def score(alloc,current,locks,rem,apps,costs,seen):", "def score(alloc,current,locks,rem,apps,costs,seen,horizon=180):"),

@@ -2,9 +2,12 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 from time import time
 
-from harness import HERE, PRIOR, csv_file, digest, launch, measure, output, read
+from harness import HERE, csv_file, digest, environment, launch, measure, output, read
 from pipeline import verify
 
 
@@ -14,10 +17,43 @@ def completed(source,spec):
         return None
     record=read(result)
     assert all(record[k]==v for k,v in spec.items()),spec["id"]
-    assert record["status"]=="ALL_COMPLETE" and record["completed"]==80,record
+    if record["status"]!="ALL_COMPLETE":
+        return None
+    assert record["completed"]==80,record
     raw=result.parent/"raw"
     repeat=measure(raw,spec)
     assert all(repeat[k]==record[k] for k in repeat),(spec["id"],"measurement order")
+    return record
+
+
+def repair_rho_audit(runtime,original,target,spec):
+    raw=original/"raw"
+    term=raw/"termination.json"
+    log=original/"simulation.log"
+    if not (term.is_file() and log.is_file()):
+        return None
+    t=read(term)
+    if t["status"]!="ALL_COMPLETE" or t["completed"]!=80:
+        return None
+    if "assert abs(seg['rho']-expected_rho)<1e-9" not in log.read_text(encoding="utf8",errors="replace"):
+        return None
+    target.mkdir()
+    output(target/"spec.json",spec)
+    corrected=target/"raw"
+    shutil.copytree(raw,corrected)
+    sealed=read(raw/"output_hashes.json")
+    assert {"start.json","events.jsonl.gz","termination.json"} <= sealed.keys()
+    for name,h in sealed.items():
+        assert digest(raw/name)==digest(corrected/name)==h
+    entry="import sys; from capra.audit_v2 import audit; audit(sys.argv[1])"
+    with (target/"audit_only.log").open("xb") as f:
+        subprocess.run([sys.executable,"-X","utf8","-B","-c",entry,str(corrected)],
+                       cwd=runtime,env=environment(runtime),stdout=f,stderr=subprocess.STDOUT,check=True)
+    assert all(digest(corrected/name)==h for name,h in sealed.items())
+    record=dict(spec,**measure(corrected,spec),source="rho_audit_only")
+    output(target/"result.json",record)
+    output(target/"audit_repair.json",dict(previous_relative_path=original.relative_to(HERE).as_posix(),
+                                           protected=sealed))
     return record
 
 
@@ -47,10 +83,11 @@ def run(runtime, manifest, first, later, workers):
         archived_root=first/stage
         resumed=[]
         def one(s):
-            from shutil import copytree
             name=s["id"]
-            if (target/name/"result.json").is_file():
-                return completed(target,s)
+            record=completed(target,s)
+            if record is not None:
+                return record
+            abandoned=None
             if (target/name).exists():
                 # Move only this abandoned experiment cell within the writable study root.
                 abandoned=target/"interrupted"/(name+"-"+str(time()).replace(".","-"))
@@ -60,9 +97,14 @@ def run(runtime, manifest, first, later, workers):
                 (target/name).rename(abandoned)
             record=completed(archived_root,s)
             if record is not None:
-                copytree(archived_root/name,target/name)
+                shutil.copytree(archived_root/name,target/name)
                 resumed.append(name)
                 return record
+            for previous in (abandoned,archived_root/name):
+                if previous is not None:
+                    record=repair_rho_audit(runtime,previous,target/name,s)
+                    if record is not None:
+                        return record
             return launch(runtime,target,s)
         if not (target/"audit.json").is_file():
             with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -84,6 +126,7 @@ def run(runtime, manifest, first, later, workers):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("runtime",type=Path)
+    p.add_argument("--manifest",type=Path,default=HERE/"formal_manifest_v3.json")
     p.add_argument("--workers",type=int,default=8)
     a=p.parse_args()
-    run(a.runtime.resolve(),HERE/"formal_manifest_v2.json",HERE/"verified_runs",HERE/"resumed_runs",a.workers)
+    run(a.runtime.resolve(),a.manifest.resolve(),HERE/"verified_runs",HERE/"resumed_runs",a.workers)
