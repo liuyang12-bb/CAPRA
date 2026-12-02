@@ -1,0 +1,88 @@
+{
+  "kind": "synthetic_cluster_topology",
+  "percentage": 70,
+  "classes": {
+    "aws:0": "CPU-rich",
+    "aws:1": "RAM-rich",
+    "aws:2": "Balanced",
+    "aws:3": "Balanced",
+    "dgx-ext:0": "CPU-rich",
+    "dgx-ext:1": "RAM-rich",
+    "dgx-ext:2": "Balanced",
+    "rtx:0": "CPU-rich",
+    "rtx:1": "RAM-rich",
+    "rtx:2": "Balanced"
+  },
+  "nodes": [
+    {
+      "id": "aws:0",
+      "gpu_type": "aws",
+      "gpus": 4,
+      "cpu": 10.5,
+      "ram": 131.25
+    },
+    {
+      "id": "aws:1",
+      "gpu_type": "aws",
+      "gpus": 4,
+      "cpu": 6.3,
+      "ram": 218.75
+    },
+    {
+      "id": "aws:2",
+      "gpu_type": "aws",
+      "gpus": 4,
+      "cpu": 8.4,
+      "ram": 175.0
+    },
+    {
+      "id": "aws:3",
+      "gpu_type": "aws",
+      "gpus": 4,
+      "cpu": 8.4,
+      "ram": 175.0
+    },
+    {
+      "id": "dgx-ext:0",
+      "gpu_type": "dgx-ext",
+      "gpus": 8,
+      "cpu": 21.0,
+      "ram": 262.5
+    },
+    {
+      "id": "dgx-ext:1",
+      "gpu_type": "dgx-ext",
+      "gpus": 8,
+      "cpu": 12.6,
+      "ram": 437.5
+    },
+    {
+      "id": "dgx-ext:2",
+      "gpu_type": "dgx-ext",
+      "gpus": 8,
+      "cpu": 16.8,
+      "ram": 350.0
+    },
+    {
+      "id": "rtx:0",
+      "gpu_type": "rtx",
+      "gpus": 8,
+      "cpu": 21.0,
+      "ram": 262.5
+    },
+    {
+      "id": "rtx:1",
+      "gpu_type": "rtx",
+      "gpus": 8,
+      "cpu": 12.6,
+      "ram": 437.5
+    },
+    {
+      "id": "rtx:2",
+      "gpu_type": "rtx",
+      "gpus": 8,
+      "cpu": 16.8,
+      "ram": 350.0
+    }
+  ]
+}
