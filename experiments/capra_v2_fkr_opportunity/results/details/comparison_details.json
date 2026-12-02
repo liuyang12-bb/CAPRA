@@ -1,0 +1,514 @@
+[
+  {
+    "case": "S1",
+    "trace": "saturn-2-supported80",
+    "complete": true,
+    "by_method": [
+      {
+        "method": "CAPRA-Fixed",
+        "reference": "SIA-P",
+        "average_delta": {
+          "jct": -105.7,
+          "waiting": 0.0,
+          "training": -85.3875,
+          "recovery": -20.3125,
+          "faster": 65,
+          "slower": 10,
+          "tie": 5
+        }
+      },
+      {
+        "method": "CAPRA-FK",
+        "reference": "CAPRA-Fixed",
+        "average_delta": {
+          "jct": -17.875,
+          "waiting": 0.75,
+          "training": 8.8125,
+          "recovery": -27.4375,
+          "faster": 37,
+          "slower": 18,
+          "tie": 25
+        }
+      },
+      {
+        "method": "CAPRA",
+        "reference": "CAPRA-FK",
+        "average_delta": {
+          "jct": 6.1875,
+          "waiting": 0.75,
+          "training": -6.75,
+          "recovery": 12.1875,
+          "faster": 21,
+          "slower": 21,
+          "tie": 38
+        }
+      }
+    ],
+    "first_gpu_batch_divergence": {
+      "CAPRA-Fixed": 3060.0,
+      "CAPRA-FK": 7320.0,
+      "SIA-P": 300.0
+    },
+    "FKR_same_state_counts": {
+      "chosen_F": 265,
+      "raw_gain_positive": 8,
+      "net_gain_positive": 34,
+      "chosen_R": 12,
+      "R_strictly_beats_FK": 12,
+      "chosen_K": 39,
+      "raw_gain_reversed_after_cost": 2
+    },
+    "FKR_same_state_sums": {
+      "incremental_phi_when_R_chosen": 2.3827777777777768,
+      "R_minus_F_extra_delay_when_R_chosen": -425.0
+    }
+  },
+  {
+    "case": "S1",
+    "trace": "saturn-6-supported80",
+    "complete": true,
+    "by_method": [
+      {
+        "method": "CAPRA-Fixed",
+        "reference": "SIA-P",
+        "average_delta": {
+          "jct": -103.0875,
+          "waiting": 0.0,
+          "training": -89.2125,
+          "recovery": -13.875,
+          "faster": 66,
+          "slower": 12,
+          "tie": 2
+        }
+      },
+      {
+        "method": "CAPRA-FK",
+        "reference": "CAPRA-Fixed",
+        "average_delta": {
+          "jct": -66.7,
+          "waiting": -1.5,
+          "training": -31.8875,
+          "recovery": -33.3125,
+          "faster": 26,
+          "slower": 10,
+          "tie": 44
+        }
+      },
+      {
+        "method": "CAPRA",
+        "reference": "CAPRA-FK",
+        "average_delta": {
+          "jct": 6.625,
+          "waiting": 0.0,
+          "training": 5.125,
+          "recovery": 1.5,
+          "faster": 15,
+          "slower": 20,
+          "tie": 45
+        }
+      }
+    ],
+    "first_gpu_batch_divergence": {
+      "CAPRA-Fixed": 1440.0,
+      "CAPRA-FK": 1440.0,
+      "SIA-P": 240.0
+    },
+    "FKR_same_state_counts": {
+      "chosen_F": 284,
+      "raw_gain_positive": 8,
+      "net_gain_positive": 26,
+      "chosen_R": 9,
+      "R_strictly_beats_FK": 9,
+      "chosen_K": 37,
+      "raw_gain_reversed_after_cost": 2
+    },
+    "FKR_same_state_sums": {
+      "incremental_phi_when_R_chosen": 2.863888888888888,
+      "R_minus_F_extra_delay_when_R_chosen": -200.0
+    }
+  },
+  {
+    "case": "S2",
+    "trace": "saturn-2-supported80",
+    "complete": true,
+    "by_method": [
+      {
+        "method": "CAPRA-Fixed",
+        "reference": "SIA-P",
+        "average_delta": {
+          "jct": -152.3,
+          "waiting": 0.0,
+          "training": -133.2375,
+          "recovery": -19.0625,
+          "faster": 69,
+          "slower": 9,
+          "tie": 2
+        }
+      },
+      {
+        "method": "CAPRA-FK",
+        "reference": "CAPRA-Fixed",
+        "average_delta": {
+          "jct": -38.925,
+          "waiting": 0.75,
+          "training": -8.175,
+          "recovery": -31.5,
+          "faster": 34,
+          "slower": 14,
+          "tie": 32
+        }
+      },
+      {
+        "method": "CAPRA",
+        "reference": "CAPRA-FK",
+        "average_delta": {
+          "jct": -0.6,
+          "waiting": -0.75,
+          "training": 2.0875,
+          "recovery": -1.9375,
+          "faster": 28,
+          "slower": 22,
+          "tie": 30
+        }
+      }
+    ],
+    "first_gpu_batch_divergence": {
+      "CAPRA-Fixed": 3060.0,
+      "CAPRA-FK": 7320.0,
+      "SIA-P": 300.0
+    },
+    "FKR_same_state_counts": {
+      "chosen_F": 270,
+      "raw_gain_positive": 14,
+      "net_gain_positive": 32,
+      "chosen_R": 11,
+      "R_strictly_beats_FK": 11,
+      "chosen_K": 36,
+      "raw_gain_reversed_after_cost": 2
+    },
+    "FKR_same_state_sums": {
+      "incremental_phi_when_R_chosen": 2.9927777777777793,
+      "R_minus_F_extra_delay_when_R_chosen": -250.0
+    }
+  },
+  {
+    "case": "S2",
+    "trace": "saturn-6-supported80",
+    "complete": true,
+    "by_method": [
+      {
+        "method": "CAPRA-Fixed",
+        "reference": "SIA-P",
+        "average_delta": {
+          "jct": -142.6,
+          "waiting": -1.5,
+          "training": -126.1625,
+          "recovery": -14.9375,
+          "faster": 67,
+          "slower": 11,
+          "tie": 2
+        }
+      },
+      {
+        "method": "CAPRA-FK",
+        "reference": "CAPRA-Fixed",
+        "average_delta": {
+          "jct": -57.9375,
+          "waiting": 0.0,
+          "training": -22.25,
+          "recovery": -35.6875,
+          "faster": 32,
+          "slower": 11,
+          "tie": 37
+        }
+      },
+      {
+        "method": "CAPRA",
+        "reference": "CAPRA-FK",
+        "average_delta": {
+          "jct": -1.0,
+          "waiting": 0.0,
+          "training": 0.25,
+          "recovery": -1.25,
+          "faster": 7,
+          "slower": 5,
+          "tie": 68
+        }
+      }
+    ],
+    "first_gpu_batch_divergence": {
+      "CAPRA-Fixed": 5880.0,
+      "CAPRA-FK": 12840.0,
+      "SIA-P": 240.0
+    },
+    "FKR_same_state_counts": {
+      "chosen_F": 282,
+      "raw_gain_positive": 8,
+      "net_gain_positive": 28,
+      "chosen_K": 39,
+      "chosen_R": 5,
+      "R_strictly_beats_FK": 5,
+      "raw_gain_reversed_after_cost": 1
+    },
+    "FKR_same_state_sums": {
+      "incremental_phi_when_R_chosen": 2.3513888888888888,
+      "R_minus_F_extra_delay_when_R_chosen": -150.0
+    }
+  },
+  {
+    "case": "S3",
+    "trace": "saturn-2-supported80",
+    "complete": true,
+    "by_method": [
+      {
+        "method": "CAPRA-Fixed",
+        "reference": "SIA-P",
+        "average_delta": {
+          "jct": -152.3,
+          "waiting": 0.0,
+          "training": -133.2375,
+          "recovery": -19.0625,
+          "faster": 69,
+          "slower": 9,
+          "tie": 2
+        }
+      },
+      {
+        "method": "CAPRA-FK",
+        "reference": "CAPRA-Fixed",
+        "average_delta": {
+          "jct": -38.925,
+          "waiting": 0.75,
+          "training": -8.175,
+          "recovery": -31.5,
+          "faster": 34,
+          "slower": 14,
+          "tie": 32
+        }
+      },
+      {
+        "method": "CAPRA",
+        "reference": "CAPRA-FK",
+        "average_delta": {
+          "jct": -0.6,
+          "waiting": -0.75,
+          "training": 2.0875,
+          "recovery": -1.9375,
+          "faster": 28,
+          "slower": 22,
+          "tie": 30
+        }
+      }
+    ],
+    "first_gpu_batch_divergence": {
+      "CAPRA-Fixed": 3060.0,
+      "CAPRA-FK": 7320.0,
+      "SIA-P": 300.0
+    },
+    "FKR_same_state_counts": {
+      "chosen_F": 270,
+      "raw_gain_positive": 14,
+      "net_gain_positive": 32,
+      "chosen_R": 11,
+      "R_strictly_beats_FK": 11,
+      "chosen_K": 36,
+      "raw_gain_reversed_after_cost": 2
+    },
+    "FKR_same_state_sums": {
+      "incremental_phi_when_R_chosen": 2.9927777777777793,
+      "R_minus_F_extra_delay_when_R_chosen": -250.0
+    }
+  },
+  {
+    "case": "S3",
+    "trace": "saturn-6-supported80",
+    "complete": true,
+    "by_method": [
+      {
+        "method": "CAPRA-Fixed",
+        "reference": "SIA-P",
+        "average_delta": {
+          "jct": -142.6,
+          "waiting": -1.5,
+          "training": -126.1625,
+          "recovery": -14.9375,
+          "faster": 67,
+          "slower": 11,
+          "tie": 2
+        }
+      },
+      {
+        "method": "CAPRA-FK",
+        "reference": "CAPRA-Fixed",
+        "average_delta": {
+          "jct": -57.9375,
+          "waiting": 0.0,
+          "training": -22.25,
+          "recovery": -35.6875,
+          "faster": 32,
+          "slower": 11,
+          "tie": 37
+        }
+      },
+      {
+        "method": "CAPRA",
+        "reference": "CAPRA-FK",
+        "average_delta": {
+          "jct": -1.0,
+          "waiting": 0.0,
+          "training": 0.25,
+          "recovery": -1.25,
+          "faster": 7,
+          "slower": 5,
+          "tie": 68
+        }
+      }
+    ],
+    "first_gpu_batch_divergence": {
+      "CAPRA-Fixed": 5880.0,
+      "CAPRA-FK": 12840.0,
+      "SIA-P": 240.0
+    },
+    "FKR_same_state_counts": {
+      "chosen_F": 282,
+      "raw_gain_positive": 8,
+      "net_gain_positive": 28,
+      "chosen_K": 39,
+      "chosen_R": 5,
+      "R_strictly_beats_FK": 5,
+      "raw_gain_reversed_after_cost": 1
+    },
+    "FKR_same_state_sums": {
+      "incremental_phi_when_R_chosen": 2.3513888888888888,
+      "R_minus_F_extra_delay_when_R_chosen": -150.0
+    }
+  },
+  {
+    "case": "S4",
+    "trace": "saturn-2-supported80",
+    "complete": true,
+    "by_method": [
+      {
+        "method": "CAPRA-Fixed",
+        "reference": "SIA-P",
+        "average_delta": {
+          "jct": -85.0875,
+          "waiting": 0.75,
+          "training": -68.025,
+          "recovery": -17.8125,
+          "faster": 61,
+          "slower": 15,
+          "tie": 4
+        }
+      },
+      {
+        "method": "CAPRA-FK",
+        "reference": "CAPRA-Fixed",
+        "average_delta": {
+          "jct": -51.225,
+          "waiting": -0.75,
+          "training": -14.2875,
+          "recovery": -36.1875,
+          "faster": 34,
+          "slower": 12,
+          "tie": 34
+        }
+      },
+      {
+        "method": "CAPRA",
+        "reference": "CAPRA-FK",
+        "average_delta": {
+          "jct": 29.6625,
+          "waiting": 0.75,
+          "training": 21.1,
+          "recovery": 7.8125,
+          "faster": 26,
+          "slower": 26,
+          "tie": 28
+        }
+      }
+    ],
+    "first_gpu_batch_divergence": {
+      "CAPRA-Fixed": 3060.0,
+      "CAPRA-FK": 7320.0,
+      "SIA-P": 300.0
+    },
+    "FKR_same_state_counts": {
+      "chosen_F": 270,
+      "raw_gain_positive": 8,
+      "net_gain_positive": 23,
+      "chosen_R": 7,
+      "R_strictly_beats_FK": 7,
+      "chosen_K": 39,
+      "raw_gain_reversed_after_cost": 2
+    },
+    "FKR_same_state_sums": {
+      "incremental_phi_when_R_chosen": 1.965000000000003,
+      "R_minus_F_extra_delay_when_R_chosen": -300.0
+    }
+  },
+  {
+    "case": "S4",
+    "trace": "saturn-6-supported80",
+    "complete": true,
+    "by_method": [
+      {
+        "method": "CAPRA-Fixed",
+        "reference": "SIA-P",
+        "average_delta": {
+          "jct": -82.825,
+          "waiting": 0.0,
+          "training": -88.8875,
+          "recovery": 6.0625,
+          "faster": 61,
+          "slower": 17,
+          "tie": 2
+        }
+      },
+      {
+        "method": "CAPRA-FK",
+        "reference": "CAPRA-Fixed",
+        "average_delta": {
+          "jct": -70.4875,
+          "waiting": -0.75,
+          "training": -14.05,
+          "recovery": -55.6875,
+          "faster": 29,
+          "slower": 12,
+          "tie": 39
+        }
+      },
+      {
+        "method": "CAPRA",
+        "reference": "CAPRA-FK",
+        "average_delta": {
+          "jct": 8.2375,
+          "waiting": -0.75,
+          "training": 1.3,
+          "recovery": 7.6875,
+          "faster": 17,
+          "slower": 17,
+          "tie": 46
+        }
+      }
+    ],
+    "first_gpu_batch_divergence": {
+      "CAPRA-Fixed": 1500.0,
+      "CAPRA-FK": 1500.0,
+      "SIA-P": 240.0
+    },
+    "FKR_same_state_counts": {
+      "chosen_F": 288,
+      "raw_gain_positive": 7,
+      "net_gain_positive": 29,
+      "chosen_R": 7,
+      "R_strictly_beats_FK": 7,
+      "chosen_K": 35,
+      "raw_gain_reversed_after_cost": 1
+    },
+    "FKR_same_state_sums": {
+      "incremental_phi_when_R_chosen": 2.520833333333333,
+      "R_minus_F_extra_delay_when_R_chosen": -175.0
+    }
+  }
+]

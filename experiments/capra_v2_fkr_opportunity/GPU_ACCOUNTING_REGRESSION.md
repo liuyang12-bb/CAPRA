@@ -14,7 +14,7 @@
 
 ## 原六格复跑
 
-两个原始 80 作业轨迹 × SIA-P、CAPRA-Fixed、CAPRA，共 6 格。新旧 2,168 轮均通过逐事件比较。比较对象包括 GPU 和批配置、每个候选的可行性与完整配额、F/K/R 选择与所有 Φ、锁和恢复余量、迁移事件、训练分段与进度、逐作业完成时间与 JCT。比较排除实测控制器耗时和新增 GPU 计数字段，浮点绝对容差为 `1e-9`。新六格逐一通过原版独立 v2 审计与新增的 GPU 计数审计。封存索引中 97 项内容通过哈希校验，其中 README 从原交付提交核验。[机器可读回归结果](regression_audit/regression.json) · [历史口径重算](regression_audit/archived/) · [修正后计数](regression_audit/corrected/) · [新增回归所用原版 22 项测试](frozen_tests_reverified.log)
+两个原始 80 作业轨迹 × SIA-P、CAPRA-Fixed、CAPRA，共 6 格。新旧 2,168 轮均通过逐事件比较。比较对象包括 GPU 和批配置、每个候选的可行性与完整配额、F/K/R 选择与所有 Φ、锁和恢复余量、迁移事件、训练分段与进度、逐作业完成时间与 JCT。比较排除实测控制器耗时和新增 GPU 计数字段。回归脚本采用 `1e-9` 的浮点绝对容差，另用严格相等复核了全部 2,168 轮。新六格逐一通过原版独立 v2 审计与新增的 GPU 计数审计。封存索引中 97 项内容通过哈希校验，其中 README 从原交付提交核验。[机器可读回归结果](regression_audit/regression.json) · [历史口径重算](regression_audit/archived/) · [修正后计数](regression_audit/corrected/) · [原版 22 项测试](frozen_tests_reverified.log)
 
 | 负载 | 方法 | 有效训练 GPU·秒 | 恢复 GPU·秒 | 已分配 GPU·秒 |
 |---|---|---:|---:|---:|
@@ -35,7 +35,7 @@
 $p = 'experiments/capra_v2_fkr_opportunity'
 $py = '.\.venv\Scripts\python.exe'
 $runtime = '.cache/capra_fkr_reproduce'
-$repro = "$p/reproduce"
+$repro = '.cache/capra_fkr_reproduction'
 New-Item -ItemType Directory -Path $repro
 & $py -X utf8 -B "$p/runtime.py" --root $runtime --prepare
 & $py -X utf8 -B "$p/probe.py" $runtime "$repro/probe.json"
@@ -44,4 +44,5 @@ New-Item -ItemType Directory -Path $repro
 & $py -X utf8 -B "$p/matrix.py" freeze $runtime "$repro/audit/regression.json" "$repro/frozen.json"
 & $py -X utf8 -B "$p/matrix.py" run $runtime "$repro/audit/regression.json" "$repro/frozen.json" --output "$repro/formal"
 & $py -X utf8 -B "$p/report.py" "$repro/formal" "$repro/report"
+& $py -X utf8 -B "$p/checks/compare_closed_loop.py" "$repro/formal" "$repro/report/details"
 ```

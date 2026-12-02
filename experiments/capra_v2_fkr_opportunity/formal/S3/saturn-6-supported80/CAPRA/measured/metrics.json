@@ -1,0 +1,82 @@
+{
+  "method": "CAPRA",
+  "status": "ALL_COMPLETE",
+  "completed": 80,
+  "jobs": 80,
+  "training_gpu_seconds": 219162.0,
+  "recovery_gpu_seconds": 47110.0,
+  "allocated_gpu_seconds": 278940.0,
+  "capacity_gpu_seconds": 904800.0,
+  "gpu_utilization": 0.24222148541114058,
+  "allocated_gpu_fraction": 0.308289124668435,
+  "mean_jct": 855.0125,
+  "p50_jct": 609.5,
+  "p95_jct": 2545.9999999999995,
+  "p99_jct": 2963.809999999999,
+  "makespan": 22593.0,
+  "normalized_aggregate_goodput": 0.0035366931918656055,
+  "selected": {
+    "F": 282,
+    "K": 39,
+    "R": 5
+  },
+  "feasible": {
+    "F": 377,
+    "K": 373,
+    "R": 377
+  },
+  "infeasible": {
+    "K/K_PINNED_GPU_FRAGMENTATION": 4
+  },
+  "counts": {
+    "gpu_fragmentation_request_job_type_rounds": 0,
+    "r_gain_raw_rounds": 8,
+    "r_gain_net_rounds": 28,
+    "r_blocked_by_cost": 1,
+    "lock_job_rounds": 19,
+    "start": 80,
+    "migration": 165,
+    "reconfigure": 81,
+    "aux_update": 57
+  },
+  "recovery_job_seconds": 16180.0,
+  "node_colocation_seconds": {
+    "": 87780,
+    "C": 15900,
+    "C+M": 2820,
+    "C+C": 3060,
+    "M": 18240,
+    "N": 1920,
+    "C+N": 600,
+    "C+C+C": 1200,
+    "C+C+M": 240,
+    "C+C+C+C": 1380,
+    "C+N+N": 60,
+    "N+N": 120,
+    "C+C+C+N+N": 780,
+    "C+C+C+N": 840,
+    "C+C+N": 780
+  },
+  "node_concurrent_training_seconds": {
+    "C": 10629.0,
+    "C+M": 1542.0,
+    "C+C": 1996.0,
+    "M": 17934.0,
+    "": 127.0,
+    "N": 1227.0,
+    "C+N": 227.0,
+    "C+C+C": 1407.0,
+    "C+C+M": 80.0,
+    "C+C+C+C": 660.0,
+    "N+N": 60.0,
+    "C+C+N+N": 331.0,
+    "C+C+C+N+N": 240.0,
+    "C+N+N": 89.0,
+    "C+C+N": 310.0,
+    "C+C+C+N": 426.0
+  },
+  "nonempty_decisions": 326,
+  "decision_median": 0.04436164999992798,
+  "decision_p95": 0.38091435000069396,
+  "decision_max": 0.8137157000001025
+}
