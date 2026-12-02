@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 original=Path(sys.argv.pop(1))
-max_rounds=int(sys.argv.pop(1))
+max_rounds=int(sys.argv.pop(1)) if sys.argv[1].isdigit() else 18000
 namespace={"__name__":"archived_prefix_worker"}
 exec(compile(original.read_bytes(),str(original),"exec"),namespace)
 runner=namespace["runner_v2"]

@@ -27,7 +27,7 @@ def execute(runtime, prior, destination):
     worker=HERE/"warm_worker.py"
     prefix_file=worker
     extra=[]
-    prefix_rounds=read(source/"termination.json")["rounds"]
+    prefix_rounds=observed_rounds(source)
     max_rounds=6000
     if initial["status"]=="ROUND_LIMIT" or prefix_rounds>=6000:
         max_rounds=max(18000,prefix_rounds+12000)
@@ -42,21 +42,25 @@ def execute(runtime, prior, destination):
     with (destination/"resume.log").open("xb") as log:
         subprocess.run([sys.executable,"-B","-X","utf8","-c",entry,str(worker),*extra,*args],
                        cwd=runtime,env=env,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=7260)
-    prefix=list(events(source))
-    continued=list(events(scratch))
-    assert len(prefix)==prefix_rounds
-    assert len(continued)>len(prefix),(spec["id"],len(prefix),len(continued))
-    for i,(left,right) in enumerate(zip(prefix,continued)):
-        keys=lambda row:{k:v for k,v in row.items() if k!="response_cache"}
-        difference=first_change(keys(left),keys(right),strict=False)
-        assert difference is None,(spec["id"],i,difference)
     raw=destination/"raw"
     raw.mkdir()
     shutil.copyfile(scratch/"start.json",raw/"start.json")
     shutil.copyfile(scratch/"termination.json",raw/"termination.json")
+    continued=events(scratch)
+    used_prefix=new_rounds=0
+    keys=lambda row:{k:v for k,v in row.items() if k!="response_cache"}
     with gzip.open(raw/"events.jsonl.gz","wt",encoding="utf8") as stream:
-        for row in (*prefix,*continued[len(prefix):]):
+        for left in events(source):
+            right=next(continued,None)
+            assert right is not None,(spec["id"],used_prefix,prefix_rounds)
+            difference=first_change(keys(left),keys(right),strict=False)
+            assert difference is None,(spec["id"],used_prefix,difference)
+            stream.write(json.dumps(left,allow_nan=False)+"\n")
+            used_prefix+=1
+        for row in continued:
             stream.write(json.dumps(row,allow_nan=False)+"\n")
+            new_rounds+=1
+    assert used_prefix==prefix_rounds and new_rounds>0,(spec["id"],used_prefix,new_rounds)
     output(raw/"output_hashes.json",{nm:digest(raw/nm) for nm in ("start.json","termination.json","events.jsonl.gz")})
     audit="import sys;from capra.audit_v2 import audit;audit(sys.argv[1])"
     with (destination/"audit.log").open("xb") as log:
@@ -64,13 +68,19 @@ def execute(runtime, prior, destination):
                        cwd=runtime,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
     result=dict(spec,**measure(raw,spec),source="verified_wall_extension" if not extra else "verified_round_extension")
     output(destination/"continuation.json",dict(censored_source=prior.relative_to(HERE).as_posix(),
-           original_events_sha256=initial["events_sha256"],identical_prefix_rounds=len(prefix),
-           new_runner_wall_limit=7200,new_rounds=len(continued)-len(prefix),worker_sha256=digest(worker),
+           original_events_sha256=initial["events_sha256"],identical_prefix_rounds=used_prefix,
+           new_runner_wall_limit=7200,new_rounds=new_rounds,worker_sha256=digest(worker),
            prefix_file_sha256=digest(prefix_file),new_max_rounds=max_rounds))
     output(destination/"spec.json",spec)
     output(destination/"result.json",result)
-    print(spec["id"],result["status"],len(prefix),len(continued),flush=True)
+    print(spec["id"],result["status"],used_prefix,used_prefix+new_rounds,flush=True)
     return result
+
+
+def observed_rounds(raw):
+    termination=read(raw/"termination.json")
+    # The stock wall guard reports the attempted round even when no event was emitted.
+    return termination["rounds"]-(termination["status"]=="WALL_LIMIT")
 
 
 if __name__=="__main__":

@@ -6,9 +6,19 @@ import json
 from math import isclose
 from pathlib import Path
 
+from extend import observed_rounds
 from harness import BASE, HERE, PANELS, PRIOR, digest, events, output, read
 
 EXPECTED={"E1":36,"E2":72,"E3":112,"E4":40}
+
+
+def verify_inputs():
+    archived=read(HERE/"e3_e4_manifest.json")
+    for name,sha in archived["files"].items():
+        assert digest(HERE/"inputs"/name)==sha,name
+    assert digest(PRIOR/"static/public.json")==archived["public_sha256"]
+    assert read(HERE/"formal_manifest_v3.json")["seeds"]==archived["holdout_seeds"]
+    return len(archived["files"])
 
 
 def fixed_evidence():
@@ -50,9 +60,34 @@ def fixed_evidence():
     return dict(fixed_replay_rounds=replay_rounds, oracle=oracle)
 
 
+def check_continuation(cell):
+    checked=0
+    while (cell/"continuation.json").is_file():
+        proof=read(cell/"continuation.json")
+        previous=(HERE/proof["censored_source"]).resolve()
+        assert previous.is_relative_to(HERE) and previous!=cell.resolve()
+        prefix=previous/"raw"
+        assert read(prefix/"v2_audit.json")["status"]=="PASS"
+        assert read(prefix/"termination.json")["status"] in ("WALL_LIMIT","ROUND_LIMIT")
+        assert digest(prefix/"events.jsonl.gz")==proof["original_events_sha256"]
+        original_rounds=observed_rounds(prefix)
+        new_rounds=observed_rounds(cell/"raw")
+        assert proof["identical_prefix_rounds"]==original_rounds<new_rounds
+        assert new_rounds-original_rounds==proof["new_rounds"]
+        count=0
+        for original,preserved in zip(events(prefix),events(cell/"raw")):
+            assert original==preserved,(cell,count)
+            count+=1
+        assert count==original_rounds
+        checked+=1
+        cell=previous
+    return checked
+
+
 def motions(root,resumed,pressure_release):
     checked=set()
     stages={}
+    continuations=0
     for stage,count in EXPECTED.items():
         folder=(resumed if resumed and stage in ("E3","E4") else root)/stage
         if stage=="E3" and pressure_release:
@@ -85,9 +120,10 @@ def motions(root,resumed,pressure_release):
                     assert digest(raw/name)==h,(raw,name)
                 assert read(raw/"v2_audit.json")["status"]=="PASS",row["id"]
                 checked.add(raw)
+            continuations+=check_continuation(item)
             counts[row["source"]]+=1
         stages[stage]=dict(conditions=len(records),sources=dict(counts))
-    return dict(base=BASE,verified=stages,unique_event_paths=len(checked))
+    return dict(base=BASE,verified=stages,unique_event_paths=len(checked),verified_continuation_segments=continuations)
 
 
 if __name__=="__main__":
@@ -97,4 +133,4 @@ if __name__=="__main__":
     p.add_argument("--pressure-release",type=Path)
     p.add_argument("--out",type=Path,default=HERE/"verification.json")
     a=p.parse_args()
-    output(a.out,dict(**motions(a.root,a.resumed,a.pressure_release),**fixed_evidence()))
+    output(a.out,dict(**motions(a.root,a.resumed,a.pressure_release),**fixed_evidence(),input_files=verify_inputs()))

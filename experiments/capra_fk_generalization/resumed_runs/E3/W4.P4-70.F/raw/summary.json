@@ -1,0 +1,145 @@
+{
+  "method": "CAPRA-Fixed",
+  "input": "D:\\科研启航\\CAPRA\\.cache\\capra_fk_generalization_runtime_v3\\data\\study\\W4.csv",
+  "status": "ROUND_LIMIT",
+  "total": 80,
+  "completed": 70,
+  "censored": 10,
+  "mean_jct": null,
+  "p95_jct": null,
+  "p99_jct": null,
+  "makespan": null,
+  "decision_median": 0.17995054999937565,
+  "decision_p95": 0.5371276550009497,
+  "decision_max": 0.7206490999997186,
+  "wall_seconds": 1818.5698254999988,
+  "wall_scope": "runner body; imports excluded",
+  "runner_body_wall_seconds": 1818.5698254999988,
+  "rounds": 6000,
+  "decisions": 5998,
+  "transitions": {
+    "start": 80,
+    "migration": 9660,
+    "reconfigure": 130,
+    "aux_update": 1130,
+    "suspend": 229,
+    "resume": 229
+  },
+  "fallbacks": {},
+  "gpu_repairs": 1919,
+  "audit": "PASS",
+  "segment_checks": 99342,
+  "scheduling_wall_charged_to_simulation": false,
+  "node_allocated_resource_seconds": {
+    "aws:0": [
+      1068054.0,
+      3021530.0839355104,
+      39099687.88428377
+    ],
+    "aws:1": [
+      878692.0,
+      2478516.357669212,
+      32089968.33511926
+    ],
+    "dgx-ext:0": [
+      2818058.0,
+      8081721.230882516,
+      104542108.84008466
+    ],
+    "dgx-ext:1": [
+      2808353.0,
+      8082802.362481208,
+      104505135.4171635
+    ],
+    "rtx:0": [
+      2844741.0,
+      8135260.051896162,
+      104998039.20103104
+    ],
+    "rtx:1": [
+      2801496.0,
+      8089311.325606464,
+      104341339.01791066
+    ]
+  },
+  "version": "CAPRA_V2_R1",
+  "p50_jct": null,
+  "mean_waiting": 7321.55,
+  "mean_training": 68478.675,
+  "mean_recovery": 19537.0625,
+  "average_node_allocations": {
+    "aws:0": {
+      "gpus": 2.967649257152701,
+      "cpu": 8.395494524673618,
+      "ram": 108.64072388165506
+    },
+    "aws:1": {
+      "gpus": 2.4414960864020183,
+      "cpu": 6.886699762069947,
+      "ram": 89.16381633491413
+    },
+    "dgx-ext:0": {
+      "gpus": 7.830135676953812,
+      "cpu": 22.45552566381823,
+      "ram": 290.47624150132305
+    },
+    "dgx-ext:1": {
+      "gpus": 7.803169778187769,
+      "cpu": 22.45852964993292,
+      "ram": 290.3735087265136
+    },
+    "rtx:0": {
+      "gpus": 7.904275921855854,
+      "cpu": 22.60428634671439,
+      "ram": 291.7430701419872
+    },
+    "rtx:1": {
+      "gpus": 7.78411721066188,
+      "cpu": 22.47661517705374,
+      "ram": 289.9183910427944
+    }
+  },
+  "allocated_resource_fraction": {
+    "gpus": 0.918271098280351,
+    "cpu": 0.9277671018304952,
+    "ram": 0.9295410083224377
+  },
+  "occupancy_scope": "Allocation time including recovery, not physical busy utilization",
+  "candidate_selected": {
+    "F": 6000
+  },
+  "candidate_feasible": {
+    "F": 6000
+  },
+  "candidate_failures": {},
+  "relative_to_F": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0
+  },
+  "pure_node_migrations": 9241,
+  "total_new_recovery_cost": 1562965.0,
+  "total_actual_recovery": 1562965.0,
+  "training_weighted_rho": 0.4450858355973796,
+  "boosted_training_fraction": 0.018291825885941863,
+  "application_training_share": {
+    "deepspeech2": 0.07277046467385649,
+    "imagenet": 0.9137665849989066,
+    "bert": 0.005749782687822158,
+    "cifar10": 0.007713167639414752
+  },
+  "quota_generated_pairs": 7041827,
+  "quota_upgrade_steps": 13967,
+  "node_trial_cache_hits": 0,
+  "v2_raw_audit": "PASS",
+  "independent_checks": {
+    "rounds": 6000,
+    "lock_checks": 22610,
+    "start": 80,
+    "migration": 9660,
+    "reconfigure": 130,
+    "aux_update": 1130,
+    "suspend": 229,
+    "resume": 229
+  }
+}
