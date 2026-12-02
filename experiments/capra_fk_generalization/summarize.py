@@ -1,7 +1,6 @@
 """Summarize finished study phases and retain all observed outcomes."""
 from collections import Counter
 import csv
-import io
 from pathlib import Path
 from statistics import mean, stdev
 
@@ -111,6 +110,22 @@ def attribution():
 
 def migration():
     r=read(HERE/"verified_runs/E2/summary.json")
+    with_f={(x["trace"],x["factor"],x["horizon"]):x for x in r if x["method"]=="FK"}
+    decisions=[("成本系数","H 秒","F/K/R 选中","R 原始 gain>0 轮","R 净 gain>0 轮","FKR 相比 FK 平均 JCT 改善 W2/W6"),
+               ("---",)*6]
+    for factor,horizon in sorted({(x["factor"],x["horizon"]) for x in r}):
+        k=[x for x in r if x["method"]=="FKR" and (x["factor"],x["horizon"])==(factor,horizon)]
+        assert len(k)==2
+        decisions.append((factor,horizon,"/".join(str(sum(x["selected"].get(c,0) for x in k)) for c in "FKR"),
+                          sum(x["r_raw_gain_rounds"] for x in k),sum(x["r_positive_phi_rounds"] for x in k),
+                          " / ".join(fmt(perf(x,with_f[x["trace"],factor,horizon]))+"%" for x in k)))
+    held=[("同状态改动","改选轮次 / 646"),("---",)*2]
+    for param,key,field,label in (("cost","factor","changed_vs_default","成本系数"),
+                                  ("window","horizon","changed_vs_H180","窗口")):
+        counts=Counter()
+        for x in read(HERE/(f"E2_same_state_{param}.json")):
+            counts[x[key]]+=x[field]
+        held.extend((label+" "+str(v),n) for v,n in sorted(counts.items()))
     table=[("扫参","系数","窗口","负载","方法","平均 JCT","P95","P99","Makespan","迁移","恢复 GPU·秒","F/K/R"),
            ("---",)*12]
     for x in r:
@@ -121,11 +136,23 @@ def migration():
 
 使用 40 卡、原 W2/W6 到达与公开响应模板。主结果使用系数 1 和 H=180。成本扫参固定 H=180，窗口扫参固定系数 1，因而不估计系数与窗口的交互。系数作用于原模型中一次物理部署的新增恢复值。恢复锁保持实际余额，Sia 看到原生重启先验。F-only 和 K-only 可精确重算不同窗口的 Φ，因为只有一个可提交候选，稳定节点的准则按总延时排列。FK 和 FKR 独立闭环运行。
 
+## 两条负载的候选选择汇总
+
+"""+lines(decisions)+"""
+
+## 固定物理候选的对照
+
+固定历史公开 FKR 决策的候选及恢复余额，并对 646 轮重新评分。从同一状态比较可以隔离 Φ 的变化。闭环同时重新生成候选并改变后续合约，因此闭环差分包含执行反馈。
+
+"""+lines(held)+"""
+
+## 逐格性能
+
 """+lines(table)+"""
 
 每轮 Φ 和 R 的未扣恢复响应可由可行候选及逐作业 rho 复算。对应原始轨迹或精确重算文件保存在各格。系数 0 是恢复反事实，其他系数与窗口只用于解释敏感性。
 
-[实验汇总和原始结果](verified_runs/E2/)
+[实验汇总和原始结果](verified_runs/E2/) · [同状态成本差分](E2_same_state_cost.csv) · [同状态窗口差分](E2_same_state_window.csv) · [成本图](E2_cost.png) · [窗口图](E2_window.png)
 """)
     for sweep,axis,title in (("cost","factor","Restart cost multiplier"),("window","horizon","Scoring horizon (s)")):
         groups=[]
@@ -141,6 +168,15 @@ def pressure():
     by={(x["workload"],x["pressure"],x["method"]):x for x in r}
     keys=list(dict.fromkeys((x["workload"],x["pressure"]) for x in r))
     table=[("负载","压力","P","F","FK","FKR","FK 对 P 改善","FK 对 F 改善","FK 迁移","FK 调额"),("---",)*10]
+    by_pressure=[("压力","FK 优于 P / 4","FK 优于 F / 4","FKR 优于 FK / 4","FK 对 P 平均改善 %","FK 调额总数","FK 迁移总数"),
+                 ("---",)*7]
+    for p in dict.fromkeys(p for _,p in keys):
+        ws=[w for w,px in keys if px==p]
+        g=lambda m:[by[w,p,m] for w in ws]
+        a,b,c,d=(g(m) for m in ("P","F","FK","FKR"))
+        by_pressure.append((p,sum(perf(z,y)>1e-9 for z,y in zip(c,a)),sum(perf(z,y)>1e-9 for z,y in zip(c,b)),
+                            sum(perf(z,y)>1e-9 for z,y in zip(d,c)),fmt(mean(perf(z,y) for z,y in zip(c,a))),
+                            sum(x["aux_updates"] for x in c),sum(x["migrations"] for x in c)))
     for w,p in keys:
         a,b,c,d=(by[w,p,m] for m in ("P","F","FK","FKR"))
         table.append((w,p,*[fmt(x["mean_jct"]) for x in (a,b,c,d)],fmt(perf(c,a))+"%",fmt(perf(c,b))+"%",
@@ -151,9 +187,15 @@ def pressure():
 
 CPU/RAM 的 100% 参考取 GPU 权重下达到最大 rho 的最省配额，各配置满足画像最低配额。只有受压的维度缩到 85% 或 70%。100% 时 P2/P3/P4 与 P1 配置相同。压力和优化动作以同一负载为比较单位。
 
+## 各压力下四类负载的汇总
+
+"""+lines(by_pressure)+"""
+
+## 各负载和压力的平均 JCT（秒）
+
 """+lines(table)+"""
 
-[完整容量与分类](e3_e4_manifest.json) · [原输入与作业来源](inputs/) · [逐格资源账本](verified_runs/E3/)
+[完整容量与分类](e3_e4_manifest.json) · [原输入与作业来源](inputs/) · [逐格资源账本](verified_runs/E3/) · [压力性能图](E3_pressure.png)
 """)
     groups=[]
     for w in dict.fromkeys(a for a,b in keys):
@@ -191,8 +233,26 @@ def generalization():
 
 结果衡量相同训练请求分布在不同到达方式下的稳定性，公开映射与合成敏感性的结论见相应阶段。
 
-[逐轨迹差分](E4_pairs.csv) · [区间](E4_intervals.json) · [全部原始结果](verified_runs/E4/)
+[逐轨迹差分](E4_pairs.csv) · [区间](E4_intervals.json) · [全部原始结果](verified_runs/E4/) · [配对改善图](E4_pairing.png)
 """)
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig,axes=plt.subplots(1,2,figsize=(10,4),layout="constrained",sharey=True)
+    for ax,b in zip(axes,("P","F")):
+        names=["mean_jct","p95_jct","p99_jct","makespan"]
+        for y,k in enumerate(names):
+            field=f"FK_vs_{b}_{k}"
+            m=all_metrics[field]
+            ax.scatter([c[field] for c in cohorts],[y]*len(cohorts),s=18,alpha=.45)
+            ax.errorbar(m["mean"],y,xerr=[[m["mean"]-m["ci95_mean"][0]],[m["ci95_mean"][1]-m["mean"]]],
+                        marker="D",capsize=4,color="black")
+        ax.axvline(0,color="grey",linewidth=1)
+        ax.set_yticks(range(4),["Mean JCT","P95 JCT","P99 JCT","Makespan"])
+        ax.set_title("FK vs "+b)
+        ax.set_xlabel("Paired improvement (%)")
+    fig.savefig(HERE/"E4_pairing.png",dpi=180)
+    plt.close(fig)
 
 
 def oracle_report():
