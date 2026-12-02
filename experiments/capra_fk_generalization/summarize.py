@@ -15,6 +15,8 @@ def report(name,text):
 
 
 def perf(a,b,key="mean_jct"):
+    if a.get(key) is None or not b.get(key):
+        return None
     return 100*(b[key]-a[key])/b[key]
 
 
@@ -175,13 +177,16 @@ def pressure(source=HERE/"verified_runs/E3/summary.json"):
         ws=[w for w,px in keys if px==p]
         g=lambda m:[by[w,p,m] for w in ws]
         a,b,c,d=(g(m) for m in ("P","F","FK","FKR"))
-        by_pressure.append((p,sum(perf(z,y)>1e-9 for z,y in zip(c,a)),sum(perf(z,y)>1e-9 for z,y in zip(c,b)),
-                            sum(perf(z,y)>1e-9 for z,y in zip(d,c)),fmt(mean(perf(z,y) for z,y in zip(c,a))),
-                            sum(x["aux_updates"] for x in c),sum(x["migrations"] for x in c)))
+        deltas=[[v for z,y in zip(left,right) if (v:=perf(z,y)) is not None]
+                for left,right in ((c,a),(c,b),(d,c))]
+        wins=lambda ds: str(sum(x>1e-9 for x in ds))+f" ({len(ds)} 对完成)"
+        by_pressure.append((p,*[wins(ds) for ds in deltas],fmt(mean(deltas[0]) if deltas[0] else None),
+                            sum(x.get("aux_updates",0) for x in c),sum(x.get("migrations",0) for x in c)))
     for w,p in keys:
         a,b,c,d=(by[w,p,m] for m in ("P","F","FK","FKR"))
-        table.append((w,p,*[fmt(x["mean_jct"]) for x in (a,b,c,d)],fmt(perf(c,a))+"%",fmt(perf(c,b))+"%",
-                      c["migrations"],c["aux_updates"]))
+        jct=lambda x:fmt(x.get("mean_jct")) if x.get("mean_jct") is not None else x["status"]
+        table.append((w,p,*[jct(x) for x in (a,b,c,d)],fmt(perf(c,a))+"%",fmt(perf(c,b))+"%",
+                      c.get("migrations"),c.get("aux_updates")))
     report("CAPRA_RESOURCE_PRESSURE_REPORT.md","""# E3 · 资源压力泛化
 
 实际使用同一份公开 Synergy 映射。按 3 CPU/GPU 与 62.5 GB/GPU 的响应，CPU 侧上探表格上界，RAM 侧降到比例内存的 70%。分组使用响应方向和幅度。各负载在现有到达时刻上重新组合真实请求，其中 W1 保持原 W2。ImageNet 的请求来自公开 Saturn 轨迹。Sia 按冻结目录选可部署的卡数。
