@@ -22,4 +22,15 @@ R1 原生正式首批在 6401 RA-only 的零基轮 1,110 遇到另一个约束�
 
 [R1 原始停止记录](runs/lock-quota-r1/formal-85.json) · [6401 GPU 不可行证书](runs/lock-quota-r1-matrix/formal/85-6401-CAPRA-RA/audited_prefix/certificate.json) · [续跑矩阵](runs/lock-quota-r1-matrix/)
 
+## 85% 首个完整配对
+
+| 6401 方法 | 完成作业 | 平均 JCT（秒） | Makespan（秒） |
+| --- | ---: | ---: | ---: |
+| SIA-P | 1,000 | 13,316.57 | 6,373,973 |
+| F | 1,000 | 13,265.43 | 6,369,362 |
+| FK | 1,000 | 12,455.16 | 6,367,499 |
+| FK-RA | 1,000 | 12,457.08 | 6,367,499 |
+
+同种子下 FK-RA 相对 SIA-P 改善 6.45%，相对 FK 退化 0.015%。FK-RA 选中 RA 148 轮，且其公共分支从未启用 R1 仅供独立 RA 采用的配额例外。这里展示一个完整种子的配对，跨种子区间等待完整结果。
+
 [首次失败证据和前缀](runs/diagnostic/85-6401-CAPRA-RA/) · [首次正式矩阵状态](runs/formal-85.json) · [R1 冻结和运行状态](runs/lock-quota-r1/)

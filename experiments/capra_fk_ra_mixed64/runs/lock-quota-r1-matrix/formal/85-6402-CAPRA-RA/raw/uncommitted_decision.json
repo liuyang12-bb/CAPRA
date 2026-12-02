@@ -1,0 +1,228 @@
+{
+  "round": 7805,
+  "time": 468300.0,
+  "plan": {
+    "imagenet-6402-0060": {
+      "name": "imagenet-6402-0060",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:2",
+      "atomic_bsz": 756,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "imagenet-6402-0064": {
+      "name": "imagenet-6402-0064",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:1",
+      "atomic_bsz": 495,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "imagenet-6402-0065": {
+      "name": "imagenet-6402-0065",
+      "gpu_type": "dgx-ext",
+      "gpus": 8,
+      "node": "dgx-ext:0",
+      "atomic_bsz": 578,
+      "accum_steps": 0,
+      "nodes": 1
+    },
+    "bert-6402-0068": {
+      "name": "bert-6402-0068",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "node": "dgx-ext:2",
+      "atomic_bsz": 48,
+      "accum_steps": 0,
+      "nodes": 1
+    }
+  },
+  "current": {
+    "imagenet-6402-0060": {
+      "node": "dgx-ext:0",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "cpu": 16.0,
+      "ram": 250.0,
+      "rho": 1.15
+    },
+    "imagenet-6402-0064": {
+      "node": "dgx-ext:1",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "cpu": 15.3,
+      "ram": 250.0,
+      "rho": 1.1237499999999998
+    },
+    "bert-6402-0068": {
+      "node": "dgx-ext:2",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "cpu": 4.0,
+      "ram": 83.32,
+      "rho": 1.0
+    },
+    "imagenet-6402-0065": {
+      "node": "dgx-ext:2",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "cpu": 16.0,
+      "ram": 250.0,
+      "rho": 1.15
+    }
+  },
+  "locks": {
+    "imagenet-6402-0064": {
+      "node": "dgx-ext:1",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "cpu": 15.3,
+      "ram": 250.0,
+      "rho": 1.1237499999999998
+    },
+    "bert-6402-0068": {
+      "node": "dgx-ext:2",
+      "gpu_type": "dgx-ext",
+      "gpus": 4,
+      "cpu": 4.0,
+      "ram": 83.32,
+      "rho": 1.0
+    }
+  },
+  "lock_remaining": {
+    "imagenet-6402-0064": 10.0,
+    "bert-6402-0068": 60.0
+  },
+  "gpu_stage": {
+    "repairs": [
+      {
+        "reason": "SHARED_PHYSICAL_LOCK_REPAIR",
+        "before": {
+          "imagenet-6402-0060": "dgx-ext:1",
+          "imagenet-6402-0064": "dgx-ext:2",
+          "imagenet-6402-0065": "dgx-ext:0",
+          "bert-6402-0068": "dgx-ext:1"
+        },
+        "after": {
+          "imagenet-6402-0065": "dgx-ext:0",
+          "imagenet-6402-0064": "dgx-ext:1",
+          "imagenet-6402-0060": "dgx-ext:2",
+          "bert-6402-0068": "dgx-ext:2"
+        }
+      }
+    ],
+    "solver_status": "optimal",
+    "solver_objective": 0.8900000005960464,
+    "physical_lock_constraints": true,
+    "original_sia_plan": {
+      "imagenet-6402-0060": {
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:1"
+      },
+      "imagenet-6402-0064": {
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:2"
+      },
+      "imagenet-6402-0065": {
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "node": "dgx-ext:0"
+      },
+      "bert-6402-0068": {
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "node": "dgx-ext:1"
+      }
+    }
+  },
+  "reference": {
+    "before": {
+      "imagenet-6402-0060": {
+        "node": "dgx-ext:2",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 10.2,
+        "ram": 212.5,
+        "rho": 0.7068390928725701
+      },
+      "imagenet-6402-0064": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 15.3,
+        "ram": 250.0,
+        "rho": 1.1237499999999998
+      },
+      "imagenet-6402-0065": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 25.5,
+        "ram": 318.75,
+        "rho": 0.5234974014578834
+      },
+      "bert-6402-0068": {
+        "node": "dgx-ext:2",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 4.0,
+        "ram": 83.32,
+        "rho": 1.0
+      }
+    },
+    "after": {
+      "imagenet-6402-0060": {
+        "node": "dgx-ext:2",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 10.2,
+        "ram": 212.5,
+        "rho": 0.7068390928725701
+      },
+      "imagenet-6402-0064": {
+        "node": "dgx-ext:1",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 15.3,
+        "ram": 250.0,
+        "rho": 1.1237499999999998
+      },
+      "imagenet-6402-0065": {
+        "node": "dgx-ext:0",
+        "gpu_type": "dgx-ext",
+        "gpus": 8,
+        "cpu": 25.5,
+        "ram": 318.75,
+        "rho": 0.5234974014578834
+      },
+      "bert-6402-0068": {
+        "node": "dgx-ext:2",
+        "gpu_type": "dgx-ext",
+        "gpus": 4,
+        "cpu": 4.0,
+        "ram": 83.32,
+        "rho": 1.0
+      }
+    },
+    "mapping": {
+      "groups": [
+        {
+          "nodes": [
+            "aws:2",
+            "aws:3"
+          ],
+          "choice": "identity",
+          "swap_feasible": true,
+          "before_delay": 570.0,
+          "after_delay": 570.0
+        }
+      ],
+      "before_delay": 570.0,
+      "after_delay": 570.0
+    }
+  }
+}
