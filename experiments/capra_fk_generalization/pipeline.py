@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import sys
 
-from harness import BASE, HERE, PRIOR, digest, output, read, run_phase, sensitivity_plan
+from harness import BASE, HERE, PRIOR, WALL_LIMIT, digest, output, read, run_phase, sensitivity_plan
 
 
 def seal(runtime, destination):
@@ -17,6 +17,7 @@ def seal(runtime, destination):
     assert {c["id"] for c in e2}=={c["id"] for c in e12["cells"] if c["stage"]=="E2"}
     out=dict(base=BASE,factor_application="new physical startup/recovery/reconfiguration cost; native Sia prior",
              e2_design="separate cost and horizon sweeps, each anchored at factor 1 / H180",
+             wall_limit_seconds=WALL_LIMIT,
              seeds=e34["holdout_seeds"],cells=e2+e34["cells"],
              inputs={k:digest(HERE/k) for k in ("e1_e2_manifest.json","e3_e4_manifest.json","harness.py","inputs.py")},
              runtime={p.relative_to(runtime).as_posix():digest(p) for p in sorted(runtime.rglob("*"))

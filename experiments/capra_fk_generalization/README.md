@@ -14,6 +14,10 @@
 
 公开模板中的 CPU 与 RAM 响应来自同一矩阵。E3 以每个应用对增加 CPU、减少 RAM 的实测映射差值分类。CPU 主导也可能在 RAM 极低时受到影响。E4 的原请求没有 GPU 类型字段，应用的各类型性能模型随原请求保留，实际部署类型和数量由 Sia 决定。轨迹抽样种子写入配置，运行器随机种子保持 0。
 
+## E1 零成本审计修正
+
+旧通用审计在成功运行后断言迁移成本严格为正。系数 0 的物理换机仍有迁移事件，因此该断言拒绝了已完成的反事实轨迹。首次尝试保存在 `runs/E1`。修订把通用审计的费用定义域改为非负，精确费用仍由独立 v2 审计按应用、GPU 类型和实验系数复算。前后运行器只有隔离目录中的审计文件存在此差异。重新审计读取原始结果的副本，逐字节保留起始状态、事件和终止记录，补充审计存档写到 `verified_runs/E1`。E2–E4 使用 `formal_manifest_v2.json` 的运行与输入指纹。第二版也记录各阶段墙钟防护上限。独立预检已覆盖默认 FKR 的 40 轮严格相等、W4 双压力以及 H=60/成本=1.5 的原始日志审计。
+
 ## 复现
 
 在本分支的仓库根执行。为新产物指定新目录。输入生成目标为同目录的 `inputs`，归档中的同名输入可直接复制到隔离运行区。
@@ -27,7 +31,7 @@ $results = '.cache/capra_fk_result_repro'
 Copy-Item -LiteralPath "$study/inputs" -Destination "$runtime/data/study" -Recurse
 & $py -X utf8 -B "$study/replay.py" $runtime '.cache/capra_fk_replay_repro'
 & $py -X utf8 -B "$study/harness.py" run $runtime --results $results --manifest "$study/e1_e2_manifest.json" --stage E1
-& $py -X utf8 -B "$study/pipeline.py" run $runtime "$study/formal_manifest.json" --results $results
+& $py -X utf8 -B "$study/pipeline.py" run $runtime "$study/formal_manifest_v2.json" --results $results
 & $py -X utf8 -B "$study/oracle.py" $runtime '.cache/capra_fk_oracle_repro.json'
 & $py -X utf8 -B "$study/oracle.py" $runtime '.cache/capra_fk_oracle_public_repro.json' --family public
 ```

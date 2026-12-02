@@ -51,7 +51,7 @@ def read_jobs(path):
 
 
 def attribution():
-    path=HERE/"runs/E1"
+    path=HERE/"verified_runs/E1"
     r=read(path/"summary.json")
     fixed=read(HERE/"E1_replay/summary.json")
     cols=("mean_waiting","mean_training","mean_recovery")
@@ -105,12 +105,12 @@ def attribution():
 
 训练、等待与恢复是同一闭环作业的时间账本。它们合计为 JCT 差值，配额和迁移会通过训练历史改变后续合约，闭环差分由此包含配置反馈。公开模板和合成 CN/CM 逐行标注。CM 只计一次。
 
-[原始汇总](runs/E1/summary.json) · [共同合约证据](E1_replay/) · [作业配对差分](E1_paired_jobs.csv)
+[重新审计后的汇总](verified_runs/E1/summary.json) · [首次运行日志](runs/E1/) · [共同合约证据](E1_replay/) · [作业配对差分](E1_paired_jobs.csv)
 """)
 
 
 def migration():
-    r=read(HERE/"runs/E2/summary.json")
+    r=read(HERE/"verified_runs/E2/summary.json")
     table=[("扫参","系数","窗口","负载","方法","平均 JCT","P95","P99","Makespan","迁移","恢复 GPU·秒","F/K/R"),
            ("---",)*12]
     for x in r:
@@ -125,7 +125,7 @@ def migration():
 
 每轮 Φ 和 R 的未扣恢复响应可由可行候选及逐作业 rho 复算。对应原始轨迹或精确重算文件保存在各格。系数 0 是恢复反事实，其他系数与窗口只用于解释敏感性。
 
-[实验汇总和原始结果](runs/E2/)
+[实验汇总和原始结果](verified_runs/E2/)
 """)
     for sweep,axis,title in (("cost","factor","Restart cost multiplier"),("window","horizon","Scoring horizon (s)")):
         groups=[]
@@ -137,7 +137,7 @@ def migration():
 
 
 def pressure():
-    r=read(HERE/"runs/E3/summary.json")
+    r=read(HERE/"verified_runs/E3/summary.json")
     by={(x["workload"],x["pressure"],x["method"]):x for x in r}
     keys=list(dict.fromkeys((x["workload"],x["pressure"]) for x in r))
     table=[("负载","压力","P","F","FK","FKR","FK 对 P 改善","FK 对 F 改善","FK 迁移","FK 调额"),("---",)*10]
@@ -153,7 +153,7 @@ CPU/RAM 的 100% 参考取 GPU 权重下达到最大 rho 的最省配额，各�
 
 """+lines(table)+"""
 
-[完整容量与分类](e3_e4_manifest.json) · [原输入与作业来源](inputs/) · [逐格资源账本](runs/E3/)
+[完整容量与分类](e3_e4_manifest.json) · [原输入与作业来源](inputs/) · [逐格资源账本](verified_runs/E3/)
 """)
     groups=[]
     for w in dict.fromkeys(a for a,b in keys):
@@ -162,7 +162,7 @@ CPU/RAM 的 100% 参考取 GPU 权重下达到最大 rho 的最省配额，各�
 
 
 def generalization():
-    r=read(HERE/"runs/E4/summary.json")
+    r=read(HERE/"verified_runs/E4/summary.json")
     cohorts=[]
     all_metrics={}
     for seed in sorted({x["trace_seed"] for x in r}):
@@ -191,7 +191,7 @@ def generalization():
 
 结果衡量相同训练请求分布在不同到达方式下的稳定性，公开映射与合成敏感性的结论见相应阶段。
 
-[逐轨迹差分](E4_pairs.csv) · [区间](E4_intervals.json) · [全部原始结果](runs/E4/)
+[逐轨迹差分](E4_pairs.csv) · [区间](E4_intervals.json) · [全部原始结果](verified_runs/E4/)
 """)
 
 

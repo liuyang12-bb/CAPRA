@@ -1,0 +1,121 @@
+Solver params: p=-0.5, lambda_a=0.01, lambda_n=1.1
+Project speedups active
+Unique configs:
+Configs: {0: ('aws', 1, 1), 1: ('aws', 1, 2), 2: ('aws', 1, 4), 3: ('dgx-ext', 1, 1), 4: ('dgx-ext', 1, 2), 5: ('dgx-ext', 1, 4), 6: ('dgx-ext', 1, 8), 7: ('rtx', 1, 1), 8: ('rtx', 1, 2), 9: ('rtx', 1, 4), 10: ('rtx', 1, 8)}
+Cluster total gpus: {'aws': 8, 'dgx-ext': 16, 'rtx': 16}
+{"round": 0, "completed": 0, "total": 80, "simulated_seconds": 60.0, "wall_seconds": 3.56, "last_decision_seconds": 0.0013}
+D:\科研启航\CAPRA\.venv\lib\site-packages\cvxpy\reductions\solvers\solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+D:\科研启航\CAPRA\.venv\lib\site-packages\cvxpy\reductions\solvers\solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+D:\科研启航\CAPRA\.venv\lib\site-packages\cvxpy\reductions\solvers\solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+D:\科研启航\CAPRA\.venv\lib\site-packages\cvxpy\reductions\solvers\solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+Realloc factor: cifar10-1 --> 0.2753623188405797, age: 19.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 34.10ms = 4.73ms (setup) + 29.37ms (solve)
+Optimization metrics: optimal objective value = 1.0000, effective ngpus = 1.0
+Realloc factor: cifar10-1 --> 0.6124031007751938, age: 79.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['cifar10-1']}
+Solver took: 149.93ms = 8.28ms (setup) + 141.65ms (solve)
+Optimization metrics: optimal objective value = 1.0000, effective ngpus = 1.0
+Realloc factor: cifar10-1 --> 0.7354497354497355, age: 139.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Realloc factor: cifar10-2 --> 0.39759036144578314, age: 33.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 20.54ms = 4.02ms (setup) + 16.51ms (solve)
+Optimization metrics: optimal objective value = 1.3800, effective ngpus = 10.349178314208984
+Realloc factor: cifar10-1 --> 0.5983935742971888, age: 199.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-2 --> 0.6503496503496503, age: 93.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['cifar10-1', 'cifar10-2']}
+Solver took: 158.47ms = 13.92ms (setup) + 144.55ms (solve)
+Optimization metrics: optimal objective value = 1.3300, effective ngpus = 10.349178314208984
+Realloc factor: cifar10-1 --> 0.6763754045307443, age: 259.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Realloc factor: cifar10-2 --> 0.7536945812807881, age: 153.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 18.30ms = 2.43ms (setup) + 15.87ms (solve)
+Optimization metrics: optimal objective value = 0.7400, effective ngpus = 20.719643592834473
+Realloc factor: cifar10-1 --> 0.5934959349593496, age: 319.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-2 --> 0.6197718631178707, age: 213.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['cifar10-1', 'cifar10-2']}
+Solver took: 164.16ms = 12.14ms (setup) + 152.02ms (solve)
+Optimization metrics: optimal objective value = 0.6300, effective ngpus = 20.719643592834473
+Realloc factor: cifar10-1 --> 0.6503496503496503, age: 379.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-2 --> 0.6904024767801857, age: 273.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 19.70ms = 0.00ms (setup) + 19.70ms (solve)
+Optimization metrics: optimal objective value = 0.6400, effective ngpus = 23.865649223327637
+Realloc factor: cifar10-1 --> 0.6932515337423313, age: 439.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-2 --> 0.608355091383812, age: 333.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['cifar10-2']}
+Solver took: 140.07ms = 10.66ms (setup) + 129.41ms (solve)
+Optimization metrics: optimal objective value = 0.5800, effective ngpus = 24.1521577835083
+Realloc factor: cifar10-1 --> 0.726775956284153, age: 499.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-2 --> 0.6613995485327314, age: 393.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 21.87ms = 4.42ms (setup) + 17.45ms (solve)
+Optimization metrics: optimal objective value = 0.5600, effective ngpus = 25.276875495910645
+Realloc factor: cifar10-2 --> 0.7017892644135189, age: 453.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 19.84ms = 4.19ms (setup) + 15.65ms (solve)
+Optimization metrics: optimal objective value = 0.2800, effective ngpus = 12.781692504882812
+Realloc factor: cifar10-2 --> 0.7335701598579041, age: 513.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 25.90ms = 7.48ms (setup) + 18.42ms (solve)
+Optimization metrics: optimal objective value = 0.2800, effective ngpus = 12.781691551208496
+Realloc factor: cifar10-6 --> 0.5327102803738317, age: 57.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 16.59ms = 1.85ms (setup) + 14.75ms (solve)
+Optimization metrics: optimal objective value = 1.0000, effective ngpus = 1.0
+Realloc factor: cifar10-6 --> 0.7005988023952096, age: 117.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['cifar10-6']}
+Solver took: 132.63ms = 12.72ms (setup) + 119.91ms (solve)
+Optimization metrics: optimal objective value = 1.0000, effective ngpus = 1.0
+Realloc factor: cifar10-6 --> 0.7797356828193832, age: 177.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 19.43ms = 2.16ms (setup) + 17.27ms (solve)
+Optimization metrics: optimal objective value = 0.3700, effective ngpus = 9.349178314208984
+Realloc factor: cifar10-6 --> 0.6515679442508711, age: 237.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['cifar10-6']}
+Solver took: 146.63ms = 10.26ms (setup) + 136.37ms (solve)
+Optimization metrics: optimal objective value = 0.3300, effective ngpus = 9.349178314208984
+Realloc factor: cifar10-6 --> 0.7118155619596542, age: 297.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 18.22ms = 0.00ms (setup) + 18.22ms (solve)
+Optimization metrics: optimal objective value = 0.3500, effective ngpus = 11.370465278625488
+Realloc factor: cifar10-6 --> 0.6314496314496314, age: 357.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-8 --> 0.05660377358490566, age: 3.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['cifar10-6']}
+Solver took: 197.47ms = 15.40ms (setup) + 182.08ms (solve)
+Optimization metrics: optimal objective value = 1.3000, effective ngpus = 12.370465278625488
+Realloc factor: cifar10-6 --> 0.6788008565310493, age: 417.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-8 --> 0.5575221238938053, age: 63.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['cifar10-8']}
+Solver took: 144.23ms = 9.44ms (setup) + 134.78ms (solve)
+Optimization metrics: optimal objective value = 1.2800, effective ngpus = 13.495183944702148
+Realloc factor: cifar10-6 --> 0.715370018975332, age: 477.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-8 --> 0.7109826589595376, age: 123.0, restart penalty: 50.0, lost seconds: 0.0, num restarts: 0
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 17.08ms = 2.38ms (setup) + 14.70ms (solve)
+Optimization metrics: optimal objective value = 0.6700, effective ngpus = 22.130870819091797
+{"round": 20, "completed": 2, "total": 80, "simulated_seconds": 1260.0, "wall_seconds": 17.89, "last_decision_seconds": 0.0494}
+D:\科研启航\CAPRA\.venv\lib\site-packages\cvxpy\reductions\solvers\solving_chain_utils.py:30: UserWarning: The problem includes expressions that don't support CPP backend. Defaulting to the SCIPY backend for canonicalization.
+  warnings.warn(UserWarning(
+Realloc factor: cifar10-6 --> 0.7444633730834753, age: 537.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Realloc factor: cifar10-8 --> 0.5708154506437768, age: 183.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['cifar10-8']}
+Solver took: 118.64ms = 10.18ms (setup) + 108.46ms (solve)
+Optimization metrics: optimal objective value = 0.6100, effective ngpus = 22.13086986541748
+Realloc factor: cifar10-8 --> 0.658703071672355, age: 243.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 18.49ms = 4.22ms (setup) + 14.28ms (solve)
+Optimization metrics: optimal objective value = 0.3700, effective ngpus = 7.3498992919921875
+Realloc factor: cifar10-8 --> 0.71671388101983, age: 303.0, restart penalty: 50.0, lost seconds: 50.0, num restarts: 1
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': []}
+Solver took: 18.97ms = 0.00ms (setup) + 18.97ms (solve)
+Optimization metrics: optimal objective value = 0.3300, effective ngpus = 13.052691459655762
+Realloc factor: cifar10-8 --> 0.6368038740920097, age: 363.0, restart penalty: 50.0, lost seconds: 100.0, num restarts: 2
+Preserving allocations for jobs blocked on checkpoint-restore: {'rigid': [], 'adaptive': ['cifar10-8']}
+Solver took: 131.90ms = 11.69ms (setup) + 120.21ms (solve)
+Optimization metrics: optimal objective value = 0.2800, effective ngpus = 13.052691459655762
+{"method": "CAPRA", "input": "D:\\科研启航\\CAPRA\\.cache\\capra_fk_generalization_runtime\\data\\saturn-2-supported80.csv", "status": "ROUND_LIMIT", "total": 80, "completed": 3, "censored": 77, "mean_jct": null, "p95_jct": null, "p99_jct": null, "makespan": null, "decision_median": 0.057953000000225074, "decision_p95": 0.18319449000002805, "decision_max": 0.22202339999989817, "wall_seconds": 23.140421099999912, "wall_scope": "runner body; imports excluded", "runner_body_wall_seconds": 23.140421099999912, "rounds": 25, "decisions": 23, "transitions": {"start": 4, "migration": 5, "reconfigure": 3}, "fallbacks": {}, "gpu_repairs": 0, "audit": "PASS", "segment_checks": 364, "scheduling_wall_charged_to_simulation": false, "node_allocated_resource_seconds": {"aws:0": [480.0, 4320.0, 30000.0], "aws:1": [0.0, 0.0, 0.0], "dgx-ext:0": [3048.0, 19728.0, 190500.0], "dgx-ext:1": [1644.0, 11664.0, 102750.0], "rtx:0": [0.0, 0.0, 0.0], "rtx:1": [0.0, 0.0, 0.0]}, "version": "CAPRA_V2_R1", "p50_jct": null, "mean_waiting": 1.4, "mean_training": 12.7875, "mean_recovery": 11.25, "average_node_allocations": {"aws:0": {"gpus": 0.3431022158684775, "cpu": 3.0879199428162973, "ram": 21.44388849177984}, "aws:1": {"gpus": 0.0, "cpu": 0.0, "ram": 0.0}, "dgx-ext:0": {"gpus": 2.178699070764832, "cpu": 14.101501072194425, "ram": 136.168691922802}, "dgx-ext:1": {"gpus": 1.1751250893495353, "cpu": 8.337383845604004, "ram": 73.44531808434596}, "rtx:0": {"gpus": 0.0, "cpu": 0.0, "ram": 0.0}, "rtx:1": {"gpus": 0.0, "cpu": 0.0, "ram": 0.0}}, "allocated_resource_fraction": {"gpus": 0.09242315939957112, "cpu": 0.21272337383845605, "ram": 0.09242315939957112}, "occupancy_scope": "Allocation time including recovery, not physical busy utilization", "candidate_selected": {"F": 25}, "candidate_feasible": {"F": 25, "K": 25, "R": 25}, "candidate_failures": {}, "relative_to_F": {"median": 0.0, "p95": 0.0, "max": 0}, "pure_node_migrations": 0, "total_new_recovery_cost": 900.0, "total_actual_recovery": 900.0, "training_weighted_rho": 2.0168621700879767, "boosted_training_fraction": 1.0, "application_training_share": {"cifar10": 1.0}, "quota_generated_pairs": 1834, "quota_upgrade_steps": 136, "node_trial_cache_hits": 95, "v2_raw_audit": "PASS", "independent_checks": {"rounds": 25, "lock_checks": 12, "start": 4, "migration": 5, "reconfigure": 3}}

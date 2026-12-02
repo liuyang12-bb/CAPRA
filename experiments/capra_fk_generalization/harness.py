@@ -24,6 +24,7 @@ PANELS = {"public":"S4", "cn":"S1", "cm":"S2"}
 FACTORS = (0., .5, 1., 1.5, 2.)
 HORIZONS = (60, 120, 180, 300, 600)
 SEED = 0
+WALL_LIMIT = {"E1":900, "E2":1200, "E3":3600, "E4":1800}
 
 
 def prepare(root):
@@ -51,6 +52,8 @@ def prepare(root):
         ("    assert sha(ROOT/'configs/cluster.json')==start['cluster_sha256']",
          "    cluster=Path(start.get('cluster', ROOT/'configs/cluster.json'))\n    assert sha(cluster)==start['cluster_sha256']"),
         ("json.loads((ROOT/'configs/cluster.json').read_text())","json.loads(cluster.read_text())"),
+        ("e['old']['node']!=e['new']['node'] and e['cost']>0",
+         "e['old']['node']!=e['new']['node'] and e['cost']>=0"),
     ])
     edit(capra/"audit_v2.py", [
         ("def score(alloc,current,locks,rem,apps,costs,seen):", "def score(alloc,current,locks,rem,apps,costs,seen,horizon=180):"),
@@ -123,10 +126,11 @@ def launch(runtime,root,spec):
         command=[sys.executable,"-X","utf8","-B","-m","capra.runner_v2",
                  "--input",str(runtime/spec["trace"]),"--method",METHOD[spec["method"]],
                  "--responses",str(runtime/"data"/(spec["profile"]+".json")),
-                 "--output",str(path),"--wall-limit","900"]
+                 "--output",str(path),"--wall-limit",str(WALL_LIMIT[spec["stage"]])]
         with (target/"simulation.log").open("xb") as log:
             try:
-                p=subprocess.run(command,cwd=runtime,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=960)
+                p=subprocess.run(command,cwd=runtime,env=env,stdout=log,stderr=subprocess.STDOUT,
+                                 timeout=WALL_LIMIT[spec["stage"]]+60)
                 code=p.returncode
             except subprocess.TimeoutExpired:
                 code=None
