@@ -1,0 +1,355 @@
+{
+  "level": 85,
+  "seed": 6409,
+  "method": "CAPRA-RA",
+  "status": "RA_INFEASIBLE_FIXED_GPU",
+  "audit": "PASS",
+  "failure": {
+    "error": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\科研启航\\CAPRA\\.cache\\capra-fk-ra-mixed64\\src\\capra\\placement_fk_ra.py\", line 94, in aware\n    result = choice.build()\n  File \"D:\\科研启航\\CAPRA\\.cache\\capra-fk-ra-mixed64\\src\\capra\\resource_aware_placement.py\", line 104, in build\n    fail(\"PROTECTED_CURRENT_GPU_FRAGMENTATION\")\n  File \"D:\\科研启航\\CAPRA\\.cache\\capra-fk-ra-mixed64\\src\\capra\\resource_aware_placement.py\", line 91, in fail\n    raise RAInfeasible(reason, diagnostics())\ncapra.resource_aware_placement.RAInfeasible: PROTECTED_CURRENT_GPU_FRAGMENTATION\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"D:\\科研启航\\CAPRA\\.cache\\capra-fk-ra-mixed64\\src\\capra\\runner_fk_ra.py\", line 162, in simulate\n    allocation, choice = placer.select(method)\n  File \"D:\\科研启航\\CAPRA\\.cache\\capra-fk-ra-mixed64\\src\\capra\\placement_fk_ra.py\", line 139, in select\n    candidate = builders[label]()\n  File \"D:\\科研启航\\CAPRA\\.cache\\capra-fk-ra-mixed64\\src\\capra\\placement_fk_ra.py\", line 134, in <lambda>\n    \"R\": self.reordered, \"RA\": lambda: self.aware(method == \"CAPRA-RA\")}\n  File \"D:\\科研启航\\CAPRA\\.cache\\capra-fk-ra-mixed64\\src\\capra\\placement_fk_ra.py\", line 100, in aware\n    result = choice.build(fallback=True)\n  File \"D:\\科研启航\\CAPRA\\.cache\\capra-fk-ra-mixed64\\src\\capra\\resource_aware_placement.py\", line 104, in build\n    fail(\"PROTECTED_CURRENT_GPU_FRAGMENTATION\")\n  File \"D:\\科研启航\\CAPRA\\.cache\\capra-fk-ra-mixed64\\src\\capra\\resource_aware_placement.py\", line 91, in fail\n    raise RAInfeasible(reason, diagnostics())\ncapra.resource_aware_placement.RAInfeasible: PROTECTED_CURRENT_GPU_FRAGMENTATION\n",
+    "rounds": 781,
+    "completed": 3,
+    "total": 1000,
+    "wall": 49.078281699999934,
+    "diagnostics": {
+      "counts": {
+        "fixed": 4,
+        "new": 0,
+        "first_start": 0,
+        "reconfigured_in_place": 0,
+        "required_replacements": 0,
+        "successful": 0,
+        "fallback": 1,
+        "unnecessary_migrations": 0
+      },
+      "jobs": [],
+      "protected": {
+        "imagenet-6409-0003": "dgx-ext:0",
+        "bert-6409-0007": "dgx-ext:1",
+        "imagenet-6409-0005": "dgx-ext:2",
+        "imagenet-6409-0006": "rtx:1"
+      },
+      "ordering": [
+        "legal_nodes_ascending",
+        "dual_priority_descending",
+        "single_gain_descending",
+        "gpu_count_descending",
+        "job_id"
+      ],
+      "node_ordering": [
+        "rounded_pressure",
+        "stranded_gpu",
+        "free_gpu",
+        "retention",
+        "delay",
+        "node_id"
+      ],
+      "pressure_digits": 9,
+      "nodes": {
+        "aws:0": {
+          "total_cpu": 12.75,
+          "total_ram": 159.375,
+          "available_cpu": 12.75,
+          "available_ram": 159.375,
+          "reserved_cpu": 0.0,
+          "reserved_ram": 0.0,
+          "locked_cpu": 0.0,
+          "locked_ram": 0.0,
+          "projected_cpu_demand": 0.0,
+          "projected_ram_demand": 0.0,
+          "projected_cpu_pressure": 0.0,
+          "projected_ram_pressure": 0.0,
+          "free_gpu": 4,
+          "proportional_cpu": 0.0,
+          "proportional_ram": 0.0
+        },
+        "aws:1": {
+          "total_cpu": 7.65,
+          "total_ram": 265.625,
+          "available_cpu": 7.65,
+          "available_ram": 265.625,
+          "reserved_cpu": 0.0,
+          "reserved_ram": 0.0,
+          "locked_cpu": 0.0,
+          "locked_ram": 0.0,
+          "projected_cpu_demand": 0.0,
+          "projected_ram_demand": 0.0,
+          "projected_cpu_pressure": 0.0,
+          "projected_ram_pressure": 0.0,
+          "free_gpu": 4,
+          "proportional_cpu": 0.0,
+          "proportional_ram": 0.0
+        },
+        "aws:2": {
+          "total_cpu": 10.2,
+          "total_ram": 212.5,
+          "available_cpu": 10.2,
+          "available_ram": 212.5,
+          "reserved_cpu": 0.0,
+          "reserved_ram": 0.0,
+          "locked_cpu": 0.0,
+          "locked_ram": 0.0,
+          "projected_cpu_demand": 0.0,
+          "projected_ram_demand": 0.0,
+          "projected_cpu_pressure": 0.0,
+          "projected_ram_pressure": 0.0,
+          "free_gpu": 4,
+          "proportional_cpu": 0.0,
+          "proportional_ram": 0.0
+        },
+        "aws:3": {
+          "total_cpu": 10.2,
+          "total_ram": 212.5,
+          "available_cpu": 10.2,
+          "available_ram": 212.5,
+          "reserved_cpu": 0.0,
+          "reserved_ram": 0.0,
+          "locked_cpu": 0.0,
+          "locked_ram": 0.0,
+          "projected_cpu_demand": 0.0,
+          "projected_ram_demand": 0.0,
+          "projected_cpu_pressure": 0.0,
+          "projected_ram_pressure": 0.0,
+          "free_gpu": 4,
+          "proportional_cpu": 0.0,
+          "proportional_ram": 0.0
+        },
+        "dgx-ext:0": {
+          "total_cpu": 25.5,
+          "total_ram": 318.75,
+          "available_cpu": 25.5,
+          "available_ram": 318.75,
+          "reserved_cpu": 0.0,
+          "reserved_ram": 0.0,
+          "locked_cpu": 16.0,
+          "locked_ram": 250.0,
+          "projected_cpu_demand": 16.0,
+          "projected_ram_demand": 250.0,
+          "projected_cpu_pressure": 0.6274509803921569,
+          "projected_ram_pressure": 0.7843137254901961,
+          "free_gpu": 4,
+          "proportional_cpu": 0.0,
+          "proportional_ram": 0.0
+        },
+        "dgx-ext:1": {
+          "total_cpu": 15.3,
+          "total_ram": 531.25,
+          "available_cpu": 15.3,
+          "available_ram": 531.25,
+          "reserved_cpu": 0.0,
+          "reserved_ram": 0.0,
+          "locked_cpu": 4.0,
+          "locked_ram": 83.32,
+          "projected_cpu_demand": 4.0,
+          "projected_ram_demand": 83.32,
+          "projected_cpu_pressure": 0.26143790849673204,
+          "projected_ram_pressure": 0.15683764705882353,
+          "free_gpu": 4,
+          "proportional_cpu": 0.0,
+          "proportional_ram": 0.0
+        },
+        "dgx-ext:2": {
+          "total_cpu": 20.4,
+          "total_ram": 425.0,
+          "available_cpu": 20.4,
+          "available_ram": 425.0,
+          "reserved_cpu": 0.0,
+          "reserved_ram": 0.0,
+          "locked_cpu": 0.0,
+          "locked_ram": 0.0,
+          "projected_cpu_demand": 12.0,
+          "projected_ram_demand": 250.0,
+          "projected_cpu_pressure": 0.5882352941176471,
+          "projected_ram_pressure": 0.5882352941176471,
+          "free_gpu": 4,
+          "proportional_cpu": 10.2,
+          "proportional_ram": 212.5
+        },
+        "rtx:0": {
+          "total_cpu": 25.5,
+          "total_ram": 318.75,
+          "available_cpu": 25.5,
+          "available_ram": 318.75,
+          "reserved_cpu": 0.0,
+          "reserved_ram": 0.0,
+          "locked_cpu": 0.0,
+          "locked_ram": 0.0,
+          "projected_cpu_demand": 0.0,
+          "projected_ram_demand": 0.0,
+          "projected_cpu_pressure": 0.0,
+          "projected_ram_pressure": 0.0,
+          "free_gpu": 8,
+          "proportional_cpu": 0.0,
+          "proportional_ram": 0.0
+        },
+        "rtx:1": {
+          "total_cpu": 15.3,
+          "total_ram": 531.25,
+          "available_cpu": 15.3,
+          "available_ram": 531.25,
+          "reserved_cpu": 0.0,
+          "reserved_ram": 0.0,
+          "locked_cpu": 0.0,
+          "locked_ram": 0.0,
+          "projected_cpu_demand": 15.3,
+          "projected_ram_demand": 531.25,
+          "projected_cpu_pressure": 1.0,
+          "projected_ram_pressure": 1.0,
+          "free_gpu": 0,
+          "proportional_cpu": 15.3,
+          "proportional_ram": 531.25
+        },
+        "rtx:2": {
+          "total_cpu": 20.4,
+          "total_ram": 425.0,
+          "available_cpu": 20.4,
+          "available_ram": 425.0,
+          "reserved_cpu": 0.0,
+          "reserved_ram": 0.0,
+          "locked_cpu": 0.0,
+          "locked_ram": 0.0,
+          "projected_cpu_demand": 0.0,
+          "projected_ram_demand": 0.0,
+          "projected_cpu_pressure": 0.0,
+          "projected_ram_pressure": 0.0,
+          "free_gpu": 8,
+          "proportional_cpu": 0.0,
+          "proportional_ram": 0.0
+        }
+      }
+    }
+  },
+  "exit_code": 1,
+  "process_wall_seconds": 57.50627959999838,
+  "total": 1000,
+  "completed": 3,
+  "completion_rate": 0.003,
+  "rounds": 781,
+  "jct": null,
+  "makespan": null,
+  "aggregate_goodput": 24.470417164851344,
+  "accounting": {
+    "gpu_training": 704677.0,
+    "gpu_recovery": 34755.0,
+    "gpu_allocated": 740280.0,
+    "progress": 1146683.748344934
+  },
+  "gpu_utilization": {
+    "gpu_training": 0.23496752294067436,
+    "gpu_recovery": 0.011588708386683738,
+    "gpu_allocated": 0.24683898847631242
+  },
+  "pressure": {
+    "cpu": -3.2624999999996938,
+    "ram": -22025.21624999999,
+    "rho": 1183.597336460577
+  },
+  "placement_counts": {
+    "fixed": 1653,
+    "new": 8,
+    "first_start": 8,
+    "reconfigured_in_place": 16,
+    "required_replacements": 18,
+    "successful": 26,
+    "fallback": 2,
+    "unnecessary_migrations": 0,
+    "destination_CPU-rich": 20,
+    "destination_RAM-rich": 16,
+    "destination_Balanced": 6
+  },
+  "candidate_selected": {
+    "RA": 479
+  },
+  "candidate_failures": {},
+  "timings": {
+    "RA_seconds": {
+      "mean": 0.003572399582875949,
+      "p50": 0.003391999998711981,
+      "p95": 0.0064567800000077105,
+      "p99": 0.010247072000347536,
+      "max": 0.016464600004837848
+    },
+    "RA_allocator_seconds": {
+      "mean": 0.002760853235142467,
+      "p50": 0.002602599997771904,
+      "p95": 0.005273570005374493,
+      "p99": 0.008395542005600866,
+      "max": 0.009481199987931177
+    },
+    "RA_phi_seconds": {
+      "mean": 2.6827557567781176e-05,
+      "p50": 2.370000584051013e-05,
+      "p95": 4.389999958220869e-05,
+      "p99": 4.733199661131946e-05,
+      "max": 5.4500007536262274e-05
+    },
+    "decision_seconds": {
+      "mean": 0.0637960686849159,
+      "p50": 0.046044499991694465,
+      "p95": 0.1965975900107878,
+      "p99": 0.21875858399755074,
+      "max": 0.2805184000026202
+    },
+    "gpu_stage_seconds": {
+      "mean": 0.05920802526126639,
+      "p50": 0.04154809999454301,
+      "p95": 0.18976881000708073,
+      "p99": 0.2128261519921942,
+      "max": 0.27548150000802707
+    },
+    "reference_seconds": {
+      "mean": 0.0005212438412862275,
+      "p50": 0.0004751999949803576,
+      "p95": 0.0007662500094738787,
+      "p99": 0.0009001119961612839,
+      "max": 0.002296199992997572
+    },
+    "commit_seconds": {
+      "mean": 0.00025906993719284466,
+      "p50": 7.449999975506216e-05,
+      "p95": 0.002027549999183975,
+      "p99": 0.00332286200806265,
+      "max": 0.005779099999926984
+    }
+  },
+  "counters": {
+    "rounds": 781,
+    "transition_start": 8,
+    "transition_migration": 18,
+    "transition_reconfigure": 16,
+    "retained_quota_fallback_rounds": 2,
+    "retained_quota_fallback_jobs": 2,
+    "transition_aux_update": 2
+  },
+  "wall_seconds": 49.078281699999934,
+  "peak_rss_bytes": null,
+  "certificate": {
+    "verified_fixed_gpu_infeasible": true,
+    "round": 781,
+    "protected": {
+      "imagenet-6409-0003": "dgx-ext:0",
+      "bert-6409-0007": "dgx-ext:1",
+      "imagenet-6409-0005": "dgx-ext:2",
+      "imagenet-6409-0006": "rtx:1"
+    },
+    "infeasible_gpu_types": {
+      "dgx-ext": {
+        "free_gpu_by_node": {
+          "dgx-ext:0": 4,
+          "dgx-ext:1": 4,
+          "dgx-ext:2": 4
+        },
+        "pending_job_gpu": {
+          "imagenet-6409-0002": 8
+        }
+      }
+    },
+    "source": "runs/lock-quota-r1-matrix/formal/85-6409-CAPRA-RA",
+    "sealed": {
+      "start.json": "67ca581eaa3d3c01b789e9a06603e8ae8c1cc0db0828cc38478ee47fdc5f03c1",
+      "failure.json": "1362d1686a346c0900fff495bf48965c492c1043fe5ac14f069524fadcfd4330",
+      "uncommitted_decision.json": "43e9fe7189f88fc1337c085a6175c58c608953330b911e255e27accabd187759",
+      "events.jsonl.gz": "565f9e6d571e3a02333aaace6e6de481b039a81f625785ab0ec7634bf0ffdd85"
+    }
+  }
+}
