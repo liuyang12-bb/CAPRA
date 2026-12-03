@@ -50,6 +50,8 @@ FK-RA 相对 SIA-P 的平均 JCT 配对改善为 6.346%，10 组全部改善，9
 
 10 个 FK-RA 运行的审计均记录零次由 RA 触发的不必要迁移。独立 RA 的 6405 在完成 70 个作业后遇到单节点 8 卡需求，此时同类节点剩余 GPU 为 0、4、6。
 
+85% 同状态分析中，RA 可行 877,836 轮，其中 13,885 轮与当轮最佳 FK 的物理节点分配不同。节点不同的轮次中，1,611 轮提高了合计 ρ，1,478 轮提高了 Φ₁₈₀，158 轮出现合计 ρ 上升而 Φ₁₈₀ 未上升。最终选择 RA 的各次试放中，609 次以资源压力作为实际决胜项，其中 521 次为 CPU 敏感作业、73 次为双敏感作业、15 次为 RAM 敏感作业。这里的候选统计从同一轮、同一 Sia GPU 合约出发，动态 JCT 则来自各方法独立推进的完整轨迹。
+
 [50 格阶段审计](runs/lock-quota-r1-matrix/formal-85.json) · [配对原始结果](results/lock-quota-r1/formal_pairs.csv) · [95% 配对区间](results/lock-quota-r1/formal_pair_intervals.json)
 
 在 6401 零基轮 419，CIFAR 的 GPU 配置变化需要重新放置。两台节点都可用。RA 采用试放后 CPU 压力为 0.5882 的 `dgx-ext:2`，FK 候选采用试放后 CPU 压力为 0.7843 的 `dgx-ext:1`。同状态下，RA 获得 18 CPU、125 GB RAM、ρ=2.40，FK 为 15.3 CPU、125 GB RAM、ρ=2.1075。恢复代价相同，RA 的 Φ₁₈₀ 高 0.21125。选中 RA 的目标节点在该轮实际 Goodput 为 7.33 训练进度单位/秒。
@@ -57,5 +59,11 @@ FK-RA 相对 SIA-P 的平均 JCT 配对改善为 6.346%，10 组全部改善，9
 在 6402 零基轮 49372，DeepSpeech2 的 GPU 配置可放到两台节点。RA 目标节点最终配额为 12 CPU、250 GB RAM，ρ=1.00，FK 为 10.2 CPU、212.5 GB RAM，ρ=0.6789。同状态合计 Δρ 为 0.6421，ΔΦ₁₈₀ 为 0.5975，恢复代价相同。这里的变化来自联合配额，单轮结果无法单独归因于内存增量。
 
 [同状态候选记录](results/lock-quota-r1/formal_ra_same_state_opportunities.csv) · [选中 RA 时的压力、配额和实际进度](results/lock-quota-r1/formal_ra_selected_placement.csv)
+
+## 70% 压力实验
+
+首两组四方法对照完成全部 1,000 个作业。6401 的 FK-RA 平均 JCT 为 19,633.97 秒，比 SIA-P 低 7.88%，比 FK 高 0.014%，61 轮选中 RA。6402 的 FK-RA 平均 JCT 为 20,790.75 秒，比 SIA-P 低 7.04%，比 FK 高 0.315%，104 轮选中 RA。当前该阶段另有 4 格独立 RA 获得固定 GPU 不可行证书。
+
+[条件覆盖与终止状态](results/lock-quota-r1/matrix_coverage.csv) · [配对原始结果](results/lock-quota-r1/formal_pairs.csv)
 
 [首次失败证据和前缀](runs/diagnostic/85-6401-CAPRA-RA/) · [首次正式矩阵状态](runs/formal-85.json) · [R1 冻结和运行状态](runs/lock-quota-r1/)

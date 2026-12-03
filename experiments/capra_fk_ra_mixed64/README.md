@@ -35,3 +35,15 @@ $matrix = "$study/runs/lock-quota-r1-reproduction"
 ```
 
 `matrix_coverage.csv` 提供每种方法在每个容量级别的状态。配对区间仅使用双方各自完成全部 1,000 作业的同种子完整运行。`formal_ra_same_state_opportunities.csv` 用单轮的同一份 GPU 合约比较 RA 和当轮最佳 FK，包含节点变化、联合 ρ 和 Φ₁₈₀。`formal_ra_selected_placement.csv` 关联 RA 实际选中时的逐次试放压力、最终配额、节点 ρ 与当轮实际 Goodput。该 CSV 中的 FK 是同状态反事实候选。
+
+## GitHub 归档的逐轮日志
+
+70% 阶段的五个 `CAPRA-FK-RA` 原始 gzip 文件按连续字节分片。每个分片仍在该条件的 `raw/` 目录。还原命令复核每个分片和完整文件的 SHA-256。还原后可在同一目录运行前面的完整性检查与分析命令。
+
+```powershell
+python experiments/capra_fk_ra_mixed64/analysis/restore_chunked_events.py
+```
+
+使用 `--verify-only` 可以直接核对分片和完整文件的哈希。发布沿用冻结的 R1 代码提交 `1085aee4b24c68c7309376a3e0ca960821efcb4c`。原始本地结果提交是 `50e8da18b55be85b380b7fc6bbe07bb0b391dd48`。报告、逐作业 CSV、审计记录和其余原始文件保留原字节。
+
+[分片清单](results/lock-quota-r1/github_event_chunks.json) · [完整中文报告](CAPRA_MIXED64_LOCK_QUOTA_R1.md)
