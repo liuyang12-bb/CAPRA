@@ -1,0 +1,28 @@
+{
+  "verified_fixed_gpu_infeasible": true,
+  "round": 525,
+  "protected": {
+    "imagenet-6408-0007": "dgx-ext:0",
+    "imagenet-6408-0004": "dgx-ext:1",
+    "imagenet-6408-0002": "dgx-ext:2"
+  },
+  "infeasible_gpu_types": {
+    "dgx-ext": {
+      "free_gpu_by_node": {
+        "dgx-ext:0": 0,
+        "dgx-ext:1": 4,
+        "dgx-ext:2": 4
+      },
+      "pending_job_gpu": {
+        "imagenet-6408-0003": 8
+      }
+    }
+  },
+  "source": "runs/lock-quota-r1-matrix/formal/85-6408-CAPRA-RA",
+  "sealed": {
+    "start.json": "67f01ccd57c2a06a42d09dcdf61389fb1f62c421b4f55d848edb4d25c0615727",
+    "failure.json": "34733568609015a8c0c6351aab47b83cedc0a9738ecd81567e7e4dd45dc5dae1",
+    "uncommitted_decision.json": "64986b531dc8b2d01a42e0edbe8df6bc3d5ce25e410f8d81f63ee6a8064aa2cd",
+    "events.jsonl.gz": "de99a0ef6828db71d7892915c044aa6cf87a3b7aa70d6bebae9bc5681db95173"
+  }
+}

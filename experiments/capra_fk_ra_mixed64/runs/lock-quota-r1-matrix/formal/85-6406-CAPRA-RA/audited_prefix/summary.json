@@ -1,0 +1,107 @@
+{
+  "audit": "PASS",
+  "method": "CAPRA-RA",
+  "status": "RA_INFEASIBLE_FIXED_GPU",
+  "total": 1000,
+  "completed": 51,
+  "completion_rate": 0.051,
+  "rounds": 5657,
+  "jct": null,
+  "makespan": null,
+  "aggregate_goodput": 25.57968042954554,
+  "accounting": {
+    "gpu_training": 4727562.0,
+    "gpu_recovery": 195590.0,
+    "gpu_allocated": 4933680.0,
+    "progress": 8682255.131396348
+  },
+  "gpu_utilization": {
+    "gpu_training": 0.21763053517765601,
+    "gpu_recovery": 0.009003870573330977,
+    "gpu_allocated": 0.2271190560367686
+  },
+  "pressure": {
+    "cpu": 500.73750000000007,
+    "ram": -105916.39124999962,
+    "rho": 7490.596002170429
+  },
+  "placement_counts": {
+    "fixed": 10696,
+    "new": 56,
+    "first_start": 56,
+    "reconfigured_in_place": 108,
+    "required_replacements": 135,
+    "successful": 191,
+    "fallback": 9,
+    "unnecessary_migrations": 0,
+    "destination_CPU-rich": 110,
+    "destination_Balanced": 83,
+    "destination_RAM-rich": 106
+  },
+  "candidate_selected": {
+    "RA": 4669
+  },
+  "candidate_failures": {},
+  "timings": {
+    "RA_seconds": {
+      "mean": 0.0026476407153565073,
+      "p50": 0.0022978000051807612,
+      "p95": 0.005689139998867174,
+      "p99": 0.007604159994807553,
+      "max": 0.012137899997469503
+    },
+    "RA_allocator_seconds": {
+      "mean": 0.0019795812379797355,
+      "p50": 0.0016574999972363003,
+      "p95": 0.004745820004609413,
+      "p99": 0.006478128001035651,
+      "max": 0.009879699995508417
+    },
+    "RA_phi_seconds": {
+      "mean": 2.1420325587095098e-05,
+      "p50": 1.8999999156221747e-05,
+      "p95": 4.150000313529745e-05,
+      "p99": 5.1099996198900044e-05,
+      "max": 0.00014730000111740083
+    },
+    "decision_seconds": {
+      "mean": 0.04723949910038713,
+      "p50": 0.03206230000068899,
+      "p95": 0.1776846999986446,
+      "p99": 0.22803553999867274,
+      "max": 0.40056840000033844
+    },
+    "gpu_stage_seconds": {
+      "mean": 0.043743313793097205,
+      "p50": 0.028876800002763048,
+      "p95": 0.17427199999801807,
+      "p99": 0.2205988520008394,
+      "max": 0.3945672999980161
+    },
+    "reference_seconds": {
+      "mean": 0.0004276487684233352,
+      "p50": 0.00040070000250125304,
+      "p95": 0.0007619199997861869,
+      "p99": 0.0008748319966252893,
+      "max": 0.0017892999967443757
+    },
+    "commit_seconds": {
+      "mean": 0.00020999124008868418,
+      "p50": 6.720000237692147e-05,
+      "p95": 0.0014841999975033103,
+      "p99": 0.0032155519991647367,
+      "max": 0.009676699999545235
+    }
+  },
+  "counters": {
+    "rounds": 5657,
+    "transition_start": 56,
+    "transition_migration": 135,
+    "transition_reconfigure": 108,
+    "transition_aux_update": 18,
+    "retained_quota_fallback_rounds": 9,
+    "retained_quota_fallback_jobs": 9
+  },
+  "wall_seconds": 389.35227809999924,
+  "peak_rss_bytes": null
+}
