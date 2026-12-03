@@ -1,0 +1,54 @@
+{
+  "version": "CAPRA_V2_2_FK_RA_LOCK_QUOTA_R1",
+  "method": "SIA-P",
+  "costs": {
+    "bert": {
+      "aws": 120.0,
+      "dgx-ext": 120.0,
+      "rtx": 120.0
+    },
+    "deepspeech2": {
+      "aws": 25.0,
+      "dgx-ext": 25.0,
+      "rtx": 25.0
+    },
+    "cifar10": {
+      "aws": 50.0,
+      "dgx-ext": 50.0,
+      "rtx": 50.0
+    },
+    "imagenet": {
+      "aws": 250.0,
+      "dgx-ext": 250.0,
+      "rtx": 250.0
+    }
+  },
+  "horizon": 180,
+  "input": "experiments/capra_fk_ra_mixed64/inputs/mixed-6410.csv",
+  "cluster": "experiments/capra_fk_ra_mixed64/inputs/cluster-85.json",
+  "responses": "data/responses.json",
+  "input_sha256": "0e475a3f2ad388727e827818d8d80fcea445cf7c62026543333f1f4c8ca60107",
+  "cluster_sha256": "cefef3ec38f228e86f45a11df765dcad2505fb087ce76a51441669e1a6356d57",
+  "responses_sha256": "23fa463408b32d2697b84d2ea8a562e547222832b9d38a9117a79cfcdfde07b3",
+  "seed": 6410,
+  "interval": 60,
+  "max_rounds": 250000,
+  "wall_limit": 86400.0,
+  "neutral": false,
+  "jobs": 1000,
+  "imports": {
+    "python": "3.10.10 (tags/v3.10.10:aad5f6a, Feb  7 2023, 17:20:36) [MSC v.1929 64 bit (AMD64)]",
+    "executable": "D:\\科研启航\\CAPRA\\.venv\\Scripts\\python.exe",
+    "prefix": "D:\\科研启航\\CAPRA\\.venv",
+    "module_files": {
+      "capra": "src/capra/__init__.py",
+      "capra.gpu_stage": "src/capra/gpu_stage.py",
+      "capra.execution": "src/capra/execution.py",
+      "capra.placement_fk_ra": "src/capra/placement_fk_ra.py",
+      "capra.response_v2": "src/capra/response_v2.py",
+      "sia": "third_party/sia/sia-simulator/sia.py",
+      "applications": "third_party/sia/sia-simulator/applications.py",
+      "job": "third_party/sia/sia-simulator/job.py"
+    }
+  }
+}
