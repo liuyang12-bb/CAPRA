@@ -1,0 +1,31 @@
+{
+  "status": "RA_INFEASIBLE_FIXED_GPU",
+  "gpu_only_extensible": false,
+  "fixed": {
+    "deepspeech2-W4-13": "aws:0",
+    "imagenet-W4-14": "dgx-ext:0",
+    "imagenet-W4-15": "dgx-ext:0",
+    "imagenet-W4-08": "dgx-ext:1",
+    "deepspeech2-W4-12": "rtx:0"
+  },
+  "free_gpu_by_node": {
+    "aws:0": 0,
+    "aws:1": 4,
+    "dgx-ext:0": 4,
+    "dgx-ext:1": 4,
+    "rtx:0": 0,
+    "rtx:1": 8
+  },
+  "pending": {
+    "imagenet-W4-02": {
+      "gpu_type": "dgx-ext",
+      "gpus": 8
+    },
+    "deepspeech2-W4-10": {
+      "gpu_type": "rtx",
+      "gpus": 8
+    }
+  },
+  "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+  "round": 107
+}

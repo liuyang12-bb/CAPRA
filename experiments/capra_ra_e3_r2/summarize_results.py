@@ -50,6 +50,16 @@ def placement_metrics(raw):
     return dict(counts), reasons, destinations, mean(legal) if legal else None
 
 
+def node_ledger(raw):
+    sums = Counter()
+    columns = ("cpu", "ram", "sum_rho", "cpu_reclaimed", "ram_reclaimed", "cpu_added", "ram_added")
+    with (raw / "node_resources.csv").open(newline="", encoding="utf8") as stream:
+        for row in csv.DictReader(stream):
+            sums.update({key: float(row[key]) for key in columns})
+            sums["node_rounds"] += 1
+    return dict(sums)
+
+
 def collect():
     rows, diagnostics = [], []
     for path in sorted((HERE / "runs").glob("*/*/*/result.json")):
@@ -61,6 +71,7 @@ def collect():
         candidates = r["candidate_selected"]
         counts = r["counters"]
         quota = read(raw / "summary.json")["pressure"]
+        node_totals = node_ledger(raw)
         certificate = raw / "certificate.json"
         is_ra = r["label"].startswith("RA-")
         possible = placements.get("feasible_ra_rounds", 0)
@@ -73,6 +84,11 @@ def collect():
              audited_prefix_goodput=r["aggregate_goodput"] if not complete else None,
              training_gpu_s=r["accounting"]["gpu_training"], recovery_gpu_s=r["accounting"]["gpu_recovery"],
              allocated_gpu_s=r["accounting"]["gpu_allocated"], migrations=counts.get("transition_migration", 0),
+             mean_cpu_per_node_round=node_totals["cpu"]/node_totals["node_rounds"],
+             mean_ram_per_node_round=node_totals["ram"]/node_totals["node_rounds"],
+             mean_rho_per_node_round=node_totals["sum_rho"]/node_totals["node_rounds"],
+             cpu_reclaimed_sum=node_totals["cpu_reclaimed"], ram_reclaimed_sum=node_totals["ram_reclaimed"],
+             cpu_added_sum=node_totals["cpu_added"], ram_added_sum=node_totals["ram_added"],
              ra_unnecessary_migrations=r["placement_counts"].get("unnecessary_migrations") if is_ra else None,
              required_replacements=r["placement_counts"].get("required_replacements") if is_ra else None,
              ra_fallbacks=r["placement_counts"].get("fallback") if is_ra else None,
@@ -91,7 +107,7 @@ def collect():
              phi_p95=number(timings.get("RA2_phi_seconds" if r["label"]=="RA-R2" else "RA_phi_seconds"), "p95"),
              trial_scoring_p95=number(timings.get("RA2_node_goodput_score_seconds"), "p95")))
         diagnostics.append(dict(cell=path.parent.relative_to(HERE).as_posix(), reasons=reasons,
-             physical_destinations=destinations, pressure_accounting=quota, status=r["status"],
+             physical_destinations=destinations, pressure_accounting=quota, node_ledger=node_totals, status=r["status"],
              terminal_certificate=read(certificate) if certificate.exists() else None))
     return rows, diagnostics
 
@@ -133,6 +149,25 @@ def figures(rows, out):
         ax.set_title(pressure)
     fig.savefig(out / "dynamic_jct.png", dpi=175)
     plt.close(fig)
+
+    if all((HERE / "same_state" / f"{p}.csv").exists() for p in PRESSURES):
+        fig, axes = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
+        for ax, pressure in zip(axes, PRESSURES):
+            with (HERE / "same_state" / f"{pressure}.csv").open(encoding="utf8", newline="") as stream:
+                cases = list(csv.DictReader(stream))
+            for control, color in (("RA-R1", "#28668b"), ("FK", "#db7b27")):
+                paired = [(int(r["round"]), float(r["RA-R2_net_goodput"])-float(r[f"{control}_net_goodput"]))
+                          for r in cases if r["RA-R2_status"] == r[f"{control}_status"] == "FEASIBLE"]
+                if paired:
+                    x, y = zip(*paired)
+                    ax.scatter(x, y, color=color, alpha=.5, s=7, label=f"R2 vs {control}")
+            ax.axhline(0., color="#65717a", linewidth=.8)
+            ax.set_title(pressure)
+            ax.set_xlabel("Original FK decision round")
+            ax.set_ylabel("Net Goodput delta")
+            ax.legend()
+        fig.savefig(out / "same_state_net_goodput.png", dpi=175)
+        plt.close(fig)
 
 
 if __name__ == "__main__":

@@ -40,7 +40,10 @@ def evaluate_state(row, nodes, reservations, response, refs, apps, costs):
         return PlacementFKRA(plan, nodes, apps, response, current, locks, row["lock_remaining"],
                               costs, seen, refs, reservations, raw_rates)
 
-    fk = next(x for x in row["selection"]["candidates"] if x["label"] == row["selection"]["selected"])
+    fk_selection = row.get("selection")
+    if fk_selection is None:
+        _, fk_selection = placer().select("CAPRA-FK")
+    fk = next(x for x in fk_selection["candidates"] if x["label"] == fk_selection["selected"])
     result = {"FK": dict(status="FEASIBLE", candidate=fk, metrics=metrics(fk["allocations"], fk["score"], raw_rates))}
     for label, mode in (("RA-R1", "CAPRA-RA"), ("RA-R2", "CAPRA-RA-R2")):
         try:
@@ -77,6 +80,31 @@ def categories(row, pending, apps, arrivals, nodes, evaluated):
     return selected
 
 
+def terminal_fragmentation(pressure, nodes, reservations, response, refs, apps, costs):
+    raw = HERE / "runs" / pressure / "original/RA-R2/raw"
+    certificate = raw / "certificate.json"
+    if not certificate.exists() or read(certificate)["gpu_only_extensible"]:
+        return None
+    row = read(raw / "uncommitted_decision.json")
+    seen = set()
+    with gzip.open(raw / "events.jsonl.gz", "rt", encoding="utf8") as stream:
+        for event in map(json.loads, stream):
+            seen.update(event["plan"])
+    row["started"] = sorted(seen & (row["plan"].keys() | row["current"].keys()))
+    evaluated, placer = evaluate_state(row, nodes, reservations, response, refs, apps, costs)
+    _, fk_ra = placer().select("CAPRA-FK-RA")
+    return dict(source="original RA-R2 uncommitted W4 decision", round=row["round"], time=row["time"],
+                plan=row["plan"], current=row["current"], locks=row["locks"],
+                lock_remaining=row["lock_remaining"], rates=row["placement_raw_rates"],
+                certificate=read(certificate), results=evaluated, historical_fk_ra_mode=fk_ra)
+
+
+def snapshot(row, pending, arrivals, evaluated):
+    return dict(source="original FK W4 event", round=row["round"], time=row["time"], pending=pending,
+                plan=row["plan"], current=row["current"], locks=row["locks"], lock_remaining=row["lock_remaining"],
+                arrivals={j: arrivals[j] for j in pending}, rates=row["placement_raw_rates"], results=evaluated)
+
+
 def run(pressure):
     raw = HERE / "runs" / pressure / "original/FK/raw"
     receipt = read(raw / "summary.json")
@@ -91,7 +119,7 @@ def run(pressure):
     refs = ResourceReferences(response, nodes)
     raw_out = HERE / "same_state"
     raw_out.mkdir(exist_ok=True)
-    records, examples, counts = [], {}, Counter()
+    records, examples, extremes, counts = [], {}, {}, Counter()
     with gzip.open(raw / "events.jsonl.gz", "rt", encoding="utf8") as stream:
         for row in map(json.loads, stream):
             pending = [j for j, p in row["plan"].items() if j not in row["current"] or
@@ -111,13 +139,16 @@ def run(pressure):
             flat["changed_ra_nodes"] = (sum(c1["allocations"][j]["node"] != c2["allocations"][j]["node"]
                                             for j in row["plan"]) if c1 and c2 else None)
             records.append(flat)
+            if c1 and c2:
+                delta = flat["RA-R2_net_goodput"] - flat["RA-R1_net_goodput"]
+                if delta > extremes.get("maximum_gain", {}).get("delta", 1e-9):
+                    extremes["maximum_gain"] = dict(delta=delta, **snapshot(row, pending, arrivals, evaluated))
+                if delta < extremes.get("maximum_loss", {}).get("delta", -1e-9):
+                    extremes["maximum_loss"] = dict(delta=delta, **snapshot(row, pending, arrivals, evaluated))
             missing = flags - examples.keys()
             if missing:
                 _, fk_ra = placer().select("CAPRA-FK-RA")
-                example = dict(round=row["round"], time=row["time"], pending=pending, plan=row["plan"],
-                               current=row["current"], locks=row["locks"], lock_remaining=row["lock_remaining"],
-                               arrivals={j: arrivals[j] for j in pending}, rates=row["placement_raw_rates"],
-                               results=evaluated, historical_fk_ra_mode=fk_ra)
+                example = dict(**snapshot(row, pending, arrivals, evaluated), historical_fk_ra_mode=fk_ra)
                 for key in sorted(missing):
                     examples[key] = example
     with (raw_out / f"{pressure}.csv").open("w", encoding="utf8", newline="") as stream:
@@ -126,9 +157,13 @@ def run(pressure):
         writer.writerows(records)
     expected = ("new_cifar10", "new_deepspeech2", "new_imagenet", "new_bert", "existing_gpu_change",
                 "node_pressure_difference", "multiple_legal_nodes", "fixed_gpu_fragmentation")
+    if "fixed_gpu_fragmentation" not in examples:
+        extra = terminal_fragmentation(pressure, nodes, reservations, response, refs, apps, start["costs"])
+        if extra is not None:
+            examples["fixed_gpu_fragmentation"] = extra
     dump(raw_out / f"{pressure}.json", dict(source=f"runs/{pressure}/original/FK/raw/events.jsonl.gz",
          rounds=len(records), categories=counts, missing=[name for name in expected if name not in examples],
-         representatives=examples))
+         representatives=examples, descriptive_net_goodput_extremes=extremes))
     print(pressure, len(records), dict(counts), flush=True)
 
 
