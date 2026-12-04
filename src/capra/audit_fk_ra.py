@@ -16,7 +16,8 @@ from .runner_v2 import dump, sha
 from .upstream import ROOT
 
 LABELS = {"SIA-P": ["P"], "CAPRA-F": ["F"], "CAPRA-Fixed": ["F"], "CAPRA-FK": ["F", "K"],
-          "CAPRA-RA": ["RA"], "CAPRA-FK-RA": ["F", "K", "RA"], "CAPRA": ["F", "K", "R"]}
+          "CAPRA-RA": ["RA"], "CAPRA-RA-R2": ["RA2"], "CAPRA-FK-RA": ["F", "K", "RA"],
+          "CAPRA": ["F", "K", "R"]}
 
 
 def close(a, b, reason=None):
@@ -191,23 +192,30 @@ def audit(directory):
                         duration[label + "_" + field].append(candidate[field])
                 if not candidate["feasible"]:
                     failures[label + ":" + candidate["reason"]] += 1
-                    assert label in ("K", "R", "RA")
+                    assert label in ("K", "R", "RA", "RA2")
                     continue
                 a = candidate["allocations"]
                 check_alloc(a, plan, locks)
                 preserved = dict(fixed)
-                if label == "RA":
+                if label in ("RA", "RA2"):
                     meta = candidate["ra"]
                     protected = {k: old["node"] for k, old in current.items() if k in plan and
                                  (old["gpu_type"], old["gpus"]) == (plan[k]["gpu_type"], plan[k]["gpus"])}
                     assert all(meta["protected"].get(k) == nid for k,nid in protected.items())
                     preserved.update(meta["protected"])
                     assert all(a[k]["node"] == nid for k,nid in preserved.items())
-                    assert meta["allocator_calls_during_placement"] == 0
+                    if label == "RA":
+                        assert meta["allocator_calls_during_placement"] == 0
+                    else:
+                        for field in ("sort_seconds", "filter_seconds", "node_goodput_score_seconds"):
+                            if plan:
+                                duration["RA2_" + field].append(meta[field])
+                        for entry in meta["priority_log"]:
+                            assert entry["selected"] == min(entry["ranks"], key=entry["ranks"].__getitem__)
                     assert meta["allocator_calls"] == len({a["node"] for a in a.values()})
                     exception = meta.get("retained_quota_fallback")
                     if exception:
-                        assert start["method"] == "CAPRA-RA" and meta["counts"]["fallback"] == 1
+                        assert start["method"] in ("CAPRA-RA", "CAPRA-RA-R2") and meta["counts"]["fallback"] == 1
                         assert exception["reason"] == "EXACT_RECOVERY_LOCK_CONFLICT"
                         assert exception["proportional_failure"]["reason"]
 
@@ -240,6 +248,7 @@ def audit(directory):
                     initial = meta["initial_after_fixed"]
                     projected = {nid: (v["projected_cpu_pressure"], v["projected_ram_pressure"], v["free_gpu"])
                                  for nid,v in initial.items()}
+                    partial = dict(meta["protected"])
                     for item in meta["jobs"]:
                         job = item["job_id"]
                         assert item["placement_after_identity"] == a[job]["node"]
@@ -248,6 +257,32 @@ def audit(directory):
                             continue
                         possible = [opt for opt in item["candidates"] if opt["legal"]]
                         assert item["legal_candidates"] == len(possible)
+                        if label == "RA2" and not item["fallback"]:
+                            assert meta["shortlist_size"] == 3
+                            shortlist = sorted(possible, key=lambda opt: opt["pressure_rank"])[:3]
+                            assert {o["node"] for o in shortlist} == {o["node"] for o in possible if o["shortlisted"]}
+                            for option in shortlist:
+                                nid = option["node"]
+                                local = {j for j, n in partial.items() if n == nid}
+                                for kind, members in (("trial_before", local), ("trial_after", local | {job})):
+                                    trial = option[kind]
+                                    alloc = trial["allocations"]
+                                    check_alloc(alloc, {j: plan[j] for j in members},
+                                                {j: locks[j] for j in members & locks.keys()})
+                                    assert all(a["node"] == nid for a in alloc.values())
+                                    rates = {j: row["placement_raw_rates"][j] for j in members}
+                                    assert trial["rate"] == rates
+                                    costs_by_job = score(alloc, current, locks, remaining, apps, costs, seen)["jobs"]
+                                    assert trial["delay"] == {j: t["delay"] for j, t in costs_by_job.items()}
+                                    close(trial["goodput"], sum(rates[j] * alloc[j]["rho"] for j in members))
+                                    close(trial["net_goodput"], sum(rates[j] * t["contribution"] for j, t in costs_by_job.items()))
+                                gross = option["trial_after"]["goodput"] - option["trial_before"]["goodput"]
+                                net = option["trial_after"]["net_goodput"] - option["trial_before"]["net_goodput"]
+                                close(option["delta_goodput"], gross)
+                                close(option["delta_net_goodput"], net)
+                                raw_rank = option["pressure_rank"]
+                                assert option["rank"] == [-round(net, 12), -round(gross, 12), *raw_rank[1:5], raw_rank[0], nid]
+                            possible = shortlist
                         best = min(possible, key=lambda opt: opt["rank"])
                         assert best["node"] == item["selected_node"] == candidate["mapping_before"][job]["node"]
                         if item["event"] == "required_replacement":
@@ -260,6 +295,7 @@ def audit(directory):
                             close(opt["after"][0], opt["before"][0]+c)
                             close(opt["after"][1], opt["before"][1]+m)
                         projected[best["node"]] = (*best["after"], best["free_gpu_after"])
+                        partial[job] = best["node"]
                     for nid, state in meta["nodes"].items():
                         c, m, g = projected[nid]
                         close(c, state["projected_cpu_pressure"])
@@ -289,7 +325,7 @@ def audit(directory):
                 selected[candidate["label"]] += 1
                 for key in ("decision_seconds", "gpu_stage_seconds", "reference_seconds", "commit_seconds"):
                     duration[key].append(row[key])
-            if candidate["label"] == "RA":
+            if candidate["label"] in ("RA", "RA2"):
                 placements.update(candidate["ra"]["counts"])
                 for item in candidate["ra"]["jobs"]:
                     placements["destination_" + classes.get(item["placement_after_identity"], "unspecified")] += 1

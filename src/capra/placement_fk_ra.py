@@ -10,6 +10,7 @@ from .node_allocator import NodeAllocator
 from .placement import CandidateInfeasible, HORIZON, Placement
 from .quota_lock_fallback import retained_lock_conflict_quotas
 from .resource_aware_placement import RAInfeasible, ResourceAwarePlacement
+from .resource_aware_placement_r2 import ResourceAwarePlacementR2
 from .resource_reference import ResourceReferences
 
 MODES = {
@@ -18,6 +19,7 @@ MODES = {
     "CAPRA-Fixed": ("F",),
     "CAPRA-FK": ("F", "K"),
     "CAPRA-RA": ("RA",),
+    "CAPRA-RA-R2": ("RA2",),
     "CAPRA-FK-RA": ("F", "K", "RA"),
     "CAPRA": ("F", "K", "R"),
 }
@@ -46,11 +48,12 @@ class MeasuredAllocator(NodeAllocator):
 
 class PlacementFKRA(Placement):
     def __init__(self, plan, nodes, apps, response, current, locks, remaining, costs, started,
-                 references=None, reservations=None):
+                 references=None, reservations=None, placement_rates=None):
         super().__init__(plan, nodes, apps, response, current, locks, remaining, costs, started)
         self.allocator = MeasuredAllocator(plan, nodes, apps, response, current, locks)
         self.references = references or ResourceReferences(response, nodes)
         self.reservations = reservations
+        self.placement_rates = placement_rates
         self.multi = max(Counter(n.gpu_type for n in nodes).values(), default=0) > 2
         self.packing = GpuPacking(plan, nodes, locks, response) if self.multi else None
         self.phi_seconds = 0.
@@ -81,10 +84,14 @@ class PlacementFKRA(Placement):
         assert all(a.node == self.plan[k].node for k, a in result["allocations"].items())
         return result
 
-    def aware(self, allow_fallback):
-        choice = ResourceAwarePlacement(self.plan, self.nodes, self.apps, self.references,
-                                        self.current, self.locks, self.remaining, self.costs,
-                                        self.started, self.reservations)
+    def aware(self, allow_fallback, r2=False):
+        inputs = (self.plan, self.nodes, self.apps, self.references, self.current, self.locks,
+                  self.remaining, self.costs, self.started, self.reservations)
+        if r2:
+            assert self.placement_rates is not None and self.placement_rates.keys() == self.plan.keys()
+            choice = ResourceAwarePlacementR2(*inputs, allocator=self.allocator, rates=self.placement_rates)
+        else:
+            choice = ResourceAwarePlacement(*inputs)
         prior = None
         retained_quotas = {}
         proportional_failure = None
@@ -107,19 +114,25 @@ class PlacementFKRA(Placement):
                     raise
                 result = choice.build(fallback=True, retained_quotas=retained_quotas)
         seconds = perf_counter() - started
-        assert calls == self.allocator.calls
+        trial_calls = self.allocator.calls - calls
+        assert r2 or trial_calls == 0
         if retained_quotas:
             # Only this candidate's resource allocator sees the quota pins.
             # Scoring, node identity and commit keep the original recovery locks.
             self.allocator = MeasuredAllocator(self.plan, self.nodes, self.apps, self.response,
                                                self.current, {**self.locks, **retained_quotas})
+        calls_before_final = self.allocator.calls
         a, quota = self.allocator.layout(result.layout)
-        scored = self.finish("RA", a, quota, result.protected)
+        scored = self.finish("RA2" if r2 else "RA", a, quota, result.protected)
         for job in result.diagnostics["jobs"]:
             job["placement_after_identity"] = scored["allocations"][job["job_id"]].node
         scored["ra"] = dict(**result.diagnostics, fallback_failure=prior,
-                            construction_seconds=seconds, allocator_calls=self.allocator.calls - calls,
-                            allocator_calls_during_placement=0)
+                            construction_seconds=seconds, allocator_calls=self.allocator.calls - calls_before_final,
+                            allocator_calls_during_placement=trial_calls)
+        if r2:
+            scored["ra"].update(priority_log=choice.priority_log, shortlist_size=choice.shortlist_size,
+                                sort_seconds=choice.sort_seconds, filter_seconds=choice.filter_seconds,
+                                node_goodput_score_seconds=choice.score_seconds)
         if retained_quotas:
             scored["ra"]["retained_quota_fallback"] = dict(
                 reason="EXACT_RECOVERY_LOCK_CONFLICT", allocations=serialized(retained_quotas),
@@ -131,14 +144,15 @@ class PlacementFKRA(Placement):
     def select(self, method):
         began = perf_counter()
         builders = {"P": self.proportional, "F": self.fixed, "K": self.retained,
-                    "R": self.reordered, "RA": lambda: self.aware(method == "CAPRA-RA")}
+                    "R": self.reordered, "RA": lambda: self.aware(method == "CAPRA-RA"),
+                    "RA2": lambda: self.aware(True, r2=True)}
         candidates, winner = [], None
         for label in MODES[method]:
             stamp, quota, phi = perf_counter(), self.allocator.seconds, self.phi_seconds
             try:
                 candidate = builders[label]()
             except (RAInfeasible, CandidateInfeasible) as error:
-                if label in {"F", "P"} or method == "CAPRA-RA":
+                if label in {"F", "P"} or method in {"CAPRA-RA", "CAPRA-RA-R2"}:
                     raise
                 candidate = dict(label=label, feasible=False, reason=str(error))
                 if isinstance(error, RAInfeasible):

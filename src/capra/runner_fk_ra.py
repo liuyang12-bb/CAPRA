@@ -19,6 +19,7 @@ from .execution import commit_v2
 from .gpu_stage import GpuStage
 from .identity_multi import reference_multi
 from .placement_fk_ra import MODES, PlacementFKRA
+from .resource_aware_placement_r2 import placement_raw_rates
 from .resource_reference import ReferenceResponses, ResourceReferences
 from .runner_v2 import convert, dump, sha
 from .upstream import APPLICATIONS, Job, ROOT
@@ -107,7 +108,8 @@ def _path(path):
     return path.relative_to(ROOT).as_posix()
 
 
-def simulate(input_path, cluster_path, method, destination, *, max_rounds, wall_limit, seed=0):
+def simulate(input_path, cluster_path, method, destination, *, max_rounds, wall_limit, seed=0,
+             capture_placement_rates=False):
     began = perf_counter()
     output = Path(destination)
     output.mkdir(parents=True, exist_ok=False)
@@ -126,7 +128,9 @@ def simulate(input_path, cluster_path, method, destination, *, max_rounds, wall_
     apps = {k: j.app_name for k, j in jobs.items()}
     costs = application_costs(jobs.values())
     stage = GpuStage(nodes, INTERVAL, uniform_costs=True)
-    dump(output / "start.json", dict(version=VERSION, method=method, costs=costs, horizon=180,
+    record_rates = capture_placement_rates or method == "CAPRA-RA-R2"
+    version = "CAPRA_RA_E3_W4_R2" if record_rates else VERSION
+    dump(output / "start.json", dict(version=version, method=method, costs=costs, horizon=180,
          input=trace, cluster=config, responses=_path(response_path), input_sha256=sha(ROOT / trace),
          cluster_sha256=sha(ROOT / config), responses_sha256=sha(response_path), seed=seed,
          interval=INTERVAL, max_rounds=max_rounds, wall_limit=wall_limit, neutral=False,
@@ -156,21 +160,24 @@ def simulate(input_path, cluster_path, method, destination, *, max_rounds, wall_
                 seen = started & relevant
                 plan, mapping = reference_multi(gpu, nodes, current, locks, remaining, apps, costs, seen, response)
                 t2 = perf_counter()
+                rates = placement_raw_rates(plan, jobs) if method == "CAPRA-RA-R2" else None
                 placer = PlacementFKRA(plan, nodes, apps, response, current, locks, remaining, costs, seen,
-                                       references, reservations)
+                                       references, reservations, rates)
                 try:
                     allocation, choice = placer.select(method)
                 except Exception:
                     dump(output / "uncommitted_decision.json", dict(
                         round=round_id, time=now, plan=serialized(plan), current=serialized(current),
                         locks=serialized(locks), lock_remaining=remaining, gpu_stage=gpu_log,
-                        reference=mapping))
+                        reference=mapping, **({"placement_raw_rates": rates} if record_rates else {})))
                     raise
                 t3 = perf_counter()
                 transitions, usage, predictions = commit_v2(
                     [jobs[k] for k in sorted(relevant)], plan, allocation, nodes,
                     current, locks, now, remaining, apps, costs, seen)
                 decision = perf_counter() - t0
+                if record_rates and rates is None:
+                    rates = placement_raw_rates(plan, jobs)
                 started.update(plan)
                 end, executions, progressed = now + INTERVAL, [], False
                 for k, a in allocation.items():
@@ -198,6 +205,8 @@ def simulate(input_path, cluster_path, method, destination, *, max_rounds, wall_
                     transitions=transitions, commit_predictions=predictions, selection=choice,
                     decision_seconds=decision, gpu_stage_seconds=t1-t0, reference_seconds=t2-t1,
                     commit_seconds=decision-(t3-t0), executions=executions, completed=completed)
+                if record_rates:
+                    record["placement_raw_rates"] = rates
                 log.write(json.dumps(record, ensure_ascii=False, separators=(",", ":"), default=convert) + "\n")
                 log.flush()
                 current = {k: a for k, a in allocation.items() if jobs[k].completion_time is None}
@@ -240,7 +249,8 @@ if __name__ == "__main__":
     parser.add_argument("--max-rounds", type=int, required=True)
     parser.add_argument("--wall-limit", type=float, required=True)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--capture-placement-rates", action="store_true")
     args = parser.parse_args()
     result = simulate(args.input, args.cluster, args.method, args.output, max_rounds=args.max_rounds,
-                      wall_limit=args.wall_limit, seed=args.seed)
+                      wall_limit=args.wall_limit, seed=args.seed, capture_placement_rates=args.capture_placement_rates)
     print(json.dumps(result, ensure_ascii=False))

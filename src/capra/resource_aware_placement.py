@@ -26,6 +26,9 @@ class RAPlacementResult:
 
 
 class ResourceAwarePlacement:
+    ordering = ORDER
+    node_ordering = NODE_ORDER
+
     def __init__(self, plan, nodes, apps, references, current, locks, remaining, costs, started,
                  reservations=None):
         self.plan, self.nodes, self.apps = plan, {n.id: n for n in nodes}, apps
@@ -62,6 +65,20 @@ class ResourceAwarePlacement:
             return "LOCK_OR_PROPORTIONAL_CAPACITY"
         return None
 
+    def pending_job(self, pending, states, layout, packing, fallback):
+        eligible = {job: sum(not self.minimum(job, state) for state in states.values()) for job in pending}
+
+        def priority(job):
+            ref = self.demand[job]
+            return (eligible[job], -(ref.sensitivity == "dual"),
+                    -ref.dual_resource_gain, -max(ref.cpu_marginal_gain, ref.ram_marginal_gain),
+                    -self.plan[job].gpus, job)
+
+        return min(pending, key=priority)
+
+    def rank_nodes(self, job, legal, layout, fallback):
+        return sorted(legal, key=lambda option: option["rank"]), NODE_ORDER
+
     def build(self, *, fallback=False, retained_quotas=None):
         states = {nid: ResourcePressureState(node, *self.reservations.get(nid, (0., 0.)))
                   for nid, node in self.nodes.items()}
@@ -82,7 +99,8 @@ class ResourceAwarePlacement:
 
         def diagnostics():
             return dict(counts=counts, jobs=records, protected=dict(protected),
-                        ordering=ORDER, node_ordering=NODE_ORDER, pressure_digits=PRESSURE_DIGITS,
+                        ordering=self.ordering if not fallback else ORDER,
+                        node_ordering=self.node_ordering if not fallback else NODE_ORDER, pressure_digits=PRESSURE_DIGITS,
                         nodes={nid: state.snapshot() for nid, state in states.items()})
 
         def fail(reason, job=None):
@@ -133,16 +151,7 @@ class ResourceAwarePlacement:
 
         initial = {nid: state.snapshot() for nid, state in states.items()}
         while pending:
-            eligible = {job: [nid for nid, state in states.items() if not self.minimum(job, state)]
-                        for job in pending}
-
-            def priority(job):
-                ref = self.demand[job]
-                return (len(eligible[job]), -(ref.sensitivity == "dual"),
-                        -ref.dual_resource_gain, -max(ref.cpu_marginal_gain, ref.ram_marginal_gain),
-                        -self.plan[job].gpus, job)
-
-            job = min(pending, key=priority)
+            job = self.pending_job(pending, states, layout, packing, fallback)
             p, ref = self.plan[job], self.demand[job]
             choices, legal = [], []
             for nid, state in sorted(states.items()):
@@ -183,10 +192,10 @@ class ResourceAwarePlacement:
             if not legal:
                 record(job, "unplaced", choices, None, "NO_COMPLETE_RA_EXTENSION")
                 fail("NO_COMPLETE_RA_EXTENSION")
-            legal.sort(key=lambda item: item["rank"])
-            chosen = legal[0]
-            reason = "ONLY_LEGAL_NODE" if len(legal) == 1 else next(
-                label for label, left, right in zip(NODE_ORDER, chosen["rank"], legal[1]["rank"]) if left != right)
+            ranked, criteria = self.rank_nodes(job, legal, layout, fallback)
+            chosen = ranked[0]
+            reason = "ONLY_LEGAL_NODE" if len(ranked) == 1 else next(
+                label for label, left, right in zip(criteria, chosen["rank"], ranked[1]["rank"]) if left != right)
             event = "required_replacement" if job in self.current else (
                 "resume" if job in self.started else "new")
             record(job, event, choices, chosen["node"], reason)
