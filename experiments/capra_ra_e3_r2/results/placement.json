@@ -1,0 +1,2377 @@
+[
+  {
+    "cell": "runs/P2-85/holdout-3101/F",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 32003.442074058086,
+      "ram": 603763.6963364745,
+      "rho": 97318.74702038972
+    },
+    "node_ledger": {
+      "cpu": 542224.084237886,
+      "ram": 8345085.414173932,
+      "sum_rho": 97318.74702038972,
+      "cpu_reclaimed": 8241.384214495189,
+      "ram_reclaimed": 59255.47105188744,
+      "cpu_added": 40244.8262885569,
+      "ram_added": 663019.1673883463,
+      "node_rounds": 31818
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3101/FK",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -2669.6473734949996,
+      "ram": 19223.349475882358,
+      "rho": 44512.604940481826
+    },
+    "node_ledger": {
+      "cpu": 363461.097405375,
+      "ram": 5574341.374697749,
+      "sum_rho": 44512.604940481826,
+      "cpu_reclaimed": 5634.026319125135,
+      "ram_reclaimed": 29486.276841734918,
+      "cpu_added": 2964.3789456299737,
+      "ram_added": 48709.62631761767,
+      "node_rounds": 16884
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3101/P",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 0.0,
+      "ram": 0.0,
+      "rho": 124906.26375427212
+    },
+    "node_ledger": {
+      "cpu": 637603.5658626162,
+      "ram": 9674038.884139314,
+      "sum_rho": 124906.26375427212,
+      "cpu_reclaimed": 0.0,
+      "ram_reclaimed": 0.0,
+      "cpu_added": 0.0,
+      "ram_added": 0.0,
+      "node_rounds": 48726
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3101/RA-R1",
+    "reasons": {
+      "node_id": 10,
+      "ONLY_LEGAL_NODE": 9,
+      "rounded_pressure": 4,
+      "ORIGINAL_NODE_FEASIBLE": 2
+    },
+    "physical_destinations": {
+      "aws:0": 4,
+      "dgx-ext:0": 5,
+      "rtx:0": 4,
+      "aws:1": 1,
+      "rtx:1": 4,
+      "dgx-ext:1": 5
+    },
+    "pressure_accounting": {
+      "cpu": -45.95000008249991,
+      "ram": 573.8763158324998,
+      "rho": 75.11842105245678
+    },
+    "node_ledger": {
+      "cpu": 674.0,
+      "ram": 11497.31631575,
+      "sum_rho": 75.11842105245678,
+      "cpu_reclaimed": 101.16052638249994,
+      "ram_reclaimed": 408.65842104750004,
+      "cpu_added": 55.21052630000001,
+      "ram_added": 982.5347368800001,
+      "node_rounds": 102
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "cifar10-W4-05": "dgx-ext:0",
+        "deepspeech2-W4-00": "dgx-ext:0",
+        "bert-W4-03": "dgx-ext:1",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-04": "rtx:0",
+        "deepspeech2-W4-07": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 4,
+        "aws:1": 4,
+        "dgx-ext:0": 0,
+        "dgx-ext:1": 4,
+        "rtx:0": 4,
+        "rtx:1": 4
+      },
+      "pending": {
+        "deepspeech2-W4-01": {
+          "gpu_type": "rtx",
+          "gpus": 8
+        },
+        "cifar10-W4-06": {
+          "gpu_type": "dgx-ext",
+          "gpus": 4
+        },
+        "imagenet-W4-08": {
+          "gpu_type": "aws",
+          "gpus": 1
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 17
+    }
+  },
+  {
+    "cell": "runs/P2-85/holdout-3101/RA-R2",
+    "reasons": {
+      "node_id": 10,
+      "ONLY_LEGAL_NODE": 9,
+      "free_gpu": 3,
+      "ORIGINAL_NODE_FEASIBLE": 2,
+      "net_node_goodput": 1
+    },
+    "physical_destinations": {
+      "aws:0": 4,
+      "dgx-ext:0": 5,
+      "rtx:0": 7,
+      "aws:1": 1,
+      "dgx-ext:1": 5,
+      "rtx:1": 1
+    },
+    "pressure_accounting": {
+      "cpu": -45.95000008249991,
+      "ram": 573.8763158324998,
+      "rho": 75.11842105245678
+    },
+    "node_ledger": {
+      "cpu": 674.0,
+      "ram": 11497.31631575,
+      "sum_rho": 75.11842105245678,
+      "cpu_reclaimed": 101.16052638249994,
+      "ram_reclaimed": 408.65842104750004,
+      "cpu_added": 55.21052630000001,
+      "ram_added": 982.5347368800003,
+      "node_rounds": 102
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "cifar10-W4-05": "dgx-ext:0",
+        "deepspeech2-W4-00": "dgx-ext:0",
+        "bert-W4-03": "dgx-ext:1",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-04": "rtx:0",
+        "deepspeech2-W4-07": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 4,
+        "aws:1": 4,
+        "dgx-ext:0": 0,
+        "dgx-ext:1": 4,
+        "rtx:0": 4,
+        "rtx:1": 4
+      },
+      "pending": {
+        "deepspeech2-W4-01": {
+          "gpu_type": "rtx",
+          "gpus": 8
+        },
+        "cifar10-W4-06": {
+          "gpu_type": "dgx-ext",
+          "gpus": 4
+        },
+        "imagenet-W4-08": {
+          "gpu_type": "aws",
+          "gpus": 1
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 17
+    }
+  },
+  {
+    "cell": "runs/P2-85/holdout-3102/F",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 12860.94735470038,
+      "ram": 291055.0015875638,
+      "rho": 73419.17476123558
+    },
+    "node_ledger": {
+      "cpu": 466498.34214365535,
+      "ram": 7173867.506800748,
+      "sum_rho": 73419.17476123558,
+      "cpu_reclaimed": 8023.194740855105,
+      "ram_reclaimed": 55043.14578878218,
+      "cpu_added": 20884.14209555523,
+      "ram_added": 346098.1473763422,
+      "node_rounds": 24972
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3102/FK",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -2581.3710579324907,
+      "ram": 18533.576317879808,
+      "rho": 43253.170037920245
+    },
+    "node_ledger": {
+      "cpu": 362819.08951032755,
+      "ram": 5562571.36575036,
+      "sum_rho": 43253.170037920245,
+      "cpu_reclaimed": 5629.865792892619,
+      "ram_reclaimed": 27945.94894701735,
+      "cpu_added": 3048.4947349599756,
+      "ram_added": 46479.525264897646,
+      "node_rounds": 16968
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3102/P",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 0.0,
+      "ram": 0.0,
+      "rho": 81292.74968696326
+    },
+    "node_ledger": {
+      "cpu": 576273.4711188411,
+      "ram": 8743508.138883244,
+      "sum_rho": 81292.74968696326,
+      "cpu_reclaimed": 0.0,
+      "ram_reclaimed": 0.0,
+      "cpu_added": 0.0,
+      "ram_added": 0.0,
+      "node_rounds": 32292
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3102/RA-R1",
+    "reasons": {
+      "node_id": 14,
+      "rounded_pressure": 1,
+      "ONLY_LEGAL_NODE": 50,
+      "ORIGINAL_NODE_FEASIBLE": 35
+    },
+    "physical_destinations": {
+      "aws:0": 10,
+      "dgx-ext:0": 11,
+      "rtx:0": 7,
+      "rtx:1": 10,
+      "aws:1": 10,
+      "dgx-ext:1": 17
+    },
+    "pressure_accounting": {
+      "cpu": -1006.1447379375022,
+      "ram": 800.5026318074987,
+      "rho": 660.1769792119887
+    },
+    "node_ledger": {
+      "cpu": 9848.221052780005,
+      "ram": 165488.34684109,
+      "sum_rho": 660.1769792119887,
+      "cpu_reclaimed": 1311.5894746299982,
+      "ram_reclaimed": 3866.5373683725,
+      "cpu_added": 305.44473669249976,
+      "ram_added": 4667.040000180002,
+      "node_rounds": 654
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-13": "aws:0",
+        "deepspeech2-W4-16": "aws:1",
+        "imagenet-W4-02": "dgx-ext:0",
+        "imagenet-W4-15": "dgx-ext:0",
+        "bert-W4-20": "dgx-ext:1",
+        "imagenet-W4-08": "dgx-ext:1",
+        "imagenet-W4-18": "dgx-ext:1",
+        "imagenet-W4-19": "dgx-ext:1",
+        "deepspeech2-W4-12": "rtx:0",
+        "deepspeech2-W4-10": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 0,
+        "dgx-ext:0": 2,
+        "dgx-ext:1": 2,
+        "rtx:0": 0,
+        "rtx:1": 0
+      },
+      "pending": {
+        "imagenet-W4-14": {
+          "gpu_type": "dgx-ext",
+          "gpus": 4
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 109
+    }
+  },
+  {
+    "cell": "runs/P2-85/holdout-3102/RA-R2",
+    "reasons": {
+      "node_id": 14,
+      "net_node_goodput": 1,
+      "ONLY_LEGAL_NODE": 50,
+      "ORIGINAL_NODE_FEASIBLE": 35
+    },
+    "physical_destinations": {
+      "aws:0": 10,
+      "dgx-ext:0": 11,
+      "rtx:0": 7,
+      "rtx:1": 10,
+      "aws:1": 10,
+      "dgx-ext:1": 17
+    },
+    "pressure_accounting": {
+      "cpu": -1006.1447379375022,
+      "ram": 800.5026318074987,
+      "rho": 660.1769792119887
+    },
+    "node_ledger": {
+      "cpu": 9848.221052780005,
+      "ram": 165488.34684109,
+      "sum_rho": 660.1769792119887,
+      "cpu_reclaimed": 1311.5894746299982,
+      "ram_reclaimed": 3866.5373683725,
+      "cpu_added": 305.44473669249976,
+      "ram_added": 4667.040000180002,
+      "node_rounds": 654
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-13": "aws:0",
+        "deepspeech2-W4-16": "aws:1",
+        "imagenet-W4-02": "dgx-ext:0",
+        "imagenet-W4-15": "dgx-ext:0",
+        "bert-W4-20": "dgx-ext:1",
+        "imagenet-W4-08": "dgx-ext:1",
+        "imagenet-W4-18": "dgx-ext:1",
+        "imagenet-W4-19": "dgx-ext:1",
+        "deepspeech2-W4-12": "rtx:0",
+        "deepspeech2-W4-10": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 0,
+        "dgx-ext:0": 2,
+        "dgx-ext:1": 2,
+        "rtx:0": 0,
+        "rtx:1": 0
+      },
+      "pending": {
+        "imagenet-W4-14": {
+          "gpu_type": "dgx-ext",
+          "gpus": 4
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 109
+    }
+  },
+  {
+    "cell": "runs/P2-85/holdout-3103/F",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 30981.22366171117,
+      "ram": 588476.0994883012,
+      "rho": 108578.73126523933
+    },
+    "node_ledger": {
+      "cpu": 687654.8526845503,
+      "ram": 10551855.480466079,
+      "sum_rho": 108578.73126523933,
+      "cpu_reclaimed": 7788.034214472581,
+      "ram_reclaimed": 52528.324736182076,
+      "cpu_added": 38769.257876183874,
+      "ram_added": 641004.4242244848,
+      "node_rounds": 37176
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3103/FK",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -2737.6552685424977,
+      "ram": 16442.435265129858,
+      "rho": 43457.542923644236
+    },
+    "node_ledger": {
+      "cpu": 362669.6947734026,
+      "ram": 5560584.755223863,
+      "sum_rho": 43457.542923644236,
+      "cpu_reclaimed": 5517.6210560201025,
+      "ram_reclaimed": 26719.973683874923,
+      "cpu_added": 2779.965787477492,
+      "ram_added": 43162.40894900505,
+      "node_rounds": 16596
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3103/P",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 0.0,
+      "ram": 0.0,
+      "rho": 73545.91957761718
+    },
+    "node_ledger": {
+      "cpu": 509197.55532166746,
+      "ram": 7725798.934680939,
+      "sum_rho": 73545.91957761718,
+      "cpu_reclaimed": 0.0,
+      "ram_reclaimed": 0.0,
+      "cpu_added": 0.0,
+      "ram_added": 0.0,
+      "node_rounds": 27822
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3103/RA-R1",
+    "reasons": {
+      "node_id": 10,
+      "rounded_pressure": 2,
+      "ONLY_LEGAL_NODE": 14,
+      "ORIGINAL_NODE_FEASIBLE": 3
+    },
+    "physical_destinations": {
+      "aws:0": 6,
+      "dgx-ext:0": 5,
+      "rtx:0": 2,
+      "rtx:1": 6,
+      "aws:1": 2,
+      "dgx-ext:1": 5
+    },
+    "pressure_accounting": {
+      "cpu": -259.71315810749974,
+      "ram": -369.1815788924999,
+      "rho": 119.61014542639549
+    },
+    "node_ledger": {
+      "cpu": 1679.6736842199998,
+      "ram": 29056.161578780026,
+      "sum_rho": 119.61014542639549,
+      "cpu_reclaimed": 300.80789492749983,
+      "ram_reclaimed": 1351.7163157725001,
+      "cpu_added": 41.09473682000003,
+      "ram_added": 982.5347368800001,
+      "node_rounds": 198
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-00": "dgx-ext:0",
+        "imagenet-W4-08": "dgx-ext:0",
+        "cifar10-W4-06": "dgx-ext:1",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-01": "rtx:0"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 4,
+        "aws:1": 4,
+        "dgx-ext:0": 3,
+        "dgx-ext:1": 2,
+        "rtx:0": 0,
+        "rtx:1": 8
+      },
+      "pending": {
+        "deepspeech2-W4-04": {
+          "gpu_type": "aws",
+          "gpus": 4
+        },
+        "cifar10-W4-05": {
+          "gpu_type": "dgx-ext",
+          "gpus": 4
+        },
+        "deepspeech2-W4-07": {
+          "gpu_type": "rtx",
+          "gpus": 4
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 33
+    }
+  },
+  {
+    "cell": "runs/P2-85/holdout-3103/RA-R2",
+    "reasons": {
+      "node_id": 11,
+      "net_node_goodput": 1,
+      "ONLY_LEGAL_NODE": 14,
+      "ORIGINAL_NODE_FEASIBLE": 3
+    },
+    "physical_destinations": {
+      "aws:0": 6,
+      "dgx-ext:0": 5,
+      "rtx:0": 3,
+      "rtx:1": 5,
+      "aws:1": 2,
+      "dgx-ext:1": 5
+    },
+    "pressure_accounting": {
+      "cpu": -259.71315810749974,
+      "ram": -369.1815788924999,
+      "rho": 119.61014542639549
+    },
+    "node_ledger": {
+      "cpu": 1679.6736842199998,
+      "ram": 29056.161578780026,
+      "sum_rho": 119.61014542639549,
+      "cpu_reclaimed": 300.80789492749983,
+      "ram_reclaimed": 1351.7163157725001,
+      "cpu_added": 41.09473682000003,
+      "ram_added": 982.5347368800001,
+      "node_rounds": 198
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-00": "dgx-ext:0",
+        "imagenet-W4-08": "dgx-ext:0",
+        "cifar10-W4-06": "dgx-ext:1",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-01": "rtx:0"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 4,
+        "aws:1": 4,
+        "dgx-ext:0": 3,
+        "dgx-ext:1": 2,
+        "rtx:0": 0,
+        "rtx:1": 8
+      },
+      "pending": {
+        "deepspeech2-W4-04": {
+          "gpu_type": "aws",
+          "gpus": 4
+        },
+        "cifar10-W4-05": {
+          "gpu_type": "dgx-ext",
+          "gpus": 4
+        },
+        "deepspeech2-W4-07": {
+          "gpu_type": "rtx",
+          "gpus": 4
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 33
+    }
+  },
+  {
+    "cell": "runs/P2-85/holdout-3104/F",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 7021.268410314784,
+      "ram": 184210.17421640203,
+      "rho": 73226.35498953282
+    },
+    "node_ledger": {
+      "cpu": 470779.3000425365,
+      "ram": 7220578.022586562,
+      "sum_rho": 73226.35498953282,
+      "cpu_reclaimed": 8674.134214607562,
+      "ram_reclaimed": 64065.06631498481,
+      "cpu_added": 15695.402624923603,
+      "ram_added": 248275.24053137877,
+      "node_rounds": 25644
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3104/FK",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -2503.034215972493,
+      "ram": 19962.814212679856,
+      "rho": 44150.02611870369
+    },
+    "node_ledger": {
+      "cpu": 365908.12635263475,
+      "ram": 5609680.443644757,
+      "sum_rho": 44150.02611870369,
+      "cpu_reclaimed": 5600.071056027601,
+      "ram_reclaimed": 27883.07842070235,
+      "cpu_added": 3097.036840054969,
+      "ram_added": 47845.89263338267,
+      "node_rounds": 16800
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3104/P",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 0.0,
+      "ram": 0.0,
+      "rho": 61027.74748262456
+    },
+    "node_ledger": {
+      "cpu": 452903.6658414995,
+      "ram": 6871680.004160281,
+      "sum_rho": 61027.74748262456,
+      "cpu_reclaimed": 0.0,
+      "ram_reclaimed": 0.0,
+      "cpu_added": 0.0,
+      "ram_added": 0.0,
+      "node_rounds": 23274
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3104/RA-R1",
+    "reasons": {
+      "node_id": 8,
+      "rounded_pressure": 6,
+      "free_gpu": 1,
+      "ONLY_LEGAL_NODE": 12,
+      "ORIGINAL_NODE_FEASIBLE": 1
+    },
+    "physical_destinations": {
+      "aws:0": 6,
+      "dgx-ext:0": 5,
+      "rtx:0": 3,
+      "rtx:1": 6,
+      "aws:1": 1,
+      "dgx-ext:1": 6
+    },
+    "pressure_accounting": {
+      "cpu": -64.40000008999989,
+      "ram": 436.4384210999999,
+      "rho": 81.7048107109766
+    },
+    "node_ledger": {
+      "cpu": 748.55789474,
+      "ram": 12771.04052627,
+      "sum_rho": 81.7048107109766,
+      "cpu_reclaimed": 124.7236842874999,
+      "ram_reclaimed": 597.2699999925001,
+      "cpu_added": 60.323684197500015,
+      "ram_added": 1033.7084210925,
+      "node_rounds": 108
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-01": "aws:1",
+        "cifar10-W4-05": "dgx-ext:0",
+        "cifar10-W4-06": "dgx-ext:0",
+        "bert-W4-03": "dgx-ext:1",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-04": "rtx:0",
+        "deepspeech2-W4-07": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 4,
+        "aws:1": 0,
+        "dgx-ext:0": 0,
+        "dgx-ext:1": 2,
+        "rtx:0": 4,
+        "rtx:1": 4
+      },
+      "pending": {
+        "deepspeech2-W4-00": {
+          "gpu_type": "rtx",
+          "gpus": 8
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 18
+    }
+  },
+  {
+    "cell": "runs/P2-85/holdout-3104/RA-R2",
+    "reasons": {
+      "node_id": 9,
+      "net_node_goodput": 3,
+      "free_gpu": 2,
+      "ONLY_LEGAL_NODE": 12,
+      "rounded_pressure": 1,
+      "ORIGINAL_NODE_FEASIBLE": 1
+    },
+    "physical_destinations": {
+      "aws:0": 6,
+      "dgx-ext:0": 5,
+      "rtx:0": 4,
+      "rtx:1": 5,
+      "aws:1": 1,
+      "dgx-ext:1": 6
+    },
+    "pressure_accounting": {
+      "cpu": -64.40000008999989,
+      "ram": 436.4384210999999,
+      "rho": 81.7048107109766
+    },
+    "node_ledger": {
+      "cpu": 748.55789474,
+      "ram": 12771.04052627,
+      "sum_rho": 81.7048107109766,
+      "cpu_reclaimed": 124.7236842874999,
+      "ram_reclaimed": 597.2699999925001,
+      "cpu_added": 60.323684197500015,
+      "ram_added": 1033.7084210925,
+      "node_rounds": 108
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-01": "aws:1",
+        "cifar10-W4-05": "dgx-ext:0",
+        "cifar10-W4-06": "dgx-ext:0",
+        "bert-W4-03": "dgx-ext:1",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-04": "rtx:0",
+        "deepspeech2-W4-07": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 4,
+        "aws:1": 0,
+        "dgx-ext:0": 0,
+        "dgx-ext:1": 2,
+        "rtx:0": 4,
+        "rtx:1": 4
+      },
+      "pending": {
+        "deepspeech2-W4-00": {
+          "gpu_type": "rtx",
+          "gpus": 8
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 18
+    }
+  },
+  {
+    "cell": "runs/P2-85/holdout-3105/F",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 4567.476304882439,
+      "ram": 153266.13158547535,
+      "rho": 62762.592159031716
+    },
+    "node_ledger": {
+      "cpu": 435159.5816174998,
+      "ram": 6686424.026274132,
+      "sum_rho": 62762.592159031716,
+      "cpu_reclaimed": 7867.54737231014,
+      "ram_reclaimed": 54791.663683522136,
+      "cpu_added": 12435.02367719251,
+      "ram_added": 208057.79526899414,
+      "node_rounds": 21996
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3105/FK",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -3017.5157945199817,
+      "ram": 9224.752633322572,
+      "rho": 44199.969648344704
+    },
+    "node_ledger": {
+      "cpu": 362090.14214212715,
+      "ram": 5548819.994697425,
+      "sum_rho": 44199.969648344704,
+      "cpu_reclaimed": 5648.760529742621,
+      "ram_reclaimed": 28103.125262804828,
+      "cpu_added": 2631.2447352224867,
+      "ram_added": 37327.87789612731,
+      "node_rounds": 16566
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3105/P",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 0.0,
+      "ram": 0.0,
+      "rho": 80015.99128689512
+    },
+    "node_ledger": {
+      "cpu": 526345.4553236156,
+      "ram": 7985975.414678538,
+      "sum_rho": 80015.99128689512,
+      "cpu_reclaimed": 0.0,
+      "ram_reclaimed": 0.0,
+      "cpu_added": 0.0,
+      "ram_added": 0.0,
+      "node_rounds": 30132
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/holdout-3105/RA-R1",
+    "reasons": {
+      "node_id": 11,
+      "ONLY_LEGAL_NODE": 22,
+      "ORIGINAL_NODE_FEASIBLE": 19,
+      "rounded_pressure": 1
+    },
+    "physical_destinations": {
+      "aws:0": 7,
+      "dgx-ext:0": 12,
+      "rtx:0": 3,
+      "aws:1": 5,
+      "dgx-ext:1": 3,
+      "rtx:1": 4
+    },
+    "pressure_accounting": {
+      "cpu": -449.9289478725001,
+      "ram": 777.1089474674999,
+      "rho": 266.5723578011696
+    },
+    "node_ledger": {
+      "cpu": 4472.600000059999,
+      "ram": 75464.16999953512,
+      "sum_rho": 266.5723578011696,
+      "cpu_reclaimed": 597.4473688749998,
+      "ram_reclaimed": 1351.7163157725001,
+      "cpu_added": 147.51842100250008,
+      "ram_added": 2128.8252632400013,
+      "node_rounds": 366
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-07": "aws:0",
+        "deepspeech2-W4-10": "aws:1",
+        "imagenet-W4-08": "dgx-ext:0",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-04": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 0,
+        "dgx-ext:0": 6,
+        "dgx-ext:1": 4,
+        "rtx:0": 8,
+        "rtx:1": 0
+      },
+      "pending": {
+        "deepspeech2-W4-00": {
+          "gpu_type": "dgx-ext",
+          "gpus": 8
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 61
+    }
+  },
+  {
+    "cell": "runs/P2-85/holdout-3105/RA-R2",
+    "reasons": {
+      "node_id": 11,
+      "ONLY_LEGAL_NODE": 22,
+      "ORIGINAL_NODE_FEASIBLE": 19,
+      "free_gpu": 1
+    },
+    "physical_destinations": {
+      "aws:0": 9,
+      "dgx-ext:0": 12,
+      "rtx:0": 3,
+      "aws:1": 3,
+      "dgx-ext:1": 3,
+      "rtx:1": 4
+    },
+    "pressure_accounting": {
+      "cpu": -449.9289478725001,
+      "ram": 777.1089474674999,
+      "rho": 266.5723578011696
+    },
+    "node_ledger": {
+      "cpu": 4472.600000059999,
+      "ram": 75464.16999953512,
+      "sum_rho": 266.5723578011696,
+      "cpu_reclaimed": 597.4473688749998,
+      "ram_reclaimed": 1351.7163157725001,
+      "cpu_added": 147.51842100250008,
+      "ram_added": 2128.825263240001,
+      "node_rounds": 366
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-10": "aws:0",
+        "deepspeech2-W4-07": "aws:1",
+        "imagenet-W4-08": "dgx-ext:0",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-04": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 0,
+        "dgx-ext:0": 6,
+        "dgx-ext:1": 4,
+        "rtx:0": 8,
+        "rtx:1": 0
+      },
+      "pending": {
+        "deepspeech2-W4-00": {
+          "gpu_type": "dgx-ext",
+          "gpus": 8
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 61
+    }
+  },
+  {
+    "cell": "runs/P2-85/original/F",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -900.1657973474742,
+      "ram": 62679.51526752255,
+      "rho": 56432.81217866462
+    },
+    "node_ledger": {
+      "cpu": 417914.3842507607,
+      "ram": 6417142.475220854,
+      "sum_rho": 56432.81217866462,
+      "cpu_reclaimed": 8783.247372505099,
+      "ram_reclaimed": 65731.13526233242,
+      "cpu_added": 7883.081575157336,
+      "ram_added": 128410.65052985636,
+      "node_rounds": 20514
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/original/FK",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -2846.2342157924945,
+      "ram": 13295.594212567392,
+      "rho": 43746.75837128355
+    },
+    "node_ledger": {
+      "cpu": 363535.9763525807,
+      "ram": 5572228.983644934,
+      "sum_rho": 43746.75837128355,
+      "cpu_reclaimed": 5840.3421087250945,
+      "ram_reclaimed": 30492.20526277485,
+      "cpu_added": 2994.1078929324635,
+      "ram_added": 43787.79947534248,
+      "node_rounds": 16896
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/original/P",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 0.0,
+      "ram": 0.0,
+      "rho": 75344.86038673483
+    },
+    "node_ledger": {
+      "cpu": 518729.1421648584,
+      "ram": 7870416.917837359,
+      "sum_rho": 75344.86038673483,
+      "cpu_reclaimed": 0.0,
+      "ram_reclaimed": 0.0,
+      "cpu_added": 0.0,
+      "ram_added": 0.0,
+      "node_rounds": 29286
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P2-85/original/RA-R1",
+    "reasons": {
+      "node_id": 19,
+      "ONLY_LEGAL_NODE": 37,
+      "ORIGINAL_NODE_FEASIBLE": 26,
+      "rounded_pressure": 2
+    },
+    "physical_destinations": {
+      "aws:0": 14,
+      "dgx-ext:0": 12,
+      "rtx:0": 7,
+      "aws:1": 7,
+      "dgx-ext:1": 12,
+      "rtx:1": 6
+    },
+    "pressure_accounting": {
+      "cpu": -892.8394746675048,
+      "ram": -5.848420882501173,
+      "rho": 520.5427654643196
+    },
+    "node_ledger": {
+      "cpu": 9038.336842260002,
+      "ram": 150674.90526219027,
+      "sum_rho": 520.5427654643196,
+      "cpu_reclaimed": 1139.7210534550004,
+      "ram_reclaimed": 3332.1378946950003,
+      "cpu_added": 246.88157878750013,
+      "ram_added": 3326.289473812497,
+      "node_rounds": 642
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-13": "aws:0",
+        "imagenet-W4-14": "dgx-ext:0",
+        "imagenet-W4-15": "dgx-ext:0",
+        "imagenet-W4-08": "dgx-ext:1",
+        "deepspeech2-W4-12": "rtx:0"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 4,
+        "dgx-ext:0": 4,
+        "dgx-ext:1": 4,
+        "rtx:0": 0,
+        "rtx:1": 8
+      },
+      "pending": {
+        "imagenet-W4-02": {
+          "gpu_type": "dgx-ext",
+          "gpus": 8
+        },
+        "deepspeech2-W4-10": {
+          "gpu_type": "rtx",
+          "gpus": 8
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 107
+    }
+  },
+  {
+    "cell": "runs/P2-85/original/RA-R2",
+    "reasons": {
+      "node_id": 19,
+      "ONLY_LEGAL_NODE": 36,
+      "ORIGINAL_NODE_FEASIBLE": 27,
+      "free_gpu": 2
+    },
+    "physical_destinations": {
+      "aws:0": 15,
+      "dgx-ext:0": 12,
+      "rtx:0": 7,
+      "aws:1": 6,
+      "dgx-ext:1": 11,
+      "rtx:1": 6
+    },
+    "pressure_accounting": {
+      "cpu": -905.723685187505,
+      "ram": -5.84842088250106,
+      "rho": 520.3412234519325
+    },
+    "node_ledger": {
+      "cpu": 9025.452631740001,
+      "ram": 150674.90526219027,
+      "sum_rho": 520.3412234519325,
+      "cpu_reclaimed": 1139.7210534550004,
+      "ram_reclaimed": 3332.1378946950003,
+      "cpu_added": 233.9973682675001,
+      "ram_added": 3326.2894738124965,
+      "node_rounds": 642
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-13": "aws:0",
+        "imagenet-W4-14": "dgx-ext:0",
+        "imagenet-W4-15": "dgx-ext:0",
+        "imagenet-W4-08": "dgx-ext:1",
+        "deepspeech2-W4-12": "rtx:0"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 4,
+        "dgx-ext:0": 4,
+        "dgx-ext:1": 4,
+        "rtx:0": 0,
+        "rtx:1": 8
+      },
+      "pending": {
+        "imagenet-W4-02": {
+          "gpu_type": "dgx-ext",
+          "gpus": 8
+        },
+        "deepspeech2-W4-10": {
+          "gpu_type": "rtx",
+          "gpus": 8
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 107
+    }
+  },
+  {
+    "cell": "runs/P4-85/holdout-3101/F",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 32413.639447845606,
+      "ram": 555264.7126338335,
+      "rho": 90393.53165951511
+    },
+    "node_ledger": {
+      "cpu": 651264.0579400044,
+      "ram": 8536345.485400988,
+      "sum_rho": 90393.53165951511,
+      "cpu_reclaimed": 9046.555268107579,
+      "ram_reclaimed": 40938.14684152871,
+      "cpu_added": 41460.194715955375,
+      "ram_added": 596202.8594753628,
+      "node_rounds": 36060
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3101/FK",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -4024.5342161974745,
+      "ram": 12153.264421773682,
+      "rho": 43947.313289864025
+    },
+    "node_ledger": {
+      "cpu": 459468.25267916545,
+      "ram": 5989645.174074633,
+      "sum_rho": 43947.313289864025,
+      "cpu_reclaimed": 6569.942109385178,
+      "ram_reclaimed": 22722.44115764123,
+      "cpu_added": 2545.4078931874706,
+      "ram_added": 34875.70557941489,
+      "node_rounds": 20970
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3101/P",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 0.0,
+      "ram": 0.0,
+      "rho": 54381.25556947544
+    },
+    "node_ledger": {
+      "cpu": 540961.4737464011,
+      "ram": 6976576.387323405,
+      "sum_rho": 54381.25556947544,
+      "cpu_reclaimed": 0.0,
+      "ram_reclaimed": 0.0,
+      "cpu_added": 0.0,
+      "ram_added": 0.0,
+      "node_rounds": 25530
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3101/RA-R1",
+    "reasons": {
+      "node_id": 10,
+      "ONLY_LEGAL_NODE": 23,
+      "rounded_pressure": 3,
+      "ORIGINAL_NODE_FEASIBLE": 3
+    },
+    "physical_destinations": {
+      "aws:0": 4,
+      "dgx-ext:0": 10,
+      "rtx:0": 6,
+      "aws:1": 4,
+      "rtx:1": 6,
+      "dgx-ext:1": 6
+    },
+    "pressure_accounting": {
+      "cpu": -130.67894753499982,
+      "ram": 835.7610526775,
+      "rho": 132.33231530029775
+    },
+    "node_ledger": {
+      "cpu": 1543.46315792,
+      "ram": 22426.541263096246,
+      "sum_rho": 132.33231530029775,
+      "cpu_reclaimed": 245.88157908749983,
+      "ram_reclaimed": 1038.2008420850002,
+      "cpu_added": 115.20263155250001,
+      "ram_added": 1873.9618947624995,
+      "node_rounds": 144
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-01": "aws:0",
+        "bert-W4-11": "dgx-ext:0",
+        "imagenet-W4-08": "dgx-ext:0",
+        "cifar10-W4-09": "dgx-ext:1",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-07": "rtx:0",
+        "deepspeech2-W4-10": "rtx:0",
+        "deepspeech2-W4-04": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 4,
+        "dgx-ext:0": 5,
+        "dgx-ext:1": 4,
+        "rtx:0": 0,
+        "rtx:1": 0
+      },
+      "pending": {
+        "deepspeech2-W4-00": {
+          "gpu_type": "dgx-ext",
+          "gpus": 8
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 24
+    }
+  },
+  {
+    "cell": "runs/P4-85/holdout-3101/RA-R2",
+    "reasons": {
+      "node_id": 10,
+      "ONLY_LEGAL_NODE": 23,
+      "free_gpu": 3,
+      "ORIGINAL_NODE_FEASIBLE": 3
+    },
+    "physical_destinations": {
+      "aws:0": 4,
+      "dgx-ext:0": 10,
+      "rtx:0": 9,
+      "aws:1": 4,
+      "dgx-ext:1": 6,
+      "rtx:1": 3
+    },
+    "pressure_accounting": {
+      "cpu": -130.67894753499982,
+      "ram": 835.7610526775,
+      "rho": 132.33231530029775
+    },
+    "node_ledger": {
+      "cpu": 1543.46315792,
+      "ram": 22426.541263096246,
+      "sum_rho": 132.33231530029775,
+      "cpu_reclaimed": 245.88157908749983,
+      "ram_reclaimed": 1038.2008420850002,
+      "cpu_added": 115.20263155250001,
+      "ram_added": 1873.9618947624995,
+      "node_rounds": 144
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-01": "aws:0",
+        "bert-W4-11": "dgx-ext:0",
+        "imagenet-W4-08": "dgx-ext:0",
+        "cifar10-W4-09": "dgx-ext:1",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-07": "rtx:0",
+        "deepspeech2-W4-10": "rtx:0",
+        "deepspeech2-W4-04": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 4,
+        "dgx-ext:0": 5,
+        "dgx-ext:1": 4,
+        "rtx:0": 0,
+        "rtx:1": 0
+      },
+      "pending": {
+        "deepspeech2-W4-00": {
+          "gpu_type": "dgx-ext",
+          "gpus": 8
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 24
+    }
+  },
+  {
+    "cell": "runs/P4-85/holdout-3102/F",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 2407.7578825599417,
+      "ram": 144984.0320011434,
+      "rho": 60953.413579916494
+    },
+    "node_ledger": {
+      "cpu": 564203.0000524165,
+      "ram": 7390245.684160618,
+      "sum_rho": 60953.413579916494,
+      "cpu_reclaimed": 9487.202636502681,
+      "ram_reclaimed": 46483.08315732722,
+      "cpu_added": 11894.960519062457,
+      "ram_added": 191467.11515847137,
+      "node_rounds": 27936
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3102/FK",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -3497.007900897478,
+      "ram": 20276.35031673989,
+      "rho": 44865.75277149634
+    },
+    "node_ledger": {
+      "cpu": 459520.4053102013,
+      "ram": 5991637.544601347,
+      "sum_rho": 44865.75277149634,
+      "cpu_reclaimed": 6598.947372700244,
+      "ram_reclaimed": 20976.376104937488,
+      "cpu_added": 3101.9394718024714,
+      "ram_added": 41252.72642167733,
+      "node_rounds": 20952
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3102/P",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 0.0,
+      "ram": 0.0,
+      "rho": 54893.74505922655
+    },
+    "node_ledger": {
+      "cpu": 528680.986902865,
+      "ram": 6818199.573631115,
+      "sum_rho": 54893.74505922655,
+      "cpu_reclaimed": 0.0,
+      "ram_reclaimed": 0.0,
+      "cpu_added": 0.0,
+      "ram_added": 0.0,
+      "node_rounds": 26628
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3102/RA-R1",
+    "reasons": {
+      "node_id": 12,
+      "rounded_pressure": 1,
+      "ONLY_LEGAL_NODE": 55,
+      "free_gpu": 1,
+      "ORIGINAL_NODE_FEASIBLE": 26
+    },
+    "physical_destinations": {
+      "aws:0": 14,
+      "dgx-ext:0": 19,
+      "rtx:0": 9,
+      "rtx:1": 9,
+      "aws:1": 8,
+      "dgx-ext:1": 10
+    },
+    "pressure_accounting": {
+      "cpu": -1000.1157906800024,
+      "ram": 2244.8717895925,
+      "rho": 608.6042671219083
+    },
+    "node_ledger": {
+      "cpu": 10136.7184211225,
+      "ram": 145872.42820980184,
+      "sum_rho": 608.6042671219083,
+      "cpu_reclaimed": 1353.1710536124986,
+      "ram_reclaimed": 2925.8387367925,
+      "cpu_added": 353.0552629324997,
+      "ram_added": 5170.710526384998,
+      "node_rounds": 660
+    },
+    "status": "RA_POLICY_INFEASIBLE_GPU_EXTENSIBLE",
+    "terminal_certificate": {
+      "status": "RA_POLICY_INFEASIBLE_GPU_EXTENSIBLE",
+      "gpu_only_extensible": true,
+      "fixed": {
+        "deepspeech2-W4-04": "aws:0",
+        "deepspeech2-W4-10": "aws:1",
+        "bert-W4-20": "dgx-ext:0",
+        "imagenet-W4-14": "dgx-ext:0",
+        "imagenet-W4-15": "dgx-ext:0",
+        "imagenet-W4-18": "dgx-ext:0",
+        "imagenet-W4-02": "dgx-ext:1",
+        "imagenet-W4-19": "dgx-ext:1",
+        "deepspeech2-W4-12": "rtx:0",
+        "deepspeech2-W4-13": "rtx:0",
+        "deepspeech2-W4-07": "rtx:1",
+        "deepspeech2-W4-16": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 0,
+        "dgx-ext:0": 1,
+        "dgx-ext:1": 4,
+        "rtx:0": 0,
+        "rtx:1": 0
+      },
+      "pending": {
+        "imagenet-W4-08": {
+          "gpu_type": "dgx-ext",
+          "gpus": 4
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 110
+    }
+  },
+  {
+    "cell": "runs/P4-85/holdout-3102/RA-R2",
+    "reasons": {
+      "node_id": 12,
+      "net_node_goodput": 1,
+      "ONLY_LEGAL_NODE": 55,
+      "free_gpu": 1,
+      "ORIGINAL_NODE_FEASIBLE": 26
+    },
+    "physical_destinations": {
+      "aws:0": 14,
+      "dgx-ext:0": 19,
+      "rtx:0": 9,
+      "rtx:1": 9,
+      "aws:1": 8,
+      "dgx-ext:1": 10
+    },
+    "pressure_accounting": {
+      "cpu": -1000.1157906800024,
+      "ram": 2244.8717895925,
+      "rho": 608.6042671219083
+    },
+    "node_ledger": {
+      "cpu": 10136.7184211225,
+      "ram": 145872.42820980184,
+      "sum_rho": 608.6042671219083,
+      "cpu_reclaimed": 1353.1710536124986,
+      "ram_reclaimed": 2925.8387367925,
+      "cpu_added": 353.0552629324997,
+      "ram_added": 5170.710526384998,
+      "node_rounds": 660
+    },
+    "status": "RA_POLICY_INFEASIBLE_GPU_EXTENSIBLE",
+    "terminal_certificate": {
+      "status": "RA_POLICY_INFEASIBLE_GPU_EXTENSIBLE",
+      "gpu_only_extensible": true,
+      "fixed": {
+        "deepspeech2-W4-04": "aws:0",
+        "deepspeech2-W4-10": "aws:1",
+        "bert-W4-20": "dgx-ext:0",
+        "imagenet-W4-14": "dgx-ext:0",
+        "imagenet-W4-15": "dgx-ext:0",
+        "imagenet-W4-18": "dgx-ext:0",
+        "imagenet-W4-02": "dgx-ext:1",
+        "imagenet-W4-19": "dgx-ext:1",
+        "deepspeech2-W4-12": "rtx:0",
+        "deepspeech2-W4-13": "rtx:0",
+        "deepspeech2-W4-07": "rtx:1",
+        "deepspeech2-W4-16": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 0,
+        "dgx-ext:0": 1,
+        "dgx-ext:1": 4,
+        "rtx:0": 0,
+        "rtx:1": 0
+      },
+      "pending": {
+        "imagenet-W4-08": {
+          "gpu_type": "dgx-ext",
+          "gpus": 4
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 110
+    }
+  },
+  {
+    "cell": "runs/P4-85/holdout-3103/F",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -1054.4684303851054,
+      "ram": 98173.83105370868,
+      "rho": 55368.15067407973
+    },
+    "node_ledger": {
+      "cpu": 530161.844788578,
+      "ram": 6949070.553328674,
+      "sum_rho": 55368.15067407973,
+      "cpu_reclaimed": 8950.071057527644,
+      "ram_reclaimed": 40513.42831519458,
+      "cpu_added": 7895.60262714224,
+      "ram_added": 138687.25936890376,
+      "node_rounds": 25026
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3103/FK",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -3688.578953249991,
+      "ram": 21677.194632546143,
+      "rho": 43817.35762161581
+    },
+    "node_ledger": {
+      "cpu": 460413.92636323627,
+      "ram": 6007032.413128086,
+      "sum_rho": 43817.35762161581,
+      "cpu_reclaimed": 6421.707898842669,
+      "ram_reclaimed": 21188.735368142472,
+      "cpu_added": 2733.128945592497,
+      "ram_added": 42865.930000688684,
+      "node_rounds": 20964
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3103/P",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 0.0,
+      "ram": 0.0,
+      "rho": 57899.464347887864
+    },
+    "node_ledger": {
+      "cpu": 535739.2526931476,
+      "ram": 6909227.369205851,
+      "sum_rho": 57899.464347887864,
+      "cpu_reclaimed": 0.0,
+      "ram_reclaimed": 0.0,
+      "cpu_added": 0.0,
+      "ram_added": 0.0,
+      "node_rounds": 27414
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3103/RA-R1",
+    "reasons": {
+      "node_id": 9,
+      "rounded_pressure": 2,
+      "ONLY_LEGAL_NODE": 41,
+      "ORIGINAL_NODE_FEASIBLE": 10
+    },
+    "physical_destinations": {
+      "aws:0": 6,
+      "dgx-ext:0": 11,
+      "rtx:0": 5,
+      "rtx:1": 19,
+      "aws:1": 4,
+      "dgx-ext:1": 7
+    },
+    "pressure_accounting": {
+      "cpu": -459.75000041250024,
+      "ram": 1087.8842106350003,
+      "rho": 258.5757517937195
+    },
+    "node_ledger": {
+      "cpu": 3725.605263224999,
+      "ram": 55064.83473669003,
+      "sum_rho": 258.5757517937195,
+      "cpu_reclaimed": 577.6000003600003,
+      "ram_reclaimed": 2029.210736806251,
+      "cpu_added": 117.84999994750005,
+      "ram_added": 3117.0949474412523,
+      "node_rounds": 300
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-04": "aws:0",
+        "imagenet-W4-08": "dgx-ext:0",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-01": "rtx:0",
+        "deepspeech2-W4-07": "rtx:1",
+        "deepspeech2-W4-12": "rtx:1",
+        "deepspeech2-W4-13": "rtx:1",
+        "imagenet-W4-15": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 4,
+        "dgx-ext:0": 6,
+        "dgx-ext:1": 4,
+        "rtx:0": 4,
+        "rtx:1": 2
+      },
+      "pending": {
+        "deepspeech2-W4-00": {
+          "gpu_type": "dgx-ext",
+          "gpus": 8
+        },
+        "deepspeech2-W4-10": {
+          "gpu_type": "rtx",
+          "gpus": 2
+        },
+        "imagenet-W4-14": {
+          "gpu_type": "dgx-ext",
+          "gpus": 2
+        },
+        "deepspeech2-W4-16": {
+          "gpu_type": "rtx",
+          "gpus": 2
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 50
+    }
+  },
+  {
+    "cell": "runs/P4-85/holdout-3103/RA-R2",
+    "reasons": {
+      "node_id": 10,
+      "net_node_goodput": 1,
+      "ONLY_LEGAL_NODE": 41,
+      "ORIGINAL_NODE_FEASIBLE": 10
+    },
+    "physical_destinations": {
+      "aws:0": 6,
+      "dgx-ext:0": 11,
+      "rtx:0": 6,
+      "rtx:1": 18,
+      "aws:1": 4,
+      "dgx-ext:1": 7
+    },
+    "pressure_accounting": {
+      "cpu": -459.75000041250024,
+      "ram": 1087.8842106349998,
+      "rho": 258.5757517937195
+    },
+    "node_ledger": {
+      "cpu": 3725.605263224999,
+      "ram": 55064.83473669003,
+      "sum_rho": 258.5757517937195,
+      "cpu_reclaimed": 577.6000003600003,
+      "ram_reclaimed": 2029.210736806251,
+      "cpu_added": 117.84999994750005,
+      "ram_added": 3117.0949474412514,
+      "node_rounds": 300
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-04": "aws:0",
+        "imagenet-W4-08": "dgx-ext:0",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-01": "rtx:0",
+        "deepspeech2-W4-07": "rtx:1",
+        "deepspeech2-W4-12": "rtx:1",
+        "deepspeech2-W4-13": "rtx:1",
+        "imagenet-W4-15": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 4,
+        "dgx-ext:0": 6,
+        "dgx-ext:1": 4,
+        "rtx:0": 4,
+        "rtx:1": 2
+      },
+      "pending": {
+        "deepspeech2-W4-00": {
+          "gpu_type": "dgx-ext",
+          "gpus": 8
+        },
+        "deepspeech2-W4-10": {
+          "gpu_type": "rtx",
+          "gpus": 2
+        },
+        "imagenet-W4-14": {
+          "gpu_type": "dgx-ext",
+          "gpus": 2
+        },
+        "deepspeech2-W4-16": {
+          "gpu_type": "rtx",
+          "gpus": 2
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 50
+    }
+  },
+  {
+    "cell": "runs/P4-85/holdout-3104/F",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -249.11843111258656,
+      "ram": 109335.65000127812,
+      "rho": 70410.25876529435
+    },
+    "node_ledger": {
+      "cpu": 650513.3421700546,
+      "ram": 8501974.010989781,
+      "sum_rho": 70410.25876529435,
+      "cpu_reclaimed": 9135.134215357777,
+      "ram_reclaimed": 43557.244420446135,
+      "cpu_added": 8886.015784244773,
+      "ram_added": 152892.89442172463,
+      "node_rounds": 32952
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3104/FK",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -3461.5657953374775,
+      "ram": 18807.98000100864,
+      "rho": 44264.55847016442
+    },
+    "node_ledger": {
+      "cpu": 456538.25794172793,
+      "ram": 5951252.459338252,
+      "sum_rho": 44264.55847016442,
+      "cpu_reclaimed": 6305.463161970188,
+      "ram_reclaimed": 20221.32094706492,
+      "cpu_added": 2843.897366632474,
+      "ram_added": 39029.30094807363,
+      "node_rounds": 20988
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3104/P",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 0.0,
+      "ram": 0.0,
+      "rho": 53338.31554293476
+    },
+    "node_ledger": {
+      "cpu": 520926.8842703963,
+      "ram": 6718197.832371211,
+      "sum_rho": 53338.31554293476,
+      "cpu_reclaimed": 0.0,
+      "ram_reclaimed": 0.0,
+      "cpu_added": 0.0,
+      "ram_added": 0.0,
+      "node_rounds": 25536
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3104/RA-R1",
+    "reasons": {
+      "node_id": 8,
+      "rounded_pressure": 6,
+      "free_gpu": 1,
+      "ONLY_LEGAL_NODE": 12,
+      "ORIGINAL_NODE_FEASIBLE": 1
+    },
+    "physical_destinations": {
+      "aws:0": 6,
+      "dgx-ext:0": 5,
+      "rtx:0": 3,
+      "rtx:1": 6,
+      "aws:1": 1,
+      "dgx-ext:1": 6
+    },
+    "pressure_accounting": {
+      "cpu": -64.40000008999989,
+      "ram": 1304.9150526800004,
+      "rho": 77.116148499825
+    },
+    "node_ledger": {
+      "cpu": 748.55789474,
+      "ram": 11789.326842114999,
+      "sum_rho": 77.116148499825,
+      "cpu_reclaimed": 124.7236842874999,
+      "ram_reclaimed": 448.31399999125,
+      "cpu_added": 60.323684197500015,
+      "ram_added": 1753.2290526712504,
+      "node_rounds": 108
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-01": "aws:1",
+        "cifar10-W4-05": "dgx-ext:0",
+        "cifar10-W4-06": "dgx-ext:0",
+        "bert-W4-03": "dgx-ext:1",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-04": "rtx:0",
+        "deepspeech2-W4-07": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 4,
+        "aws:1": 0,
+        "dgx-ext:0": 0,
+        "dgx-ext:1": 2,
+        "rtx:0": 4,
+        "rtx:1": 4
+      },
+      "pending": {
+        "deepspeech2-W4-00": {
+          "gpu_type": "rtx",
+          "gpus": 8
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 18
+    }
+  },
+  {
+    "cell": "runs/P4-85/holdout-3104/RA-R2",
+    "reasons": {
+      "node_id": 9,
+      "net_node_goodput": 3,
+      "free_gpu": 2,
+      "ONLY_LEGAL_NODE": 12,
+      "rounded_pressure": 1,
+      "ORIGINAL_NODE_FEASIBLE": 1
+    },
+    "physical_destinations": {
+      "aws:0": 6,
+      "dgx-ext:0": 5,
+      "rtx:0": 4,
+      "rtx:1": 5,
+      "aws:1": 1,
+      "dgx-ext:1": 6
+    },
+    "pressure_accounting": {
+      "cpu": -64.40000008999989,
+      "ram": 1304.91505268,
+      "rho": 77.116148499825
+    },
+    "node_ledger": {
+      "cpu": 748.55789474,
+      "ram": 11789.326842114999,
+      "sum_rho": 77.116148499825,
+      "cpu_reclaimed": 124.7236842874999,
+      "ram_reclaimed": 448.31399999125,
+      "cpu_added": 60.323684197500015,
+      "ram_added": 1753.22905267125,
+      "node_rounds": 108
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-01": "aws:1",
+        "cifar10-W4-05": "dgx-ext:0",
+        "cifar10-W4-06": "dgx-ext:0",
+        "bert-W4-03": "dgx-ext:1",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-04": "rtx:0",
+        "deepspeech2-W4-07": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 4,
+        "aws:1": 0,
+        "dgx-ext:0": 0,
+        "dgx-ext:1": 2,
+        "rtx:0": 4,
+        "rtx:1": 4
+      },
+      "pending": {
+        "deepspeech2-W4-00": {
+          "gpu_type": "rtx",
+          "gpus": 8
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 18
+    }
+  },
+  {
+    "cell": "runs/P4-85/holdout-3105/F",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 5356.63156779981,
+      "ram": 180027.8498955495,
+      "rho": 60560.475844971654
+    },
+    "node_ledger": {
+      "cpu": 535887.4421550873,
+      "ram": 7022083.902895728,
+      "sum_rho": 60560.475844971654,
+      "cpu_reclaimed": 8877.33684690995,
+      "ram_reclaimed": 40867.36042054362,
+      "cpu_added": 14233.968414710687,
+      "ram_added": 220895.21031609314,
+      "node_rounds": 27192
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3105/FK",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -3055.489480195,
+      "ram": 32723.02084316731,
+      "rho": 44616.06259134264
+    },
+    "node_ledger": {
+      "cpu": 462476.58162593003,
+      "ram": 6036514.810917068,
+      "sum_rho": 44616.06259134264,
+      "cpu_reclaimed": 6696.4947411102,
+      "ram_reclaimed": 22274.127157589995,
+      "cpu_added": 3641.00526091497,
+      "ram_added": 54997.14800075721,
+      "node_rounds": 21114
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3105/P",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 0.0,
+      "ram": 0.0,
+      "rho": 63085.931169102456
+    },
+    "node_ledger": {
+      "cpu": 579342.7316455379,
+      "ram": 7471565.015092626,
+      "sum_rho": 63085.931169102456,
+      "cpu_reclaimed": 0.0,
+      "ram_reclaimed": 0.0,
+      "cpu_added": 0.0,
+      "ram_added": 0.0,
+      "node_rounds": 30942
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/holdout-3105/RA-R1",
+    "reasons": {
+      "node_id": 10,
+      "ONLY_LEGAL_NODE": 20,
+      "ORIGINAL_NODE_FEASIBLE": 15,
+      "rounded_pressure": 1
+    },
+    "physical_destinations": {
+      "aws:0": 5,
+      "dgx-ext:0": 12,
+      "rtx:0": 3,
+      "aws:1": 4,
+      "dgx-ext:1": 3,
+      "rtx:1": 4
+    },
+    "pressure_accounting": {
+      "cpu": -450.14736892,
+      "ram": 2148.4367369312504,
+      "rho": 233.70439211870428
+    },
+    "node_ledger": {
+      "cpu": 4475.826315854999,
+      "ram": 65676.86410485013,
+      "sum_rho": 233.70439211870428,
+      "cpu_reclaimed": 591.6657899224997,
+      "ram_reclaimed": 1014.6053684012502,
+      "cpu_added": 141.51842100250002,
+      "ram_added": 3163.0421053325026,
+      "node_rounds": 366
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-10": "aws:1",
+        "deepspeech2-W4-00": "dgx-ext:0",
+        "imagenet-W4-08": "dgx-ext:0",
+        "cifar10-W4-09": "dgx-ext:1",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-01": "rtx:0",
+        "deepspeech2-W4-04": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 4,
+        "aws:1": 0,
+        "dgx-ext:0": 2,
+        "dgx-ext:1": 2,
+        "rtx:0": 0,
+        "rtx:1": 0
+      },
+      "pending": {
+        "deepspeech2-W4-07": {
+          "gpu_type": "dgx-ext",
+          "gpus": 4
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 61
+    }
+  },
+  {
+    "cell": "runs/P4-85/holdout-3105/RA-R2",
+    "reasons": {
+      "node_id": 10,
+      "ONLY_LEGAL_NODE": 20,
+      "ORIGINAL_NODE_FEASIBLE": 15,
+      "free_gpu": 1
+    },
+    "physical_destinations": {
+      "aws:0": 7,
+      "dgx-ext:0": 12,
+      "rtx:0": 3,
+      "aws:1": 2,
+      "dgx-ext:1": 3,
+      "rtx:1": 4
+    },
+    "pressure_accounting": {
+      "cpu": -450.14736892,
+      "ram": 2148.4367369312504,
+      "rho": 233.70439211870428
+    },
+    "node_ledger": {
+      "cpu": 4475.826315854999,
+      "ram": 65676.86410485013,
+      "sum_rho": 233.70439211870428,
+      "cpu_reclaimed": 591.6657899224997,
+      "ram_reclaimed": 1014.6053684012502,
+      "cpu_added": 141.51842100250002,
+      "ram_added": 3163.042105332502,
+      "node_rounds": 366
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-10": "aws:0",
+        "deepspeech2-W4-00": "dgx-ext:0",
+        "imagenet-W4-08": "dgx-ext:0",
+        "cifar10-W4-09": "dgx-ext:1",
+        "imagenet-W4-02": "dgx-ext:1",
+        "deepspeech2-W4-01": "rtx:0",
+        "deepspeech2-W4-04": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 4,
+        "dgx-ext:0": 2,
+        "dgx-ext:1": 2,
+        "rtx:0": 0,
+        "rtx:1": 0
+      },
+      "pending": {
+        "deepspeech2-W4-07": {
+          "gpu_type": "dgx-ext",
+          "gpus": 4
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 61
+    }
+  },
+  {
+    "cell": "runs/P4-85/original/F",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 14974.321036266008,
+      "ram": 354602.60652632103,
+      "rho": 71887.50684057143
+    },
+    "node_ledger": {
+      "cpu": 646119.0053193705,
+      "ram": 8494237.894896673,
+      "sum_rho": 71887.50684057143,
+      "cpu_reclaimed": 8878.415794235205,
+      "ram_reclaimed": 41457.24726268489,
+      "cpu_added": 23852.736830499107,
+      "ram_added": 396059.8537890072,
+      "node_rounds": 31206
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/original/FK",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": -3792.5131638374746,
+      "ram": 16115.003474499903,
+      "rho": 43009.2958309834
+    },
+    "node_ledger": {
+      "cpu": 462428.5053107882,
+      "ram": 6028791.888285003,
+      "sum_rho": 43009.2958309834,
+      "cpu_reclaimed": 6624.894741050141,
+      "ram_reclaimed": 22226.93621024621,
+      "cpu_added": 2832.381577212473,
+      "ram_added": 38341.93968474616,
+      "node_rounds": 21468
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/original/P",
+    "reasons": {},
+    "physical_destinations": {},
+    "pressure_accounting": {
+      "cpu": 0.0,
+      "ram": 0.0,
+      "rho": 56936.95702347723
+    },
+    "node_ledger": {
+      "cpu": 567472.1684862885,
+      "ram": 7318474.832787014,
+      "sum_rho": 56936.95702347723,
+      "cpu_reclaimed": 0.0,
+      "ram_reclaimed": 0.0,
+      "cpu_added": 0.0,
+      "ram_added": 0.0,
+      "node_rounds": 27894
+    },
+    "status": "ALL_COMPLETE",
+    "terminal_certificate": null
+  },
+  {
+    "cell": "runs/P4-85/original/RA-R1",
+    "reasons": {
+      "node_id": 19,
+      "ONLY_LEGAL_NODE": 46,
+      "ORIGINAL_NODE_FEASIBLE": 30,
+      "rounded_pressure": 2
+    },
+    "physical_destinations": {
+      "aws:0": 13,
+      "dgx-ext:0": 12,
+      "rtx:0": 12,
+      "aws:1": 7,
+      "dgx-ext:1": 15,
+      "rtx:1": 8
+    },
+    "pressure_accounting": {
+      "cpu": -1164.036843355003,
+      "ram": 2116.808421191251,
+      "rho": 589.1985647818472
+    },
+    "node_ledger": {
+      "cpu": 11643.494737060017,
+      "ram": 167290.71957810287,
+      "sum_rho": 589.1985647818472,
+      "cpu_reclaimed": 1429.897369482496,
+      "ram_reclaimed": 2760.6704210024996,
+      "cpu_added": 265.8605261275001,
+      "ram_added": 4877.478842193752,
+      "node_rounds": 750
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-12": "aws:0",
+        "deepspeech2-W4-13": "aws:1",
+        "imagenet-W4-02": "dgx-ext:0",
+        "imagenet-W4-14": "dgx-ext:0",
+        "imagenet-W4-15": "dgx-ext:0",
+        "bert-W4-17": "dgx-ext:1",
+        "imagenet-W4-18": "dgx-ext:1",
+        "deepspeech2-W4-10": "rtx:0",
+        "imagenet-W4-19": "rtx:0",
+        "deepspeech2-W4-07": "rtx:1",
+        "deepspeech2-W4-16": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 0,
+        "dgx-ext:0": 0,
+        "dgx-ext:1": 4,
+        "rtx:0": 3,
+        "rtx:1": 2
+      },
+      "pending": {
+        "imagenet-W4-08": {
+          "gpu_type": "rtx",
+          "gpus": 4
+        },
+        "bert-W4-20": {
+          "gpu_type": "dgx-ext",
+          "gpus": 2
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 125
+    }
+  },
+  {
+    "cell": "runs/P4-85/original/RA-R2",
+    "reasons": {
+      "node_id": 19,
+      "ONLY_LEGAL_NODE": 45,
+      "ORIGINAL_NODE_FEASIBLE": 31,
+      "free_gpu": 2
+    },
+    "physical_destinations": {
+      "aws:0": 14,
+      "dgx-ext:0": 12,
+      "rtx:0": 12,
+      "aws:1": 6,
+      "dgx-ext:1": 14,
+      "rtx:1": 8
+    },
+    "pressure_accounting": {
+      "cpu": -1164.036843355003,
+      "ram": 2116.808421191251,
+      "rho": 589.1985647818472
+    },
+    "node_ledger": {
+      "cpu": 11643.494737060017,
+      "ram": 167290.71957810287,
+      "sum_rho": 589.1985647818472,
+      "cpu_reclaimed": 1429.897369482496,
+      "ram_reclaimed": 2760.6704210024996,
+      "cpu_added": 265.8605261275001,
+      "ram_added": 4877.478842193752,
+      "node_rounds": 750
+    },
+    "status": "RA_INFEASIBLE_FIXED_GPU",
+    "terminal_certificate": {
+      "status": "RA_INFEASIBLE_FIXED_GPU",
+      "gpu_only_extensible": false,
+      "fixed": {
+        "deepspeech2-W4-12": "aws:0",
+        "deepspeech2-W4-13": "aws:1",
+        "imagenet-W4-02": "dgx-ext:0",
+        "imagenet-W4-14": "dgx-ext:0",
+        "imagenet-W4-15": "dgx-ext:0",
+        "bert-W4-17": "dgx-ext:1",
+        "imagenet-W4-18": "dgx-ext:1",
+        "deepspeech2-W4-10": "rtx:0",
+        "imagenet-W4-19": "rtx:0",
+        "deepspeech2-W4-07": "rtx:1",
+        "deepspeech2-W4-16": "rtx:1"
+      },
+      "free_gpu_by_node": {
+        "aws:0": 0,
+        "aws:1": 0,
+        "dgx-ext:0": 0,
+        "dgx-ext:1": 4,
+        "rtx:0": 3,
+        "rtx:1": 2
+      },
+      "pending": {
+        "imagenet-W4-08": {
+          "gpu_type": "rtx",
+          "gpus": 4
+        },
+        "bert-W4-20": {
+          "gpu_type": "dgx-ext",
+          "gpus": 2
+        }
+      },
+      "failure": "RAInfeasible('PROTECTED_CURRENT_GPU_FRAGMENTATION')",
+      "round": 125
+    }
+  }
+]

@@ -1,13 +1,14 @@
 """Collect complete endpoints, certified prefixes, and fixed-state comparisons."""
+import argparse
 from collections import Counter
 import csv
 import gzip
 import json
 from statistics import mean
 
-from capra.runner_v2 import dump
+from capra.runner_v2 import dump, sha
 
-from matrix import HERE, METHODS, PRESSURES, read
+from matrix import HERE, METHODS, PRESSURES, ROOT, SEEDS, read
 
 
 def table(path, rows):
@@ -93,7 +94,7 @@ def collect():
              required_replacements=r["placement_counts"].get("required_replacements") if is_ra else None,
              ra_fallbacks=r["placement_counts"].get("fallback") if is_ra else None,
              retained_quota=counts.get("retained_quota_fallback_jobs", 0),
-             ra_placement_opportunity_ratio=possible/decisions if is_ra and decisions else None,
+             ra_feasible_decision_fraction_observed=possible/decisions if is_ra and decisions else None,
              mean_legal_nodes=average_legal, pressure_rank_overrides=placements.get("changed_from_pressure_rank", 0) if is_ra else None,
              stranded_gpu_slots=placements.get("stranded_gpu_slots_at_placement", 0) if is_ra else None,
              selected_F=candidates.get("F", 0), selected_K=candidates.get("K", 0),
@@ -110,6 +111,56 @@ def collect():
              physical_destinations=destinations, pressure_accounting=quota, node_ledger=node_totals, status=r["status"],
              terminal_certificate=read(certificate) if certificate.exists() else None))
     return rows, diagnostics
+
+
+def paired_holdouts(rows):
+    complete = {(r["pressure"], r["seed"], r["method"]): r for r in rows if r["mean_jct"] is not None}
+    pairs, summary = [], []
+    for p in PRESSURES:
+        for method, control in (("FK", "P"), ("RA-R1", "FK"), ("RA-R2", "FK"), ("RA-R2", "RA-R1")):
+            differences = []
+            for seed in SEEDS:
+                left = complete.get((p, seed, method))
+                right = complete.get((p, seed, control))
+                if left is None or right is None:
+                    continue
+                contrast = {key: 100*(1-left[key]/right[key])
+                            for key in ("mean_jct", "p50_jct", "p95_jct", "p99_jct", "makespan")}
+                pairs.append(dict(pressure=p, seed=seed, method=method, control=control, **contrast))
+                differences.append(contrast["mean_jct"])
+            summary.append(dict(pressure=p, method=method, control=control, pairs=len(differences),
+                                mean_jct_improvement=mean(differences) if differences else None,
+                                lower_mean_jct=sum(d>0 for d in differences)))
+    return pairs, summary
+
+
+def verify_matrix(rows):
+    freeze = read(HERE / "study_freeze.json")
+    for group in ("inputs", "code"):
+        for name, digest in freeze[group].items():
+            assert sha(ROOT / name) == digest, name
+    expected = {(p, seed, label) for p in PRESSURES for seed in (0, *SEEDS) for label in METHODS}
+    assert len(rows) == len(expected) == 60
+    assert {(r["pressure"], r["seed"], r["method"]) for r in rows} == expected
+    hashes = 0
+    for p, seed, label in expected:
+        trace = "original" if seed == 0 else f"holdout-{seed}"
+        cell = HERE / "runs" / p / trace / label
+        raw = cell / "raw"
+        result = read(cell / "result.json")
+        start = read(raw / "start.json")
+        assert result["audit"] == "PASS" and result["status"] == read(raw / "termination.json")["status"]
+        assert result["total"] == 80 and start["method"] == METHODS[label] and start["jobs"] == 80
+        assert all(start[field + "_sha256"] == freeze["inputs"][start[field]] for field in ("input", "cluster", "responses"))
+        assert start["horizon"] == 180 and start["interval"] == 60
+        assert result["status"] != "ALL_COMPLETE" or result["completed"] == 80
+        for ledger in ("output_hashes.json", "audit_hashes.json"):
+            for name, digest in read(raw / ledger).items():
+                assert sha(raw / name) == digest, (cell, name)
+                hashes += 1
+    return dict(status="PASS", expected=len(expected), observed=len(rows), verified_result_hashes=hashes,
+                verified_frozen_hashes=sum(len(freeze[k]) for k in ("inputs", "code")),
+                terminal_status=Counter(r["status"] for r in rows))
 
 
 def summarize_replay(pressure):
@@ -132,21 +183,26 @@ def figures(rows, out):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
 
     fig, axes = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
     for ax, pressure in zip(axes, PRESSURES):
         for index, label in enumerate(METHODS):
             cases = [r for r in rows if r["pressure"] == pressure and r["method"] == label]
             complete = [r for r in cases if r["mean_jct"] is not None]
-            ax.scatter([index]*len(complete), [r["mean_jct"]/3600 for r in complete], color="#28668b")
+            holdouts = [r for r in complete if r["seed"] != 0]
+            ax.scatter([index]*len(holdouts), [r["mean_jct"]/3600 for r in holdouts], color="#28668b")
             originals = [r for r in complete if r["seed"] == 0]
             ax.scatter([index]*len(originals), [r["mean_jct"]/3600 for r in originals], marker="D", color="#db7b27")
             if cases and not complete:
-                ax.text(index, .07, f"0/{len(cases)} complete", transform=ax.get_xaxis_transform(),
-                        ha="center", rotation=90, fontsize=8)
-        ax.set_xticks(range(len(METHODS)), METHODS)
+                ax.text(index, .09, f"0/{len(cases)} complete", transform=ax.get_xaxis_transform(),
+                        ha="center", fontsize=8)
+        ax.set_xticks(range(len(METHODS)), ["SIA-P", *list(METHODS)[1:]])
+        ax.set_xlim(-.5, len(METHODS)-.5)
         ax.set_ylabel("Average JCT (hours)")
         ax.set_title(pressure)
+    axes[-1].legend(handles=[Line2D([], [], marker="D", linestyle="none", color="#db7b27", label="Original W4"),
+                             Line2D([], [], marker="o", linestyle="none", color="#28668b", label="Holdout")])
     fig.savefig(out / "dynamic_jct.png", dpi=175)
     plt.close(fig)
 
@@ -164,18 +220,27 @@ def figures(rows, out):
             ax.axhline(0., color="#65717a", linewidth=.8)
             ax.set_title(pressure)
             ax.set_xlabel("Original FK decision round")
-            ax.set_ylabel("Net Goodput delta")
+            ax.set_ylabel("Net Goodput delta (progress/s)")
             ax.legend()
         fig.savefig(out / "same_state_net_goodput.png", dpi=175)
         plt.close(fig)
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-all", action="store_true")
+    args = parser.parse_args()
     dst = HERE / "results"
     dst.mkdir(exist_ok=True)
     rows, placement = collect()
+    if args.require_all:
+        dump(dst / "matrix_integrity.json", verify_matrix(rows))
     table(dst / "conditions.csv", rows)
     dump(dst / "placement.json", placement)
+    pairs, pair_summary = paired_holdouts(rows)
+    if pairs:
+        table(dst / "holdout_pairs.csv", pairs)
+    dump(dst / "holdout_pair_summary.json", pair_summary)
     report = {p: summarize_replay(p) for p in PRESSURES if (HERE / "same_state" / f"{p}.csv").exists()}
     dump(dst / "same_state_summary.json", report)
     figures(rows, dst)
